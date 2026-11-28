@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-11-28_obra",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-11-28T13:30:00-03:00",
   "imagens": [
@@ -12,5 +12,11 @@
   "collab": [
     "galeriamariliarazuk"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "galeriamariliarazuk"
+  ],
+  "midiaId": "18100030784656549",
+  "postadoEm": "2026-11-28T21:40:23.768Z"
 }
