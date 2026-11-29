@@ -1,10 +1,10 @@
-# Métricas (gerado em 2026-11-28)
+# Métricas (gerado em 2026-11-29)
 
 ## @vernissagessp
 
-- Seguidores hoje: **127** (90 posts)
+- Seguidores hoje: **127** (91 posts)
 - Últimos 7 dias: +3
-- Últimos 30 dias: +27
+- Últimos 30 dias: +26
 - No ritmo da última semana (0.4/dia), 200 seguidores em ~171 dias
 - No ritmo da última semana (0.4/dia), 500 seguidores em ~871 dias
 - No ritmo da última semana (0.4/dia), 1000 seguidores em ~2037 dias
@@ -15,7 +15,7 @@
 - raiox: 5.0 (1 post)
 - agenda: 4.3 (3 posts)
 - avesso: 4.0 (1 post)
-- obra: 3.5 (6 posts)
+- obra: 3.1 (7 posts)
 - exposicao: 2.5 (2 posts)
 - encerra: 2.0 (2 posts)
 - afundo: 1.5 (2 posts)

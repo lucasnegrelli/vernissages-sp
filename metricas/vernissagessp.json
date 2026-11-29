@@ -204,6 +204,12 @@
       "seguidores": 127,
       "seguindo": 105,
       "posts": 90
+    },
+    {
+      "data": "2026-11-29",
+      "seguidores": 127,
+      "seguindo": 105,
+      "posts": 91
     }
   ],
   "midias": {
@@ -862,6 +868,14 @@
       "comentarios": 0,
       "link": "https://www.instagram.com/reel/DgQ2Wr4JgPv/",
       "formato": "reel"
+    },
+    "18100030784656549": {
+      "tipo": "FEED",
+      "quando": "2026-11-28T21:40:17+0000",
+      "curtidas": 1,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DgTPe2liaiX/",
+      "formato": "obra"
     }
   }
 }
