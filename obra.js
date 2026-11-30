@@ -4,10 +4,8 @@
 
    O que é.
 
-   Uma obra em cartaz, sozinha, grande. Slide 1: a imagem sangrando nas quatro
-   bordas, SEM uma palavra — nem assinatura, nem numeração. Marca d'água sobre
-   o trabalho de um artista não vira. Slide 2: a mesma obra na proporção real,
-   flutuando na paleta, com a etiqueta de parede.
+   Uma obra em cartaz, inteira, na casca do site (casca.js): logo com a textura
+   da obra, casa e bairro, a obra, título, datas. Nada por cima da imagem.
 
    Três modos, mesmo desenho (`cfg.modo`):
    - `obra`    — a imagem mais forte em cartaz. Ordena por qualidade de imagem.
@@ -49,9 +47,8 @@
 const fs = require('fs');
 const path = require('path');
 const base = require('./rima.js');
-const { carregarDados, exigirObra, medir, RAIZ, CSS, esc, porExtenso,
-        arroba, tituloCurto, autoria, PALETAS, cssPaleta, passaFiltro,
-        descreverFiltro, MARCA_HTML } = base;
+const { carregarDados, exigirObra, medir, RAIZ, tituloCurto, autoria, PALETAS,
+        passaFiltro, descreverFiltro } = base;
 
 const W = 1080, H = 1350;
 const MIN_LARGURA = 1400;
@@ -142,101 +139,6 @@ async function escolher(DATA, hoje, cfg) {
   return cand;
 }
 
-/* ---------- montagem ---------- */
-
-/* Slide da obra, tela cheia. NADA por cima da imagem — nem a assinatura,
-   nem a numeração. Marca d'água sobre o trabalho de um artista não vira; a
-   identificação mora no slide 2 e na legenda. É a regra do Contemporary Art
-   Daily, e é o que faz a imagem parecer obra em vez de anúncio. */
-function slideCheia(o) {
-  return `<div class="slide slide--cheia">
-    <img class="sangra" src="${esc(o.rel)}"${typeof o.e.foco === 'number' ? ' style="object-position:' + o.e.foco + '% 50%"' : ''}>
-  </div>`;
-}
-
-const _curto = iso => iso.slice(8, 10) + '.' + iso.slice(5, 7);
-
-function contagem(hoje, fim) {
-  const n = _dias(hoje, fim);
-  if (n <= 0) return 'último dia é hoje';
-  if (n === 1) return 'fecha amanhã';
-  if (n <= 13) return 'daqui a ' + n + ' dias';
-  return '';
-}
-
-/* ---------- etiqueta v2 (09/11/2026): a mesma língua do site e do Reel ----------
-   Papel e tinta, a data como protagonista (número gigante na cor da obra), título em caixa-alta pesada,
-   artista em itálico serifado, a obra inteira embaixo do número. O slide 1 (obra tela cheia, sem texto)
-   não muda. A cor do número vem da obra (direcao.js); obra sem cor usa a terracota da casa. */
-const DIAS_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-const MES_CURTO = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
-const dowIso = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
-const DIA_LONGO = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-
-function slideEtiqueta(o, cfg, hoje) {
-  const modo = cfg.modo || 'obra';
-  const cor = (o.pal && o.pal.texto) || '#C96F4A';
-  /* v3 (11/11/2026): sem número gigante (o Lucas não gosta). O prazo vira uma frase em palavras, a obra cresce. */
-  let quando = '', kicker = 'Em cartaz';
-  if (modo === 'encerra' && o.e.fim) {
-    const n = _dias(hoje, o.e.fim);
-    kicker = 'Últimos dias';
-    quando = n <= 0 ? 'Último dia é hoje.' : n === 1 ? 'Fecha amanhã, ' + porExtenso(o.e.fim) + '.' : 'Fecha ' + DIA_LONGO[dowIso(o.e.fim)] + ', ' + porExtenso(o.e.fim) + '.';
-  } else if (modo === 'estreia' && o.e.ini) {
-    kicker = 'Estreia';
-    const n = _dias(hoje, o.e.ini);
-    quando = n <= 0 ? 'Abre hoje.' : n === 1 ? 'Abre amanhã, ' + porExtenso(o.e.ini) + '.' : 'Abre ' + DIA_LONGO[dowIso(o.e.ini)] + ', ' + porExtenso(o.e.ini) + '.';
-  } else if (o.e.fim) {
-    quando = 'Em cartaz até ' + DIA_LONGO[dowIso(o.e.fim)] + ', ' + porExtenso(o.e.fim) + '.';
-  }
-  const quem = autoria(o.e);
-  const nota2 = modo === 'obra' ? (cfg.nota || '') : '';
-  const zonaTop = 130, zonaAlt = nota2 ? 620 : 700;
-  const k = Math.min((W - 140) / o.dim.w, zonaAlt / o.dim.h);
-  const w = Math.round(o.dim.w * k), h = Math.round(o.dim.h * k);
-  const left = w < 640 ? W - 70 - w : 70;
-  const topo = zonaTop + zonaAlt - h;
-  const tamTit = (t => { const n = t.length; return n <= 14 ? 96 : n <= 24 ? 78 : n <= 36 ? 64 : n <= 52 ? 54 : 46; })(tituloCurto(o.e));
-  return `<div class="slide v2 slide--${modo}" style="--ac:${cor}">
-    <div class="cab"><b>Vernissages SP</b><span>${esc(kicker)}</span></div>
-    <img class="obra" src="${esc(o.rel)}" style="left:${left}px;top:${topo}px;width:${w}px;height:${h}px">
-    <div class="etq2" style="top:${topo + h + 36}px">
-      ${quando ? `<div class="quando">${esc(quando)}</div>` : ''}
-      <div class="tit" style="font-size:${tamTit}px">${esc(tituloCurto(o.e))}</div>
-      ${quem ? `<div class="quem">${esc(quem)}</div>` : ''}
-      <div class="onde">${esc(o.v.name)} · ${esc(o.v.b)}</div>
-      <div class="serv">${o.e.fim ? 'até ' + esc(porExtenso(o.e.fim)) : 'encerramento não divulgado'} ${o.v.ig ? '· ' + esc(arroba(o.v.ig)) : ''}</div>
-      ${nota2 ? `<div class="nota">${esc(nota2)}</div>` : ''}
-    </div>
-    <div class="cred">${esc(o.e.cred)}</div>
-  </div>`;
-}
-
-function montarHTML(o, cfg, hoje) {
-  const total = 2;
-  const s = slideCheia(o) + slideEtiqueta(o, cfg, hoje);
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}
-    @font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Italic.ttf');font-style:italic}
-    @font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Regular.ttf');font-style:normal}
-    .slide--cheia{background:#000}
-    .slide--cheia::after{display:none}
-    .slide .sangra{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-    ${cssPaleta(cfg.paleta, cfg.textura)}
-    .slide.v2{background:#F2EFE9;color:#0E0E0E}
-    .slide.v2 .cab{position:absolute;left:70px;right:70px;top:56px;height:46px;border-bottom:3px solid #0E0E0E;display:flex;justify-content:space-between;font-weight:800;font-size:22px;letter-spacing:.17em;text-transform:uppercase}
-    .slide.v2 .cab span{color:var(--ac)}
-    .slide.v2 .quando{font-family:'IS',serif;font-style:italic;font-size:46px;line-height:1.05;color:var(--ac);margin-bottom:22px}
-    .slide.v2 .obra{object-fit:contain}
-    .slide.v2 .etq2{position:absolute;left:70px;right:70px}
-    .slide.v2 .tit{font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.93}
-    .slide.v2 .quem{font-family:'IS',serif;font-style:italic;font-weight:400;font-size:40px;line-height:1.04;margin-top:14px;color:#0E0E0E}
-    .slide.v2 .onde{font-weight:800;font-size:23px;letter-spacing:.15em;text-transform:uppercase;margin-top:18px;color:#0E0E0E}
-    .slide.v2 .serv{font-weight:500;font-size:22px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:#6f6a60}
-    .slide.v2 .nota{font-size:23px;font-weight:300;line-height:1.5;margin-top:16px;max-width:900px;color:#0E0E0E}
-    .slide.v2 .cred{left:70px;bottom:44px;width:900px;font-size:17px;font-weight:500;color:#9a948a}
-    </style></head><body>${s}</body></html>`;
-}
-
 /* ---------- execução ---------- */
 
 async function principal() {
@@ -275,37 +177,19 @@ async function principal() {
 
   if (seco) { console.log('\n--seco: nada foi renderizado.'); return; }
 
-  try {
-    const D = require('./direcao.js'), sharpC = require(path.join(process.env.RENDER_DIR || path.join(RAIZ, '.render'), 'node_modules', 'sharp'));
-    o.pal = D.paletaDaCor(await D.corDaObra(sharpC, path.resolve(RAIZ, o.rel)));
-  } catch (x) { console.log('cor da obra: ' + x.message); }
+  /* casca única (30/11/2026): uma peça só, com a obra inteira e o topo do site. Antes eram dois slides com a
+     mesma imagem, o que a regra do Lucas (14/11) já proibia em carrossel. */
   const saida = path.resolve(RAIZ, flag('out', '.'));
-  const tmp = path.join(RAIZ, '.obra-tmp.html');
-  fs.writeFileSync(tmp, montarHTML(o, cfg, hoje), 'utf8');
-
-  const puppeteer = require(path.join(process.env.RENDER_DIR || path.join(RAIZ, '.render'), 'node_modules', 'puppeteer-core'));
-  const browser = await puppeteer.launch({
-    executablePath: process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    headless: 'new',
-    args: ['--no-sandbox', '--allow-file-access-from-files', '--force-device-scale-factor=1'],
-    defaultViewport: { width: W, height: H, deviceScaleFactor: 1 }
-  });
-  const page = await browser.newPage();
-  page.on('pageerror', x => console.log('PAGEERROR: ' + x.message));
-  await page.goto('file:///' + tmp.replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 90000 });
-  await page.evaluate(() => document.fonts.ready);
-  await new Promise(r => setTimeout(r, 1000));
-
   fs.mkdirSync(saida, { recursive: true });
-  const els = await page.$$('.slide');
-  for (let i = 0; i < els.length; i++) {
+  const C = require('./casca.js');
+  const img = await C.prepararObra(path.resolve(RAIZ, o.rel));
+  const bufs = await C.render([C.pecaMostra(img, C.dadosMostra(o.e, o.v, base), { hoje })]);
+  bufs.forEach((buf, i) => {
     const p = path.join(saida, (cfg.nome || 'obra') + '-' + String(i + 1).padStart(2, '0') + '.png');
-    await els[i].screenshot({ path: p });
+    fs.writeFileSync(p, buf);
     console.log('OK ' + p);
-  }
-  await browser.close();
-  fs.unlinkSync(tmp);
-  console.log('\n' + els.length + ' slides · ' + tituloCurto(o.e) + ', ' + o.v.name);
+  });
+  console.log('\n' + bufs.length + ' peça · ' + tituloCurto(o.e) + ', ' + o.v.name);
 }
 
 if (require.main === module) {

@@ -113,28 +113,27 @@ function montar(pick, capa, imgs, tmpDir) {
 
   const css = `
 @font-face{font-family:'Switzer';src:url('${url(path.join(RAIZ, 'fontes/Switzer-Variable.woff2'))}') format('woff2-variations');font-weight:100 900}
-@font-face{font-family:'IS';src:url('${url(path.join(RAIZ, 'fontes/InstrumentSerif-Regular.ttf'))}');font-style:normal}
-@font-face{font-family:'IS';src:url('${url(path.join(RAIZ, 'fontes/InstrumentSerif-Italic.ttf'))}');font-style:italic}
 *{margin:0;padding:0;box-sizing:border-box}
 .slide{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif}
-.cab{position:absolute;left:70px;right:70px;top:56px;height:46px;border-bottom:3px solid ${D.TINTA};display:flex;justify-content:space-between;font-weight:800;font-size:22px;letter-spacing:.17em;text-transform:uppercase}
+.cab{position:absolute;left:48px;right:48px;top:30px;height:84px;border-bottom:4px solid ${D.TINTA};display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;font-weight:800;font-size:21px;letter-spacing:.1em;text-transform:uppercase}
+.cab b{font-size:74px;letter-spacing:-.055em;line-height:.8;color:${D.TERRA};white-space:nowrap}
 .cab span{color:${D.TERRA}}
 .foto{position:absolute;left:70px;top:130px;width:940px;height:640px;object-fit:cover;display:block}
 .foto.it{height:480px}
 .foto.vazio{background:#E6E1D6;display:flex;align-items:center;justify-content:center}
-.foto.vazio span{font-family:'IS',serif;font-size:150px;letter-spacing:-.02em;color:${D.TERRA};padding:0 30px;text-align:center;line-height:1}
+.foto.vazio span{font-weight:800;letter-spacing:-.02em;font-size:110px;letter-spacing:-.02em;color:${D.TERRA};padding:0 30px;text-align:center;line-height:1}
 .cr2{position:absolute;left:70px;top:616px;font-size:15px;letter-spacing:.04em;color:#9a948a}
 .gg{position:absolute;left:62px;top:800px;font-weight:800;text-transform:uppercase;letter-spacing:-.06em;line-height:.86;font-size:150px;color:${D.TERRA}}
-.sub{position:absolute;left:70px;right:70px;top:1076px;font-family:'IS',serif;font-size:42px;line-height:1.06}
+.sub{position:absolute;left:70px;right:70px;top:1076px;font-weight:500;letter-spacing:-.02em;font-size:36px;line-height:1.06}
 .cred{position:absolute;left:70px;right:140px;bottom:96px;font-size:16px;letter-spacing:.03em;color:#8a857b;line-height:1.4}
 .c{position:absolute;left:62px;right:70px;top:150px;bottom:130px;display:flex;flex-direction:column;justify-content:center}
 .c .gg{position:static;font-size:128px}.c .gg.g2{font-size:128px}
-.c .sub.s2{position:static;font-size:54px;margin:40px 8px 0;max-width:900px}
+.c .sub.s2{position:static;font-size:44px;margin:40px 8px 0;max-width:900px}
 .url{font-weight:800;font-size:46px;letter-spacing:-.02em;color:${D.TERRA};margin:50px 0 0 8px}
 .c2{position:absolute;left:70px;right:70px;top:648px}
 .para{font-weight:800;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:${D.TERRA};margin-bottom:14px}
 .h{font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.93}
-.lei{font-family:'IS',serif;font-size:44px;line-height:1.08;margin-top:24px;max-width:930px}
+.lei{font-weight:500;letter-spacing:-.02em;font-size:36px;line-height:1.08;margin-top:24px;max-width:930px}
 .fic{margin-top:26px}
 .fr{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;border-top:2px solid ${D.TINTA};padding:10px 0 9px}
 .fr span{font-weight:800;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#6f6a60}

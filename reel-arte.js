@@ -200,22 +200,20 @@ function projeta(DATA, pick, modo, MW, MH) {
 function pagina(ROT) {
   return `<!doctype html><meta charset="utf-8"><title>reel</title><style>
 @font-face{font-family:'Switzer';src:url('fontes/Switzer-Variable.woff2') format('woff2-variations');font-weight:100 900}
-@font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Regular.ttf');font-style:normal}
-@font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Italic.ttf');font-style:italic}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${W}px;height:${H}px;overflow:hidden;background:${D.PAPEL}}
 body{font-family:'Switzer',system-ui,sans-serif;color:${D.TINTA};-webkit-font-smoothing:antialiased}
 .cena{position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden;background:${D.PAPEL};display:none}
 .cab{position:absolute;left:70px;right:70px;top:62px;height:50px;border-bottom:3px solid ${D.TINTA};display:flex;justify-content:space-between;align-items:flex-start;font-weight:800;font-size:25px;letter-spacing:.17em;text-transform:uppercase}
 .cab span{color:var(--ac)}
-.quando{position:absolute;left:70px;right:70px;top:158px;font-family:'IS',serif;font-style:italic;font-size:76px;line-height:1.02;color:var(--ac)}
+.quando{position:absolute;left:70px;right:70px;top:158px;font-weight:500;letter-spacing:-.02em;font-size:76px;line-height:1.02;color:var(--ac)}
 .foto{position:absolute;overflow:hidden}
 .foto img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
 .tx{position:absolute;left:70px;right:70px;top:1388px}
 .tit{font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.93}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .1em 0;margin:0 -.12em -.1em 0}
 .w>span{display:inline-block;will-change:transform}
-.art{font-family:'IS',serif;font-style:italic;font-size:50px;line-height:1.04;margin-top:20px}
+.art{font-weight:500;letter-spacing:-.02em;font-size:50px;line-height:1.04;margin-top:20px}
 .onde{font-weight:800;font-size:27px;letter-spacing:.15em;text-transform:uppercase;margin-top:22px}
 .ate{font-weight:500;font-size:27px;letter-spacing:.12em;text-transform:uppercase;margin-top:7px;color:#6f6a60}
 .selo{display:inline-block;background:var(--ac);color:${D.PAPEL};font-weight:800;font-size:25px;letter-spacing:.16em;padding:8px 14px 7px;margin-bottom:18px}
@@ -224,18 +222,18 @@ body{font-family:'Switzer',system-ui,sans-serif;color:${D.TINTA};-webkit-font-sm
 .capa{background:var(--campo);color:var(--sobre)}
 .capa .pal{position:absolute;left:62px;top:170px;font-weight:800;text-transform:uppercase;line-height:.82;letter-spacing:-.075em}
 .capa .cnt{position:absolute;left:50px;bottom:620px;display:flex;align-items:flex-end;gap:34px;line-height:.74}.capa .cnt b{font-weight:800;font-size:760px;letter-spacing:-.09em;line-height:.74}.capa .cnt span{font-weight:800;font-size:46px;letter-spacing:.2em;text-transform:uppercase;line-height:1.15;padding-bottom:14px}
-.capa .sub{position:absolute;left:70px;right:90px;top:1330px;font-family:'IS',serif;font-size:66px;line-height:1.04;border-top:3px solid var(--sobre);padding-top:30px}
+.capa .sub{position:absolute;left:70px;right:90px;top:1330px;font-weight:500;letter-spacing:-.02em;font-size:66px;line-height:1.04;border-top:3px solid var(--sobre);padding-top:30px}
 .capa .marca{position:absolute;left:70px;top:62px;font-weight:800;font-size:25px;letter-spacing:.17em;text-transform:uppercase}
 .capa .mk2{position:absolute;right:70px;top:62px;font-weight:800;font-size:25px;letter-spacing:.17em}
 .obra{background:#111}.obra .bg,.obra .fg{position:absolute;left:0;top:0;width:100%;height:100%}.obra .bg{object-fit:cover;filter:blur(70px) brightness(.8);transform:scale(1.25)}.obra .fg{object-fit:contain;transform-origin:50% 50%}
-.cart{background:var(--campo);color:var(--sobre)}.cart .top{position:absolute;left:70px;right:70px;top:64px;display:flex;justify-content:space-between;font-weight:800;font-size:25px;letter-spacing:.17em;text-transform:uppercase}.cart .q{position:absolute;left:70px;right:70px;top:150px;font-family:'IS',serif;font-style:italic;font-size:84px;line-height:1.02}.cart .t{position:absolute;left:62px;right:62px;bottom:440px;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.88}.cart .base{position:absolute;left:70px;right:70px;bottom:120px;border-top:3px solid var(--sobre);padding-top:30px}.cart .a{font-family:'IS',serif;font-style:italic;font-size:64px;line-height:1.04}.cart .o{font-weight:800;font-size:30px;letter-spacing:.15em;text-transform:uppercase;margin-top:22px}.cart .d{font-weight:500;font-size:30px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;opacity:.8}
+.cart{background:var(--campo);color:var(--sobre)}.cart .top{position:absolute;left:70px;right:70px;top:64px;display:flex;justify-content:space-between;font-weight:800;font-size:25px;letter-spacing:.17em;text-transform:uppercase}.cart .q{position:absolute;left:70px;right:70px;top:150px;font-weight:500;letter-spacing:-.02em;font-size:84px;line-height:1.02}.cart .t{position:absolute;left:62px;right:62px;bottom:440px;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.88}.cart .base{position:absolute;left:70px;right:70px;bottom:120px;border-top:3px solid var(--sobre);padding-top:30px}.cart .a{font-weight:500;letter-spacing:-.02em;font-size:64px;line-height:1.04}.cart .o{font-weight:800;font-size:30px;letter-spacing:.15em;text-transform:uppercase;margin-top:22px}.cart .d{font-weight:500;font-size:30px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;opacity:.8}
 .fim{background:${D.TINTA};color:${D.PAPEL}}
 .fim .cab{border-color:${D.PAPEL}}.fim .cab span{color:${D.TERRA}}
 .mapa{position:absolute;left:70px;top:150px;width:940px;height:740px}
 .lista{position:absolute;left:70px;right:70px;top:930px;font-weight:800;font-size:29px;letter-spacing:.06em;text-transform:uppercase;line-height:1.28}
 .lista div{display:flex;gap:18px;border-top:1px solid rgba(242,239,233,.28);padding:9px 0 8px}.lista b{color:${D.TERRA};min-width:36px}.lista small{font-weight:500;color:#b7b1a4;margin-left:auto;font-size:24px;letter-spacing:.1em}
 .chamada{position:absolute;left:70px;right:70px;bottom:150px}
-.chamada .g{font-family:'IS',serif;font-style:italic;font-size:86px;line-height:.98;max-width:880px;text-wrap:balance}
+.chamada .g{font-weight:500;letter-spacing:-.02em;font-size:86px;line-height:.98;max-width:880px;text-wrap:balance}
 .chamada .u{margin-top:26px;font-weight:800;font-size:30px;letter-spacing:.16em;text-transform:uppercase;color:${D.TERRA}}
 </style><body></body><script>
 const R=${JSON.stringify(ROT)};

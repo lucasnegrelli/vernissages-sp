@@ -25,7 +25,7 @@ const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const base = require('./rima.js');
-const D = require('./direcao.js');
+const C = require('./casca.js');
 const { carregarDados, RAIZ, esc, porExtenso, arroba, tituloCurto, autoria, marcarFoto } = base;
 
 const argv = process.argv.slice(2);
@@ -236,61 +236,32 @@ function trechos(par, max, n) {
   const nTexto = parseInt(flag('texto', '0'), 10) || 0;
   const tx = nTexto ? extrairTexto(paginaHtml) : null;
   const credTexto = tx ? (tx.assinatura || e.v) : null;
-  const partes = tx ? trechos(tx.paragrafos, 520, nTexto) : [];
+  /* texto em inglês não vai para o feed (01/12/2026 ia sair um com erro de digitação da própria página) */
+  const ingles = tx && (tx.paragrafos.join(' ').match(/\b(the|and|with|their|from|which|of)\b/gi) || []).length > (tx.paragrafos.join(' ').match(/\b(que|uma|com|para|do|da|em|dos)\b/gi) || []).length;
+  if (ingles) console.log('  texto da página em inglês: sem slide de texto');
+  const partes = tx && !ingles ? trechos(tx.paragrafos, 520, nTexto) : [];
   const urlTexto = (acervo.links || {}).site || '';
   const arqTexto = [];
   if (partes.length) {
-    const puppeteerT = require(path.join(REND, 'node_modules', 'puppeteer-core'));
-    const brT = await puppeteerT.launch({ executablePath: process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: 'new', args: ['--no-sandbox', '--allow-file-access-from-files', '--force-device-scale-factor=1'], defaultViewport: { width: W, height: H, deviceScaleFactor: 1 } });
-    for (const [k, parte] of partes.entries()) {
-      const htmlT = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:'Switzer';src:url('fontes/Switzer-Variable.woff2') format('woff2-variations');font-weight:100 900}
-@font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Regular.ttf');font-style:normal}
-@font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Italic.ttf');font-style:italic}
-*{margin:0;padding:0;box-sizing:border-box}.slide{position:relative;width:${W}px;height:${H}px;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;overflow:hidden}
-.cab{position:absolute;left:70px;right:70px;top:56px;height:46px;border-bottom:3px solid ${D.TINTA};display:flex;justify-content:space-between;font-weight:800;font-size:22px;letter-spacing:.17em;text-transform:uppercase}.cab span{color:${D.TERRA}}
-.c{position:absolute;left:70px;right:90px;top:150px;bottom:190px;display:flex;flex-direction:column;justify-content:center}
-.asp{font-family:'IS',serif;font-size:140px;line-height:.5;color:${D.TERRA};height:70px}
-.tx{font-family:'IS',serif;font-size:${parte.length > 430 ? 50 : parte.length > 300 ? 56 : 64}px;line-height:1.1;letter-spacing:-.005em}
-.cr{position:absolute;left:70px;right:70px;bottom:52px;border-top:2px solid ${D.TINTA};padding-top:14px;display:flex;justify-content:space-between;gap:30px;font-size:18px;line-height:1.35}
-.cr b{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:16px}.cr span{color:#6f6a60;text-align:right}
-</style><body><div class="slide"><div class="cab"><b>Vernissages SP</b><span>Texto da exposição</span></div><div class="c"><div class="asp">“</div><div class="tx">${esc(parte)}</div></div>
-<div class="cr"><div><b>Texto</b><br>${esc(credTexto)}</div><span>Trecho ${k + 1} de ${partes.length}. Texto completo no site da ${esc(e.v)}.</span></div></div></body>`;
-      const arqT = path.join(RAIZ, '.exposicao-texto.html'); fs.writeFileSync(arqT, htmlT);
-      const pgT = await brT.newPage(); await pgT.goto('file:///' + arqT.replace(/\\/g, '/'), { waitUntil: 'networkidle0' });
-      await pgT.evaluate(() => document.fonts.ready); await new Promise(r2 => setTimeout(r2, 300));
-      const bufT = await (await pgT.$('.slide')).screenshot();
-      arqTexto.push(bufT); await pgT.close(); fs.rmSync(arqT, { force: true });
-    }
-    await brT.close();
+    const capaO = await C.prepararObra(lista[ordem[0]].arq);
+    arqTexto.push(...await C.render(partes.map((parte, k) => C.abre(capaO) + C.rot('Texto da exposição', e.v.replace(/ [—–] /g, ', '), (k + 1) + '/' + partes.length) +
+      '<div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="tx" style="font-size:' + (parte.length > 430 ? 46 : parte.length > 300 ? 52 : 60) + 'px">' + esc(parte) + '</div></div>' +
+      '<div class="qd"><div class="sit">Texto: ' + esc(credTexto) + '</div></div></div>')));
     for (const bufT of arqTexto) fs.writeFileSync(path.join(out, `exposicao-${String(++nSlide).padStart(2, '0')}.png`), bufT);
   }
 
   /* último slide: legenda de parede */
   const credTxt = e.cred && /cortesia/i.test(e.cred) ? e.cred : 'cortesia ' + e.v + (e.cred ? '. ' + e.cred : '');
-  const quem = autoria(e), n = tituloCurto(e).length, tam = n <= 14 ? 120 : n <= 24 ? 96 : n <= 36 ? 78 : n <= 52 ? 64 : 54;
-  const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:'Switzer';src:url('fontes/Switzer-Variable.woff2') format('woff2-variations');font-weight:100 900}
-@font-face{font-family:'IS';src:url('fontes/InstrumentSerif-Italic.ttf');font-style:italic}
-*{margin:0;padding:0;box-sizing:border-box}.slide{position:relative;width:${W}px;height:${H}px;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;overflow:hidden}
-.cab{position:absolute;left:70px;right:70px;top:56px;height:46px;border-bottom:3px solid ${D.TINTA};display:flex;justify-content:space-between;font-weight:800;font-size:22px;letter-spacing:.17em;text-transform:uppercase}.cab span{color:${D.TERRA}}
-.c{position:absolute;left:70px;right:70px;top:150px;bottom:130px;display:flex;flex-direction:column;justify-content:center}
-.tit{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.9;font-size:${tam}px;color:${D.TERRA}}
-.q{font-family:'IS',serif;font-style:italic;font-size:60px;line-height:1.04;margin-top:22px}
-.sv{margin-top:44px}.sv .l{display:flex;gap:26px;border-top:2px solid ${D.TINTA};padding:16px 0 12px;align-items:baseline}
-.sv i{font-style:normal;font-weight:800;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:${D.TERRA};min-width:170px}.sv span{font-family:'IS',serif;font-size:42px;line-height:1.05}
-.cred{position:absolute;left:70px;right:70px;bottom:46px;font-size:17px;font-weight:500;color:#9a948a}
-</style><body><div class="slide"><div class="cab"><b>Vernissages SP</b><span>Uma exposição</span></div><div class="c">
-<div class="tit">${esc(tituloCurto(e))}</div>${quem ? `<div class="q">${esc(quem)}</div>` : ''}
-<div class="sv"><div class="l"><i>Onde</i><span>${esc(e.v)}${v.addr ? ', ' + esc(v.addr) : ''}</span></div><div class="l"><i>Bairro</i><span>${esc(v.b || '')}</span></div><div class="l"><i>Quando</i><span>${flag('quando', null) ? esc(flag('quando')) : e.fim ? 'até ' + esc(porExtenso(e.fim)) : 'desde ' + esc(porExtenso(e.ini))}</span></div>${v.ing && v.ing.g ? '<div class="l"><i>Entrada</i><span>Gratuita</span></div>' : ''}</div></div>
-<div class="cred">Imagens: ${esc(credTxt)}</div></div></body>`;
-  const puppeteer = require(path.join(REND, 'node_modules', 'puppeteer-core'));
-  const arqHtml = path.join(RAIZ, '.exposicao.html'); fs.writeFileSync(arqHtml, html);
-  const br = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: 'new', args: ['--no-sandbox', '--allow-file-access-from-files', '--force-device-scale-factor=1'], defaultViewport: { width: W, height: H, deviceScaleFactor: 1 } });
-  const p = await br.newPage(); await p.goto('file:///' + arqHtml.replace(/\\/g, '/'), { waitUntil: 'networkidle0' });
-  await p.evaluate(() => document.fonts.ready); await new Promise(r => setTimeout(r, 400));
-  await (await p.$('.slide')).screenshot({ path: path.join(out, `exposicao-${String(++nSlide).padStart(2, '0')}.png`) });
-  await br.close(); fs.rmSync(arqHtml, { force: true });
+  const dm = C.dadosMostra(e, v, base), quem = dm.quem;
+  const fim0 = await C.prepararObra(lista[ordem[0]].arq);
+  const linha = (k, t) => '<div class="li"><b style="font-size:24px;letter-spacing:.08em;color:var(--ac)">' + k + '</b><span>' + esc(t) + '</span></div>';
+  const quando = flag('quando', null) ? esc(flag('quando')) : C.periodo(e, hoje);
+  const [ficha] = await C.render([C.abre(fim0) + C.rot(dm.casa, dm.bairro) +
+    '<div style="flex:1"></div><div class="tit" data-max="150" data-linhas="4">' + esc(dm.titulo) + '</div>' + (quem ? '<div class="quem">' + esc(quem) + '</div>' : '') +
+    '<div class="qd"><div class="dt">' + quando + '</div><div class="sit">' + esc(C.situacao(e, hoje)) + '</div></div><div style="margin-top:26px">' +
+    (v.addr ? linha('Onde', v.addr) : '') + (v.ing && v.ing.g ? linha('Entrada', 'Gratuita') : '') + (v.ig ? linha('Siga', arroba(v.ig)) : '') + '</div>' +
+    '<div class="cred">Imagens: ' + esc(credTxt) + '</div></div>']);
+  fs.writeFileSync(path.join(out, 'exposicao-' + String(++nSlide).padStart(2, '0') + '.png'), ficha);
 
   const leg = `${tituloCurto(e)}${quem ? ', ' + quem : ''}, em ${nSlide - 1} slides.\n\nDeslize para passear pela exposição na ${e.v} ${arroba(v.ig)}.\n\n${e.d ? e.d + '\n\n' : ''}Serviço: ${e.v}, ${v.addr ? v.addr + ', ' : ''}${v.b || ''}. ${e.fim ? 'Até ' + porExtenso(e.fim) + '.' : 'Aberta desde ' + porExtenso(e.ini) + '.'}${v.ing && v.ing.g ? ' Entrada gratuita.' : ''}\n\nImagens: ${credTxt}.\n\n${partes.length ? 'Os slides de texto são trecho do texto da exposição' + (tx && tx.assinatura ? ', de ' + tx.assinatura : ', da ' + e.v) + '. Texto completo em ' + urlTexto + '\n\n' : ''}Salva para ir e manda para quem vai com você. Agenda completa de exposições em vernissagessp.com.br\n\n#exposicaosp #arteemsp #saopaulo #artecontemporanea #galeriadearte`;
   fs.writeFileSync(path.join(out, 'exposicao-LEGENDA.md'), semTravessao(leg) + '\n');

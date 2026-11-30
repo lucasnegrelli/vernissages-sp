@@ -40,18 +40,13 @@ const { semTravessao } = require('./copy.js');
 const fs = require('fs');
 const path = require('path');
 const base = require('./rima.js');
-const { chave, carregarDados, exigirObra, medir, RAIZ, esc, tituloCurto, autoria, PALETAS, MARCA_HTML } = base;
+const { chave, carregarDados, exigirObra, medir, RAIZ, esc, tituloCurto, autoria } = base;
 
 const W = 1080, H = 1350;
 /* Em mês com temporada, acento, fonte e selo vêm do temporadas/AAAA-MM.json;
    fora dela, o terracota da foto de perfil e a Switzer. */
 const TEMP = require('./temporada.js').atual();
 const ACENTO = TEMP ? TEMP.cores.acento : '#C96F4A';
-const FONTE = TEMP ? TEMP.fontes.titulo : "'Switzer',sans-serif";
-/* Capa própria da temporada (cores.capa): a capa é a obra do mês, o resto fica em papel. */
-const CAPA = TEMP && TEMP.cores.capa ? TEMP.cores : null;
-const FESTAO = TEMP && TEMP.marca === 'bandeira';
-const FONTE_CSS = TEMP ? `@import url('${TEMP.fontes.css}');` : '';
 const DIAS = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
 const dt = iso => new Date(iso + 'T12:00:00');
 const somaDias = (iso, n) => { const d = dt(iso); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
@@ -101,143 +96,37 @@ async function escolher(DATA, hoje, cfg) {
   return { itens, de, domingo, fechaAte };
 }
 
-/* ---------- desenho ---------- */
-
-function css(p) {
-  return `${FONTE_CSS}
-@font-face{font-family:'Switzer';src:url('fontes/Switzer-Variable.woff2') format('woff2-variations');font-weight:100 900;font-display:block}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000}
-.s{position:relative;width:${W}px;height:${H}px;background:${p.fundo};color:${p.texto};font-family:${FONTE};overflow:hidden}
-.et{font-size:18px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
-.marca{position:absolute;left:72px;bottom:60px;font-size:17px;font-weight:600;letter-spacing:.30em;text-transform:uppercase;color:${p.apagado}}
-.pag{position:absolute;right:72px;bottom:60px;font-size:17px;font-weight:600;letter-spacing:.2em;color:${p.apagado}}
-.chip{display:inline-block;background:${ACENTO};color:#fff;padding:10px 18px 9px;font-size:19px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-.chip.fecha{background:${p.texto};color:${p.fundo}}
-
-/* capa */
-.capa .topo{position:absolute;left:72px;top:72px;right:72px;display:flex;justify-content:space-between;color:${p.fraco}}
-.capa .grande{position:absolute;left:66px;right:60px;top:140px;font-size:150px;font-weight:800;line-height:.86;letter-spacing:-.045em;text-transform:uppercase}
-.capa .datas{position:absolute;left:72px;top:562px;font-size:64px;font-weight:300;letter-spacing:-.02em;color:${ACENTO}}
-.capa .mosaico{position:absolute;left:72px;right:72px;top:668px;height:400px;display:flex;gap:12px}
-.capa .mosaico div{flex:1;background-size:cover;background-position:center}
-.capa .conta{position:absolute;left:72px;right:72px;bottom:118px;display:flex;gap:56px}
-.capa .conta b{display:block;font-size:92px;font-weight:800;line-height:1;letter-spacing:-.04em}
-.capa .conta span{display:block;font-size:22px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:${p.meio};margin-top:8px}
-
-${CAPA ? `.s.capa{background:${CAPA.capa};color:${CAPA.capaTexto}}
-.capa .topo,.capa .conta span{color:${CAPA.capaTexto};opacity:.78}
-.capa .datas{color:${CAPA.capaAcento}}
-.capa .pag{color:${CAPA.capaAcento}}${FESTAO ? `
-.capa .topo{top:104px}.capa .grande{top:168px}.capa .datas{top:590px}.capa .mosaico{top:700px;height:380px}` : ''}` : ''}
-
-/* mostra */
-.m .quadro{position:absolute;left:0;right:0;top:0;height:760px;background:${p.fundo};padding:56px 56px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.m .quadro img{max-width:100%;max-height:100%;display:block}
-.m .quadro.cheio{padding:0}
-.m .quadro.cheio img{width:100%;height:100%;object-fit:cover}
-.m .semimg{position:absolute;left:0;right:0;top:0;height:760px;background:${p.fundo};border-bottom:1px solid ${p.apagado}}
-.m .semimg div{position:absolute;left:72px;right:72px;bottom:60px;font-size:96px;font-weight:800;line-height:.92;letter-spacing:-.04em;color:${p.texto}}
-.m .faixa{position:absolute;left:72px;right:72px;top:800px}
-.m .dia{display:flex;align-items:baseline;gap:24px;margin-top:26px}
-.m .dia b{font-size:104px;font-weight:800;line-height:.9;letter-spacing:-.045em}
-.m .dia span{font-size:34px;font-weight:300;color:${p.meio}}
-.m .tit{font-size:50px;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin-top:26px}
-.m .quem{font-size:28px;font-weight:300;color:${p.meio};margin-top:8px}
-.m .onde{font-size:24px;font-weight:400;color:${p.fraco};margin-top:18px;letter-spacing:.01em}
-.m .cred{position:absolute;right:72px;top:772px;font-size:14px;font-weight:300;color:${p.apagado};text-align:right;max-width:600px}
-
-/* lista final */
-.l .cab{position:absolute;left:72px;right:72px;top:72px}
-.l .cab h2{font-size:84px;font-weight:800;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin-top:18px}
-.l .lista{position:absolute;left:72px;right:72px;top:300px}
-.l.compacta .cab h2{font-size:70px}
-.l.compacta .lista{top:260px}
-.l.compacta .li{padding:7px 0;font-size:22px}
-.l.compacta .li small{font-size:18px}
-.l.compacta .sec{margin:18px 0 6px}
-.l .pe.flui{position:static;margin-top:34px;font-size:26px}
-.l .sec{font-size:18px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:${ACENTO};margin:26px 0 10px}
-.l .sec.fecha{color:${p.meio}}
-.l .li{display:flex;gap:20px;padding:11px 0;border-top:1px solid ${p.apagado};font-size:25px;line-height:1.2}
-.l .li .d{width:118px;flex:none;font-weight:700;letter-spacing:-.01em}
-.l .li .t{flex:1;font-weight:500}
-.l .li .t small{display:block;font-size:20px;font-weight:300;color:${p.fraco};margin-top:3px}
-.l .pe{position:absolute;left:72px;right:72px;bottom:120px;font-size:30px;font-weight:300;line-height:1.3;color:${p.meio}}
-.l .pe b{color:${p.texto};font-weight:600}
+/* ---------- desenho (casca.js) ---------- */
+const CSS_AGENDA = `
+.capa .mos{flex:1;min-height:0;display:flex;gap:10px;margin:22px 0 24px}
+.capa .mos img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}
+.lst .sec{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:22px 0 10px}
+.p.tinta{--ac:#C96F4A !important}
+.p.tinta .li small{color:#b7b1a4}
+.lst .pe{margin-top:auto;padding-top:18px;font-weight:700;font-size:27px;letter-spacing:-.01em;line-height:1.2}
 `;
-}
-
-function capa(sel, hoje) {
-  const abre = sel.itens.filter(x => x.tipo === 'abre').length;
-  const fecha = sel.itens.filter(x => x.tipo === 'fecha').length;
-  const gratis = sel.itens.filter(x => x.v.ing && x.v.ing.g).length;
-  const fotos = sel.itens.filter(x => x.rel).slice(0, 3);
-  return `<div class="s capa">
-    ${FESTAO ? require('./temporada.js').festaoSocial(TEMP, 40, 52) : ''}
-    <div class="topo"><span class="et">Vernissages SP</span><span class="et">${TEMP ? esc(TEMP.selo) : 'o fim de semana'}</span></div>
-    <div class="grande">Arte em SP<br>este fim<br>de semana</div>
-    <div class="datas">${curto(sel.de)} — ${curto(sel.domingo)}</div>
-    <div class="mosaico">${fotos.map(x => `<div style="background-image:url('${esc(x.rel)}')"></div>`).join('')}</div>
-    <div class="conta">
-      ${abre ? `<div><b>${abre}</b><span>${abre > 1 ? 'aberturas' : 'abertura'}</span></div>` : ''}
-      ${fecha ? `<div><b>${fecha}</b><span>${fecha > 1 ? 'últimas chances' : 'última chance'}</span></div>` : ''}
-      ${gratis * 2 >= sel.itens.length ? `<div><b>${gratis}</b><span>de graça</span></div>` : ''}
-    </div>
-    <div class="pag">arrasta →</div>
-  </div>`;
-}
-
-function slideMostra(x, n, total) {
-  const quem = autoria(x.e);
-  const vertical = x.dim && x.dim.h > x.dim.w;
-  const img = x.rel
-    ? `<div class="quadro${vertical || x.e.vista ? ' cheio' : ''}"><img src="${esc(x.rel)}"></div>`
-    : `<div class="semimg"><div>${esc(tituloCurto(x.e))}</div></div>`;
-  const chip = x.tipo === 'abre' ? '<span class="chip">abre</span>' : '<span class="chip fecha">últimos dias</span>';
-  const sub = x.tipo === 'abre' ? (x.hora || '') : 'último dia';
-  return `<div class="s m">
-    ${img}
-    ${x.rel ? `<div class="cred">${esc(x.e.cred)}</div>` : ''}
-    <div class="faixa">
-      ${chip}
-      <div class="dia"><b>${diaSemana(x.dia)} ${x.dia.slice(8, 10)}</b><span>${esc(sub)}</span></div>
-      ${x.rel ? `<div class="tit">${esc(tituloCurto(x.e))}</div>` : ''}
-      ${quem ? `<div class="quem">${esc(quem)}</div>` : ''}
-      <div class="onde">${esc(x.v.name)} · ${esc(x.v.b)}${x.v.ing && x.v.ing.g ? ' · grátis' : ''}</div>
-    </div>
-    <div class="marca">${MARCA_HTML}</div>
-    <div class="pag">${n}/${total}</div>
-  </div>`;
-}
-
-function lista(sel, n, total) {
-  const li = x => `<div class="li"><div class="d">${diaSemana(x.dia)} ${x.dia.slice(8, 10)}</div>
-    <div class="t">${esc(tituloCurto(x.e))}<small>${esc(x.v.name)} · ${esc(x.v.b)}</small></div></div>`;
-  const abre = sel.itens.filter(x => x.tipo === 'abre');
-  const fecha = sel.itens.filter(x => x.tipo === 'fecha');
-  const compacta = sel.itens.length > 6;
-  return `<div class="s l${compacta ? ' compacta' : ''}">
-    <div class="cab"><span class="et" style="color:${ACENTO}">salva esse</span><h2>O fim de semana<br>numa tela</h2></div>
-    <div class="lista">
-      ${abre.length ? '<div class="sec">abre</div>' + abre.map(li).join('') : ''}
-      ${fecha.length ? '<div class="sec fecha">últimos dias</div>' + fecha.map(li).join('') : ''}
-      <div class="pe flui"><b>Manda pra quem vai com você.</b><br>Mapa e agenda completa: link na bio.</div>
-    </div>
-    <div class="marca">${MARCA_HTML}</div>
-    <div class="pag">${n}/${total}</div>
-  </div>`;
-}
-
-function montarHTML(sel, cfg, hoje) {
-  const p = PALETAS[cfg.paleta] || PALETAS.temporada || PALETAS.escuro;
-  /* Slide de mostra só para quem tem obra: slide tipográfico em série cansa.
-     Quem não tem imagem aparece na lista final, que é onde o plano se faz. */
+async function montar(sel, cfg, hoje) {
+  const C = require('./casca.js');
   const comObra = sel.itens.filter(x => x.rel).slice(0, cfg.max || 8);
-  const total = comObra.length + 2;
   comObra.forEach(x => console.log('PICK ' + chave(x.e)));   // memoria: foto nunca repete
-  const s = capa(sel, hoje) + comObra.map((x, i) => slideMostra(x, i + 2, total)).join('') + lista(sel, total, total);
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${css(p)}</style></head><body>${s}</body></html>`;
+  for (const x of comObra) x.o = await C.prepararObra(path.resolve(RAIZ, x.rel));
+  const total = comObra.length + 2, p0 = comObra[0] && comObra[0].o;
+  const abre = sel.itens.filter(x => x.tipo === 'abre'), fecha = sel.itens.filter(x => x.tipo === 'fecha');
+  const conta = [abre.length ? abre.length + (abre.length > 1 ? ' abrem' : ' abre') : '', fecha.length ? fecha.length + (fecha.length > 1 ? ' fecham' : ' fecha') : ''].filter(Boolean).join(', ');
+  /* capa: só recortes das obras, lado a lado; a obra inteira vem no slide dela */
+  const capa = C.abre(p0, 'capa') + C.rot('Agenda', 'São Paulo', conta) +
+    '<div class="mos">' + comObra.slice(0, 3).map(x => '<img src="' + C.url(x.o.arq) + '">').join('') + '</div>' +
+    '<div class="tit" data-max="132" data-linhas="2">Arte em SP este fim de semana</div>' +
+    '<div class="qd"><div class="dt">' + C.dataCurta(sel.de) + C.SETA + C.dataCurta(sel.domingo) + '</div><div class="sit">arraste</div></div></div>';
+  const pecas = comObra.map((x, i) => C.pecaMostra(x.o, C.dadosMostra(x.e, x.v, base), { hoje, pag: (i + 2) + '/' + total,
+    sit: x.tipo === 'abre' ? 'abre ' + diaSemana(x.dia).toLowerCase() + (x.hora ? ', ' + x.hora : '') : 'último dia ' + diaSemana(x.dia).toLowerCase() }));
+  const li = x => '<div class="li"><b>' + diaSemana(x.dia) + ' ' + Number(x.dia.slice(8, 10)) + '</b><span>' + esc(tituloCurto(x.e)) + '<small>' + esc(x.v.name.replace(/ [—–] /g, ', ')) + ' · ' + esc(x.v.b) + '</small></span></div>';
+  const n = sel.itens.length, z = n > 9 ? .7 : n > 7 ? .82 : 1;
+  const lista = C.abre(p0, 'tinta lst') + C.rot('Salva esse', '', total + '/' + total) +
+    '<div style="zoom:' + z + '">' + (abre.length ? '<div class="sec">Abre</div>' + abre.map(li).join('') : '') +
+    (fecha.length ? '<div class="sec">Últimos dias</div>' + fecha.map(li).join('') : '') + '</div>' +
+    '<div class="pe">Manda para quem vai com você. Mapa e agenda completa em vernissagessp.com.br</div></div>';
+  return C.render([capa, ...pecas, lista], { css: CSS_AGENDA });
 }
 
 function legenda(sel) {
@@ -324,7 +213,10 @@ async function principal() {
   if (argv.includes('--seco')) return;
 
   const saida = path.resolve(RAIZ, flag('out', '.'));
-  const arqs = await renderizar(montarHTML(sel, cfg, hoje), saida, cfg.nome);
+  /* com menos de 2 obras não é agenda, é post de uma mostra: o dia-auto cai no próximo formato */
+  if (sel.itens.filter(x => x.rel).length < 2) throw new Error('agenda precisa de pelo menos 2 mostras com obra.');
+  fs.mkdirSync(saida, { recursive: true });
+  const arqs = (await montar(sel, cfg, hoje)).map((buf, i) => { const p = path.join(saida, cfg.nome + '-' + String(i + 1).padStart(2, '0') + '.png'); fs.writeFileSync(p, buf); return p; });
   arqs.forEach(a => console.log('OK ' + a));
   const leg = legenda(sel);
   fs.writeFileSync(path.join(saida, cfg.nome + '-LEGENDA.md'),

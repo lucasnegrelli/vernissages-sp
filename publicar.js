@@ -18,8 +18,8 @@
         venceu. Mídia vai por URL pública (raw.githubusercontent.com).
 
    REGRAS DE SEGURANÇA
-   - Post vencido há mais de 6 h NÃO sai ("ABRE HOJE" velho é pior que nada):
-     fica status "perdido" e o job falha pra avisar.
+   - Post sai até 22:30 do dia marcado. Depois disso NÃO sai ("ABRE HOJE" velho é
+     pior que nada): fica status "perdido" e o job falha pra avisar.
    - Collab: a API aceita no máx. 3. Pega as 3 primeiras; as demais ficam
      como @ na própria legenda e o Lucas convida na mão, se quiser.
    - Collab: ligado por conta (campo collab). Só foi documentado no fluxo Facebook;
@@ -39,7 +39,9 @@ const RAIZ = __dirname;
 // "facebook" (Página, token que não expira, aceita Collab).
 const HOSTS = { instagram: 'https://graph.instagram.com/v23.0', facebook: 'https://graph.facebook.com/v23.0' };
 const REPO_RAW = 'https://raw.githubusercontent.com/lucasnegrelli/vernissages-sp/main';
-const JANELA_MS = 6 * 3600e3;
+/* Até quando um post vencido ainda pode sair: 22:30 do próprio dia (story e feed). A janela fixa de 6 h perdia
+   metade do feed, porque o cron do GitHub roda umas 3 vezes por dia, não de hora em hora (30/11/2026). */
+const limite = post => Date.parse(post.quando.slice(0, 10) + 'T22:30:00-03:00');
 const MAX_COLLAB = 3;
 
 const args = process.argv.slice(2);
@@ -199,7 +201,11 @@ async function publicarPost(post, dir, cfg, token) {
   post.collabUsado = usados.length > 0;
   post.collabConvidados = usados;
   await aguardar(container, token, fluxo, post.tipo === 'reel' ? 90 : 30);
-  return (await A('POST', `${ig}/media_publish`, { creation_id: container })).id;
+  /* 9007 = a mídia ainda não está pronta do lado da Meta, mesmo com FINISHED (carrossel grande, 19/11). Nada foi publicado: espera e tenta. */
+  for (let i = 0; ; i++) {
+    try { return (await A('POST', `${ig}/media_publish`, { creation_id: container })).id; }
+    catch (e) { if (i >= 5 || !/"code":9007/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 20000)); }
+  }
 }
 
 async function rodar() {
@@ -222,8 +228,8 @@ async function rodar() {
     if (post.status !== 'aprovado') continue;
     const t = Date.parse(post.quando);
     if (t > agora) continue;
-    if (agora - t > JANELA_MS) {
-      console.log(`PERDIDO  ${post.id} (venceu há mais de 6 h)`);
+    if (agora > Math.max(limite(post), t + 3600e3)) {
+      console.log(`PERDIDO  ${post.id} (passou do dia)`);
       if (!SECO) { post.status = 'perdido'; gravar(f, post); }
       falhas++;
       continue;
@@ -272,8 +278,25 @@ async function renovar() {
   if (falhas) process.exit(1);
 }
 
+/* esperar --max=N (minutos): dorme até o próximo post aprovado, se ele vence dentro de N minutos. Imprime "venceu";
+   sem post na janela, imprime "nada" e sai na hora. É o que deixa o horário certo sem cron pontual. */
+async function esperar() {
+  const raiz = path.join(RAIZ, 'fila'), max = Number(flag('max', '300')) * 60e3;
+  const prox = [];
+  for (const c of fs.readdirSync(raiz)) for (const id of fs.readdirSync(path.join(raiz, c))) {
+    const f = path.join(raiz, c, id, 'post.json');
+    if (fs.existsSync(f)) { const p = ler(f), d = Date.parse(p.quando) - Date.now(); if (p.status === 'aprovado' && d > 0 && d <= max) prox.push(d); }
+  }
+  if (!prox.length) { console.log('nada'); return; }
+  const d = Math.min(...prox) + 5000;
+  console.error('esperando ' + Math.round(d / 60e3) + ' min pelo próximo post');
+  await new Promise(r => setTimeout(r, d));
+  console.log('venceu');
+}
+
 (async () => {
   if (cmd === 'enfileirar') await enfileirar();
+  else if (cmd === 'esperar') await esperar();
   else if (cmd === 'renovar') await renovar();
   else if (cmd === 'rodar') await rodar();
   else console.log('uso: publicar.js enfileirar AAAA-MM-DD | rodar [--seco] | renovar');

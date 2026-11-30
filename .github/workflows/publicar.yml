@@ -4,8 +4,7 @@ name: Publicar no Instagram
 # Lucas, ao rodar `publicar.js enfileirar` e dar push; aqui só sai o que já
 # está aprovado e venceu. Ver o cabeçalho do publicar.js.
 #
-# Cron do GitHub atrasa alguns minutos (às vezes mais) e não é pontual; por
-# isso roda de hora em hora e o publicar.js decide pelo `quando` de cada post.
+# Cron do GitHub não é pontual: ver o passo abaixo.
 
 on:
   schedule:
@@ -27,24 +26,40 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Publicar o que venceu
+      # O cron do GitHub dispara umas 3 vezes por dia, não de 30 em 30 min. Então cada
+      # rodada publica o que venceu, grava o status e, se ainda há post aprovado nas
+      # próximas 5 h, espera por ele. O dia-auto.yml também chama este workflow.
+      # O status é gravado a cada volta, mesmo com erro, senão a próxima posta de novo.
+      - name: Publicar o que venceu e esperar o próximo
         env:
           IG_TOKEN_VERNISSAGESSP: ${{ secrets.IG_TOKEN_VERNISSAGESSP }}
-        run: node publicar.js rodar ${{ inputs.seco && '--seco' || '' }}
-
-      # `if: always()` porque o post pode ter saído e o job falhar depois (outro
-      # post da fila deu erro): o status precisa ir pro repo de qualquer jeito,
-      # senão a próxima rodada posta de novo.
-      - name: Gravar o status da fila
-        if: always()
+          SECO: ${{ inputs.seco && '--seco' || '' }}
         run: |
           git config user.name "vsp-publicar"
           git config user.email "actions@users.noreply.github.com"
-          git add fila
-          git diff --cached --quiet || { git commit -m "fila: status das publicações"; git pull --rebase -q; git push; }
+          fim=$(( $(date +%s) + 330 * 60 )); falhou=0
+          while :; do
+            git pull --rebase -q || true
+            node publicar.js rodar $SECO || falhou=1
+            if [ -n "$SECO" ]; then exit $falhou; fi
+            git add fila
+            if ! git diff --cached --quiet; then
+              git commit -q -m "fila: status das publicações"
+              ok=0
+              for i in 1 2 3 4 5; do if git pull --rebase -q && git push -q; then ok=1; break; fi; sleep 5; done
+              # sem gravar o status não dá para seguir: outra rodada postaria de novo
+              if [ $ok = 0 ]; then echo "não consegui gravar o status"; exit 1; fi
+            fi
+            resta=$(( (fim - $(date +%s)) / 60 ))
+            if [ $resta -lt 5 ]; then break; fi
+            if [ $resta -gt 300 ]; then resta=300; fi
+            if [ "$(node publicar.js esperar --max=$resta)" != "venceu" ]; then break; fi
+          done
+          exit $falhou

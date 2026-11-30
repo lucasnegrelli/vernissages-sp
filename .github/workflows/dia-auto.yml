@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # para chamar o publicar.yml
 
 concurrency:
   group: dia-auto
@@ -67,6 +68,13 @@ jobs:
             sleep 3
           done
           exit 1
+
+      # push feito com GITHUB_TOKEN não dispara workflow, mas workflow_dispatch dispara
+      - name: Chamar a publicação
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main || echo "publicação não chamada"
 
       - name: Resumo
         if: always()
