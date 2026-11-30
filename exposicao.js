@@ -264,7 +264,7 @@ function trechos(par, max, n) {
   fs.writeFileSync(path.join(out, 'exposicao-' + String(++nSlide).padStart(2, '0') + '.png'), ficha);
 
   const leg = `${tituloCurto(e)}${quem ? ', ' + quem : ''}, em ${nSlide - 1} slides.\n\nDeslize para passear pela exposição na ${e.v} ${arroba(v.ig)}.\n\n${e.d ? e.d + '\n\n' : ''}Serviço: ${e.v}, ${v.addr ? v.addr + ', ' : ''}${v.b || ''}. ${e.fim ? 'Até ' + porExtenso(e.fim) + '.' : 'Aberta desde ' + porExtenso(e.ini) + '.'}${v.ing && v.ing.g ? ' Entrada gratuita.' : ''}\n\nImagens: ${credTxt}.\n\n${partes.length ? 'Os slides de texto são trecho do texto da exposição' + (tx && tx.assinatura ? ', de ' + tx.assinatura : ', da ' + e.v) + '. Texto completo em ' + urlTexto + '\n\n' : ''}Salva para ir e manda para quem vai com você. Agenda completa de exposições em vernissagessp.com.br\n\n#exposicaosp #arteemsp #saopaulo #artecontemporanea #galeriadearte`;
-  fs.writeFileSync(path.join(out, 'exposicao-LEGENDA.md'), semTravessao(leg) + '\n');
+  fs.writeFileSync(path.join(out, 'exposicao-LEGENDA.md'), semTravessao(leg) + '\n' + (v.ig ? '\n---\nConvidar como Collab (o post aparece no perfil delas também):\n@' + v.ig + '\n' : ''));
   if (e.img) marcarFoto(e.img, flag('pub', hoje));
   console.log(`OK ${nSlide} slides em ${path.relative(RAIZ, out)} · legenda ${leg.length} caracteres`);
   fs.rmSync(tmp, { recursive: true, force: true });
