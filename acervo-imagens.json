@@ -2592,5 +2592,235 @@
     "img": "img/linhas-de-origem-casa-de-cultura-do-parque.jpg",
     "cred": "Foto: Samuel Esteves / Casa de Cultura do Parque",
     "motivo": "auto: 1707x1920, fonte aqa"
+  },
+  "Tédio — Daniel Lannes|Galeria Luis Maluf": {
+    "links": {
+      "site": "https://luismaluf.com/proxima/daniel-lannes-tedio/",
+      "siteConfianca": 9
+    },
+    "candidatos": []
+  },
+  "Órbitas Cruzadas|Objeto Particular": {
+    "links": {},
+    "candidatos": []
+  },
+  "(entre parênteses: a arte de Florian Raiss)|Paço das Artes": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/entre-parenteses-a-arte-de-florian-raiss-no-paco-das-artes/",
+      "site": "https://pacodasartes.org.br/exposicao/entre-parenteses-a-arte-de-florian-raiss/",
+      "siteConfianca": 16
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/Galeria-Lume-Florian-Raiss-Large.jpeg",
+        "md5": "6252a477b67ebc60abd28af676072865",
+        "fonte": "aqa",
+        "w": 1280,
+        "h": 1087,
+        "kb": 242,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://pacodasartes.org.br/wp-content/uploads/2026/11/STD_EntreParenteses_abertura_01.png",
+        "md5": "b60c9144fa7cf1108178055b03f726a1",
+        "fonte": "site",
+        "w": 1082,
+        "h": 721,
+        "kb": 708,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-11-30",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-11-30"
+  },
+  "Jesús Soto|MASP": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/jesus-soto-no-masp/",
+      "site": "https://masp.org.br/exposicoes/jesus-soto",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/Jesus-Soto-Materia-y-vibracion-1961.jpg",
+        "md5": "dd68db87e0a1f8c1d7b416f72133f4ff",
+        "fonte": "aqa",
+        "w": 600,
+        "h": 603,
+        "kb": 127,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/images/img_01_masp_preto_branco.jpg",
+        "md5": "2e9488f19a6085e89dd8ce6cf419425c",
+        "fonte": "site",
+        "w": 1366,
+        "h": 654,
+        "kb": 175,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": "Jesus Soto, \"Materia y vibracion\" (1961). Foto: Divulgação",
+    "atualizado": "2026-11-30",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-11-30"
+  },
+  "mi nombre es Venezuela — Manuel Herreros e Mateo Manaure|MASP": {
+    "links": {
+      "site": "https://masp.org.br/exposicoes/manuel-herreros-mateo-manaure-mi-nombre-es-venezuela",
+      "siteConfianca": 19
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/images/img_01_masp_preto_branco.jpg",
+        "md5": "2e9488f19a6085e89dd8ce6cf419425c",
+        "fonte": "site",
+        "w": 1366,
+        "h": 654,
+        "kb": 175,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-11-30",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-11-30"
+  },
+  "Certas coisas em certos lugares — Pedro Zylbersztajn|Galeria Luisa Strina": {
+    "links": {
+      "site": "https://www.luisastrina.com.br/exhibitions/297-pedro-zylbersztajn-certas-coisas-em-certos-lugares/",
+      "siteConfianca": 19
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/galerialuisastrina/images/view/303f71f6e9f8c5136b33f2147e985ae0j/luisastrina-pedro-zylbersztajn-poema-fracional-251.-257.-2026.jpg",
+        "md5": "728b9484fc18ed4d890e40e770520219",
+        "fonte": "site",
+        "w": 1467,
+        "h": 2200,
+        "kb": 82,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-galerialuisastrina/usr/images/exhibitions/group_images_override/297/dsc02273-cropsite.jpg",
+        "md5": "0d4306003949e24b610d5ef556c6275d",
+        "fonte": "site",
+        "w": 2600,
+        "h": 1607,
+        "kb": 292,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/galerialuisastrina/images/view/e45603efce148b874023d187c6d6dbaej/luisastrina-pedro-zylbersztajn-dezesseis-figuras-2026.jpg",
+        "md5": "736c87f42ee826e820de88acf8e3c32c",
+        "fonte": "site",
+        "w": 2600,
+        "h": 1860,
+        "kb": 520,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/galerialuisastrina/images/view/c7a2d913260c25c53b8c5deb9621bad1j/luisastrina-pedro-zylbersztajn-figs.-5-8-2026.jpg",
+        "md5": "c243d32a3d1a95d5ac113cc7252d36d1",
+        "fonte": "site",
+        "w": 1467,
+        "h": 2200,
+        "kb": 57,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/ws-galerialuisastrina/usr/images/exhibitions/main_image_override/297/dsc02273-cropsite.jpg",
+        "md5": "4573b9a375e0d6fd93f16f654cd7dd03",
+        "fonte": "site",
+        "w": 2600,
+        "h": 2600,
+        "kb": 487,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-11-30",
+    "escolhida": 5,
+    "img": "img/certas-coisas-em-certos-lugares-galeria-luisa-strina.webp",
+    "cred": "Cortesia Galeria Luisa Strina",
+    "motivo": "auto: 2600x2600, fonte site"
+  },
+  "Revolta em preto e branco|Pinakotheke São Paulo": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/revolta-em-preto-e-branco-na-pinakotheke-sao-paulo/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/ROBERTO-BURLE-MARX-1909-1994-Jose-Piquet-Carneiro-1979_JA-154396_tratada-scaled.jpg",
+        "md5": "72ac600f32c37f80aa97f07402265d34",
+        "fonte": "aqa",
+        "w": 2560,
+        "h": 1845,
+        "kb": 1359,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/ROBERTO-BURLE-MARX-1909-1994-Jose-Piquet-Carneiro-1979_JA-154396_tratada.jpg",
+        "md5": "f269141e83f08ab4f9517cbe8c09ed81",
+        "fonte": "aqa",
+        "w": 6958,
+        "h": 5016,
+        "kb": 5867,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Roberto Burle Marx, “José Piquet Carneiro”, (1979). Foto: Divulgação",
+    "atualizado": "2026-11-30",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-11-30"
+  },
+  "Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri|Pinacoteca Contemporânea": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/hyundai-translocal-series-via-satelite-dialogos-com-nam-june-paik-charlotte-moorman-e-vivian-caccuri-na-pinacoteca-de-sao-paulo/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/nam-june-paik-pinacoteca-sp-scaled-e1791917011642.jpg",
+        "md5": "2265c05cdba6b44716a92bdf6b5c9167",
+        "fonte": "aqa",
+        "w": 1707,
+        "h": 1417,
+        "kb": 261,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Nam June Paik, TV Cello, 2002. Foto: Coleção Nam June Paik Art Center, ⓒ Nam June Paik Estate",
+    "atualizado": "2026-11-30",
+    "escolhida": 1,
+    "img": "img/hyundai-translocal-series-via-satelite-dialogos-com-nam-june.jpg",
+    "cred": "Foto: Coleção Nam June Paik Art Center, ⓒ Nam June Paik Estate / Pinacoteca Contemporânea",
+    "motivo": "auto: 1707x1417, fonte aqa"
   }
 }
