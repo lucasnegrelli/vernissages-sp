@@ -103,7 +103,7 @@ function gerarFeed() {
 
 /* Reel: terça, sexta e domingo. O reel-arte.js (movimento na linguagem do site: abre / fecha / rota) é o principal;
    se ele não achar 3 mostras que passem nas réguas, tenta o reel-auto.js antigo. Falha aqui nunca derruba o dia. */
-const DIAS_REEL = [2, 5, 0];
+const DIAS_REEL = [];   // pausado em 30/11/2026 a pedido do Lucas (média 1,2 curtida); era [2, 5, 0]
 function gerarReel() {
   if (!DIAS_REEL.includes(dow)) return;
   const ja = filaDoDia().some(n => /reel/.test(n));
