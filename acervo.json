@@ -4185,6 +4185,24 @@
    "ig": "institutotomieohtake",
    "visto": "2026-11-30",
    "primeiroRegistro": "2026-11-30"
+  },
+  {
+   "id": "entre-parenteses-a-arte-de-florian-raiss--paco-das-artes",
+   "t": "(entre parênteses: a arte de Florian Raiss)",
+   "a": "Florian Raiss",
+   "v": "Paço das Artes",
+   "ini": "2026-12-03",
+   "fim": null,
+   "d": "Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",
+   "img": "",
+   "cred": "",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Dr. Albuquerque Lins, 1345",
+   "tipo": "institucional",
+   "site": "https://pacodasartes.org.br",
+   "ig": "",
+   "visto": "2026-11-30"
   }
  ],
  "artistas": {
@@ -6194,6 +6212,12 @@
    "nome": "Rebeca Carapiá",
    "mostras": [
     "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale"
+   ]
+  },
+  "florian-raiss": {
+   "nome": "Florian Raiss",
+   "mostras": [
+    "entre-parenteses-a-arte-de-florian-raiss--paco-das-artes"
    ]
   }
  },
