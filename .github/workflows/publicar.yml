@@ -46,14 +46,14 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           fim=$(( $(date +%s) + 330 * 60 )); falhou=0
           while :; do
-            git pull --rebase -q || true
+            git pull --rebase --autostash -q || true
             node publicar.js rodar $SECO || falhou=1
             if [ -n "$SECO" ]; then exit $falhou; fi
             git add fila
             if ! git diff --cached --quiet; then
               git commit -q -m "fila: status das publicações"
               ok=0
-              for i in 1 2 3 4 5; do if git pull --rebase -q && git push -q; then ok=1; break; fi; sleep 5; done
+              for i in 1 2 3 4 5; do if git pull --rebase --autostash -q && git push -q; then ok=1; break; fi; sleep 5; done
               # sem gravar o status não dá para seguir: outra rodada postaria de novo
               if [ $ok = 0 ]; then echo "não consegui gravar o status"; exit 1; fi
             fi

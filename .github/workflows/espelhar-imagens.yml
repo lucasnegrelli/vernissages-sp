@@ -52,7 +52,7 @@ jobs:
             fi
             echo "push rejeitado, tentativa $i — rebaseando e tentando de novo"
             git fetch origin main
-            git rebase origin/main || exit 1
+            git rebase --autostash origin/main || exit 1
             sleep 3
           done
           echo "Falhou ao empurrar após 5 tentativas."

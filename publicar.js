@@ -19,7 +19,7 @@
 
    REGRAS DE SEGURANÇA
    - Post sai até 22:30 do dia marcado. Depois disso NÃO sai ("ABRE HOJE" velho é
-     pior que nada): fica status "perdido" e o job falha pra avisar.
+     pior que nada): com aviso no log.
    - Collab: a API aceita no máx. 3. Pega as 3 primeiras; as demais ficam
      como @ na própria legenda e o Lucas convida na mão, se quiser.
    - Collab: ligado por conta (campo collab). Só foi documentado no fluxo Facebook;
@@ -229,9 +229,8 @@ async function rodar() {
     const t = Date.parse(post.quando);
     if (t > agora) continue;
     if (agora > Math.max(limite(post), t + 3600e3)) {
-      console.log(`PERDIDO  ${post.id} (passou do dia)`);
+      console.log(`::warning::PERDIDO ${post.id} (passou do dia)`);
       if (!SECO) { post.status = 'perdido'; gravar(f, post); }
-      falhas++;
       continue;
     }
     if (SECO) { console.log(`POSTARIA ${post.tipo} ${post.id}`); continue; }
@@ -247,10 +246,14 @@ async function rodar() {
       for (const img of post.imagens) fs.rmSync(path.join(dir, img), { force: true });
       console.log(`POSTADO  ${post.id} -> ${post.midiaId}`);
     } catch (e) {
-      post.status = 'erro'; post.erro = String(e.message).slice(0, 500);
+      post.erro = String(e.message).slice(0, 500);
+      /* Só token morto (190) derruba o job e manda e-mail: aí nada mais sai e só o Lucas resolve. O resto fica
+         "erro" no post.json, com aviso no log. "Media ID not available" (9007) não publicou nada: volta para a fila, 2 vezes. */
+      const token190 = /"code":190\b/.test(e.message), de_novo = /"code":9007\b/.test(e.message) && (post.tentativas || 0) < 2;
+      if (de_novo || token190) post.tentativas = (post.tentativas || 0) + 1; else post.status = 'erro';
       gravar(f, post);
-      console.error(`ERRO     ${post.id}: ${post.erro}`);
-      falhas++;
+      console.log(`::warning::ERRO ${post.id}: ${post.erro.slice(0, 200)}`);
+      if (token190) { if (post.tentativas === 1) falhas++; break; }   // um e-mail por post, não um por rodada
     }
   }
   if (falhas) process.exit(1);

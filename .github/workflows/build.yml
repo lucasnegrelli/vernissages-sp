@@ -81,7 +81,7 @@ jobs:
             fi
             echo "push rejeitado, tentativa $i - rebaseando e tentando de novo"
             git fetch origin main
-            git rebase origin/main || exit 1
+            git rebase --autostash origin/main || { git rebase --abort || true; echo "::warning::conflito com outra rotina, a próxima rodada regenera"; exit 0; }
             sleep 3
           done
           echo "Falhou ao empurrar apos 5 tentativas."

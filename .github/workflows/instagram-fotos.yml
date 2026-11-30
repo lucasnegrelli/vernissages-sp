@@ -68,11 +68,14 @@ jobs:
 
       # Portão: reprovou, o job falha e nada é commitado.
       - name: Validar
+        id: valida
         if: steps.raspa.outputs.faltam != '0'
-        run: node check.js
+        run: |
+          if node check.js; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::check.js reprovou: nada foi gravado nesta rodada"; git checkout -- dados.js; fi
 
       - name: Commitar
-        if: steps.raspa.outputs.faltam != '0'
+        if: steps.raspa.outputs.faltam != '0' && steps.valida.outputs.ok == '1'
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
@@ -88,7 +91,7 @@ jobs:
             fi
             echo "push rejeitado, tentativa $i - rebaseando e tentando de novo"
             git fetch origin main
-            git rebase origin/main || exit 1
+            git rebase --autostash origin/main || exit 1
             sleep 3
           done
           echo "Falhou ao empurrar apos 5 tentativas."

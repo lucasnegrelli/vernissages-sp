@@ -537,6 +537,7 @@ function formatar(r, DATA, hoje) {
 
 var API = {
   validar: validar,
+  PROIBIDOS: PROIBIDOS,
   validarSync: validarSync,
   validarImagem: validarImagem,
   formatar: formatar,

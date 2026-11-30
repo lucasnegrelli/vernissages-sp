@@ -33,4 +33,4 @@ jobs:
           git config user.name "vsp-metricas"
           git config user.email "actions@users.noreply.github.com"
           git add metricas
-          git diff --cached --quiet || { git commit -m "metricas: placar do dia"; git pull --rebase -q; git push; }
+          git diff --cached --quiet || { git commit -m "metricas: placar do dia"; for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push && exit 0; sleep 5; done; echo "::warning::placar não gravado, fica para amanhã"; }

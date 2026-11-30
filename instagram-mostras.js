@@ -142,6 +142,16 @@ const mesmoTitulo = (a, b) => {
   return A.filter(w => B.has(w)).length / Math.min(A.length, B.size) >= 0.6;
 };
 
+const RUIM = /(segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)\s*(a|à|e|,|das)|\d{1,2}\s*h\b|avenida|\brua\b|^em cartaz|abre hoje|a partir de|plano de|^\d+ —|amigo oculto|poesia|quebra-nozes/i;
+/* mesma régua E22 do check.js, para um item ruim não travar os outros */
+function vozRuim(d) {
+  if (!d) return null;
+  if (d.includes('!')) return 'exclamação';
+  if (/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}]/u.test(d)) return 'emoji';
+  const plano = norm(d), p = require('./check.js').PROIBIDOS.find(x => plano.includes(x));
+  return p || null;
+}
+
 function main() {
   let posts = [];
   try { posts = JSON.parse(fs.readFileSync(ENTRADA, 'utf8')); } catch (e) { console.log('sem ' + path.relative(RAIZ, ENTRADA)); return; }
@@ -183,9 +193,13 @@ function main() {
       }
       continue;
     }
+    /* 30/11/2026: o lote inteiro travava no check.js por causa de um item ruim, e entre os bons vinha lixo (horário de
+       visita como título, data de abertura inventada). Mostra nova só entra com data de abertura lida, foto e título limpo. */
+    const motivo = !r.ini ? 'sem data de abertura no post' : !img ? 'sem foto da obra' : RUIM.test(nome) || /[\[\]!?]/.test(nome) ? 'título duvidoso' : vozRuim(r.d) ? 'texto fora da voz (' + vozRuim(r.d) + ')' : null;
+    if (motivo) { duvidas.push(`${p.venue} ${p.url}: "${nome}" ${motivo}`); continue; }
     if (jaNesteLote.some(x => x.v === p.venue && mesmoTitulo(x.t, nome))) continue;   // vários posts da mesma mostra: só um
     const d = (r.d && r.d.length >= 60 ? r.d : `Exposição${r.artista ? ' de ' + r.artista : ''} na ${p.venue}. Abertura em ${r.ini ? r.ini.split('-').reverse().join('/') : 'data não divulgada'}${r.fim ? ', em cartaz até ' + r.fim.split('-').reverse().join('/') : '; encerramento não divulgado'}.`).replace(/ — /g, ', ');
-    const e = { t: nome, a: r.artista || '', v: p.venue, ini: r.ini || HOJE, fim: r.fim || null, d, img, cred: img ? 'Cortesia ' + p.venue : '' };
+    const e = { t: nome, a: r.artista || '', v: p.venue, ini: r.ini, fim: r.fim || null, d, img, cred: img ? 'Cortesia ' + p.venue : '' };
     jaNesteLote.push(e);
     novas.push({ e, post: p, curador: r.curador, texto: r.texto });
   }

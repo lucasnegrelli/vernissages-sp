@@ -61,7 +61,7 @@ jobs:
             if git push; then break; fi
             echo "push rejeitado, tentativa $i - rebaseando"
             git fetch origin main
-            git rebase origin/main || exit 1
+            git rebase --autostash origin/main || exit 1
             sleep 3
           done
           gh workflow run build.yml
