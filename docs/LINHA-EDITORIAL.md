@@ -1,5 +1,7 @@
 # Linha editorial v2 (14/11/2026)
 
+> 30/11/2026: Reel pausado e um post de feed por dia. Ver `REGISTRO-2026-11-30.md`.
+
 Substitui a versão de 09/11. Base: o diagnóstico de `CRESCIMENTO.md` (115 seguidores, meta de 1.000 em dezembro, orgânico primeiro) e o benchmark de `BENCHMARK.md`.
 
 ## 1. Tese

@@ -1,5 +1,7 @@
 # PENDÊNCIAS — estado do projeto em 13/10/2026
 
+> Estado mais recente: `docs/REGISTRO-2026-11-30.md`.
+
 Retrato refeito em 13/10. Substitui o de 10/09 (91 casas, 55 em cartaz), que estava velho.
 
 **Base agora (`dados.js`, `atualizado` 13/10/2026):** 125 casas (72 galerias · 41 institucionais · 11 híbridos · 1 feira;

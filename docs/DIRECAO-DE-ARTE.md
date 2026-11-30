@@ -1,5 +1,7 @@
 # Direção de arte e de conteúdo (09/11/2026)
 
+> 30/11/2026: a casca das peças é `casca.js`, só Switzer. Onde este texto fala em Instrument Serif ou número gigante no social, vale a casca.
+
 Existe para uma coisa: toda peça nova (site, feed, story, Reel, edital) parecer da mesma casa e ser feita por quem entende de arte e de design, não por um gerador. Os tokens moram em `direcao.js`; este arquivo explica o porquê.
 
 ## A tese
