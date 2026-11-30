@@ -10,6 +10,7 @@ programa expositivo com curadoria e visitação pública (ex.: Mata Lab).
 soIG:true = agenda só sai no Instagram (sem site ou site parado); entra na
 raspagem semanal do instagram.js. */
 const VENUES = [
+{name:"Objeto Particular",ig:"objetoparticular",soIG:true,addr:"R. Gustavo Teixeira, 362",b:"Pacaembu",z:"Oeste",tipo:"galeria",lat:-23.5447,lng:-46.6685,ing:{g:true},info:"Espaço de exposições no Pacaembu."},
 // --- Jardins / Cerqueira César / Jardim América / Jardim Paulista (Oeste) ---
 {name:"Mazzucchelli Cardoso",ig:"mazzucchellicardoso",site:"https://www.mazzucchellicardoso.com.br",addr:"R. Barão de Capanema, 440",b:"Cerqueira César",z:"Oeste",tipo:"galeria",lat:-23.5617,lng:-46.6609,info:"Galeria em Cerqueira César. Abertura da mostra com a presença da artista."},
 {name:"Galeria Luisa Strina",ig:"galerialuisastrina",site:"https://www.luisastrina.com.br",addr:"R. Padre João Manuel, 755",b:"Cerqueira César",z:"Oeste",tipo:"galeria",lat:-23.5646,lng:-46.6683,info:"Fundada em 1974, decana da arte contemporânea no Brasil. Alfredo Jaar, Cildo Meireles, Leonilson. Segunda a sexta, 10h–19h; sábado, 10h–17h."},
@@ -209,6 +210,8 @@ const VENUES = [
 
 /* ================= EXPOS ================= */
 const EXPOS = [
+{t:"Tédio — Daniel Lannes",a:"Daniel Lannes",v:"Galeria Luis Maluf",ini:"2026-11-28",fim:"2026-12-18",d:"Pinturas que revisitam a história de Adão e Eva no Éden. Integra a programação dos 12 anos da galeria. Na unidade da Barra Funda, R. Brigadeiro Galvão, 996. Entrada gratuita.",img:"img/tedio-galeria-luis-maluf.jpg",cred:"Daniel Lannes, detalhe. Cortesia Galeria Luis Maluf"},
+{t:"Órbitas Cruzadas",a:"Alice Leite Flores, Gabriela Siqueira, Chiko, Diogo Costa Pinto, Eduardo Mattos, João Faveret, João Rietmann, Maltchique, Maria do Carmo Verdi, Mariana Guardani, Patricia Peixoto, Inou, Pedro Sodré, Raphael Tepedino, Weslley Ferreira",v:"Objeto Particular",ini:"2026-11-28",fim:"2026-12-12",d:"Quinze obras de 15 artistas do Antes do Futuro, grupo de estudos fundado em 2019 e organizado pela artista Luiza Crosman. Entrada gratuita.",img:"",cred:""},
 {t:"(entre parênteses: a arte de Florian Raiss)",a:"Florian Raiss",v:"Paço das Artes",ini:"2026-12-03",fim:null,d:"Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",img:"",cred:""},
 {t:"Lost in Translation (Encontros e desencontros) — Vik Muniz",a:"Vik Muniz",v:"Casa-ateliê Tomie Ohtake",ini:"2026-11-29",fim:"2027-02-28",d:"Curadoria de Tálisson Melo. Fotografias da série Metachrome, de 2024 e 2025, e trabalhos de 2026 reinterpretam composições de Tomie Ohtake na casa em que a artista viveu. Entrada paga.",img:"img/lost-in-translation-casa-atelie-tomie-ohtake.jpg",cred:"Vik Muniz, Color Studies 13, after Tomie Ohtake. Cortesia Instituto Tomie Ohtake"},
 {t:"Jesús Soto",a:"Jesús Soto",v:"MASP",ini:"2026-11-27",fim:"2027-04-04",d:"Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis.",img:"img/jesus-soto-masp.jpg",cred:"Jesús Soto, Materia y vibración, 1961. Cortesia Archives Soto, Paris"},
