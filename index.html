@@ -567,6 +567,7 @@ const HOJE=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);   /* data em
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dl=s=>{const[y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
+const dla=s=>dl(s)+(Math.abs(dias(HOJE,s))>200?' '+s.slice(0,4):'');
 const dm=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
 const dias=(a,b)=>Math.round((Date.parse(b+'T12:00')-Date.parse(a+'T12:00'))/864e5);
 const vByName={}; VENUES.forEach(v=>vByName[v.name]=v);
@@ -713,8 +714,8 @@ function situacaoFoco(f){
 }
 function datasFoco(f){
   if(!f.ini)return '';
-  if(f.fim&&f.ini<=HOJE||f.fim&&f.ini>HOJE)return esc(dl(f.ini))+'<i>→</i>'+esc(dl(f.fim));
-  return (f.ini>HOJE?'Abre ':'Desde ')+esc(dl(f.ini));
+  if(f.fim&&f.ini<=HOJE||f.fim&&f.ini>HOJE)return esc(dla(f.ini))+'<i>→</i>'+esc(dla(f.fim));
+  return (f.ini>HOJE?'Abre ':'Desde ')+esc(dla(f.ini));
 }
 function corteDesc(t,max){
   t=String(t||'').trim();

@@ -102,7 +102,7 @@ const CSS = () => `
 @font-face{font-family:'Switzer';src:url('${url(path.join(RAIZ, 'fontes/Switzer-Variable.woff2'))}') format('woff2-variations');font-weight:100 900;font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#888}
-.p{--ac:${D.TERRA};position:relative;width:1080px;height:1350px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;padding:50px 48px 40px;display:flex;flex-direction:column}
+.p{--ac:${D.TERRA};position:relative;width:1080px;height:1350px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;padding:50px 64px 40px;display:flex;flex-direction:column}
 .p.st{height:1920px;padding:250px 60px 250px}
 .p.tinta{background:${D.TINTA};color:${D.PAPEL}}
 .logo{flex:none;align-self:flex-start;font-weight:800;font-size:132px;line-height:.82;letter-spacing:-.055em;padding:0 .06em .03em 0;white-space:nowrap;text-transform:uppercase;background:var(--tex,var(--ac)) center/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
