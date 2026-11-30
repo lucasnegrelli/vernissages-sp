@@ -4202,6 +4202,43 @@
    "tipo": "institucional",
    "site": "https://pacodasartes.org.br",
    "ig": "",
+   "visto": "2026-11-30",
+   "primeiroRegistro": "2026-11-30"
+  },
+  {
+   "id": "tedio-daniel-lannes--galeria-luis-maluf",
+   "t": "Tédio — Daniel Lannes",
+   "a": "Daniel Lannes",
+   "v": "Galeria Luis Maluf",
+   "ini": "2026-11-28",
+   "fim": "2026-12-18",
+   "d": "Pinturas que revisitam a história de Adão e Eva no Éden. Integra a programação dos 12 anos da galeria. Na unidade da Barra Funda, R. Brigadeiro Galvão, 996. Entrada gratuita.",
+   "img": "img/tedio-galeria-luis-maluf.jpg",
+   "cred": "Daniel Lannes, detalhe. Cortesia Galeria Luis Maluf",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "R. Peixoto Gomide, 1887",
+   "tipo": "galeria",
+   "site": "https://luismaluf.com",
+   "ig": "luis_maluf",
+   "visto": "2026-11-30"
+  },
+  {
+   "id": "orbitas-cruzadas--objeto-particular",
+   "t": "Órbitas Cruzadas",
+   "a": "Alice Leite Flores, Gabriela Siqueira, Chiko, Diogo Costa Pinto, Eduardo Mattos, João Faveret, João Rietmann, Maltchique, Maria do Carmo Verdi, Mariana Guardani, Patricia Peixoto, Inou, Pedro Sodré, Raphael Tepedino, Weslley Ferreira",
+   "v": "Objeto Particular",
+   "ini": "2026-11-28",
+   "fim": "2026-12-12",
+   "d": "Quinze obras de 15 artistas do Antes do Futuro, grupo de estudos fundado em 2019 e organizado pela artista Luiza Crosman. Entrada gratuita.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pacaembu",
+   "zona": "Oeste",
+   "addr": "R. Gustavo Teixeira, 362",
+   "tipo": "galeria",
+   "site": "",
+   "ig": "objetoparticular",
    "visto": "2026-11-30"
   }
  ],
@@ -5443,7 +5480,8 @@
   "gabriela-siqueira": {
    "nome": "Gabriela Siqueira",
    "mostras": [
-    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica"
+    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica",
+    "orbitas-cruzadas--objeto-particular"
    ]
   },
   "gisele-hasler": {
@@ -5473,7 +5511,8 @@
   "joao-rietmann": {
    "nome": "João Rietmann",
    "mostras": [
-    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica"
+    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica",
+    "orbitas-cruzadas--objeto-particular"
    ]
   },
   "luciana-arantes": {
@@ -5491,7 +5530,8 @@
   "maria-do-carmo-verdi": {
    "nome": "Maria do Carmo Verdi",
    "mostras": [
-    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica"
+    "vestigios-cartografias-de-gestos-do-espaco-republica--espaco-republica",
+    "orbitas-cruzadas--objeto-particular"
    ]
   },
   "marina-sadala": {
@@ -6218,6 +6258,84 @@
    "nome": "Florian Raiss",
    "mostras": [
     "entre-parenteses-a-arte-de-florian-raiss--paco-das-artes"
+   ]
+  },
+  "daniel-lannes": {
+   "nome": "Daniel Lannes",
+   "mostras": [
+    "tedio-daniel-lannes--galeria-luis-maluf"
+   ]
+  },
+  "alice-leite-flores": {
+   "nome": "Alice Leite Flores",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "chiko": {
+   "nome": "Chiko",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "diogo-costa-pinto": {
+   "nome": "Diogo Costa Pinto",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "eduardo-mattos": {
+   "nome": "Eduardo Mattos",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "joao-faveret": {
+   "nome": "João Faveret",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "maltchique": {
+   "nome": "Maltchique",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "mariana-guardani": {
+   "nome": "Mariana Guardani",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "patricia-peixoto": {
+   "nome": "Patricia Peixoto",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "inou": {
+   "nome": "Inou",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "pedro-sodre": {
+   "nome": "Pedro Sodré",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "raphael-tepedino": {
+   "nome": "Raphael Tepedino",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
+   ]
+  },
+  "weslley-ferreira": {
+   "nome": "Weslley Ferreira",
+   "mostras": [
+    "orbitas-cruzadas--objeto-particular"
    ]
   }
  },
@@ -7711,6 +7829,16 @@
    "site": "https://www.institutotomieohtake.org.br",
    "ig": "institutotomieohtake",
    "info": "Casa em que Tomie Ohtake viveu e trabalhou."
+  },
+  "objeto-particular": {
+   "name": "Objeto Particular",
+   "addr": "R. Gustavo Teixeira, 362",
+   "b": "Pacaembu",
+   "z": "Oeste",
+   "tipo": "galeria",
+   "site": "",
+   "ig": "objetoparticular",
+   "info": "Espaço de exposições no Pacaembu."
   }
  },
  "atualizado": "2026-11-30"
