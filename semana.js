@@ -220,7 +220,7 @@ function rodar(post, plano, seco, jaEscolhidas, postadas, planoInicio) {
     '--date=' + post.data
   ], { cwd: RAIZ, encoding: 'utf8',
      env: Object.assign({}, process.env, { VSP_FOTOS_ATE: planoInicio, VSP_FOTOS_EXTRA: JSON.stringify(jaEscolhidas) },
-       process.argv.includes('--forcar') ? { VSP_FOTOS_LIVRE: '1' } : {}), stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 24 });
+       process.argv.includes('--fotos-livres') ? { VSP_FOTOS_LIVRE: '1' } : {}), stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 24 });
 
   const arquivos = (saida.match(/^OK /gm) || []).length;
   const picks = (saida.match(/^PICK (.+)$/gm) || []).map(l => l.replace(/^PICK /, '')).concat(consumidas);
