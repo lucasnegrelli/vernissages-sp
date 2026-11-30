@@ -45,6 +45,7 @@ concurrency:
 jobs:
   garimpar:
     runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail (30/11/2026)
     # Sites lentos e o plano B do headless (~2s por pagina) somam. O teto evita
     # que um venue travado segure o runner por horas.
     timeout-minutes: 30

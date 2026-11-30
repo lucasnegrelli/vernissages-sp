@@ -23,6 +23,7 @@ concurrency:
 jobs:
   exposicao:
     runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail (30/11/2026)
     timeout-minutes: 30
     env:
       CHROME: /usr/bin/google-chrome

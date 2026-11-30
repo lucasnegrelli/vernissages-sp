@@ -9,6 +9,7 @@ on:
 jobs:
   validar:
     runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail (30/11/2026)
     steps:
       - uses: actions/checkout@v4
         with:

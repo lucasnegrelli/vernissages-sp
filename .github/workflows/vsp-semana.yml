@@ -57,6 +57,7 @@ jobs:
     # passam direto.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail (30/11/2026)
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

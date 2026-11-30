@@ -23,6 +23,7 @@ permissions:
 jobs:
   contatos:
     runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail (30/11/2026)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
