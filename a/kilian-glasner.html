@@ -170,7 +170,7 @@ h3.zona{font-size:12px;color:var(--terra);letter-spacing:.14em;text-transform:up
   .topo{padding:0 14px;gap:10px;min-height:52px}
   .topo nav a{padding:18px 0}
   .box dl{grid-template-columns:1fr;gap:2px 0}.box dt{margin-top:10px}
-  ul.lista{grid-template-columns:1fr}
+  ul.lista{grid-template-columns:minmax(0,1fr)}ul.lista li .tx{min-width:0;flex:1}ul.lista li .thl,ul.lista li .th{max-width:40vw}ul.lista li .t{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
