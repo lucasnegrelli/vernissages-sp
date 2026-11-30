@@ -52,7 +52,7 @@ const REGRAS = [
     '<div class="cred">Galeria também não cobra entrada. Mapa em vernissagessp.com.br</div></div>';
   const bufs = await C.render([capa, dias, sempre]);
 
-  const legenda = `MASP na terça, Museu Judaico no sábado: o dia de graça de cada museu pago de São Paulo.
+  const legenda = `MASP na terça, Museu Judaico no sábado: o dia de graça de quatro museus pagos de São Paulo.
 
 ${REGRAS.map(r => r.dia + ', ' + r.casa + ': ' + r.quando + '.').join('\n')}
 

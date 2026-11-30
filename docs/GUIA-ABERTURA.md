@@ -20,16 +20,8 @@ Mais: uma foto da etiqueta de parede (título, ano, material) e uma da fachada.
 ## O Reel que sai disso
 20 segundos. Porta, sala, obra inteira, detalhe, sala. Som da própria abertura. Nome do artista na capa e na primeira linha. Nada de cartela antes da imagem.
 
-## Liberar as métricas de envio e salvamento
-Precisa ser feito pelo Lucas, porque envolve login e token.
-1. developers.facebook.com, Meus apps, o app usado no Vernissages.
-2. Menu Instagram, "API setup with Instagram login".
-3. Em permissões, adicionar `instagram_business_manage_insights`.
-4. Em "Generate access tokens", gerar de novo para @vernissagessp e aceitar a permissão nova.
-5. No GitHub, repositório vernissages-sp, Settings, Secrets and variables, Actions: atualizar `IG_TOKEN_VERNISSAGESSP` com o token novo.
-
-O `metricas.js` já está pronto: no dia seguinte o `metricas/RESUMO.md` mostra alcance, salvamento e envio.
-Fonte: developers.facebook.com/docs/instagram-platform/insights
+## Métricas
+A permissão de insights já está ativa (descoberto em 30/11/2026). O `metricas.js` grava alcance, salvamento e envio por post, e o resumo sai em `metricas/RESUMO.md`.
 
 ## Meta até 31/01/2027
 - Piso: 200 seguidores. Alvo: 300.
