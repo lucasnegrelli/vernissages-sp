@@ -49,7 +49,19 @@ async function coletar(arqConta) {
   const midias = (await get('me/media', {
     fields: 'id,media_type,media_product_type,timestamp,like_count,comments_count,permalink', limit: '50'
   }, token)).data || [];
-  return { cfg, perfil, midias };
+  /* Insights por post: precisa da permissão instagram_business_manage_insights. Sem ela o primeiro pedido falha e
+     paramos; nada quebra. Só os 25 mais recentes, para não gastar cota. */
+  let temInsights = true;
+  for (const m of midias.slice(0, 25)) {
+    if (!temInsights) break;
+    try {
+      const r = await get(m.id + '/insights', { metric: 'reach,saved,shares,total_interactions' }, token);
+      m.ins = Object.fromEntries((r.data || []).map(x => [x.name, (x.total_value && x.total_value.value) ?? (x.values && x.values[0] && x.values[0].value) ?? null]));
+    } catch (e) {
+      if (/permission|"code":10\b|"code":200\b|does not have/i.test(e.message)) { temInsights = false; console.log('insights: sem permissão ainda'); }
+    }
+  }
+  return { cfg, perfil, midias, temInsights };
 }
 
 function formatoDe(midiaId) {
@@ -75,7 +87,7 @@ function formatoDe(midiaId) {
   for (const arq of contas) {
     const col = await coletar(arq);
     if (!col) continue;
-    const { cfg, perfil, midias } = col;
+    const { cfg, perfil, midias, temInsights } = col;
     const f = path.join(RAIZ, 'metricas', arq);
     const dado = ler(f, { conta: cfg.usuario, dias: [], midias: {} });
 
@@ -83,7 +95,7 @@ function formatoDe(midiaId) {
     dado.dias = dado.dias.filter(d => d.data !== hoje).concat(linha).sort((a, b) => a.data.localeCompare(b.data));
     for (const m of midias) {
       dado.midias[m.id] = { tipo: m.media_product_type, quando: m.timestamp, curtidas: m.like_count ?? null,
-        comentarios: m.comments_count ?? 0, link: m.permalink, formato: formatoDe(m.id) || (dado.midias[m.id] || {}).formato || null };
+        comentarios: m.comments_count ?? 0, link: m.permalink, ...(m.ins ? { alcance: m.ins.reach, salvos: m.ins.saved, envios: m.ins.shares } : {}), formato: formatoDe(m.id) || (dado.midias[m.id] || {}).formato || null };
     }
     fs.writeFileSync(f, JSON.stringify(dado, null, 2) + '\n');
 
@@ -102,6 +114,16 @@ function formatoDe(midiaId) {
         resumo.push(`- No ritmo da última semana (${porDia.toFixed(1)}/dia), ${meta} seguidores em ~${Math.ceil((meta - ult.seguidores) / porDia)} dias`);
       }
     }
+
+    /* metas (30/11/2026): piso de 200 e alvo de 300 seguidores até 31/01/2027, e um comentário por post */
+    const FIM = '2027-01-31', falta = Math.max(1, dias(hoje, FIM));
+    resumo.push('', '### Meta até 31/01/2027', '');
+    for (const [nome, n] of [['piso', 200], ['alvo', 300]]) resumo.push(`- ${nome}: ${n} seguidores. ${ult.seguidores >= n ? 'Batida.' : 'Faltam ' + (n - ult.seguidores) + ', ' + ((n - ult.seguidores) / falta).toFixed(1) + ' por dia.'}`);
+    const rec = Object.values(dado.midias).filter(m => m.quando && dias(m.quando.slice(0, 10), hoje) <= 14);
+    const soma = k => rec.reduce((x, m) => x + (m[k] || 0), 0);
+    resumo.push(`- últimos 14 dias: ${rec.length} posts, ${soma('comentarios')} comentários, ${soma('curtidas')} curtidas` + (temInsights ? `, ${soma('salvos')} salvamentos, ${soma('envios')} envios, alcance ${soma('alcance')}` : ' (salvamento e envio: falta a permissão de insights)'));
+    const bons = rec.filter(m => m.alcance).map(m => ({ ...m, taxa: ((m.salvos || 0) + 2 * (m.envios || 0)) / m.alcance })).sort((x, y) => y.taxa - x.taxa).slice(0, 3);
+    bons.forEach(m => resumo.push(`- mais enviado e salvo por alcance: ${m.link} (${m.salvos || 0} salvos, ${m.envios || 0} envios, alcance ${m.alcance})`));
 
     // ranking por formato (só feed e carrossel)
     const por = {};

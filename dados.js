@@ -209,6 +209,7 @@ const VENUES = [
 
 /* ================= EXPOS ================= */
 const EXPOS = [
+{t:"(entre parênteses: a arte de Florian Raiss)",a:"Florian Raiss",v:"Paço das Artes",ini:"2026-12-03",fim:null,d:"Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",img:"",cred:""},
 {t:"Lost in Translation (Encontros e desencontros) — Vik Muniz",a:"Vik Muniz",v:"Casa-ateliê Tomie Ohtake",ini:"2026-11-29",fim:"2027-02-28",d:"Curadoria de Tálisson Melo. Fotografias da série Metachrome, de 2024 e 2025, e trabalhos de 2026 reinterpretam composições de Tomie Ohtake na casa em que a artista viveu. Entrada paga.",img:"img/lost-in-translation-casa-atelie-tomie-ohtake.jpg",cred:"Vik Muniz, Color Studies 13, after Tomie Ohtake. Cortesia Instituto Tomie Ohtake"},
 {t:"Jesús Soto",a:"Jesús Soto",v:"MASP",ini:"2026-11-27",fim:"2027-04-04",d:"Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis.",img:"img/jesus-soto-masp.jpg",cred:"Jesús Soto, Materia y vibración, 1961. Cortesia Archives Soto, Paris"},
 {t:"mi nombre es Venezuela — Manuel Herreros e Mateo Manaure",a:"Manuel Herreros, Mateo Manaure",v:"MASP",ini:"2026-11-27",fim:"2027-04-04",d:"Curadoria de Glaucea Helena de Britto e Matheus de Andrade. A mostra apresenta o filme TRANS, produção audiovisual latino-americana.",img:"",cred:""},

@@ -12,7 +12,7 @@
    CUIDADO COM O DADO. O radar lê prazo de texto solto e erra (caso real, 11/11: a Dasartes dizia
    "inscrições até 5 de novembro" e o radar marcava 16/11, que era o INÍCIO da residência). Por isso
    cada candidata é aberta na rede e só entra se a página confirma o prazo ao lado de uma palavra de
-   prazo e não diz "encerrada" (edital-confere.js). Sem 3 confirmadas, incluindo ao menos 1 daqui,
+   prazo e não diz "encerrada" (edital-confere.js). Sem confirmada que sirva,
    o script NÃO gera nada (código 2) e o dia-auto cai no feed normal. Quem bloqueia o robô (ex.: Res
    Artis) fica de fora: o robô não se disfarça.
 
@@ -25,7 +25,6 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const D = require('./direcao.js');
 const C = require('./copy.js');
 const E = require('./edital-confere.js');
 
@@ -37,9 +36,7 @@ const N = Math.max(3, Math.min(5, parseInt(flag('n', '4'), 10)));
 const PREVIA = argv.includes('--previa');
 const out = path.resolve(RAIZ, flag('out', path.join('SOCIAL', hoje.slice(5, 7), hoje.slice(8, 10))));
 const REND = process.env.RENDER_DIR || path.join(RAIZ, '.render');
-const W = 1080, H = 1350;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const url = p => 'file:///' + path.resolve(p).replace(/\\/g, '/');
 const ler = f => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'radar', f), 'utf8')); } catch (e) { return null; } };
 const lista = j => Array.isArray(j) ? j : (j && j.itens) || [];
 
@@ -57,92 +54,30 @@ for (const f of fs.existsSync(path.join(RAIZ, 'radar')) ? fs.readdirSync(path.jo
 const _rs = ler('editais-resartis.json');
 const foraTaxa = lista(_rs).filter(r => r.custo === 'taxa' && r.prazo && C.dias(hoje, r.prazo) >= 0).length;
 
-/* ---------- 2. capa: uma obra em cartaz da base ---------- */
-async function escolherCapa(sharp) {
-  const { carregarDados } = require('./rima.js');
-  const DATA = carregarDados(), V = {}; DATA.venues.forEach(v => V[v.name] = v);
-  const h = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
-  const lista = DATA.expos.filter(e => e.img && e.cred && !e.vista && !e.cartaz && e.ini && e.ini <= hoje && (!e.fim || e.fim >= hoje) && V[e.v] && fs.existsSync(path.join(RAIZ, e.img)))
-    .sort((a, b) => (h(hoje + a.t) - h(hoje + b.t)));
-  for (const e of lista) {
-    try {
-      const m = await sharp(path.join(RAIZ, e.img)).metadata();
-      const r = m.width / m.height;
-      if (m.width >= 1400 && r >= .8 && r <= 2.4) return { arquivo: path.join(RAIZ, e.img), titulo: e.t.replace(/\s+[–—-]+\s+.*$/, ''), artista: String(e.a || '').split(',').slice(0, 2).join(', ').trim(), casa: e.v, cred: e.cred, foco: typeof e.foco === 'number' ? e.foco : 50 };
-    } catch (x) { /* próxima */ }
+/* ---------- 2. o fluxo, na casca do site (casca.js, 30/11/2026). Capa tipográfica: nenhuma foto do feed se repete. ---------- */
+const K = require('./casca.js');
+const CSS_ED = '.ed .area2{flex:none;height:430px;margin:22px 0 26px;overflow:hidden}.ed .area2 img{width:100%;height:100%;object-fit:cover;display:block}.ed .fr{display:grid;grid-template-columns:190px 1fr;gap:24px;border-top:2px solid currentColor;padding:13px 0;align-items:baseline}.ed .fr span{font-weight:800;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}.ed .fr b{font-weight:700;font-size:29px;letter-spacing:-.02em;line-height:1.1}.ed .lei{flex:none;font-weight:500;font-size:34px;line-height:1.16;letter-spacing:-.015em;margin:18px 0 22px}';
+const lugarDe = c => c.online ? 'Online' : c.cidade || c.pais || (c.onde === 'sp' ? 'São Paulo' : c.onde === 'brasil' ? 'Brasil' : 'Exterior');
+async function montar(pick, imgs) {
+  const total = pick.length + 2, um = pick.length === 1;
+  const tex = Object.values(imgs)[0] ? await K.prepararObra(Object.values(imgs)[0].arquivo) : null;
+  const capa = K.abre(tex, 'ed') + K.rot('Editais', C.porExtenso(hoje), '1/' + total) +
+    '<div style="flex:1"></div><div class="tit" data-max="170" data-linhas="3">' + (um ? 'Edital da semana' : 'Aberto para artista') + '</div><div style="margin-top:30px">' +
+    pick.map(c => '<div class="li"><b>' + K.dataCurta(c.prazo) + '</b><span>' + esc(C.titulo(c)) + '<small>' + esc(lugarDe(c)) + '</small></span></div>').join('') +
+    '</div><div class="qd"><div class="dt" style="font-size:44px">Prazo conferido na página</div><div class="sit">arraste</div></div></div>';
+  const itens = [];
+  for (const [i, c] of pick.entries()) {
+    const img = imgs[c.link], o = img ? await K.prepararObra(img.arquivo) : tex, tit = C.titulo(c);
+    itens.push(K.abre(o, 'ed') + K.rot(C.prazoTxt(c), C.ROTULO_PERSONA[c.para], (i + 2) + '/' + total) +
+      (img ? '<div class="area2"><img src="' + K.url(img.arquivo) + '"></div>' : '<div style="flex:1"></div>') +
+      '<div class="tit" data-max="' + (img ? 84 : 120) + '" data-linhas="3">' + esc(tit) + '</div><div class="lei">' + esc(C.leitura(c, i)) + '</div>' +
+      '<div style="margin-top:auto">' + C.ficha(c).map(([k, v]) => '<div class="fr"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>').join('') + '</div>' +
+      '<div class="cred">Fonte: ' + esc(c.fonte) + (img ? '. Imagem: página da chamada' : '') + '</div></div>');
   }
-  return null;
-}
-
-/* ---------- 3. o fluxo ---------- */
-const tamTit = t => t.length <= 22 ? 92 : t.length <= 34 ? 80 : t.length <= 52 ? 66 : 54;
-
-function montar(pick, capa, imgs, tmpDir) {
-  const total = pick.length + 2;
-  const cab = k => `<div class="cab"><b>Vernissages SP</b><span>${esc(k)}</span></div>`;
-  const pag = i => `<div class="pag">${i}/${total}</div>`;
-  const cap = C.gancho();
-
-  const sCapa = `<div class="slide">${cab('Editais · ' + C.porExtenso(hoje))}
-    ${capa ? `<img class="foto" src="${url(capa.arquivo)}" style="object-position:${capa.foco}% 50%">` : ''}
-    <div class="gg">${cap.linhas.map(l => `<div>${l}</div>`).join('')}</div>
-    <div class="sub">${esc(cap.sub)}</div>
-    ${capa ? `<div class="cred">Na parede agora: ${esc(capa.titulo)}${capa.artista ? ', ' + esc(capa.artista) : ''}, ${esc(capa.casa)}. ${esc(capa.cred)}</div>` : ''}
-    <div class="seta">arrasta para ver</div>${pag(1)}</div>`;
-
-  const sItens = pick.map((c, i) => {
-    const tit = C.titulo(c), urg = c.dias <= 3;
-    const img = imgs[c.link];
-    const lugar = c.online ? 'Online' : c.cidade || c.pais || (c.onde === 'sp' ? 'São Paulo' : c.onde === 'brasil' ? 'Brasil' : 'Exterior');
-    const f = C.ficha(c).map(([k, v]) => `<div class="fr"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
-    const naFonte = c.idioma !== 'português' ? ` · título na fonte: ${esc(C.semTravessao(c.t.length > 70 ? c.t.slice(0, 67).replace(/\s+\S*$/, '') + '...' : c.t))}` : '';
-    return `<div class="slide">${cab(C.prazoTxt(c))}
-    ${img ? `<img class="foto it" src="${url(img.arquivo)}"><div class="cr2">Imagem: página da chamada</div>` : `<div class="foto it vazio"><span>${esc(lugar)}</span></div>`}
-    <div class="c2"><div class="para">${esc(C.ROTULO_PERSONA[c.para])}</div>
-      <div class="h" style="font-size:${tamTit(tit)}px">${esc(tit)}</div>
-      <div class="lei">${esc(C.leitura(c, i))}</div>
-      <div class="fic">${f}</div></div>
-    <div class="rod">Fonte: ${esc(c.fonte)}${naFonte}</div>${pag(i + 2)}</div>`.replace('class="cab"', urg ? 'class="cab urg"' : 'class="cab"');
-  }).join('');
-
-  const sFim = `<div class="slide">${cab('O que ficou de fora')}
-    <div class="c"><div class="gg g2">${foraTaxa ? '<div>QUEM COBRA</div><div>FICA À PARTE</div>' : '<div>A LISTA</div><div>COMPLETA</div>'}</div>
-    <div class="sub s2">${foraTaxa ? 'Residência em que o artista paga a inscrição tem seção própria no site, com o valor lido da página.' : 'Prêmios, bolsas e residências, com o que fecha primeiro no topo.'}</div>
-    <div class="url">vernissagessp.com.br/editais</div></div>
-    <div class="seta">prazo conferido na página. confirme no regulamento</div>${pag(total)}</div>`;
-
-  const css = `
-@font-face{font-family:'Switzer';src:url('${url(path.join(RAIZ, 'fontes/Switzer-Variable.woff2'))}') format('woff2-variations');font-weight:100 900}
-*{margin:0;padding:0;box-sizing:border-box}
-.slide{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif}
-.cab{position:absolute;left:48px;right:48px;top:30px;height:84px;border-bottom:4px solid ${D.TINTA};display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:14px;font-weight:800;font-size:21px;letter-spacing:.1em;text-transform:uppercase}
-.cab b{font-size:74px;letter-spacing:-.055em;line-height:.8;color:${D.TERRA};white-space:nowrap}
-.cab span{color:${D.TERRA}}
-.foto{position:absolute;left:70px;top:130px;width:940px;height:640px;object-fit:cover;display:block}
-.foto.it{height:480px}
-.foto.vazio{background:#E6E1D6;display:flex;align-items:center;justify-content:center}
-.foto.vazio span{font-weight:800;letter-spacing:-.02em;font-size:110px;letter-spacing:-.02em;color:${D.TERRA};padding:0 30px;text-align:center;line-height:1}
-.cr2{position:absolute;left:70px;top:616px;font-size:15px;letter-spacing:.04em;color:#9a948a}
-.gg{position:absolute;left:62px;top:800px;font-weight:800;text-transform:uppercase;letter-spacing:-.06em;line-height:.86;font-size:150px;color:${D.TERRA}}
-.sub{position:absolute;left:70px;right:70px;top:1076px;font-weight:500;letter-spacing:-.02em;font-size:36px;line-height:1.06}
-.cred{position:absolute;left:70px;right:140px;bottom:96px;font-size:16px;letter-spacing:.03em;color:#8a857b;line-height:1.4}
-.c{position:absolute;left:62px;right:70px;top:150px;bottom:130px;display:flex;flex-direction:column;justify-content:center}
-.c .gg{position:static;font-size:128px}.c .gg.g2{font-size:128px}
-.c .sub.s2{position:static;font-size:44px;margin:40px 8px 0;max-width:900px}
-.url{font-weight:800;font-size:46px;letter-spacing:-.02em;color:${D.TERRA};margin:50px 0 0 8px}
-.c2{position:absolute;left:70px;right:70px;top:648px}
-.para{font-weight:800;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:${D.TERRA};margin-bottom:14px}
-.h{font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.93}
-.lei{font-weight:500;letter-spacing:-.02em;font-size:36px;line-height:1.08;margin-top:24px;max-width:930px}
-.fic{margin-top:26px}
-.fr{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;border-top:2px solid ${D.TINTA};padding:10px 0 9px}
-.fr span{font-weight:800;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:#6f6a60}
-.fr b{font-weight:600;font-size:27px;letter-spacing:-.005em}
-.rod{position:absolute;left:70px;right:140px;bottom:50px;font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a60;line-height:1.5}
-.seta{position:absolute;left:70px;right:140px;bottom:50px;font-weight:800;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
-.pag{position:absolute;right:70px;bottom:50px;font-weight:800;font-size:22px;letter-spacing:.14em;color:#9a948a}
-`;
-  return `<!doctype html><meta charset="utf-8"><style>${css}</style><body>${sCapa}${sItens}${sFim}</body>`;
+  const fim = K.abre(tex, 'ed tinta') + K.rot('A lista completa', '', total + '/' + total) + '<div style="flex:1"></div><div class="tit" data-max="130" data-linhas="3">' + (foraTaxa ? 'Quem cobra fica à parte' : 'Tem mais no site') + '</div>' +
+    '<div class="quem">' + (foraTaxa ? 'Residência em que o artista paga a inscrição tem seção própria no site, com o valor lido da página.' : 'Prêmios, bolsas e residências, com o que fecha primeiro no topo.') + '</div>' +
+    '<div class="qd"><div class="dt" style="font-size:44px;text-transform:none">vernissagessp.com.br/editais</div></div><div class="cred">Prorrogação é comum: confirme no regulamento.</div></div>';
+  return K.render([capa, ...itens, fim], { css: CSS_ED });
 }
 
 (async () => {
@@ -150,47 +85,37 @@ function montar(pick, capa, imgs, tmpDir) {
   const cands = C.candidatos(pool, hoje);
   console.log(`  ${cands.length} dentro da janela de prazo, sem taxa conhecida e que parecem chamada`);
 
-  /* etapa 2: conferir na rede. 14 candidatas, 4 por vez. */
-  const topo = cands.slice(0, 14), conf = [];
+  /* etapa 2: conferir na rede. 40 candidatas (eram 14 e faltava confirmada), 4 por vez. */
+  const topo = cands.slice(0, 40), conf = [];
   for (let i = 0; i < topo.length; i += 4) {
     const lote = await Promise.all(topo.slice(i, i + 4).map(async c => ({ c, r: await E.confirmar(c) })));
     lote.forEach(({ c, r }) => { console.log(`  ${r.ok ? 'confirmou' : 'FORA     '} ${c.prazo} ${c.t.slice(0, 48).padEnd(48)} ${r.motivo}${r.achou ? ' ["' + r.achou + '"]' : ''}`); if (r.ok) conf.push({ ...c, imagem: r.imagem, ...(r.idioma ? { idioma: r.idioma, tituloPT: c.idioma !== r.idioma } : {}) }); });
   }
-  const daqui = conf.filter(c => c.onde !== 'exterior').length;
-  const minimo = PREVIA ? 1 : 3;
-  if (conf.length < minimo || (!PREVIA && daqui < 1)) {
-    console.log(`\nSem carrossel de editais: ${conf.length} com prazo confirmado na página (${daqui} daqui). Precisa de 3, com ao menos 1 daqui.`);
+  /* segunda sem falta (30/11/2026): com uma só confirmada sai "edital da semana". Sem nenhuma, não sai: prazo errado é pior que falha. */
+  const fraca = conf.length === 1 && (conf[0].onde === 'exterior' || conf[0].dias < 3);   /* uma só, lá fora ou fechando já: não serve a ninguém */
+  if (conf.length < 1 || (fraca && !PREVIA)) {
+    console.log(`\nSem carrossel de editais: ${conf.length} com prazo confirmado na página.`);
     process.exit(2);
   }
   const pick = C.selecionar(conf, N);
 
-  const puppeteer = require(path.join(REND, 'node_modules', 'puppeteer-core'));
   const sharp = require(path.join(REND, 'node_modules', 'sharp'));
   const tmpDir = path.join(RAIZ, '.editais-tmp'); fs.mkdirSync(tmpDir, { recursive: true });
   const imgs = {};
   for (const [i, c] of pick.entries()) if (c.imagem) { const r = await E.baixarImagem(c.imagem, path.join(tmpDir, `c${i + 1}.jpg`), sharp); if (r) imgs[c.link] = r; }
-  const capa = await escolherCapa(sharp);
-  console.log(`  capa: ${capa ? capa.titulo + ' (' + capa.casa + ')' : 'sem obra elegível'} · imagens de chamada: ${Object.keys(imgs).length}/${pick.length}`);
+  console.log(`  imagens de chamada: ${Object.keys(imgs).length}/${pick.length}`);
 
-  const legenda = C.legendaEditais({ pick, foraTaxa, capa });
+  let legenda = C.legendaEditais({ pick, foraTaxa, capa: null });
+  if (pick.length === 1) legenda = legenda.replace('As chamadas abaixo têm o prazo conferido na página de cada uma hoje.', 'O prazo foi conferido hoje na página da chamada.');
   const pecas = [C.gancho().sub, ...pick.flatMap((c, i) => [C.titulo(c), C.leitura(c, i)])].join('\n');
   const falhas = [...C.lint(legenda, { tipo: 'legenda' }).map(v => ({ ...v, onde: 'legenda' })), ...C.lint(pecas, { tipo: 'peca' }).map(v => ({ ...v, onde: 'peça' }))];
   falhas.forEach(v => console.log(`  ${v.grave ? 'ERRO ' : 'aviso'} ${v.onde} · ${v.regra}: "${v.trecho}" (${v.dica})`));
   if (falhas.some(v => v.grave)) { console.error('\nABORTADO: o texto viola a voz (ESTILO.md / docs/COPY.md).'); fs.rmSync(tmpDir, { recursive: true, force: true }); process.exit(1); }
   if (argv.includes('--seco')) { console.log('\n' + legenda); fs.rmSync(tmpDir, { recursive: true, force: true }); return; }
 
-  const html = path.join(RAIZ, '.editais-post.html');
-  fs.writeFileSync(html, montar(pick, capa, imgs, tmpDir));
-  const browser = await puppeteer.launch({ executablePath: process.env.CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: 'new',
-    args: ['--no-sandbox', '--allow-file-access-from-files', '--force-device-scale-factor=1'], defaultViewport: { width: W, height: H, deviceScaleFactor: 1 } });
-  const p = await browser.newPage();
-  await p.goto(url(html), { waitUntil: 'networkidle0' });
-  await p.evaluate(() => document.fonts.ready);
-  await new Promise(r => setTimeout(r, 400));
   fs.mkdirSync(out, { recursive: true });
   const pre = PREVIA ? 'editais-previa' : 'editais';
-  const els = await p.$$('.slide');
-  for (let i = 0; i < els.length; i++) { const f = path.join(out, `${pre}-${String(i + 1).padStart(2, '0')}.png`); await els[i].screenshot({ path: f }); console.log('OK ' + f); }
-  await browser.close(); fs.rmSync(html, { force: true }); fs.rmSync(tmpDir, { recursive: true, force: true });
+  (await montar(pick, imgs)).forEach((b, i) => { const f = path.join(out, `${pre}-${String(i + 1).padStart(2, '0')}.png`); fs.writeFileSync(f, b); console.log('OK ' + f); });
+  fs.rmSync(tmpDir, { recursive: true, force: true });
   fs.writeFileSync(path.join(out, `${pre}-LEGENDA.md`), legenda + '\n');
 })().catch(e => { console.error(e.stack || e.message); process.exit(1); });

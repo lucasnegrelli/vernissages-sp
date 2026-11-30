@@ -132,6 +132,7 @@ body{background:#888}
 .li b{font-weight:800;font-size:40px;letter-spacing:-.04em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .li span{font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.02em}
 .li small{display:block;font-weight:500;font-size:23px;letter-spacing:-.005em;color:#6f6a60;margin-top:4px}
+.p.tinta .li small{color:#b7b1a4}
 `;
 
 /* roda na página: ajusta logo, título (data-max, data-linhas) e encaixa a obra */
