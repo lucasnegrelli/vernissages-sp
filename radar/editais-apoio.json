@@ -1,67 +1,7 @@
 {
- "gerado": "2026-11-30",
+ "gerado": "2026-12-01",
  "aviso": "Listado por apoio.art; a página do programa é a oficial. Confirme prazo e requisitos nela.",
  "itens": [
-  {
-   "t": "Bolsa de Pesquisa Curatorial – Rencontres d'Arles 2027",
-   "fonte": "apoio.art · Les REncontres d'Arles",
-   "link": "https://ellesfontla.culture.gouv.fr/aides/282",
-   "pub": "",
-   "prazo": "2026-11-30",
-   "cat": "bolsa",
-   "onde": "exterior",
-   "resumo": "A bolsa de pesquisa curatorial das Rencontres d’Arles destina-se a curadores de exposições, individualmente ou em parceria, que desejem desenvolver um projeto inédito relacionado à imagem e à fotografia. O projeto selecionado será desenvolv",
-   "visto": "2026-11-30",
-   "via": "plataforma"
-  },
-  {
-   "t": "Bolsa de Pesquisa François Daulte – Museu Fabre (2026–2027)",
-   "fonte": "apoio.art · Musée Fabre",
-   "link": "https://www.museefabre.fr/news/appel-candidature-bourse-francois-daulte",
-   "pub": "",
-   "prazo": "2026-11-30",
-   "cat": "bolsa",
-   "onde": "exterior",
-   "resumo": "O Museu Fabre, em Montpellier, na França, oferece a Bolsa de Pesquisa François Daulte, no valor de € 10.000, destinada a apoiar pesquisas em história e história da arte relacionadas aos campos de estudo do historiador da arte François Dault",
-   "visto": "2026-11-30",
-   "via": "plataforma"
-  },
-  {
-   "t": "Residência Fotográfica Incertitude",
-   "fonte": "apoio.art · Freelens",
-   "link": "https://www.freelens.fr/incertitude",
-   "pub": "",
-   "prazo": "2026-11-30",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "A Residência Fotográfica Incertitude é um programa de apoio à criação artística que convida um(a) fotógrafo(a) profissional a desenvolver um projeto autoral em diálogo com a pesquisa científica, tendo como eixo temático a incerteza. A resid",
-   "visto": "2026-11-30",
-   "via": "plataforma"
-  },
-  {
-   "t": "Prêmio de Fotografia Roger Pic 2027",
-   "fonte": "apoio.art · LaScam",
-   "link": "https://www.lascam.fr/lessentiel/prix-et-etoiles/prix-photographiques/prix-roger-pic/",
-   "pub": "",
-   "prazo": "2026-11-30",
-   "cat": "premio",
-   "onde": "exterior",
-   "resumo": "Promovido pela LaScam, em parceria com a revista Fisheye, o Prix Roger Pic chega à sua 35ª edição e distingue fotógrafos profissionais cujo trabalho documental aborda a realidade e interroga a condição humana de maneira singular. O prêmio h",
-   "visto": "2026-11-30",
-   "via": "plataforma"
-  },
-  {
-   "t": "Residência KABUFF 2027 em Freiburg",
-   "fonte": "apoio.art · Galerie für Gegenwartskunst E-WERK Freiburg",
-   "link": "https://gegenwartskunst-freiburg.de/kabuff-residency-2027",
-   "pub": "",
-   "prazo": "2026-11-30",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "O KABUFF, localizado no Bildhauerhalle do E-WERK Freiburg, é um ateliê de acolhimento e um espaço experimental de exposições dedicado a formas ampliadas de produção e apresentação artística. Desde 2017, jovens artistas são convidados, no âm",
-   "visto": "2026-11-30",
-   "via": "plataforma"
-  },
   {
    "t": "9ª Bolsa de Pesquisa e Criação do Instituto para a Fotografia",
    "fonte": "apoio.art · Institut pour la Photographie",
@@ -71,7 +11,7 @@
    "cat": "bolsa",
    "onde": "exterior",
    "resumo": "A 9ª Bolsa de Pesquisa e Criação do Institut pour la photographie apoia projetos que desenvolvam e cruzem diferentes abordagens em torno da fotografia. A edição tem como tema “A cidade e suas narrativas”, propondo explorar a cidade como exp",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -83,7 +23,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "O Programa VISIT da Mensch Maschine oferece quatro bolsas integrais para artistas de todo o mundo na interseção entre arte, energia e ecologia, em parceria com o E-WERK Luckenwalde, a Akademie der Künste, o Ujazdowski Castle e a Fundação E.",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -95,7 +35,7 @@
    "cat": "premio",
    "onde": "exterior",
    "resumo": "A Galeria BBA convida artistas visuais de todas as origens a garantirem sua vaga na edição de 2027 do seu principal prêmio. Seja você um profissional consagrado ou um talento emergente, o Prêmio Artista celebra a excelência visual em todas ",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -107,7 +47,7 @@
    "cat": "premio",
    "onde": "exterior",
    "resumo": "Organizado pelo festival Les Rencontres d’Arles, com o apoio da Fundação Louis Roederer, o Prêmio Descoberta tem como objetivo promover a produção fotográfica emergente e dar visibilidade internacional a artistas cujo trabalho foi recenteme",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -119,7 +59,7 @@
    "cat": "bolsa",
    "onde": "exterior",
    "resumo": "Uma das principais atividades da Stiftung Arp e.V. (Fundação Arp) é a promoção de um debate sobre o trabalho de Hans Arp e Sophie Taeuber-Arp. Por esse motivo, a fundação concede as bolsas de pesquisa ARP. As bolsas de arquivo e biblioteca ",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -131,7 +71,19 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A Associação Cultural do Prieuré (ACP) abre inscrições para a residência fotográfica Chambre Noire, destinada a apoiar a criação contemporânea em territórios rurais. A iniciativa busca incentivar projetos experimentais que articulem imagem,",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
+   "via": "plataforma"
+  },
+  {
+   "t": "Chamada Aberta para Exposição na POLLAKS GALERIE | BERLIM",
+   "fonte": "apoio.art · POLLAKS GALERIE | BERLIN",
+   "link": "https://pollaksgalerie.com/",
+   "pub": "",
+   "prazo": "2026-12-31",
+   "cat": "chamada",
+   "onde": "exterior",
+   "resumo": "A Galeria POLLAKS está abrindo suas portas para artistas, curadores, coletivos e mentes criativas de diversas disciplinas. A galeria convida você a propor uma exposição para uma apresentação de um mês em julho de 2027 em nossa galeria no Ka",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -143,7 +95,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "No antigo ateliê do artista Martin Kippenberger, artistas alemães e internacionais têm a oportunidade, no âmbito de uma residência financiada, de aprofundar sua prática artística, explorar novos temas, desenvolver novos trabalhos no local e",
-   "visto": "2026-11-30",
+   "visto": "2026-12-01",
    "via": "plataforma"
   },
   {
@@ -155,7 +107,19 @@
    "cat": "chamada",
    "onde": "exterior",
    "resumo": "A cidade de Schwabach abre as inscrições para a “Bienal de Arte Ortung 15” que acontecerá de 7 a 22 de agosto de 2027 e que inclui o Prêmio de Arte de Schwabach. Em 2025, a técnica de martelagem de ouro de Schwabach foi incluída no Registro",
-   "visto": "2026-11-29",
+   "visto": "2026-12-01",
+   "via": "plataforma"
+  },
+  {
+   "t": "Fomentos da Kulturstiftung des Bundes",
+   "fonte": "apoio.art · Kulturstiftung des Bundes",
+   "link": "https://www.kulturstiftung-des-bundes.de/en/themes_focuses/general_project_funding.html",
+   "pub": "",
+   "prazo": "2027-01-31",
+   "cat": "fomento",
+   "onde": "exterior",
+   "resumo": "A Kulturstiftung des Bundes, uma entidade pública da federação alemã, recebe, duas vezes ao ano, solicitações de financiamento para projetos de todos os campos artísticos: artes visuais, artes cênicas ou performativas, literatura, música, d",
+   "visto": "2026-12-01",
    "via": "plataforma"
   }
  ]
