@@ -3451,8 +3451,8 @@
    "a": "Barrão",
    "v": "Fortes D'Aloia & Gabriel — Galeria",
    "ini": "2026-11-03",
-   "fim": null,
-   "d": "Esculturas feitas de fragmentos de porcelana de objetos decorativos e utilitários coletados em feiras de usados, e aquarelas do mesmo pensamento escultórico. Abertura em 3 de novembro, das 18h às 21h; encerramento não divulgado.",
+   "fim": "2027-01-16",
+   "d": "Esculturas feitas de fragmentos de porcelana de objetos decorativos e utilitários coletados em feiras de usados, e aquarelas do mesmo pensamento escultórico. Abertura em 3 de novembro, das 18h às 21h.",
    "bairro": "Cerqueira César",
    "zona": "Oeste",
    "addr": "R. Barão de Capanema, 343",
@@ -4139,9 +4139,9 @@
    "d": "Primeira exposição do artista no Brasil, com desenhos e telas feitos a partir de residência na Casa VOA.",
    "img": "img/danca-para-montanhas-a-gentil-carioca-sp.jpg",
    "cred": "Cortesia A Gentil Carioca",
-   "bairro": "República",
+   "bairro": "Higienópolis",
    "zona": "Centro",
-   "addr": "R. Barão de Itapetininga ~",
+   "addr": "Tv. Dona Paula, 108",
    "tipo": "galeria",
    "site": "https://agentilcarioca.com.br",
    "ig": "agentilcarioca",
@@ -4259,6 +4259,79 @@
    "tipo": "galeria",
    "site": "https://www.galleriacontinua.com",
    "ig": "galleriacontinua",
+   "visto": "2026-11-30",
+   "primeiroRegistro": "2026-11-30"
+  },
+  {
+   "id": "lady-snowblood-sarah-morris--fortes-d-aloia-e-gabriel-galpao",
+   "t": "Lady Snowblood — Sarah Morris",
+   "a": "Sarah Morris",
+   "v": "Fortes D'Aloia & Gabriel — Galpão",
+   "ini": "2026-11-12",
+   "fim": "2027-01-30",
+   "d": "Nova série de pinturas feita em relação ao Brasil, a partir de entidades corporativas como Telefônica, Banco Safra, Ambev, Unilever, Klabin e Vale.",
+   "img": "img/lady-snowblood-fortes-d-aloia-galpao.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel",
+   "bairro": "Barra Funda",
+   "zona": "Centro",
+   "addr": "R. James Holland, 71",
+   "tipo": "galeria",
+   "site": "https://fdag.com.br",
+   "ig": "fortesdaloiagabriel",
+   "visto": "2026-11-30"
+  },
+  {
+   "id": "mare-baixa-joao-maria-gusmao--fortes-d-aloia-e-gabriel-galpao",
+   "t": "Maré-baixa — João Maria Gusmão",
+   "a": "João Maria Gusmão",
+   "v": "Fortes D'Aloia & Gabriel — Galpão",
+   "ini": "2026-11-12",
+   "fim": "2027-01-30",
+   "d": "Exposição de arte nova e recente do artista português, com fotopinturas e esculturas fotográficas.",
+   "img": "img/mare-baixa-fortes-d-aloia-galpao.jpg",
+   "cred": "João Maria Gusmão, Filme sobre o tempo. Cortesia Fortes D'Aloia & Gabriel",
+   "bairro": "Barra Funda",
+   "zona": "Centro",
+   "addr": "R. James Holland, 71",
+   "tipo": "galeria",
+   "site": "https://fdag.com.br",
+   "ig": "fortesdaloiagabriel",
+   "visto": "2026-11-30"
+  },
+  {
+   "id": "desenhos-marcus-vinicius--galeria-marcelo-guarnieri",
+   "t": "Desenhos — Marcus Vinícius",
+   "a": "Marcus Vinícius",
+   "v": "Galeria Marcelo Guarnieri",
+   "ini": "2026-11-11",
+   "fim": "2027-01-30",
+   "d": "Cerca de 70 obras de 2025 e 2026, em MDF laminado e perfis de alumínio, entre desenho, pintura, escultura e colagem. Texto crítico de José Augusto Ribeiro.",
+   "img": "img/desenhos-galeria-marcelo-guarnieri.jpg",
+   "cred": "Cortesia Galeria Marcelo Guarnieri",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "Al. Franca, 1054",
+   "tipo": "galeria",
+   "site": "https://www.galeriamarceloguarnieri.com.br",
+   "ig": "galeriamarceloguarnieri",
+   "visto": "2026-11-30"
+  },
+  {
+   "id": "africa-ancestralidade-e-sincretismos--fundacao-maria-luisa-e-oscar-americano",
+   "t": "África: ancestralidade e sincretismos",
+   "a": "",
+   "v": "Fundação Maria Luisa e Oscar Americano",
+   "ini": "2026-10-24",
+   "fim": "2027-03-01",
+   "d": "Reúne 94 peças, entre máscaras, esculturas, bustos e objetos ligados à religiosidade de povos do continente africano.",
+   "img": "",
+   "cred": "",
+   "bairro": "Morumbi",
+   "zona": "Oeste",
+   "addr": "Av. Morumbi, 4077",
+   "tipo": "institucional",
+   "site": "https://fundacaooscaramericano.org.br",
+   "ig": "",
    "visto": "2026-11-30"
   }
  ],
@@ -6363,6 +6436,24 @@
    "mostras": [
     "atrito-arqueologia-do-presente-vhils--galleria-continua-sao-paulo"
    ]
+  },
+  "sarah-morris": {
+   "nome": "Sarah Morris",
+   "mostras": [
+    "lady-snowblood-sarah-morris--fortes-d-aloia-e-gabriel-galpao"
+   ]
+  },
+  "joao-maria-gusmao": {
+   "nome": "João Maria Gusmão",
+   "mostras": [
+    "mare-baixa-joao-maria-gusmao--fortes-d-aloia-e-gabriel-galpao"
+   ]
+  },
+  "marcus-vinicius": {
+   "nome": "Marcus Vinícius",
+   "mostras": [
+    "desenhos-marcus-vinicius--galeria-marcelo-guarnieri"
+   ]
   }
  },
  "venues": {
@@ -6428,7 +6519,7 @@
   },
   "galeria-marcelo-guarnieri": {
    "name": "Galeria Marcelo Guarnieri",
-   "addr": "Al. Lorena, 1835",
+   "addr": "Al. Franca, 1054",
    "b": "Jardim Paulista",
    "z": "Oeste",
    "tipo": "galeria",
@@ -6738,8 +6829,8 @@
   },
   "a-gentil-carioca-sp": {
    "name": "A Gentil Carioca SP",
-   "addr": "R. Barão de Itapetininga ~",
-   "b": "República",
+   "addr": "Tv. Dona Paula, 108",
+   "b": "Higienópolis",
    "z": "Centro",
    "tipo": "galeria",
    "site": "https://agentilcarioca.com.br",
