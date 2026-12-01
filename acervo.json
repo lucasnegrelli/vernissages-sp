@@ -4004,8 +4004,8 @@
    "ini": "2026-11-28",
    "fim": "2027-04-18",
    "d": "Segunda parte da retrospectiva de Nam June Paik no Pina Contemporânea, com quatro artistas em diálogo com o pioneiro da videoarte. A performance Knots and Folds II, de Jane Jin Kaisen, abre a etapa em 28 de novembro.",
-   "img": "",
-   "cred": "",
+   "img": "img/hyundai-translocal-series-via-satelite-dialogos-com-nam-june.jpg",
+   "cred": "Foto: Coleção Nam June Paik Art Center, ⓒ Nam June Paik Estate / Pinacoteca Contemporânea",
    "bairro": "Luz",
    "zona": "Centro",
    "addr": "Av. Tiradentes, 273",
@@ -4099,8 +4099,8 @@
    "ini": "2026-11-28",
    "fim": "2027-01-30",
    "d": "Duas instalações inéditas criadas para o espaço da galeria. Texto crítico de Marilia Loureiro.",
-   "img": "",
-   "cred": "",
+   "img": "img/certas-coisas-em-certos-lugares-galeria-luisa-strina.webp",
+   "cred": "Cortesia Galeria Luisa Strina",
    "bairro": "Cerqueira César",
    "zona": "Oeste",
    "addr": "R. Padre João Manuel, 755",
@@ -4221,7 +4221,8 @@
    "tipo": "galeria",
    "site": "https://luismaluf.com",
    "ig": "luis_maluf",
-   "visto": "2026-11-30"
+   "visto": "2026-11-30",
+   "primeiroRegistro": "2026-11-30"
   },
   {
    "id": "orbitas-cruzadas--objeto-particular",
@@ -4231,15 +4232,16 @@
    "ini": "2026-11-28",
    "fim": "2026-12-12",
    "d": "Quinze obras de 15 artistas do Antes do Futuro, grupo de estudos fundado em 2019 e organizado pela artista Luiza Crosman. Entrada gratuita.",
-   "img": "",
-   "cred": "",
+   "img": "img/orbitas-cruzadas-objeto-particular.jpg",
+   "cred": "João Rietmann, Arrasto. Foto: Antes do Futuro",
    "bairro": "Pacaembu",
    "zona": "Oeste",
    "addr": "R. Gustavo Teixeira, 362",
    "tipo": "galeria",
    "site": "",
    "ig": "objetoparticular",
-   "visto": "2026-11-30"
+   "visto": "2026-11-30",
+   "primeiroRegistro": "2026-11-30"
   }
  ],
  "artistas": {
