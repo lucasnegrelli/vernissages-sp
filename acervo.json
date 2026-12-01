@@ -4242,6 +4242,24 @@
    "ig": "objetoparticular",
    "visto": "2026-11-30",
    "primeiroRegistro": "2026-11-30"
+  },
+  {
+   "id": "atrito-arqueologia-do-presente-vhils--galleria-continua-sao-paulo",
+   "t": "Atrito: arqueologia do presente — Vhils",
+   "a": "Vhils",
+   "v": "Galleria Continua São Paulo",
+   "ini": "2026-11-14",
+   "fim": "2027-02-20",
+   "d": "Curadoria de Ana Carolina Ralston. Exposição do artista português Alexandre Farto, o Vhils. De terça a sexta, das 10h às 18h, e sábado, das 10h às 15h. Entrada gratuita.",
+   "img": "img/atrito-galleria-continua-sao-paulo.jpg",
+   "cred": "Foto: Jose Pando Lucas. Cortesia Galleria Continua",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Piauí, 844",
+   "tipo": "galeria",
+   "site": "https://www.galleriacontinua.com",
+   "ig": "galleriacontinua",
+   "visto": "2026-11-30"
   }
  ],
  "artistas": {
@@ -6339,6 +6357,12 @@
    "mostras": [
     "orbitas-cruzadas--objeto-particular"
    ]
+  },
+  "vhils": {
+   "nome": "Vhils",
+   "mostras": [
+    "atrito-arqueologia-do-presente-vhils--galleria-continua-sao-paulo"
+   ]
   }
  },
  "venues": {
@@ -7704,8 +7728,8 @@
   },
   "galleria-continua-sao-paulo": {
    "name": "Galleria Continua São Paulo",
-   "addr": "R. Des. Paulo Passaláqua, s/n, Portão 14 ~",
-   "b": "Pacaembu",
+   "addr": "R. Piauí, 844",
+   "b": "Higienópolis",
    "z": "Centro",
    "tipo": "galeria",
    "site": "https://www.galleriacontinua.com",
