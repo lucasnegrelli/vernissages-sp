@@ -112,6 +112,7 @@ img{max-width:100%}
 .hero.pais .tx{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(24px,4vw,80px);row-gap:clamp(8px,1vw,16px);grid-template-areas:"rot rot" "tit qd" "art qd" "btn qd";align-items:start}
 .hero.pais .tx .botoes{align-self:start}
 
+.frel{border-top:2px solid currentColor;margin-top:18px;padding-top:14px;font-size:16px;line-height:1.45}.frel b{font-weight:800}.frel a{font-weight:700;border-bottom:1.5px solid var(--terra);overflow-wrap:anywhere}
 /* ---------- mapa + filtros ---------- */
 .mapaSec{background:var(--ink);color:var(--paper);padding:clamp(40px,6vw,100px) 0 0;border-top:1px solid rgba(242,239,233,.28)}
 .cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,30px)}
@@ -489,7 +490,7 @@ footer a:hover{color:var(--terra)}
 </section>
 
 <section class="cta" id="divulgue">
-  <h2>Você é de um espaço?</h2>
+  <h2>Você é de um espaço ou assessoria?</h2>
   <p>Mande a sua abertura pelo formulário. Entra na agenda depois de conferida, não publicamos sem checar. É a via para quem só divulga no Instagram.</p>
   <button type="button" class="bt" data-act="form">Divulgue sua abertura</button>
 </section>
@@ -567,7 +568,7 @@ const HOJE=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);   /* data em
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dl=s=>{const[y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
-const dla=s=>dl(s)+(Math.abs(dias(HOJE,s))>200?' '+s.slice(0,4):'');
+const dla=s=>(dl(s)+(Math.abs(dias(HOJE,s))>200?' '+s.slice(0,4):'')).replace(/ /g,' ');   /* a data não quebra no meio */
 const dm=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
 const dias=(a,b)=>Math.round((Date.parse(b+'T12:00')-Date.parse(a+'T12:00'))/864e5);
 const vByName={}; VENUES.forEach(v=>vByName[v.name]=v);
@@ -1487,6 +1488,7 @@ function abreForm(){
     '<div class="fld"><label>Entrada</label><select id="f_ing"><option>Gratuita</option><option>Paga</option><option>A confirmar</option></select></div>'+
     '<div class="fld full"><label>Sobre a mostra / curadoria</label><textarea id="f_d" placeholder="Duas ou três linhas sobre o trabalho, curadoria, horário da abertura"></textarea></div>'+
     '<div class="fld full"><label>Seu contato (e-mail ou WhatsApp) <span class="fereq">*</span></label><input id="f_c" placeholder="Para retornarmos se faltar alguma informação"></div></div>'+
+    '<div class="frel"><b>Tem release e fotos?</b> Anexe no e-mail que vai abrir, ou mande direto para <a href="mailto:'+esc(C.email||'')+'">'+esc(C.email||'')+'</a>. Foto a partir de 1.600 px, com crédito e o @ da casa.</div>'+
     '<div class="fmsg" id="f_msg"></div><div class="links">'+(C.wa?'<button type="button" class="bt cheio" data-act="enviar" data-via="wa">Enviar por WhatsApp</button>':'')+
     '<button type="button" class="bt cheio" data-act="enviar" data-via="mail">Enviar por e-mail</button><button type="button" class="bt" data-act="enviar" data-via="copy">Copiar texto</button></div>'+
     '<div class="sub" style="margin-top:14px">Quer aparecer como Destaque da semana? Escreva "quero destaque" no campo acima. Todo conteúdo pago entra sempre marcado como patrocinado.</div>');
