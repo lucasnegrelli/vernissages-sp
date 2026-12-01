@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-01_exposicao",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-01T12:00:00-03:00",
   "imagens": [
@@ -16,5 +16,11 @@
   "collab": [
     "mendeswooddm"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "mendeswooddm"
+  ],
+  "midiaId": "18108302858010020",
+  "postadoEm": "2026-12-01T18:38:30.339Z"
 }
