@@ -54,7 +54,7 @@ function situacao(e, hoje) {
 }
 
 /* ---------- a obra: tira parede branca em volta, acha a cor, faz a textura do logo ---------- */
-async function prepararObra(arquivo) {
+async function prepararObra(arquivo, op = {}) {
   const sharp = mod('sharp');
   const buf0 = await sharp(arquivo).rotate().toBuffer();
   const m0 = await sharp(buf0).metadata();
@@ -70,7 +70,7 @@ async function prepararObra(arquivo) {
   while (x0 < L - 1 && col(x0, y0, y1)) x0++;
   while (x1 > x0 && col(x1, y0, y1)) x1--;
   const cw = (x1 - x0 + 1) / L, ch = (y1 - y0 + 1) / L;
-  if (cw * ch < .985 && cw > .3 && ch > .3) buf = await sharp(buf0).extract({ left: Math.round(x0 / L * m0.width), top: Math.round(y0 / L * m0.height), width: Math.floor(cw * m0.width), height: Math.floor(ch * m0.height) }).toBuffer();
+  if (!op.inteira && cw * ch < .985 && cw > .3 && ch > .3) buf = await sharp(buf0).extract({ left: Math.round(x0 / L * m0.width), top: Math.round(y0 / L * m0.height), width: Math.floor(cw * m0.width), height: Math.floor(ch * m0.height) }).toBuffer();
   const obra = path.join(TMP, `o${++seq}.jpg`);
   await sharp(buf).flatten({ background: '#fff' }).resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 93 }).toFile(obra);
   const m = await sharp(obra).metadata();
