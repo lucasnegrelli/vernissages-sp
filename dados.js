@@ -498,7 +498,7 @@ const DESTAQUES = [
 /* ================= CONTATO =================
 Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
-const CONTATO = { wa:"", email:"propagang8@gmail.com" };
+const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
 return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "30/11/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
