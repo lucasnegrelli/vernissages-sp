@@ -715,7 +715,7 @@ function situacaoFoco(f){
 }
 function datasFoco(f){
   if(!f.ini)return '';
-  if(f.fim&&f.ini<=HOJE||f.fim&&f.ini>HOJE)return esc(dla(f.ini))+'<i>→</i>'+esc(dla(f.fim));
+  if(f.fim&&f.ini<=HOJE||f.fim&&f.ini>HOJE)return esc(dla(f.ini))+'<i>→</i><wbr>'+esc(dla(f.fim));
   return (f.ini>HOJE?'Abre ':'Desde ')+esc(dla(f.ini));
 }
 function corteDesc(t,max){
