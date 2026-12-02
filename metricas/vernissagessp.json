@@ -216,6 +216,12 @@
       "seguidores": 126,
       "seguindo": 105,
       "posts": 58
+    },
+    {
+      "data": "2026-12-02",
+      "seguidores": 127,
+      "seguindo": 106,
+      "posts": 59
     }
   ],
   "midias": {
@@ -448,9 +454,6 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dds_qeHHF1F/",
-      "alcance": 19,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18175963801447023": {
@@ -724,7 +727,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfNa212GdVl/",
-      "alcance": 21,
+      "alcance": 22,
       "salvos": 0,
       "envios": 0,
       "formato": "encerra"
@@ -743,7 +746,7 @@
       "curtidas": 8,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfXszXhGlWb/",
-      "alcance": 99,
+      "alcance": 100,
       "salvos": 2,
       "envios": 2,
       "formato": "agenda"
@@ -845,7 +848,7 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfvVCuPIRac/",
-      "alcance": 33,
+      "alcance": 34,
       "salvos": 1,
       "envios": 0,
       "formato": "raiox"
@@ -875,7 +878,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df20pRQHRsb/",
-      "alcance": 20,
+      "alcance": 21,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
@@ -918,7 +921,7 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgBCqf6D4YK/",
-      "alcance": 23,
+      "alcance": 24,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -969,7 +972,7 @@
       "curtidas": 0,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgXyPgIlA0n/",
-      "alcance": 5,
+      "alcance": 9,
       "salvos": 0,
       "envios": 0,
       "formato": "fixado"
@@ -1037,6 +1040,17 @@
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Db85wIMFA0C/",
       "formato": null
+    },
+    "18108302858010020": {
+      "tipo": "FEED",
+      "quando": "2026-12-01T18:38:24+0000",
+      "curtidas": 1,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DgapDV1G5gC/",
+      "alcance": 7,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "exposicao"
     }
   }
 }
