@@ -222,6 +222,12 @@
       "seguidores": 127,
       "seguindo": 106,
       "posts": 59
+    },
+    {
+      "data": "2026-12-03",
+      "seguidores": 131,
+      "seguindo": 106,
+      "posts": 60
     }
   ],
   "midias": {
@@ -291,7 +297,7 @@
       "curtidas": 21,
       "comentarios": 2,
       "link": "https://www.instagram.com/p/DefRfgjAaaP/",
-      "alcance": 231,
+      "alcance": 233,
       "salvos": 0,
       "envios": 2,
       "formato": null
@@ -326,7 +332,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DeO2GXngZTX/",
-      "alcance": 22,
+      "alcance": 23,
       "salvos": 2,
       "envios": 0,
       "formato": null
@@ -337,7 +343,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DeMG60tH128/",
-      "alcance": 17,
+      "alcance": 18,
       "salvos": 0,
       "envios": 0,
       "formato": null
@@ -443,9 +449,6 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DdtpN56H612/",
-      "alcance": 17,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18015142136748830": {
@@ -705,7 +708,7 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfKgX04EWXn/",
-      "alcance": 21,
+      "alcance": 22,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -716,7 +719,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/reel/DfItIMhjxyB/",
-      "alcance": 125,
+      "alcance": 126,
       "salvos": 0,
       "envios": 1,
       "formato": "reel"
@@ -727,7 +730,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfNa212GdVl/",
-      "alcance": 22,
+      "alcance": 23,
       "salvos": 0,
       "envios": 0,
       "formato": "encerra"
@@ -746,7 +749,7 @@
       "curtidas": 8,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfXszXhGlWb/",
-      "alcance": 100,
+      "alcance": 101,
       "salvos": 2,
       "envios": 2,
       "formato": "agenda"
@@ -765,7 +768,7 @@
       "curtidas": 11,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dfh-tkPIzxi/",
-      "alcance": 51,
+      "alcance": 53,
       "salvos": 2,
       "envios": 1,
       "formato": "editais"
@@ -848,7 +851,7 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfvVCuPIRac/",
-      "alcance": 34,
+      "alcance": 35,
       "salvos": 1,
       "envios": 0,
       "formato": "raiox"
@@ -859,7 +862,7 @@
       "curtidas": 6,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df0JG49o1P6/",
-      "alcance": 31,
+      "alcance": 32,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -878,7 +881,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df20pRQHRsb/",
-      "alcance": 21,
+      "alcance": 22,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
@@ -921,7 +924,7 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgBCqf6D4YK/",
-      "alcance": 24,
+      "alcance": 25,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -972,7 +975,7 @@
       "curtidas": 0,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgXyPgIlA0n/",
-      "alcance": 9,
+      "alcance": 11,
       "salvos": 0,
       "envios": 0,
       "formato": "fixado"
@@ -1047,10 +1050,21 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgapDV1G5gC/",
-      "alcance": 7,
+      "alcance": 12,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
+    },
+    "18100320569537436": {
+      "tipo": "FEED",
+      "quando": "2026-12-02T15:00:16+0000",
+      "curtidas": 3,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/Dgc04O9EZws/",
+      "alcance": 14,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "fixado"
     }
   }
 }
