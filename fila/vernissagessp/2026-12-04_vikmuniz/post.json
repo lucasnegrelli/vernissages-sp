@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-04_vikmuniz",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-04T12:00:00-03:00",
   "imagens": [
@@ -18,5 +18,11 @@
   "collab": [
     "institutotomieohtake"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "institutotomieohtake"
+  ],
+  "midiaId": "17938414242146622",
+  "postadoEm": "2026-12-04T16:17:48.765Z"
 }
