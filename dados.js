@@ -359,11 +359,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Lost in Translation (Encontros e desencontros) — Vik Muniz",
-  v: "Casa-ateliê Tomie Ohtake",
-  quem: "Vik Muniz",
-  txt: "Curadoria de Tálisson Melo. Fotografias da série Metachrome, de 2024 e 2025, e trabalhos de 2026 reinterpretam composições de Tomie Ohtake na casa em que a artista viveu. Entrada paga. Abertura em 29 de novembro, até 28 de fevereiro.",
-  link: "https://www.institutotomieohtake.org.br",
+  t: "Tédio — Daniel Lannes",
+  v: "Galeria Luis Maluf",
+  quem: "Daniel Lannes",
+  txt: "Pinturas que revisitam a história de Adão e Eva no Éden. Integra a programação dos 12 anos da galeria. Na unidade da Barra Funda, R. Brigadeiro Galvão, 996. Entrada gratuita. Abertura em 28 de novembro, até 18 de dezembro.",
+  link: "https://luismaluf.com",
   publi: false
 };
 
@@ -378,6 +378,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-04", k:"Tédio — Daniel Lannes|Galeria Luis Maluf"},
   {d:"2026-12-02", k:"Lost in Translation (Encontros e desencontros) — Vik Muniz|Casa-ateliê Tomie Ohtake"},
   {d:"2026-12-01", k:"Órbitas Cruzadas|Objeto Particular"},
   {d:"2026-11-30", k:"Brasil das Múltiplas Faces|Itaú Cultural"},
@@ -507,5 +508,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "02/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "04/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
