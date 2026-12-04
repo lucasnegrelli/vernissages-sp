@@ -1134,12 +1134,12 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://mis-sp.org.br/wp-content/uploads/2026/07/regua-marilia_horiz_V4-1_page-0001-scaled.jpg",
-        "md5": "eae03b8c32922e61c2d363fcc8728504",
+        "url": "https://mis-sp.org.br/wp-content/uploads/2026/07/regua-marilia_horiz_V4-1_page-0001.jpg",
+        "md5": "a8a64c9ed4a714fc8c3ed585e77b2cab",
         "fonte": "site",
-        "w": 2560,
-        "h": 1011,
-        "kb": 164,
+        "w": 2872,
+        "h": 1134,
+        "kb": 400,
         "serveObra": false,
         "serveComFoco": false
       },
@@ -1156,18 +1156,18 @@
       },
       {
         "n": 3,
-        "url": "https://mis-sp.org.br/wp-content/uploads/2026/07/regua-marilia_horiz_V4-1_page-0001.jpg",
-        "md5": "a8a64c9ed4a714fc8c3ed585e77b2cab",
+        "url": "https://mis-sp.org.br/wp-content/uploads/2026/07/regua-marilia_horiz_V4-1_page-0001-scaled.jpg",
+        "md5": "eae03b8c32922e61c2d363fcc8728504",
         "fonte": "site",
-        "w": 2872,
-        "h": 1134,
-        "kb": 400,
+        "w": 2560,
+        "h": 1011,
+        "kb": 164,
         "serveObra": false,
         "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-13",
+    "atualizado": "2026-12-04",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-13"
   },
@@ -2822,5 +2822,379 @@
     "img": "img/hyundai-translocal-series-via-satelite-dialogos-com-nam-june.jpg",
     "cred": "Foto: Coleção Nam June Paik Art Center, ⓒ Nam June Paik Estate / Pinacoteca Contemporânea",
     "motivo": "auto: 1707x1417, fonte aqa"
+  },
+  "Lady Snowblood — Sarah Morris|Fortes D'Aloia & Gabriel — Galpão": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/lady-snowblood-de-sarah-morris-na-fortes-daloia-gabriel/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/SM00104_Mirthes-Bernardes-Sao-Paulo-2026-scaled.jpg",
+        "md5": "da94c3417d0af3584beb0007b85c2be6",
+        "fonte": "aqa",
+        "w": 2560,
+        "h": 1970,
+        "kb": 803,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/SM00104_Mirthes-Bernardes-Sao-Paulo-2026.jpg",
+        "md5": "d7475bd7e1b53c3149dd54909b6c1bbf",
+        "fonte": "aqa",
+        "w": 3500,
+        "h": 2694,
+        "kb": 5330,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Mirthes Bernardes [São Paulo], 2026. Foto: Frankie Tyska © Sarah Morris. Cortesia de Fortes D'Aloia & Gabriel, São Paulo/Rio de Janeiro",
+    "atualizado": "2026-12-04"
+  },
+  "Desenhos — Marcus Vinícius|Galeria Marcelo Guarnieri": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/desenhos-de-marcus-vinicius-na-galeria-marcelo-guarnieri/",
+      "site": "https://www.galeriamarceloguarnieri.com.br/marcus-vinicius-desenhos",
+      "siteConfianca": 6
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/desenhos-marcus-vinicius-galeria-marcelo-guarnieri.jpeg",
+        "md5": "b22fd91be95c38f11f545577fe57af78",
+        "fonte": "aqa",
+        "w": 1066,
+        "h": 1600,
+        "kb": 369,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/9e1e3e26-da34-4ca0-a75b-790f5c37fa0a/_MG_0018_1-copy.jpg?format=2500w",
+        "md5": "45baaee0dacc5cd5c61fb050636768dc",
+        "fonte": "site",
+        "w": 2346,
+        "h": 1564,
+        "kb": 218,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/9e1e3e26-da34-4ca0-a75b-790f5c37fa0a/_MG_0018_1-copy.jpg?format=2500w",
+        "md5": "d7f6dd66eab52380c6b8a4e5e0d2d49f",
+        "fonte": "site",
+        "w": 2346,
+        "h": 1564,
+        "kb": 335,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/2aa23a0b-d05d-4fae-97f8-1085b4cd9ac9/_MG_0022-copy.jpg?format=2500w",
+        "md5": "64bd7a3b738d2a73c6107b99404d56cf",
+        "fonte": "site",
+        "w": 2346,
+        "h": 1564,
+        "kb": 209,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/2aa23a0b-d05d-4fae-97f8-1085b4cd9ac9/_MG_0022-copy.jpg?format=2500w",
+        "md5": "5658a95a12d78bda66b38cf1bdd83a43",
+        "fonte": "site",
+        "w": 2346,
+        "h": 1564,
+        "kb": 323,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-04"
+  },
+  "África: ancestralidade e sincretismos|Fundação Maria Luisa e Oscar Americano": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/africa-ancestralidade-e-sincretismos-na-fundacao-maria-luisa-e-oscar-americano/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/exposicao-raizes-africanas-identidade-brasileira-scaled.jpg",
+        "md5": "d5a4a71bada782495b3bcb1e34f004ee",
+        "fonte": "aqa",
+        "w": 2560,
+        "h": 1707,
+        "kb": 615,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/exposicao-raizes-africanas-identidade-brasileira.jpg",
+        "md5": "87acc240d5d9b0faa6b2e8c8c5358e72",
+        "fonte": "aqa",
+        "w": 6000,
+        "h": 4000,
+        "kb": 3906,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "A mostra segue até 2027. Foto: Divulgação",
+    "atualizado": "2026-12-04"
+  },
+  "Atrito: arqueologia do presente — Vhils|Galleria Continua São Paulo": {
+    "links": {
+      "site": "https://www.galleriacontinua.com/exhibitions/friction-archaeology-of-the-present-550",
+      "siteConfianca": 4
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-17.jpg",
+        "md5": "d8d573dfc0a1e05a8cf0d06c025658a4",
+        "fonte": "site",
+        "w": 900,
+        "h": 1000,
+        "kb": 504,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://www.galleriacontinua.com/img/galleria-continua-2022.png",
+        "md5": "a53765afb96f47b8f5cd83c6fa6fab02",
+        "fonte": "site",
+        "w": 1000,
+        "h": 118,
+        "kb": 24,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-04.jpg",
+        "md5": "638fc6e34eef872da8fa1b67dcb796ac",
+        "fonte": "site",
+        "w": 1000,
+        "h": 667,
+        "kb": 221,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 4,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-01.jpg",
+        "md5": "93deec386b8b819381ad007465fb66b1",
+        "fonte": "site",
+        "w": 1000,
+        "h": 667,
+        "kb": 207,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 5,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-21.jpg",
+        "md5": "03d836cc1962d63120af9c1e83d80831",
+        "fonte": "site",
+        "w": 1000,
+        "h": 882,
+        "kb": 286,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 6,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-37.jpg",
+        "md5": "8b50d76b73cb95a9c84cc727b96b062f",
+        "fonte": "site",
+        "w": 1000,
+        "h": 585,
+        "kb": 194,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 7,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-43.jpg",
+        "md5": "9bcff498641e8b712fa00bdeabd5507d",
+        "fonte": "site",
+        "w": 1000,
+        "h": 551,
+        "kb": 175,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 8,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-46.jpg",
+        "md5": "73c19b37256d840b61990ab65fe39fb7",
+        "fonte": "site",
+        "w": 1000,
+        "h": 667,
+        "kb": 214,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 9,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-60.jpg",
+        "md5": "2cb7137f645bf50bf9aa3b7107b839dc",
+        "fonte": "site",
+        "w": 1000,
+        "h": 667,
+        "kb": 323,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 10,
+        "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-50.jpg",
+        "md5": "dcc7a534a854f5e7d892de92fcdae15d",
+        "fonte": "site",
+        "w": 1000,
+        "h": 667,
+        "kb": 361,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-04"
+  },
+  "Ainda quero mergulhar na distância — Rebeca Carapiá|Almeida & Dale": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/ainda-quero-mergulhar-na-distancia-de-rebeca-carapia-na-almeida-dale/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/AD_Rebeca-Carapia_32577_Estudio-em-Obra.jpg",
+        "md5": "fbb0e18d62f7788848055066e813b242",
+        "fonte": "aqa",
+        "w": 2487,
+        "h": 1658,
+        "kb": 587,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Sem título, 2026. Foto: Estúdio em Obra",
+    "atualizado": "2026-12-04"
+  },
+  "Matéria impressa|Instituto Tomie Ohtake": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/materia-impressa-no-instituto-tomie-ohtake/",
+      "site": "https://www.institutotomieohtake.org.br/exposicoes/materia-impressa/",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/materia-impressa-tomie-ohtake.jpg",
+        "md5": "5780a96beba4effd7176987cca5c3f4e",
+        "fonte": "aqa",
+        "w": 2560,
+        "h": 1229,
+        "kb": 1034,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2025/09/INTIMUS-preto.png",
+        "md5": "72747036213d08a5d0da43e006615567",
+        "fonte": "site",
+        "w": 2480,
+        "h": 585,
+        "kb": 37,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2024/02/Nubank.png",
+        "md5": "3deb70072eb316075b2a5e8cb490aa35",
+        "fonte": "site",
+        "w": 1250,
+        "h": 685,
+        "kb": 40,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 4,
+        "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2026/08/Credit-Saison-Brazil_Renata.png",
+        "md5": "f8b8de2aac68e2d98d3605017ef99c2b",
+        "fonte": "site",
+        "w": 1080,
+        "h": 1080,
+        "kb": 33,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-04"
+  },
+  "Tomie Ohtake – O sol daqui|Instituto Tomie Ohtake": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/tomie-ohtake-o-sol-daqui-no-instituto-tomie-ohtake/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/1952__1-scaled.jpg",
+        "md5": "3eccbf20b3cc4abe9f1ae626ebaf85a8",
+        "fonte": "aqa",
+        "w": 2560,
+        "h": 1748,
+        "kb": 2871,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/1952__1.jpg",
+        "md5": "7e1bd43696c4222fc15688b5792bb348",
+        "fonte": "aqa",
+        "w": 2861,
+        "h": 1954,
+        "kb": 7135,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Obra \"Rua da Paz\" (1952), de Tomie Ohtake. Foto: Fernando Chaves",
+    "atualizado": "2026-12-04"
+  },
+  "Emanoel Araujo – Ventos do Benim|Museu Afro Brasil Emanoel Araujo": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/emanoel-araujo-ventos-do-benim-no-museu-afro-brasil/"
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/emanoel-araujo-exposicao-fotografias-africa-ocidental.jpg",
+        "md5": "4af825a5b73508daf636d61bbc521d30",
+        "fonte": "aqa",
+        "w": 1600,
+        "h": 1200,
+        "kb": 524,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-04"
   }
 }
