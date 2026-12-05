@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-05_orbitas",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "feed",
   "quando": "2026-12-05T12:00:00-03:00",
   "imagens": [
@@ -11,5 +11,11 @@
   "collab": [
     "objetoparticular"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "objetoparticular"
+  ],
+  "midiaId": "18128385716013187",
+  "postadoEm": "2026-12-05T15:00:20.627Z"
 }
