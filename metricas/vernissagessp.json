@@ -234,6 +234,12 @@
       "seguidores": 132,
       "seguindo": 107,
       "posts": 62
+    },
+    {
+      "data": "2026-12-05",
+      "seguidores": 133,
+      "seguindo": 107,
+      "posts": 63
     }
   ],
   "midias": {
@@ -406,9 +412,6 @@
       "curtidas": 13,
       "comentarios": 1,
       "link": "https://www.instagram.com/p/Dd8-E5uFHYy/",
-      "alcance": 272,
-      "salvos": 3,
-      "envios": 3,
       "formato": null
     },
     "18112216817130029": {
@@ -768,7 +771,7 @@
       "curtidas": 11,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dfh-tkPIzxi/",
-      "alcance": 53,
+      "alcance": 54,
       "salvos": 2,
       "envios": 1,
       "formato": "editais"
@@ -1050,7 +1053,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgapDV1G5gC/",
-      "alcance": 16,
+      "alcance": 17,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
@@ -1061,9 +1064,9 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgc04O9EZws/",
-      "alcance": 18,
+      "alcance": 23,
       "salvos": 0,
-      "envios": 0,
+      "envios": 1,
       "formato": "fixado"
     },
     "17938414242146622": {
@@ -1072,7 +1075,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 7,
+      "alcance": 12,
       "salvos": 0,
       "envios": 0,
       "formato": "vikmuniz"
@@ -1083,10 +1086,21 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgfZrH3lgXw/",
-      "alcance": 30,
+      "alcance": 34,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
+    },
+    "18128385716013187": {
+      "tipo": "FEED",
+      "quando": "2026-12-05T15:00:14+0000",
+      "curtidas": 2,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DgkjQ1Nm6kl/",
+      "alcance": 9,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "orbitas"
     }
   }
 }
