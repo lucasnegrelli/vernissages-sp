@@ -359,11 +359,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Revolta em preto e branco",
-  v: "Pinakotheke São Paulo",
-  quem: "",
-  txt: "Curadoria de Shannon Botelho. 62 obras de 50 artistas em torno do Salão Preto e Branco, de 1954, com documentos e fotografias da época. Abertura em 30 de novembro, até 27 de fevereiro.",
-  link: "https://www.pinakotheke.com.br",
+  t: "Atrito: arqueologia do presente — Vhils",
+  v: "Galleria Continua São Paulo",
+  quem: "Vhils",
+  txt: "Curadoria de Ana Carolina Ralston. Exposição do artista português Alexandre Farto, o Vhils. De terça a sexta, das 10h às 18h, e sábado, das 10h às 15h. Entrada gratuita. Abertura em 14 de novembro, até 20 de fevereiro.",
+  link: "https://www.galleriacontinua.com",
   publi: false
 };
 
@@ -378,6 +378,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-06", k:"Atrito: arqueologia do presente — Vhils|Galleria Continua São Paulo"},
   {d:"2026-12-05", k:"Revolta em preto e branco|Pinakotheke São Paulo"},
   {d:"2026-12-04", k:"Tédio — Daniel Lannes|Galeria Luis Maluf"},
   {d:"2026-12-02", k:"Lost in Translation (Encontros e desencontros) — Vik Muniz|Casa-ateliê Tomie Ohtake"},
@@ -509,5 +510,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "05/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "06/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
