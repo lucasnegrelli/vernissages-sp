@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-06_vhils",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-06T12:00:00-03:00",
   "imagens": [
@@ -16,5 +16,11 @@
   "collab": [
     "galleriacontinua"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "galleriacontinua"
+  ],
+  "midiaId": "18342302650259956",
+  "postadoEm": "2026-12-06T15:00:43.126Z"
 }
