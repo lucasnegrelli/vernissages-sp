@@ -240,6 +240,12 @@
       "seguidores": 133,
       "seguindo": 107,
       "posts": 63
+    },
+    {
+      "data": "2026-12-06",
+      "seguidores": 133,
+      "seguindo": 107,
+      "posts": 64
     }
   ],
   "midias": {
@@ -306,7 +312,7 @@
     "17919864513241406": {
       "tipo": "FEED",
       "quando": "2026-10-14T20:45:49+0000",
-      "curtidas": 21,
+      "curtidas": 20,
       "comentarios": 2,
       "link": "https://www.instagram.com/p/DefRfgjAaaP/",
       "alcance": 233,
@@ -393,9 +399,6 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DeCCIF_FCBo/",
-      "alcance": 19,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18391967296203173": {
@@ -1075,7 +1078,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 12,
+      "alcance": 18,
       "salvos": 0,
       "envios": 0,
       "formato": "vikmuniz"
@@ -1086,7 +1089,7 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgfZrH3lgXw/",
-      "alcance": 34,
+      "alcance": 35,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
@@ -1094,13 +1097,24 @@
     "18128385716013187": {
       "tipo": "FEED",
       "quando": "2026-12-05T15:00:14+0000",
-      "curtidas": 2,
+      "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgkjQ1Nm6kl/",
-      "alcance": 9,
+      "alcance": 10,
       "salvos": 0,
       "envios": 0,
       "formato": "orbitas"
+    },
+    "18342302650259956": {
+      "tipo": "FEED",
+      "quando": "2026-12-06T15:00:37+0000",
+      "curtidas": 1,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DgnIGkNkcHh/",
+      "alcance": 6,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "vhils"
     }
   }
 }
