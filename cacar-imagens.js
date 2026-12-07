@@ -441,12 +441,12 @@ async function aplicar() {
    resolução boa, que não saiu no feed e cujo nome de arquivo/URL não tem cara de logo, cartaz ou convite.
    Entre as que servem, escolhe a de maior resolução (empate: a do site oficial). Dúvida = sem escolha:
    a mostra fica fora da seção "Abre esta semana" até alguém trazer a imagem. */
-const SUSPEITA = /logo|banner|cartaz|flyer|poster|convite|save-?the-?date|story|stories|post-?\d|whatsapp|screenshot|print|avatar|mapa|map-|selo|qr-?code|thumb|ico[n]?[-_.]/i;
+const SUSPEITA = /logo|banner|cartaz|flyer|poster|convite|save-?the-?date|story|stories|post-?\d|whatsapp|screenshot|print|avatar|mapa|map-|selo|regua|r%C3%A9gua|patrocin|parceir|apoiador|realiza[cç]|assinatura|marcas|qr-?code|thumb|ico[n]?[-_.]/i;
 function autoDecidir() {
   const fila = lerJSON(path.join(TRIAGEM, 'fila.json'), []);
   const dec = {};
   for (const f of fila) {
-    const bons = (f.candidatos || []).filter(c => c.serveObra && !c.jaNoFeed && c.w >= 1200 && !SUSPEITA.test(String(c.url || '')));
+    const bons = (f.candidatos || []).filter(c => c.serveObra && !c.jaNoFeed && c.w >= 1200 && c.h / c.w <= 1.6 && !SUSPEITA.test(String(c.url || '')));
     if (!bons.length) { dec[f.key] = { escolha: null, motivo: 'auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)' }; continue; }
     bons.sort((a, b) => (b.w * b.h) - (a.w * a.h) || (a.fonte === 'site' ? -1 : 1));
     const c = bons[0];
