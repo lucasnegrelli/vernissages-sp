@@ -27,6 +27,7 @@ const GRANDES = new Set([
   'galerianararoesler', 'almeidaedale', 'galeriavermelho', 'agentilcarioca',
   'galeriaraquelarnaud', 'lucianabritogaleria', 'galatea.art_', 'galeriamillan',
   'bergamingomide', 'dangaleria', 'galeriafilomenasoares', 'simoesdeassis',
+  'zippergaleria', 'luis_maluf',   // 123 mil e 77 mil seguidores, verificadas (conferido 07/12)
 ]);
 
 // institucionais que são pequenas o bastante para aceitar
