@@ -3966,8 +3966,8 @@
    "ini": "2026-11-18",
    "fim": "2027-02-21",
    "d": "Reúne cerca de 150 itens, entre eles cerca de 100 pinturas, ao longo de mais de seis décadas de produção da artista. Curadoria de Ana Roman, Ariana Nuala, Sabrina Fontenele e Tálisson Melo.",
-   "img": "",
-   "cred": "",
+   "img": "img/tomie-ohtake-o-sol-daqui-instituto-tomie-ohtake.jpg",
+   "cred": "Cortesia Instituto Tomie Ohtake",
    "bairro": "Pinheiros",
    "zona": "Oeste",
    "addr": "R. Coropés, 88",
@@ -4156,8 +4156,8 @@
    "ini": "2026-11-07",
    "fim": "2027-01-09",
    "d": "Esculturas inéditas de ferro e cobre, da escala das mãos à das árvores. Na unidade da Rua Fradique Coutinho, 1430.",
-   "img": "img/ainda-quero-mergulhar-na-distancia-almeida-e-dale.jpg",
-   "cred": "Cortesia Almeida & Dale. Foto: Estúdio em Obra",
+   "img": "img/ainda-quero-mergulhar-na-distancia-almeida-dale.jpg",
+   "cred": "Cortesia Almeida & Dale",
    "bairro": "Jardim Paulista",
    "zona": "Oeste",
    "addr": "R. Caconde, 152",
@@ -4346,8 +4346,8 @@
    "ini": "2026-11-14",
    "fim": "2027-01-30",
    "d": "Curadoria de Renato de Cara. Esculturas em madeira policromada: troncos e pranchas trabalhados em superfícies texturizadas, sem figuração.",
-   "img": "",
-   "cred": "",
+   "img": "img/cerne-verve-galeria.jpg",
+   "cred": "Cortesia Verve Galeria",
    "bairro": "República",
    "zona": "Centro",
    "addr": "Av. São Luís, 192 — Ed. Louvre, sobreloja 06",
@@ -4365,8 +4365,8 @@
    "ini": "2026-11-25",
    "fim": "2027-01-30",
    "d": "Primeira individual do artista em São Paulo, com texto curatorial de Melissa Alves. Pintura, objeto instalativo, performance e fotoperformance a partir de rituais como o Toré e o Ouricuri e das cosmologias do povo Karapotó.",
-   "img": "",
-   "cred": "",
+   "img": "img/netso-terego-galeria-aura.webp",
+   "cred": "Reprodução Flavio Freire / Cortesia Galeria Aura",
    "bairro": "Jardim Paulista",
    "zona": "Oeste",
    "addr": "R. da Consolação, 2767",
@@ -4375,13 +4375,518 @@
    "ig": "aura.galeria",
    "visto": "2026-12-07",
    "primeiroRegistro": "2026-12-07"
+  },
+  {
+   "id": "the-color-of-time-marina-hachem--casa-triangulo",
+   "t": "The Color of Time — Marina Hachem",
+   "a": "Marina Hachem",
+   "v": "Casa Triângulo",
+   "ini": "2026-11-12",
+   "fim": "2026-12-19",
+   "d": "Curadoria de Priscyla Gomes. A partir de um texto de Proust sobre os jardins de Paris e Versalhes, a artista trata a cor como marca do tempo.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim América",
+   "zona": "Oeste",
+   "addr": "R. Estados Unidos, 1324",
+   "tipo": "galeria",
+   "site": "https://www.casatriangulo.com",
+   "ig": "casatriangulo",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "estrada-caminhos-retos-adolfo-estrada--dan-galeria",
+   "t": "Estrada, caminhos retos — Adolfo Estrada",
+   "a": "Adolfo Estrada",
+   "v": "DAN Galeria",
+   "ini": "2026-11-21",
+   "fim": "2027-01-21",
+   "d": "Individual na DAN Contemporânea, na R. Amauri, 73.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim América",
+   "zona": "Oeste",
+   "addr": "R. Estados Unidos, 1638",
+   "tipo": "galeria",
+   "site": "https://www.dangaleria.com.br",
+   "ig": "dangaleria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "do-alto-da-pedra-sergio-lucena--simoes-de-assis",
+   "t": "Do Alto da Pedra — Sergio Lucena",
+   "a": "Sergio Lucena",
+   "v": "Simões de Assis",
+   "ini": "2026-11-17",
+   "fim": "2026-12-19",
+   "d": "Pinturas de vários tamanhos sobre cor e forma, ligadas à memória e à luz do Sertão. Texto de Galciani Neves.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "Al. Lorena, 2050A",
+   "tipo": "galeria",
+   "site": "https://simoesdeassis.com",
+   "ig": "simoesdeassis",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "incorporeo-e-o-desejo-isabelle-passos--danielian-sao-paulo",
+   "t": "Incorpóreo é o desejo — Isabelle Passos",
+   "a": "Isabelle Passos",
+   "v": "Danielian São Paulo",
+   "ini": "2026-11-07",
+   "fim": "2026-12-19",
+   "d": "Primeira individual da artista na galeria, com curadoria de Ana Paula Cohen. Desenhos em carvão, pastel, grafite e aquarela sobre o corpo, entre abstração e figuração.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "R. Estados Unidos, 2114 e 2157",
+   "tipo": "galeria",
+   "site": "https://www.danielian.com.br",
+   "ig": "danielian_galeria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "misteriosa-manha-radiosa-clara-moreira--galeria-lume",
+   "t": "Misteriosa manhã radiosa — Clara Moreira",
+   "a": "Clara Moreira",
+   "v": "Galeria Lume",
+   "ini": "2026-12-05",
+   "fim": "2027-02-06",
+   "d": "Trabalhos sobre manhãs e luz, com alusões a alegorias antigas e seres imaginários. Texto de Rita Vênus.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "R. Gumercindo Saraiva, 54 ~",
+   "tipo": "galeria",
+   "site": "https://www.galerialume.com",
+   "ig": "galerialume",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "aquilo-que-nos-resiste-ani-cuenca--galeria-lume",
+   "t": "Aquilo que nos resiste — Ani Cuenca",
+   "a": "Ani Cuenca",
+   "v": "Galeria Lume",
+   "ini": "2026-12-05",
+   "fim": "2027-02-06",
+   "d": "Individual da artista, aberta junto com a mostra de Clara Moreira.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "R. Gumercindo Saraiva, 54 ~",
+   "tipo": "galeria",
+   "site": "https://www.galerialume.com",
+   "ig": "galerialume",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "o-enigma-da-pedra-nilda-neves--gomide-e-co",
+   "t": "O enigma da pedra — Nilda Neves",
+   "a": "Nilda Neves",
+   "v": "Gomide&Co",
+   "ini": "2026-10-29",
+   "fim": "2027-01-22",
+   "d": "Primeira individual da artista na galeria, com pinturas de grutas e paisagens noturnas. Texto de Renato Menezes.",
+   "img": "",
+   "cred": "",
+   "bairro": "Consolação",
+   "zona": "Oeste",
+   "addr": "Av. Paulista, 2644 (Ed. Rosa)",
+   "tipo": "galeria",
+   "site": "https://gomideco.com.br",
+   "ig": "gomideco",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "mezanino-alfredo-spampinato--gomide-e-co",
+   "t": "Mezanino — Alfredo Spampinato",
+   "a": "Alfredo Spampinato",
+   "v": "Gomide&Co",
+   "ini": "2026-10-29",
+   "fim": "2027-01-22",
+   "d": "Primeira mostra dedicada ao artista no Brasil, com paisagens dos anos 1950 e 1960. Texto de Fernanda Pitta.",
+   "img": "",
+   "cred": "",
+   "bairro": "Consolação",
+   "zona": "Oeste",
+   "addr": "Av. Paulista, 2644 (Ed. Rosa)",
+   "tipo": "galeria",
+   "site": "https://gomideco.com.br",
+   "ig": "gomideco",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "atlas-de-possiveis-destinos--almeida-e-dale-millan",
+   "t": "Atlas de possíveis destinos",
+   "a": "Amilcar de Castro, Anna Maria Maiolino, Aurelino dos Santos, Binário Armada, David Almeida, Hélio Oiticica, Hermelindo Fiaminghi, Jaider Esbell, José Damasceno, Joseca Yanomami, Lidia Lisbôa, Luiz Sacilotto, Lydia Okumura, Lygia Pape, Madalena dos Santos Reinbolt, Moffat Takadiwa, Montez Magno, Nuno Ramos, Rubem Valentim, Sara Ramo",
+   "v": "Almeida & Dale | Millan",
+   "ini": "2026-11-07",
+   "fim": "2027-01-09",
+   "d": "Coletiva com curadoria de Amanda Arantes, Cristiano Raimondi e Lucas Goulart. Parte do Livro da Arquitetura II, de Lygia Pape, e junta obras por ritmo, série e geometria.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pinheiros",
+   "zona": "Oeste",
+   "addr": "R. Fradique Coutinho, 1360",
+   "tipo": "galeria",
+   "site": "https://almeidaedale.com.br",
+   "ig": "galeriamillan",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "bicho-e-gente--galeria-estacao",
+   "t": "Bicho é gente",
+   "a": "",
+   "v": "Galeria Estação",
+   "ini": "2026-12-09",
+   "fim": "2027-01-16",
+   "d": "Coletiva. Abertura em 9 de dezembro; artistas ainda não divulgados pela galeria.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pinheiros",
+   "zona": "Oeste",
+   "addr": "R. Ferreira de Araújo, 625",
+   "tipo": "galeria",
+   "site": "https://www.galeriaestacao.com.br",
+   "ig": "galeriaestacao",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "eu-nao-vim-sozinha-carmezia-emiliano--central-galeria",
+   "t": "eu não vim sozinha — Carmézia Emiliano",
+   "a": "Carmézia Emiliano",
+   "v": "Central Galeria",
+   "ini": "2026-11-28",
+   "fim": "2027-02-13",
+   "d": "Primeira individual da artista no novo espaço da galeria, com pinturas sobre a memória e o cotidiano do povo macuxi. Texto de Lisette Lagnado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Minas Gerais, 362",
+   "tipo": "galeria",
+   "site": "https://www.centralgaleria.com",
+   "ig": "centralgaleria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "a-boca-e-um-lugar-raphaela-melsohn--central-galeria",
+   "t": "a boca é um lugar — Raphaela Melsohn",
+   "a": "Raphaela Melsohn",
+   "v": "Central Galeria",
+   "ini": "2026-11-28",
+   "fim": "2027-02-13",
+   "d": "Individual com curadoria de Galciani Neves.",
+   "img": "",
+   "cred": "",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Minas Gerais, 362",
+   "tipo": "galeria",
+   "site": "https://www.centralgaleria.com",
+   "ig": "centralgaleria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "plano-dos-desejos-andre-felipe-cardoso--central-galeria",
+   "t": "plano dos desejos — André Felipe Cardoso",
+   "a": "André Felipe Cardoso",
+   "v": "Central Galeria",
+   "ini": "2026-11-28",
+   "fim": "2027-02-13",
+   "d": "Primeira individual do artista na galeria, com intervenções em imagens e objetos recolhidos em deslocamentos. Texto de Lorraine Mendes.",
+   "img": "",
+   "cred": "",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Minas Gerais, 362",
+   "tipo": "galeria",
+   "site": "https://www.centralgaleria.com",
+   "ig": "centralgaleria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "cada-um-com-seu-cada-qual--galeria-dezoito",
+   "t": "Cada um com seu cada qual",
+   "a": "Adam Leef, Alan Berry, Állisson Opitz, André Felipe, André Tietzmann, Bradley Theodore, Everson Fonseca, Felipe Scandelari, Felipe Visor, Flavia Fabbriziani, Flavio Rossi, Frida Harari Sitton, James Rowland, Karen de Picciotto, Luísa Martins, Michael Naify, Patricia Guerreiro, Ricardo Sanchez, Rodrigo Barrales, Roffa, San Bertini, William Baglione",
+   "v": "Galeria Dezoito",
+   "ini": "2026-11-18",
+   "fim": "2027-02-13",
+   "d": "Coletiva com 22 artistas de linguagens diferentes, sem uma unidade estética comum.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Madalena",
+   "zona": "Oeste",
+   "addr": "R. Simpatia, 23",
+   "tipo": "galeria",
+   "site": "https://galeriadezoito.com",
+   "ig": "galeria.dezoito",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "origens-michael-naify--museu-lasar-segall",
+   "t": "Origens — Michael Naify",
+   "a": "Michael Naify",
+   "v": "Museu Lasar Segall",
+   "ini": "2026-11-07",
+   "fim": "2027-03-22",
+   "d": "Cianótipos banhados em café, feitos no Quadrilátero Ferrífero e na antiga Estrada Real, sobre extração e origem. Curadoria de Luiz Armando Bagolin; apresentação da Galeria 18.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Mariana",
+   "zona": "Sul",
+   "addr": "R. Berta, 111",
+   "tipo": "institucional",
+   "site": "https://museulasarsegall.org.br",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "natureza-contraintuitiva-elvis-almeida--marli-matsumoto-arte-contemporanea",
+   "t": "Natureza Contraintuitiva — Elvis Almeida",
+   "a": "Elvis Almeida",
+   "v": "Marli Matsumoto Arte Contemporânea",
+   "ini": "2026-11-14",
+   "fim": "2026-12-19",
+   "d": "Pinturas em que formas, cores, letras e números se acumulam em ritmos intensos. Texto de José Augusto Ribeiro.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Madalena",
+   "zona": "Oeste",
+   "addr": "R. João Alberto Moreira, 128",
+   "tipo": "galeria",
+   "site": "https://marlimatsumoto.com.br",
+   "ig": "marlimatsumoto_",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "mir-zaynen-do-estamos-aqui-yael-bartana--casa-do-povo",
+   "t": "Mir Zaynen Do! Estamos aqui! — Yael Bartana",
+   "a": "Yael Bartana",
+   "v": "Casa do Povo",
+   "ini": "2026-12-02",
+   "fim": "2027-01-30",
+   "d": "Filme de Yael Bartana rodado no TAIB com o Coral Tradição e o Ilú Obá de Min, acompanhado de arquivos, partituras e estandartes. Terça a sábado, 14h às 19h.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bom Retiro",
+   "zona": "Centro",
+   "addr": "R. Três Rios, 252",
+   "tipo": "institucional",
+   "site": "https://casadopovo.org.br",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp",
+   "t": "35º Programa de Exposições do CCSP",
+   "a": "Alex Oliveira, Arivanio Kixelô, Beá Meira, Blecaute, Chris Ameln, Dani Cavalier, Douglas de Souza, Frederico Ravioli, Gabriel Pessoto, Gu da Cei, João Nascimento, Marcelle Nascimento, Mari Dagli, Marlan Cotrim, Mitsy Queiroz, Orimà, Oto Ferreira, Rafael Pagatini, Rodrigo Linhares, Sylvana Lobo, Talita Hoffmann, Valentina Tedeschi, Walter Pimentel, Yanaki Herrera, Raphael Escobar, Lídia Lisboa",
+   "v": "Centro Cultural São Paulo (CCSP)",
+   "ini": "2026-11-14",
+   "fim": "2027-02-28",
+   "d": "Mostra do edital anual de exposições, com 24 artistas selecionados e projetos inéditos de Raphael Escobar e Lídia Lisboa. Pisos Caio Graco e Flávio de Carvalho. Gratuito.",
+   "img": "",
+   "cred": "",
+   "bairro": "Paraíso",
+   "zona": "Centro",
+   "addr": "R. Vergueiro, 1000",
+   "tipo": "institucional",
+   "site": "https://centrocultural.sp.gov.br",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "tecnologias-baixas-lucas-almeida--galeria-pilar",
+   "t": "Tecnologias baixas — Lucas Almeida",
+   "a": "Lucas Almeida",
+   "v": "Galeria Pilar",
+   "ini": "2026-11-17",
+   "fim": "2027-01-16",
+   "d": "Pinturas e colagens recentes que misturam acrílica, papelão e cerâmica. Texto de Caio Bonifácio.",
+   "img": "",
+   "cred": "",
+   "bairro": "Santa Cecília",
+   "zona": "Centro",
+   "addr": "R. Barra Funda, 1030",
+   "tipo": "galeria",
+   "site": "https://galeriapilar.com",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "frater-artur-carlos-e-rubens-matuck--gravura-brasileira",
+   "t": "Frater — Artur, Carlos e Rubens Matuck",
+   "a": "Artur Matuck, Carlos Matuck, Rubens Matuck",
+   "v": "Gravura Brasileira",
+   "ini": "2026-10-31",
+   "fim": "2026-12-12",
+   "d": "Primeira mostra que reúne os três irmãos Matuck, com curadoria de Miguel Paladino.",
+   "img": "",
+   "cred": "",
+   "bairro": "Cerqueira César",
+   "zona": "Oeste",
+   "addr": "R. Ásia, 219",
+   "tipo": "galeria",
+   "site": "https://www.gravurabrasileira.com",
+   "ig": "gravurabrasileira",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "1-1--mits-galeria",
+   "t": "1:1",
+   "a": "Fyodor Pavlov Andreevich, Aline Setton, Beatriz Lindenberg",
+   "v": "MITS Galeria",
+   "ini": "2026-11-26",
+   "fim": null,
+   "d": "Curadoria de Lara Maia. Trabalhos na escala do corpo, o da artista ou o do visitante. Fica até fevereiro de 2027; dia de encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "Al. Tietê, 618, Casa 7",
+   "tipo": "galeria",
+   "site": "https://www.mitsgaleria.art",
+   "ig": "mits.galeria",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "claudio-pastro-uma-ponte-entre-dois-mundos--museu-de-arte-sacra-de-sao-paulo",
+   "t": "Cláudio Pastro — Uma ponte entre dois mundos",
+   "a": "Cláudio Pastro",
+   "v": "Museu de Arte Sacra de São Paulo",
+   "ini": "2026-11-07",
+   "fim": "2027-03-28",
+   "d": "As séries Parábolas e Cântico dos Cânticos, do fim dos anos 1980, pela primeira vez em São Paulo, nos dez anos da morte do artista. Curadoria de Silvana Borges e Christiane Meier.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Av. Tiradentes, 676",
+   "tipo": "institucional",
+   "site": "https://museuartesacra.org.br",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "igreja-dos-remedios-reconstruindo-memorias--museu-de-arte-sacra-de-sao-paulo",
+   "t": "Igreja dos Remédios — Reconstruindo Memórias",
+   "a": "",
+   "v": "Museu de Arte Sacra de São Paulo",
+   "ini": "2026-12-05",
+   "fim": "2027-03-28",
+   "d": "Documentos, pinturas e realidade aumentada recuperam a igreja demolida em 1942 e 1943. Curadoria de Yasmine Machado Lima, Lucas Almeida e Andrew Britt.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Av. Tiradentes, 676",
+   "tipo": "institucional",
+   "site": "https://museuartesacra.org.br",
+   "ig": "",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "no-olho-da-rua-sato-do-brasil--memorial-da-resistencia",
+   "t": "No olho da rua — Sato do Brasil",
+   "a": "Sato do Brasil",
+   "v": "Memorial da Resistência",
+   "ini": "2026-06-27",
+   "fim": "2027-03-28",
+   "d": "Fotografias de São Paulo, de 2015 a 2025, sobre formas de organização coletiva no espaço urbano. Curadoria de Juliana Caffé.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Largo General Osório, 66",
+   "tipo": "institucional",
+   "site": "https://memorialdaresistenciasp.org.br",
+   "ig": "memorialdaresistenciasp",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "tomar-a-palavra-reescrever-o-mapa--museu-da-lingua-portuguesa",
+   "t": "Tomar a Palavra/Reescrever o Mapa",
+   "a": "Arthur Bispo do Rosário, Vik Muniz",
+   "v": "Museu da Língua Portuguesa",
+   "ini": "2026-12-11",
+   "fim": null,
+   "d": "Cerca de 50 trabalhos sobre como a língua portuguesa cria comunidade entre territórios da América, Ásia, África e Europa. Curadoria de Keyna Eleison. Fica até junho de 2027.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Praça da Luz, s/n",
+   "tipo": "institucional",
+   "site": "https://www.museudalinguaportuguesa.org.br",
+   "ig": "museudalinguaportuguesa",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "resiliencias--museu-da-imigracao",
+   "t": "Resiliências",
+   "a": "Fellipe Lopes",
+   "v": "Museu da Imigração",
+   "ini": "2026-12-10",
+   "fim": "2027-04-25",
+   "d": "Fotojornalismo sobre experiências migratórias contemporâneas. Abertura em 10 de dezembro, às 11h.",
+   "img": "",
+   "cred": "",
+   "bairro": "Mooca",
+   "zona": "Leste",
+   "addr": "R. Visconde de Parnaíba, 1316 ~",
+   "tipo": "institucional",
+   "site": "https://museudaimigracao.org.br",
+   "ig": "museudaimigracao",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "reatar--museu-da-imigracao",
+   "t": "Reatar",
+   "a": "",
+   "v": "Museu da Imigração",
+   "ini": "2026-07-31",
+   "fim": "2027-02-28",
+   "d": "Cinco módulos sobre memória, corpos migrantes e vínculos com o lugar de origem, a partir de fios.",
+   "img": "",
+   "cred": "",
+   "bairro": "Mooca",
+   "zona": "Leste",
+   "addr": "R. Visconde de Parnaíba, 1316 ~",
+   "tipo": "institucional",
+   "site": "https://museudaimigracao.org.br",
+   "ig": "museudaimigracao",
+   "visto": "2026-12-07"
+  },
+  {
+   "id": "56-anual-de-arte-faap--mab-faap",
+   "t": "56º Anual de Arte FAAP",
+   "a": "",
+   "v": "MAB FAAP",
+   "ini": "2026-12-01",
+   "fim": "2027-03-28",
+   "d": "Obras de 41 alunos selecionadas por comissão de premiação, na Sala Annie Alvares Penteado. O museu fecha para recesso de 21/12 a 4/1.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pacaembu",
+   "zona": "Centro",
+   "addr": "R. Alagoas, 903",
+   "tipo": "institucional",
+   "site": "https://www.faap.br/museu",
+   "ig": "",
+   "visto": "2026-12-07"
   }
  ],
  "artistas": {
   "frederico-ravioli": {
    "nome": "Frederico Ravioli",
    "mostras": [
-    "verso-na-encruzilhada-da-revolta-ravioli-e-ussami--galeria-vermelho"
+    "verso-na-encruzilhada-da-revolta-ravioli-e-ussami--galeria-vermelho",
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
    ]
   },
   "gabriel-ussami": {
@@ -4411,7 +4916,8 @@
   "flavia-fabbriziani": {
    "nome": "Flavia Fabbriziani",
    "mostras": [
-    "habitar-a-paisagem-flavia-fabbriziani--galeria-dezoito"
+    "habitar-a-paisagem-flavia-fabbriziani--galeria-dezoito",
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
    ]
   },
   "joan-miro": {
@@ -4605,7 +5111,8 @@
   "anna-maria-maiolino": {
    "nome": "Anna Maria Maiolino",
    "mostras": [
-    "presenca-anna-maria-maiolino--galeria-luisa-strina"
+    "presenca-anna-maria-maiolino--galeria-luisa-strina",
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
    ]
   },
   "ayrson-heraclito": {
@@ -4635,7 +5142,8 @@
   "lygia-pape": {
    "nome": "Lygia Pape",
    "mostras": [
-    "sendo-lygia-pape--mendes-wood-dm-casa-iramaia"
+    "sendo-lygia-pape--mendes-wood-dm-casa-iramaia",
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
    ]
   },
   "regina-jose-galindo": {
@@ -5013,7 +5521,8 @@
   "aurelino-dos-santos": {
    "nome": "Aurelino dos Santos",
    "mostras": [
-    "uma-lingua-nova--galeria-estacao"
+    "uma-lingua-nova--galeria-estacao",
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
    ]
   },
   "clovis-aparecido-dos-santos": {
@@ -5148,7 +5657,8 @@
    "nome": "Vik Muniz",
    "mostras": [
     "acervo-em-transformacao-doacoes-recentes--masp",
-    "lost-in-translation-encontros-e-desencontros-vik-muniz--casa-atelie-tomie-ohtake"
+    "lost-in-translation-encontros-e-desencontros-vik-muniz--casa-atelie-tomie-ohtake",
+    "tomar-a-palavra-reescrever-o-mapa--museu-da-lingua-portuguesa"
    ]
   },
   "gaspar-gasparian": {
@@ -5228,7 +5738,8 @@
   "felipe-scandelari": {
    "nome": "Felipe Scandelari",
    "mostras": [
-    "desculpe-rafael--galeria-dezoito"
+    "desculpe-rafael--galeria-dezoito",
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
    ]
   },
   "johanna-calle": {
@@ -5421,7 +5932,8 @@
   "beatriz-lindenberg": {
    "nome": "Beatriz Lindenberg",
    "mostras": [
-    "esgarcar--am-galeria"
+    "esgarcar--am-galeria",
+    "1-1--mits-galeria"
    ]
   },
   "bruno-cancado": {
@@ -6218,7 +6730,8 @@
   "sara-ramo": {
    "nome": "Sara Ramo",
    "mostras": [
-    "sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca"
+    "sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca",
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
    ]
   },
   "ana-zala": {
@@ -6302,7 +6815,8 @@
   "david-almeida": {
    "nome": "David Almeida",
    "mostras": [
-    "dois-de-paus-david-almeida-e-mauricio-parra--casa-de-cultura-do-parque"
+    "dois-de-paus-david-almeida-e-mauricio-parra--casa-de-cultura-do-parque",
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
    ]
   },
   "mauricio-parra": {
@@ -6500,13 +7014,502 @@
   "oto-ferreira": {
    "nome": "Oto Ferreira",
    "mostras": [
-    "cerne-oto-ferreira--verve-galeria"
+    "cerne-oto-ferreira--verve-galeria",
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
    ]
   },
   "ziel-karapoto": {
    "nome": "Ziel Karapotó",
    "mostras": [
     "netso-terego-ziel-karapoto--galeria-aura"
+   ]
+  },
+  "marina-hachem": {
+   "nome": "Marina Hachem",
+   "mostras": [
+    "the-color-of-time-marina-hachem--casa-triangulo"
+   ]
+  },
+  "adolfo-estrada": {
+   "nome": "Adolfo Estrada",
+   "mostras": [
+    "estrada-caminhos-retos-adolfo-estrada--dan-galeria"
+   ]
+  },
+  "sergio-lucena": {
+   "nome": "Sergio Lucena",
+   "mostras": [
+    "do-alto-da-pedra-sergio-lucena--simoes-de-assis"
+   ]
+  },
+  "isabelle-passos": {
+   "nome": "Isabelle Passos",
+   "mostras": [
+    "incorporeo-e-o-desejo-isabelle-passos--danielian-sao-paulo"
+   ]
+  },
+  "clara-moreira": {
+   "nome": "Clara Moreira",
+   "mostras": [
+    "misteriosa-manha-radiosa-clara-moreira--galeria-lume"
+   ]
+  },
+  "ani-cuenca": {
+   "nome": "Ani Cuenca",
+   "mostras": [
+    "aquilo-que-nos-resiste-ani-cuenca--galeria-lume"
+   ]
+  },
+  "nilda-neves": {
+   "nome": "Nilda Neves",
+   "mostras": [
+    "o-enigma-da-pedra-nilda-neves--gomide-e-co"
+   ]
+  },
+  "alfredo-spampinato": {
+   "nome": "Alfredo Spampinato",
+   "mostras": [
+    "mezanino-alfredo-spampinato--gomide-e-co"
+   ]
+  },
+  "amilcar-de-castro": {
+   "nome": "Amilcar de Castro",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "binario-armada": {
+   "nome": "Binário Armada",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "helio-oiticica": {
+   "nome": "Hélio Oiticica",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "hermelindo-fiaminghi": {
+   "nome": "Hermelindo Fiaminghi",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "jaider-esbell": {
+   "nome": "Jaider Esbell",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "jose-damasceno": {
+   "nome": "José Damasceno",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "joseca-yanomami": {
+   "nome": "Joseca Yanomami",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "lidia-lisboa": {
+   "nome": "Lídia Lisboa",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan",
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "luiz-sacilotto": {
+   "nome": "Luiz Sacilotto",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "lydia-okumura": {
+   "nome": "Lydia Okumura",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "madalena-dos-santos-reinbolt": {
+   "nome": "Madalena dos Santos Reinbolt",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "moffat-takadiwa": {
+   "nome": "Moffat Takadiwa",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "montez-magno": {
+   "nome": "Montez Magno",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "nuno-ramos": {
+   "nome": "Nuno Ramos",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "rubem-valentim": {
+   "nome": "Rubem Valentim",
+   "mostras": [
+    "atlas-de-possiveis-destinos--almeida-e-dale-millan"
+   ]
+  },
+  "carmezia-emiliano": {
+   "nome": "Carmézia Emiliano",
+   "mostras": [
+    "eu-nao-vim-sozinha-carmezia-emiliano--central-galeria"
+   ]
+  },
+  "raphaela-melsohn": {
+   "nome": "Raphaela Melsohn",
+   "mostras": [
+    "a-boca-e-um-lugar-raphaela-melsohn--central-galeria"
+   ]
+  },
+  "andre-felipe-cardoso": {
+   "nome": "André Felipe Cardoso",
+   "mostras": [
+    "plano-dos-desejos-andre-felipe-cardoso--central-galeria"
+   ]
+  },
+  "adam-leef": {
+   "nome": "Adam Leef",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "alan-berry": {
+   "nome": "Alan Berry",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "allisson-opitz": {
+   "nome": "Állisson Opitz",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "andre-felipe": {
+   "nome": "André Felipe",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "andre-tietzmann": {
+   "nome": "André Tietzmann",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "bradley-theodore": {
+   "nome": "Bradley Theodore",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "everson-fonseca": {
+   "nome": "Everson Fonseca",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "felipe-visor": {
+   "nome": "Felipe Visor",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "flavio-rossi": {
+   "nome": "Flavio Rossi",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "frida-harari-sitton": {
+   "nome": "Frida Harari Sitton",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "james-rowland": {
+   "nome": "James Rowland",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "karen-de-picciotto": {
+   "nome": "Karen de Picciotto",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "luisa-martins": {
+   "nome": "Luísa Martins",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "michael-naify": {
+   "nome": "Michael Naify",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito",
+    "origens-michael-naify--museu-lasar-segall"
+   ]
+  },
+  "patricia-guerreiro": {
+   "nome": "Patricia Guerreiro",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "ricardo-sanchez": {
+   "nome": "Ricardo Sanchez",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "rodrigo-barrales": {
+   "nome": "Rodrigo Barrales",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "roffa": {
+   "nome": "Roffa",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "san-bertini": {
+   "nome": "San Bertini",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "william-baglione": {
+   "nome": "William Baglione",
+   "mostras": [
+    "cada-um-com-seu-cada-qual--galeria-dezoito"
+   ]
+  },
+  "elvis-almeida": {
+   "nome": "Elvis Almeida",
+   "mostras": [
+    "natureza-contraintuitiva-elvis-almeida--marli-matsumoto-arte-contemporanea"
+   ]
+  },
+  "yael-bartana": {
+   "nome": "Yael Bartana",
+   "mostras": [
+    "mir-zaynen-do-estamos-aqui-yael-bartana--casa-do-povo"
+   ]
+  },
+  "alex-oliveira": {
+   "nome": "Alex Oliveira",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "arivanio-kixelo": {
+   "nome": "Arivanio Kixelô",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "bea-meira": {
+   "nome": "Beá Meira",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "blecaute": {
+   "nome": "Blecaute",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "chris-ameln": {
+   "nome": "Chris Ameln",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "dani-cavalier": {
+   "nome": "Dani Cavalier",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "douglas-de-souza": {
+   "nome": "Douglas de Souza",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "gabriel-pessoto": {
+   "nome": "Gabriel Pessoto",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "gu-da-cei": {
+   "nome": "Gu da Cei",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "joao-nascimento": {
+   "nome": "João Nascimento",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "marcelle-nascimento": {
+   "nome": "Marcelle Nascimento",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "mari-dagli": {
+   "nome": "Mari Dagli",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "marlan-cotrim": {
+   "nome": "Marlan Cotrim",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "mitsy-queiroz": {
+   "nome": "Mitsy Queiroz",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "orima": {
+   "nome": "Orimà",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "rafael-pagatini": {
+   "nome": "Rafael Pagatini",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "rodrigo-linhares": {
+   "nome": "Rodrigo Linhares",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "sylvana-lobo": {
+   "nome": "Sylvana Lobo",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "talita-hoffmann": {
+   "nome": "Talita Hoffmann",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "valentina-tedeschi": {
+   "nome": "Valentina Tedeschi",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "walter-pimentel": {
+   "nome": "Walter Pimentel",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "yanaki-herrera": {
+   "nome": "Yanaki Herrera",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "raphael-escobar": {
+   "nome": "Raphael Escobar",
+   "mostras": [
+    "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp"
+   ]
+  },
+  "lucas-almeida": {
+   "nome": "Lucas Almeida",
+   "mostras": [
+    "tecnologias-baixas-lucas-almeida--galeria-pilar"
+   ]
+  },
+  "artur-matuck": {
+   "nome": "Artur Matuck",
+   "mostras": [
+    "frater-artur-carlos-e-rubens-matuck--gravura-brasileira"
+   ]
+  },
+  "carlos-matuck": {
+   "nome": "Carlos Matuck",
+   "mostras": [
+    "frater-artur-carlos-e-rubens-matuck--gravura-brasileira"
+   ]
+  },
+  "rubens-matuck": {
+   "nome": "Rubens Matuck",
+   "mostras": [
+    "frater-artur-carlos-e-rubens-matuck--gravura-brasileira"
+   ]
+  },
+  "fyodor-pavlov-andreevich": {
+   "nome": "Fyodor Pavlov Andreevich",
+   "mostras": [
+    "1-1--mits-galeria"
+   ]
+  },
+  "aline-setton": {
+   "nome": "Aline Setton",
+   "mostras": [
+    "1-1--mits-galeria"
+   ]
+  },
+  "claudio-pastro": {
+   "nome": "Cláudio Pastro",
+   "mostras": [
+    "claudio-pastro-uma-ponte-entre-dois-mundos--museu-de-arte-sacra-de-sao-paulo"
+   ]
+  },
+  "sato-do-brasil": {
+   "nome": "Sato do Brasil",
+   "mostras": [
+    "no-olho-da-rua-sato-do-brasil--memorial-da-resistencia"
+   ]
+  },
+  "arthur-bispo-do-rosario": {
+   "nome": "Arthur Bispo do Rosário",
+   "mostras": [
+    "tomar-a-palavra-reescrever-o-mapa--museu-da-lingua-portuguesa"
+   ]
+  },
+  "fellipe-lopes": {
+   "nome": "Fellipe Lopes",
+   "mostras": [
+    "resiliencias--museu-da-imigracao"
    ]
   }
  },
