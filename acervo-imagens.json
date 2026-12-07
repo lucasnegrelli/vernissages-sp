@@ -2946,29 +2946,20 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/exposicao-raizes-africanas-identidade-brasileira-scaled.jpg",
-        "md5": "d5a4a71bada782495b3bcb1e34f004ee",
-        "fonte": "aqa",
-        "w": 2560,
-        "h": 1707,
-        "kb": 615,
+        "url": "https://storage-ndt.nyc3.cdn.digitaloceanspaces.com/fmloa-site/prod/static/images/modal/newsletters.webp",
+        "md5": "fd3d6fae03f05df9c44c111043ec09c2",
+        "fonte": "site",
+        "w": 532,
+        "h": 339,
+        "kb": 118,
         "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 2,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/exposicao-raizes-africanas-identidade-brasileira.jpg",
-        "md5": "87acc240d5d9b0faa6b2e8c8c5358e72",
-        "fonte": "aqa",
-        "w": 6000,
-        "h": 4000,
-        "kb": 3906,
-        "serveObra": false,
-        "serveComFoco": true
+        "serveComFoco": false
       }
     ],
-    "credLegenda": "A mostra segue até 2027. Foto: Divulgação",
-    "atualizado": "2026-12-04"
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
   },
   "Atrito: arqueologia do presente — Vhils|Galleria Continua São Paulo": {
     "links": {
@@ -3448,5 +3439,1029 @@
     "atualizado": "2026-12-07",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
+  },
+  "The Color of Time — Marina Hachem|Casa Triângulo": {
+    "links": {
+      "site": "https://www.casatriangulo.com/viewing-room/82-marina-hachem-.-the-color-of-time-curated-by-priscyla-gomes/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/artlogicstorage/casatriangulo/images/view/87a6c5574b0178b147775ba21beacfd6j.jpg",
+        "md5": "57279432274f3ccbf6b4d5857a9d8aa4",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 271,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2375/261103-triangulo-ph-ana-pigosso-006-al.jpg",
+        "md5": "d2a2caf08b5589580cea7cffdb17aeff",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 132,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2375/261103-triangulo-ph-ana-pigosso-007-al.jpg",
+        "md5": "c52a0046c5916a4c4c2cf664f2a59195",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 130,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2375/261103-triangulo-ph-ana-pigosso-008-al.jpg",
+        "md5": "d3a8a9feec0c4f2ff1d9161bb67ef8ea",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 275,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2375/261103-triangulo-ph-ana-pigosso-009-al.jpg",
+        "md5": "73bb17a41dbaf74d1552179a805a306d",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 376,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2378/261112-triangulo-ph-ana-pigosso-009-al.jpg",
+        "md5": "b421a6af1f2f53f80a438b45f9285beb",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 308,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2378/261112-triangulo-ph-ana-pigosso-008-al.jpg",
+        "md5": "de6da5748e5c521a7fafdb90681af62e",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 327,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 8,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2378/261112-triangulo-ph-ana-pigosso-007-al.jpg",
+        "md5": "d13608ab78c0155ca6848aeb2398fc41",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 352,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 9,
+        "url": "https://static-assets.artlogic.net/w_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0070/usr/library/images/main/feature_panels/2378/261112-triangulo-ph-ana-pigosso-010-al.jpg",
+        "md5": "9f5c720088bc1692aa7ffadb617ce951",
+        "fonte": "site",
+        "w": 1667,
+        "h": 2500,
+        "kb": 273,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 9,
+    "img": "img/the-color-of-time-casa-triangulo.webp",
+    "cred": "Cortesia Casa Triângulo",
+    "motivo": "auto: 1667x2500, fonte site"
+  },
+  "Estrada, caminhos retos — Adolfo Estrada|DAN Galeria": {
+    "links": {
+      "site": "https://www.dangaleria.com.br/exposicoes/estrada-caminhos-retos-adolfo-estrada",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://www.dangaleria.com.br/app/uploads/2026/11/capa-2.png",
+        "md5": "b8691dabb312beb46b287c9d5cb0b63c",
+        "fonte": "site",
+        "w": 912,
+        "h": 1200,
+        "kb": 1634,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://www.dangaleria.com.br/app/uploads/2020/04/detalhe14123-1.jpg",
+        "md5": "6cd952c2660584b9b8b10c176a360d6d",
+        "fonte": "site",
+        "w": 1990,
+        "h": 960,
+        "kb": 1599,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Do Alto da Pedra — Sergio Lucena|Simões de Assis": {
+    "links": {
+      "site": "https://www.simoesdeassis.com/exposicoes/do-alto-da-pedra",
+      "siteConfianca": 13
+    },
+    "candidatos": []
+  },
+  "Incorpóreo é o desejo — Isabelle Passos|Danielian São Paulo": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Misteriosa manhã radiosa — Clara Moreira|Galeria Lume": {
+    "links": {
+      "site": "https://galerialume.com/exposicao/exposicao-clara-moreira/",
+      "siteConfianca": 14
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://galerialume.com/wp-content/uploads/2026/12/cropweb.jpg",
+        "md5": "8c30cfce08c88f3a0142bab606bae851",
+        "fonte": "site",
+        "w": 776,
+        "h": 776,
+        "kb": 344,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Aquilo que nos resiste — Ani Cuenca|Galeria Lume": {
+    "links": {
+      "site": "https://galerialume.com/exposicao/aquilo-que-nos-resiste/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://galerialume.com/wp-content/uploads/2026/12/imagesite-copy.jpg",
+        "md5": "630ba3528d3185ec97b4d6252a7d40f3",
+        "fonte": "site",
+        "w": 1024,
+        "h": 768,
+        "kb": 589,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "O enigma da pedra — Nilda Neves|Gomide&Co": {
+    "links": {
+      "site": "https://gomideco.com.br/exhibitions/66-nilda-neves-o-enigma-da-pedra/overview/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0202/usr/images/exhibitions/group_images_override/66/whatsapp-image-2026-10-14-at-16.20.18.jpeg",
+        "md5": "759120421fbd257ad755b1fe61dd73fa",
+        "fonte": "site",
+        "w": 1600,
+        "h": 1066,
+        "kb": 341,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0202/usr/images/artists/artwork_image_for_artists_page/items/d7/d70c1b0b7c1a45069a916bd41de7c106/nnv-0012_1.jpg",
+        "md5": "eaf39345ea2aa8c2cb9aa673294a378d",
+        "fonte": "site",
+        "w": 2600,
+        "h": 2600,
+        "kb": 420,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0202/usr/images/exhibitions/main_image_override/66/whatsapp-image-2026-10-14-at-16.20.18.jpeg",
+        "md5": "02c0d2f670840c65af09b3d9fd0ec97a",
+        "fonte": "site",
+        "w": 2600,
+        "h": 2600,
+        "kb": 540,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 2,
+    "img": "img/o-enigma-da-pedra-gomide-co.webp",
+    "cred": "Cortesia Gomide&Co",
+    "motivo": "auto: 2600x2600, fonte site"
+  },
+  "Mezanino — Alfredo Spampinato|Gomide&Co": {
+    "links": {
+      "site": "https://gomideco.com.br/exhibitions/67-mezanino-alfredo-spampinato/overview/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0202/usr/images/exhibitions/group_images_override/67/whatsapp-image-2026-10-14-at-17.22.57.jpeg",
+        "md5": "5cc62446d17e3aedbf65b1a241f12f3e",
+        "fonte": "site",
+        "w": 1600,
+        "h": 1066,
+        "kb": 550,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/artlogicstorage/bergaminandgomide/images/view/ec410b75600962eb82858dc81c6a9f32j/gomide-co-alfredo-spampinato.jpg",
+        "md5": "c85b71cc41fc14ba2569c4816705f721",
+        "fonte": "site",
+        "w": 2600,
+        "h": 2600,
+        "kb": 1064,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0202/usr/images/exhibitions/main_image_override/67/whatsapp-image-2026-10-14-at-17.22.57.jpeg",
+        "md5": "1fcce38d2f915eb938dcfb54b99620c5",
+        "fonte": "site",
+        "w": 2600,
+        "h": 2600,
+        "kb": 945,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 2,
+    "img": "img/mezanino-gomide-co.webp",
+    "cred": "Cortesia Gomide&Co",
+    "motivo": "auto: 2600x2600, fonte site"
+  },
+  "Atlas de possíveis destinos|Almeida & Dale | Millan": {
+    "links": {
+      "site": "https://almeidaedale.com.br/exposicoes/atlas-de-possiveis-destinos/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/helio-oiticica_1806_2.jpg",
+        "md5": "efa755830aebc3f836a497cddc7300e5",
+        "fonte": "site",
+        "w": 2011,
+        "h": 1667,
+        "kb": 705,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/atlas-de-possiveis-destinos_ad-fradique-1360-2026_ph-julia-thompson_1.jpg",
+        "md5": "bc7a8e732ebda62038b8afaedd4e7619",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1667,
+        "kb": 2533,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/atlas-de-possiveis-destinos_ad-fradique-1360-2026_ph-julia-thompson_6.jpg",
+        "md5": "2971a8ecc4f8768808b67239baf594d2",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1667,
+        "kb": 407,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/atlas-de-possiveis-destinos_ad-fradique-1360-2026_ph-julia-thompson_10.jpg",
+        "md5": "dd6a38984799293b3d70ea4d0a05fb57",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1667,
+        "kb": 378,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/atlas-de-possiveis-destinos_ad-fradique-1360-2026_ph-julia-thompson_18.jpg",
+        "md5": "9500a641345b40bd766a794396bd2c26",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1667,
+        "kb": 560,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/11/lygia-pape_-0367.jpg",
+        "md5": "bb4101a2842a90dced6c2785d8776b53",
+        "fonte": "site",
+        "w": 1567,
+        "h": 1667,
+        "kb": 314,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2026/05/18729-joseca-yanomami.jpg",
+        "md5": "20201b4399d1291a04a9d1fdd378875a",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1982,
+        "kb": 813,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 8,
+        "url": "https://almeidaedale.com.br/wp-content/uploads/2025/12/luiz-sacilotto_7756.jpg",
+        "md5": "ef70e5a4e50854a4565d6582ed4f5771",
+        "fonte": "site",
+        "w": 1339,
+        "h": 1333,
+        "kb": 271,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 7,
+    "img": "img/atlas-de-possiveis-destinos-almeida-dale-millan.jpg",
+    "cred": "Cortesia Almeida & Dale | Millan",
+    "motivo": "auto: 2500x1982, fonte site"
+  },
+  "Bicho é gente|Galeria Estação": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "eu não vim sozinha — Carmézia Emiliano|Central Galeria": {
+    "links": {
+      "site": "https://www.centralgaleria.com/exposicoes/carmesia-emiliano-eu-nao-vim-sozinha",
+      "siteConfianca": 16
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795101393223-TGVN9Z6N7YXH16Q8UKPI/Carm%C3%A9zia+Emiliano_ID7005_ft+%5Bph%5D+Ana+Pigosso_high-site.jpg?format=2500w",
+        "md5": "ae7c3a09bf68b4c4a4f1d57d85b40377",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1406,
+        "kb": 351,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795100963292-XRCAJYWZIN7VWITXVN0K/Carm%C3%A9zia-Emiliano_ID7005_ft-%5Bph%5D-Ana-Pigosso_web_site2.jpg?format=2500w",
+        "md5": "ac7810f400771f48a7db1fc24076dc0b",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1407,
+        "kb": 1237,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "a boca é um lugar — Raphaela Melsohn|Central Galeria": {
+    "links": {
+      "site": "https://www.centralgaleria.com/exposicoes/raphaela-melsohn-a-boca-e-um-lugar",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795882889539-SRCCSZJI0ARVP33GNQB6/261117-Central-ph+Ana+Pigosso-013-web-expandida.jpg?format=2500w",
+        "md5": "cc973c067f6616521828b279c5a3a631",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1406,
+        "kb": 394,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795119772301-1AOHH4HZEZC3V0VL8NA1/Raphaela%2BMelsohn_ID%2B7011_ft%2B%255Bph%255D%2BAna%2BPigosso_cortesia%2Bcentral_web.jpg?format=2500w",
+        "md5": "ceff089b51d83d33f26183bc28e6faef",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1406,
+        "kb": 137,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "plano dos desejos — André Felipe Cardoso|Central Galeria": {
+    "links": {
+      "site": "https://www.centralgaleria.com/exposicoes/andre-felipe-cardoso-plano-dos-desejos",
+      "siteConfianca": 16
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795884347523-F0PWJRY81N49XT822YXX/261126-Central-vistas-ph%2BAna%2BPigosso-001-web.jpg?format=2500w",
+        "md5": "08fc92c296e3d334201dace6ff8e2560",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1406,
+        "kb": 291,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795123785613-GMMP5B0DO1OTCV5FT6V3/Andr%C3%A9+Felipe+Cardoso_ID6997_ft+%5Bph%5D+Ana+Pigosso_web-site.jpg?format=2500w",
+        "md5": "26758f4b999de8fd20cf4dae39abfb93",
+        "fonte": "site",
+        "w": 2500,
+        "h": 1406,
+        "kb": 480,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Cada um com seu cada qual|Galeria Dezoito": {
+    "links": {
+      "site": "https://galeriadezoito.com/exposicoes/cadaumcomseucadaqual/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/adam-leef",
+        "md5": "0de0c11aa49f73dc4f789cca5889538d",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 96,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/alan-berry",
+        "md5": "5bd433a03e49edfc99b83ad6b50bb6d3",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 105,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/allisson-opitz",
+        "md5": "97c0b0f072565b944b6cc5073f0b4793",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 108,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 4,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/andre-felipe",
+        "md5": "4825f9e684d424c4a25bf1e75075c11c",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 66,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 5,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/andre-tietzmann",
+        "md5": "d382d918d7b32eefb6748cb911bce0ae",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 98,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 6,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/bradley-theodore",
+        "md5": "0ea0e63994176bfea235c729e8eda856",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 128,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 7,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/everson-fonseca",
+        "md5": "a38d6e4f54bb1d656b5652b9dd425e6e",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 95,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 8,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/felipe-scandelari",
+        "md5": "e89ba0d95d70b542dc4694ff9c0cd411",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 46,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 9,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/felipe-visor",
+        "md5": "c8a0a485ad60de104fa131757b390bbb",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 57,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 10,
+        "url": "https://andy.art.br/exposicoes-publicas/cadaumcomseucadaqual/artista/flavia-fabbriziani",
+        "md5": "0cc110f587bde65c142b76c39c513b96",
+        "fonte": "site",
+        "w": 500,
+        "h": 500,
+        "kb": 83,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Origens — Michael Naify|Museu Lasar Segall": {
+    "links": {
+      "siteErro": "site fora do ar ou sem html"
+    },
+    "candidatos": []
+  },
+  "Natureza Contraintuitiva — Elvis Almeida|Marli Matsumoto Arte Contemporânea": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Mir Zaynen Do! Estamos aqui! — Yael Bartana|Casa do Povo": {
+    "links": {
+      "site": "https://casadopovo.org.br/projeto/mir-zaynen-do/",
+      "siteConfianca": 18
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/11/img_8872-scaled-aspect-ratio-1920-1080-scaled.png",
+        "md5": "c4fc72c023006f5c9fa9d694e284f772",
+        "fonte": "site",
+        "w": 2560,
+        "h": 1439,
+        "kb": 4848,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/11/img_8872.png",
+        "md5": "a9b226bde838d8c9f505b4c73b2908fa",
+        "fonte": "site",
+        "w": 7917,
+        "h": 3750,
+        "kb": 5694,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "35º Programa de Exposições do CCSP|Centro Cultural São Paulo (CCSP)": {
+    "links": {
+      "site": "https://centrocultural.sp.gov.br/35o-programa-de-exposicoes-do-ccsp/",
+      "siteConfianca": 10
+    },
+    "candidatos": []
+  },
+  "Tecnologias baixas — Lucas Almeida|Galeria Pilar": {
+    "links": {
+      "site": "https://www.galeriapilar.com/exposicoes/tecnologias-baixas",
+      "siteConfianca": 11
+    },
+    "candidatos": []
+  },
+  "Frater — Artur, Carlos e Rubens Matuck|Gravura Brasileira": {
+    "links": {
+      "site": "https://www.gravurabrasileira.com/exposicoes/frater",
+      "siteConfianca": 15
+    },
+    "candidatos": []
+  },
+  "1:1|MITS Galeria": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Cláudio Pastro — Uma ponte entre dois mundos|Museu de Arte Sacra de São Paulo": {
+    "links": {
+      "site": "https://museuartesacra.org.br/claudio-pastro-uma-ponte-entre-dois-mundos/",
+      "siteConfianca": 4
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2026/10/3-1-scaled.jpg",
+        "md5": "233ac192e02deed52add03e2cce2d455",
+        "fonte": "site",
+        "w": 1600,
+        "h": 893,
+        "kb": 129,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2022/05/samas.png",
+        "md5": "c7d48408f238a9b7f845796d353a068b",
+        "fonte": "site",
+        "w": 1146,
+        "h": 565,
+        "kb": 132,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Igreja dos Remédios — Reconstruindo Memórias|Museu de Arte Sacra de São Paulo": {
+    "links": {
+      "site": "https://museuartesacra.org.br/igreja-dos-remedios-reconstruindo-memorias/",
+      "siteConfianca": 4
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-13.54.10.jpeg",
+        "md5": "dd1efc5efd1705f9296fc1d76a8f1a30",
+        "fonte": "site",
+        "w": 1600,
+        "h": 900,
+        "kb": 397,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2022/05/samas.png",
+        "md5": "c7d48408f238a9b7f845796d353a068b",
+        "fonte": "site",
+        "w": 1146,
+        "h": 565,
+        "kb": 132,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "No olho da rua — Sato do Brasil|Memorial da Resistência": {
+    "links": {
+      "site": "https://memorialdaresistenciasp.org.br/exposicao/no-olho-da-rua/",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://memorialdaresistenciasp.org.br/wp-content/uploads/2026/06/regua_no-olho-da-rua.jpg",
+        "md5": "99d6c0dfa170f8f31ccc7362d89254cd",
+        "fonte": "site",
+        "w": 9686,
+        "h": 630,
+        "kb": 251,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://memorialdaresistenciasp.org.br/wp-content/uploads/2026/06/No_olho_03_JUL2026_IM.jpg",
+        "md5": "41eab735ec24f43c647bf6f07859683d",
+        "fonte": "site",
+        "w": 1772,
+        "h": 1182,
+        "kb": 1147,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Tomar a Palavra/Reescrever o Mapa|Museu da Língua Portuguesa": {
+    "links": {
+      "site": "https://www.museudalinguaportuguesa.org.br/tomar-a-palavra-reescrever-o-mapa-a-nova-exposicao-temporaria-do-museu-a-partir-de-11-de-dezembro/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022-scaled2025.png",
+        "md5": "5107821f33233db8738558a905c1f543",
+        "fonte": "site",
+        "w": 11883,
+        "h": 6473,
+        "kb": 996,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022_vert-scaled2025.png",
+        "md5": "3c47583707cfc4a3c13d3b9dd1dc3e7a",
+        "fonte": "site",
+        "w": 4501,
+        "h": 8001,
+        "kb": 487,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 2,
+    "img": "img/tomar-a-palavra-reescrever-o-mapa-museu-da-lingua-portuguesa.jpg",
+    "cred": "Cortesia Museu da Língua Portuguesa",
+    "motivo": "auto: 4501x8001, fonte site"
+  },
+  "Resiliências|Museu da Imigração": {
+    "links": {
+      "site": "https://museudaimigracao.org.br/eventos/presencial/abertura-de-exposicao-resiliencias",
+      "siteConfianca": 4
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/expo-26-11-2026-13-20.png",
+        "md5": "23d9ff5c7109ab694dba7440b5283229",
+        "fonte": "site",
+        "w": 1277,
+        "h": 510,
+        "kb": 596,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/1-27-01-2026-14-52-20-11-2026-10-27.png",
+        "md5": "236d538b4a21383c947f0fd574838f7f",
+        "fonte": "site",
+        "w": 1277,
+        "h": 510,
+        "kb": 709,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/capa-site-03-12-2026-14-52.png",
+        "md5": "b3a8bb6e0e6079ecd3afbf18238b3d21",
+        "fonte": "site",
+        "w": 1277,
+        "h": 510,
+        "kb": 1166,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "Reatar|Museu da Imigração": {
+    "links": {
+      "site": "https://museudaimigracao.org.br/exposicoes/temporarias/reatar",
+      "siteConfianca": 4
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museudaimigracao.org.br//uploads//portal//eventos//exposicoes//img-6054jpg-04-08-2026-15-40.jpeg",
+        "md5": "594f6e838b35d8955c4b0fe25d24da06",
+        "fonte": "site",
+        "w": 5712,
+        "h": 4284,
+        "kb": 6631,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/abertura-expo-26-06-2026-18-05.png",
+        "md5": "e56827d367bab86e949588ce1de46e45",
+        "fonte": "site",
+        "w": 1277,
+        "h": 510,
+        "kb": 1064,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
+    "semEm": "2026-12-07"
+  },
+  "56º Anual de Arte FAAP|MAB FAAP": {
+    "links": {
+      "site": "https://www.faap.br/anual-de-arte-faap/",
+      "siteConfianca": 9
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/51a-Anual-de-Arte-FAAP_02_12_2019_Img15895.jpg",
+        "md5": "1ea4e2e0ec7d5348bafbc8fe857fd7c3",
+        "fonte": "site",
+        "w": 6048,
+        "h": 4032,
+        "kb": 10713,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://www.faap.br/wp-content/uploads/2024/05/brasao-listel-azul-claro_brasao-copy-1.svg",
+        "md5": "d08da3a528842ff7b74af23eaccefc0c",
+        "fonte": "site",
+        "w": 199,
+        "h": 228,
+        "kb": 115,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/05_11_2018__ACT7788.jpg",
+        "md5": "1bd8dc13524afdef9c170eb899d54888",
+        "fonte": "site",
+        "w": 1772,
+        "h": 1179,
+        "kb": 227,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/02_12_2019_Img15953.jpg",
+        "md5": "316148ed60344e71826850bb3bec6364",
+        "fonte": "site",
+        "w": 1772,
+        "h": 2658,
+        "kb": 632,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/02_Arte-Cultura_Anual-de-Arte_564-x-364.jpg",
+        "md5": "cac974a03831fb4ebd85f00091b7aff7",
+        "fonte": "site",
+        "w": 3740,
+        "h": 2297,
+        "kb": 3308,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/05_11_2018__ACT7690.jpg",
+        "md5": "6556ee01e58ef2be7b1e79f5cdf5388e",
+        "fonte": "site",
+        "w": 1772,
+        "h": 1179,
+        "kb": 266,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
+        "url": "https://www.faap.br/wp-content/uploads/2024/07/03_Arte-Cultura_Anual-de-Arte_564-x-364.jpg",
+        "md5": "93c1daa33525da29852cf3b81a8e4d66",
+        "fonte": "site",
+        "w": 6048,
+        "h": 4032,
+        "kb": 11712,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 8,
+        "url": "https://www.faap.br/wp-content/uploads/2026/06/55anual-de-arte.jpg",
+        "md5": "1451ee8fd4c151a274042c5971cf193b",
+        "fonte": "site",
+        "w": 800,
+        "h": 800,
+        "kb": 56,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-07",
+    "escolhida": 4,
+    "img": "img/56-anual-de-arte-faap-mab-faap.jpg",
+    "cred": "Cortesia MAB FAAP",
+    "motivo": "auto: 1772x2658, fonte site"
   }
 }
