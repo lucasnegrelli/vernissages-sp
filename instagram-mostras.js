@@ -170,6 +170,10 @@ function main() {
     /* em cartaz ou abre em até 45 dias; já encerrada não entra */
     if (r.fim && r.fim < HOJE) { duvidas.push(`${p.venue} ${p.url}: "${nome}" já encerrada (${r.fim})`); continue; }
     if (r.ini && !r.fim && dias(HOJE, r.ini) > 45) { duvidas.push(`${p.venue} ${p.url}: "${nome}" abre só em ${r.ini}`); continue; }
+    /* 07/12/2026: casa divulga mostra de artista dela em outro lugar (FGV Arte no Rio, João Pessoa, Casa Seva).
+       Cita outra cidade, ou "recebe"/"em parceria com" outra casa: vira dúvida, não entra. */
+    const fora = (p.legenda || '').match(/Rio de Janeiro|\bno Rio\b|Jo[aã]o Pessoa|Belo Horizonte|Bras[ií]lia|Salvador|Recife|Porto Alegre|Curitiba|Fortaleza|Bel[eé]m|Lisboa|Paris|Nova York|New York|Londres|London|Miami|Basel|Museu da Justi[cç]a|FGV Arte|\brecebe\b|em parceria com/i);
+    if (fora) { duvidas.push(`${p.venue} ${p.url}: "${nome}" parece ser fora da casa (${fora[0]})`); continue; }
     const imgs = p.imagens || [];
     const img = imgs.length >= 2 ? imgs[1] : '';
 
