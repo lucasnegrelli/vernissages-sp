@@ -4194,8 +4194,8 @@
    "ini": "2026-12-03",
    "fim": null,
    "d": "Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",
-   "img": "",
-   "cred": "",
+   "img": "img/entre-parenteses-a-arte-de-florian-raiss-paco-das-artes.png",
+   "cred": "Cortesia Paço das Artes",
    "bairro": "Higienópolis",
    "zona": "Centro",
    "addr": "R. Dr. Albuquerque Lins, 1345",
@@ -4384,15 +4384,16 @@
    "ini": "2026-11-12",
    "fim": "2026-12-19",
    "d": "Curadoria de Priscyla Gomes. A partir de um texto de Proust sobre os jardins de Paris e Versalhes, a artista trata a cor como marca do tempo.",
-   "img": "",
-   "cred": "",
+   "img": "img/the-color-of-time-casa-triangulo.webp",
+   "cred": "Cortesia Casa Triângulo",
    "bairro": "Jardim América",
    "zona": "Oeste",
    "addr": "R. Estados Unidos, 1324",
    "tipo": "galeria",
    "site": "https://www.casatriangulo.com",
    "ig": "casatriangulo",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "estrada-caminhos-retos-adolfo-estrada--dan-galeria",
@@ -4410,7 +4411,8 @@
    "tipo": "galeria",
    "site": "https://www.dangaleria.com.br",
    "ig": "dangaleria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "do-alto-da-pedra-sergio-lucena--simoes-de-assis",
@@ -4428,7 +4430,8 @@
    "tipo": "galeria",
    "site": "https://simoesdeassis.com",
    "ig": "simoesdeassis",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "incorporeo-e-o-desejo-isabelle-passos--danielian-sao-paulo",
@@ -4446,7 +4449,8 @@
    "tipo": "galeria",
    "site": "https://www.danielian.com.br",
    "ig": "danielian_galeria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "misteriosa-manha-radiosa-clara-moreira--galeria-lume",
@@ -4464,7 +4468,8 @@
    "tipo": "galeria",
    "site": "https://www.galerialume.com",
    "ig": "galerialume",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "aquilo-que-nos-resiste-ani-cuenca--galeria-lume",
@@ -4482,7 +4487,8 @@
    "tipo": "galeria",
    "site": "https://www.galerialume.com",
    "ig": "galerialume",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "o-enigma-da-pedra-nilda-neves--gomide-e-co",
@@ -4492,15 +4498,16 @@
    "ini": "2026-10-29",
    "fim": "2027-01-22",
    "d": "Primeira individual da artista na galeria, com pinturas de grutas e paisagens noturnas. Texto de Renato Menezes.",
-   "img": "",
-   "cred": "",
+   "img": "img/o-enigma-da-pedra-gomide-co.webp",
+   "cred": "Cortesia Gomide&Co",
    "bairro": "Consolação",
    "zona": "Oeste",
    "addr": "Av. Paulista, 2644 (Ed. Rosa)",
    "tipo": "galeria",
    "site": "https://gomideco.com.br",
    "ig": "gomideco",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "mezanino-alfredo-spampinato--gomide-e-co",
@@ -4510,15 +4517,16 @@
    "ini": "2026-10-29",
    "fim": "2027-01-22",
    "d": "Primeira mostra dedicada ao artista no Brasil, com paisagens dos anos 1950 e 1960. Texto de Fernanda Pitta.",
-   "img": "",
-   "cred": "",
+   "img": "img/mezanino-gomide-co.webp",
+   "cred": "Cortesia Gomide&Co",
    "bairro": "Consolação",
    "zona": "Oeste",
    "addr": "Av. Paulista, 2644 (Ed. Rosa)",
    "tipo": "galeria",
    "site": "https://gomideco.com.br",
    "ig": "gomideco",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "atlas-de-possiveis-destinos--almeida-e-dale-millan",
@@ -4528,15 +4536,16 @@
    "ini": "2026-11-07",
    "fim": "2027-01-09",
    "d": "Coletiva com curadoria de Amanda Arantes, Cristiano Raimondi e Lucas Goulart. Parte do Livro da Arquitetura II, de Lygia Pape, e junta obras por ritmo, série e geometria.",
-   "img": "",
-   "cred": "",
+   "img": "img/atlas-de-possiveis-destinos-almeida-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan",
    "bairro": "Pinheiros",
    "zona": "Oeste",
    "addr": "R. Fradique Coutinho, 1360",
    "tipo": "galeria",
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "bicho-e-gente--galeria-estacao",
@@ -4554,7 +4563,8 @@
    "tipo": "galeria",
    "site": "https://www.galeriaestacao.com.br",
    "ig": "galeriaestacao",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "eu-nao-vim-sozinha-carmezia-emiliano--central-galeria",
@@ -4572,7 +4582,8 @@
    "tipo": "galeria",
    "site": "https://www.centralgaleria.com",
    "ig": "centralgaleria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "a-boca-e-um-lugar-raphaela-melsohn--central-galeria",
@@ -4590,7 +4601,8 @@
    "tipo": "galeria",
    "site": "https://www.centralgaleria.com",
    "ig": "centralgaleria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "plano-dos-desejos-andre-felipe-cardoso--central-galeria",
@@ -4608,7 +4620,8 @@
    "tipo": "galeria",
    "site": "https://www.centralgaleria.com",
    "ig": "centralgaleria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "cada-um-com-seu-cada-qual--galeria-dezoito",
@@ -4626,7 +4639,8 @@
    "tipo": "galeria",
    "site": "https://galeriadezoito.com",
    "ig": "galeria.dezoito",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "origens-michael-naify--museu-lasar-segall",
@@ -4644,7 +4658,8 @@
    "tipo": "institucional",
    "site": "https://museulasarsegall.org.br",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "natureza-contraintuitiva-elvis-almeida--marli-matsumoto-arte-contemporanea",
@@ -4662,7 +4677,8 @@
    "tipo": "galeria",
    "site": "https://marlimatsumoto.com.br",
    "ig": "marlimatsumoto_",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "mir-zaynen-do-estamos-aqui-yael-bartana--casa-do-povo",
@@ -4680,7 +4696,8 @@
    "tipo": "institucional",
    "site": "https://casadopovo.org.br",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp",
@@ -4698,7 +4715,8 @@
    "tipo": "institucional",
    "site": "https://centrocultural.sp.gov.br",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "tecnologias-baixas-lucas-almeida--galeria-pilar",
@@ -4716,7 +4734,8 @@
    "tipo": "galeria",
    "site": "https://galeriapilar.com",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "frater-artur-carlos-e-rubens-matuck--gravura-brasileira",
@@ -4734,7 +4753,8 @@
    "tipo": "galeria",
    "site": "https://www.gravurabrasileira.com",
    "ig": "gravurabrasileira",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "1-1--mits-galeria",
@@ -4752,7 +4772,8 @@
    "tipo": "galeria",
    "site": "https://www.mitsgaleria.art",
    "ig": "mits.galeria",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "claudio-pastro-uma-ponte-entre-dois-mundos--museu-de-arte-sacra-de-sao-paulo",
@@ -4770,7 +4791,8 @@
    "tipo": "institucional",
    "site": "https://museuartesacra.org.br",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "igreja-dos-remedios-reconstruindo-memorias--museu-de-arte-sacra-de-sao-paulo",
@@ -4788,7 +4810,8 @@
    "tipo": "institucional",
    "site": "https://museuartesacra.org.br",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "no-olho-da-rua-sato-do-brasil--memorial-da-resistencia",
@@ -4806,7 +4829,8 @@
    "tipo": "institucional",
    "site": "https://memorialdaresistenciasp.org.br",
    "ig": "memorialdaresistenciasp",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "tomar-a-palavra-reescrever-o-mapa--museu-da-lingua-portuguesa",
@@ -4816,15 +4840,16 @@
    "ini": "2026-12-11",
    "fim": null,
    "d": "Cerca de 50 trabalhos sobre como a língua portuguesa cria comunidade entre territórios da América, Ásia, África e Europa. Curadoria de Keyna Eleison. Fica até junho de 2027.",
-   "img": "",
-   "cred": "",
+   "img": "img/tomar-a-palavra-reescrever-o-mapa-museu-da-lingua-portuguesa.jpg",
+   "cred": "Cortesia Museu da Língua Portuguesa",
    "bairro": "Luz",
    "zona": "Centro",
    "addr": "Praça da Luz, s/n",
    "tipo": "institucional",
    "site": "https://www.museudalinguaportuguesa.org.br",
    "ig": "museudalinguaportuguesa",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "resiliencias--museu-da-imigracao",
@@ -4842,7 +4867,8 @@
    "tipo": "institucional",
    "site": "https://museudaimigracao.org.br",
    "ig": "museudaimigracao",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "reatar--museu-da-imigracao",
@@ -4860,7 +4886,8 @@
    "tipo": "institucional",
    "site": "https://museudaimigracao.org.br",
    "ig": "museudaimigracao",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   },
   {
    "id": "56-anual-de-arte-faap--mab-faap",
@@ -4870,15 +4897,16 @@
    "ini": "2026-12-01",
    "fim": "2027-03-28",
    "d": "Obras de 41 alunos selecionadas por comissão de premiação, na Sala Annie Alvares Penteado. O museu fecha para recesso de 21/12 a 4/1.",
-   "img": "",
-   "cred": "",
+   "img": "img/56-anual-de-arte-faap-mab-faap.jpg",
+   "cred": "Cortesia MAB FAAP",
    "bairro": "Pacaembu",
    "zona": "Centro",
    "addr": "R. Alagoas, 903",
    "tipo": "institucional",
    "site": "https://www.faap.br/museu",
    "ig": "",
-   "visto": "2026-12-07"
+   "visto": "2026-12-07",
+   "primeiroRegistro": "2026-12-07"
   }
  ],
  "artistas": {
