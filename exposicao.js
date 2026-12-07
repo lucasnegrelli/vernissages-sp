@@ -101,6 +101,12 @@ function trechos(par, max, n) {
     if (m.width < 1200 || m.height < 1000 && m.width < 1600) return;
     lista.push({ arq, origem, w: m.width, h: m.height, ph });
   };
+  /* --fotos=pasta: fotos que a casa mandou (press kit), entram antes de tudo, em ordem de nome */
+  const pastaFotos = flag('fotos', null);
+  if (pastaFotos) {
+    const andar = d => fs.readdirSync(d, { withFileTypes: true }).filter(x => !x.name.startsWith('_')).flatMap(x => x.isDirectory() ? andar(path.join(d, x.name)) : [path.join(d, x.name)]);
+    for (const f of andar(path.resolve(RAIZ, pastaFotos)).filter(f => /\.(jpe?g|png|webp|tiff?)$/i.test(f)).sort()) { const n0 = lista.length; await add('kit', f); if (lista.length > n0) lista[n0].nome = path.basename(f); }
+  }
   for (const campo of ['img', 'img2', 'img3']) if (e[campo]) await add(campo, path.join(RAIZ, e[campo]));
   for (const [i, c] of (acervo.candidatos || []).entries()) {
     if (SUSPEITA.test(c.url || '') || (c.w || 0) < 1400 || md5s.has(c.md5)) continue;
@@ -161,7 +167,7 @@ function trechos(par, max, n) {
     const comp = [];
     th.forEach((t, k) => { const l = Math.floor(k / cols), c = k % cols; comp.push({ input: t.b, left: c * 306, top: l * 306 }); comp.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="56" height="40"><rect width="56" height="40" fill="#C96F4A"/><text x="28" y="29" text-anchor="middle" font-size="28" font-family="Arial" fill="#000" font-weight="bold">${t.i}</text></svg>`), left: c * 306, top: l * 306 }); });
     await sharp({ create: { width: cols * 306, height: linhas * 306, channels: 3, background: '#111' } }).composite(comp).jpeg({ quality: 85 }).toFile(path.join(pasta, 'folha.jpg'));
-    console.log('folha:', path.join(pasta, 'folha.jpg'), '\n' + lista.map((x, i) => `  ${i} ${x.origem} ${x.w}x${x.h}`).join('\n'));
+    console.log('folha:', path.join(pasta, 'folha.jpg'), '\n' + lista.map((x, i) => `  ${i} ${x.origem} ${x.w}x${x.h}${x.nome ? " " + x.nome : ""}`).join('\n'));
     return;
   }
 
