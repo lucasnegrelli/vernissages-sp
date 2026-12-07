@@ -4574,8 +4574,8 @@
    "ini": "2026-11-28",
    "fim": "2027-02-13",
    "d": "Primeira individual da artista no novo espaço da galeria, com pinturas sobre a memória e o cotidiano do povo macuxi. Texto de Lisette Lagnado.",
-   "img": "",
-   "cred": "",
+   "img": "img/eu-nao-vim-sozinha-central-galeria.jpg",
+   "cred": "Cortesia Central Galeria",
    "bairro": "Higienópolis",
    "zona": "Centro",
    "addr": "R. Minas Gerais, 362",
@@ -4593,8 +4593,8 @@
    "ini": "2026-11-28",
    "fim": "2027-02-13",
    "d": "Individual com curadoria de Galciani Neves.",
-   "img": "",
-   "cred": "",
+   "img": "img/a-boca-e-um-lugar-central-galeria.jpg",
+   "cred": "Cortesia Central Galeria",
    "bairro": "Higienópolis",
    "zona": "Centro",
    "addr": "R. Minas Gerais, 362",
@@ -4612,8 +4612,8 @@
    "ini": "2026-11-28",
    "fim": "2027-02-13",
    "d": "Primeira individual do artista na galeria, com intervenções em imagens e objetos recolhidos em deslocamentos. Texto de Lorraine Mendes.",
-   "img": "",
-   "cred": "",
+   "img": "img/plano-dos-desejos-central-galeria.jpg",
+   "cred": "Cortesia Central Galeria",
    "bairro": "Higienópolis",
    "zona": "Centro",
    "addr": "R. Minas Gerais, 362",
@@ -4907,6 +4907,24 @@
    "ig": "",
    "visto": "2026-12-07",
    "primeiroRegistro": "2026-12-07"
+  },
+  {
+   "id": "das-vistas-que-nao-vi-aline-moreno--casa-seva",
+   "t": "Das vistas que não vi — Aline Moreno",
+   "a": "Aline Moreno",
+   "v": "Casa Seva",
+   "ini": "2026-10-29",
+   "fim": "2026-12-19",
+   "d": "Individual com curadoria de Marina Frúgoli, em parceria com a Galeria Luis Maluf. Obras inéditas em pedra e madeira, óleos sobre madeira e trabalhos de papéis e pedras sobrepostos.",
+   "img": "img/artistas-representados-galeria-luis-maluf.jpg",
+   "cred": "Cortesia Galeria Luis Maluf",
+   "bairro": "Jardins",
+   "zona": "Oeste",
+   "addr": "Al. Lorena, 1257, Casa 1",
+   "tipo": "galeria",
+   "site": "https://casaseva.com",
+   "ig": "",
+   "visto": "2026-12-07"
   }
  ],
  "artistas": {
@@ -7538,6 +7556,12 @@
    "nome": "Fellipe Lopes",
    "mostras": [
     "resiliencias--museu-da-imigracao"
+   ]
+  },
+  "aline-moreno": {
+   "nome": "Aline Moreno",
+   "mostras": [
+    "das-vistas-que-nao-vi-aline-moreno--casa-seva"
    ]
   }
  },
