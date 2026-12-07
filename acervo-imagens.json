@@ -4274,6 +4274,17 @@
         "kb": 487,
         "serveObra": true,
         "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://barra.brasil.gov.br/imagens/vlibras.gif",
+        "md5": "47cef883bb6234ae91b5db9f2dc4d026",
+        "fonte": "site",
+        "w": 132,
+        "h": 116,
+        "kb": 107,
+        "serveObra": false,
+        "serveComFoco": false
       }
     ],
     "credLegenda": null,
