@@ -246,6 +246,12 @@
       "seguidores": 133,
       "seguindo": 107,
       "posts": 64
+    },
+    {
+      "data": "2026-12-07",
+      "seguidores": 137,
+      "seguindo": 107,
+      "posts": 65
     }
   ],
   "midias": {
@@ -372,9 +378,6 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DeJy4IjH68p/",
-      "alcance": 35,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18116219828075329": {
@@ -774,7 +777,7 @@
       "curtidas": 11,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dfh-tkPIzxi/",
-      "alcance": 54,
+      "alcance": 55,
       "salvos": 2,
       "envios": 1,
       "formato": "editais"
@@ -868,7 +871,7 @@
       "curtidas": 6,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df0JG49o1P6/",
-      "alcance": 32,
+      "alcance": 33,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -887,7 +890,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df20pRQHRsb/",
-      "alcance": 22,
+      "alcance": 23,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
@@ -930,7 +933,7 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgBCqf6D4YK/",
-      "alcance": 28,
+      "alcance": 30,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -981,7 +984,7 @@
       "curtidas": 0,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgXyPgIlA0n/",
-      "alcance": 12,
+      "alcance": 13,
       "salvos": 0,
       "envios": 0,
       "formato": "fixado"
@@ -1056,7 +1059,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgapDV1G5gC/",
-      "alcance": 17,
+      "alcance": 19,
       "salvos": 0,
       "envios": 0,
       "formato": "exposicao"
@@ -1067,7 +1070,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgc04O9EZws/",
-      "alcance": 23,
+      "alcance": 25,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
@@ -1078,7 +1081,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 18,
+      "alcance": 24,
       "salvos": 0,
       "envios": 0,
       "formato": "vikmuniz"
@@ -1089,7 +1092,7 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgfZrH3lgXw/",
-      "alcance": 35,
+      "alcance": 37,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
@@ -1097,24 +1100,35 @@
     "18128385716013187": {
       "tipo": "FEED",
       "quando": "2026-12-05T15:00:14+0000",
-      "curtidas": 3,
+      "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgkjQ1Nm6kl/",
-      "alcance": 10,
-      "salvos": 0,
-      "envios": 0,
+      "alcance": 80,
+      "salvos": 1,
+      "envios": 1,
       "formato": "orbitas"
     },
     "18342302650259956": {
       "tipo": "FEED",
       "quando": "2026-12-06T15:00:37+0000",
-      "curtidas": 1,
+      "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgnIGkNkcHh/",
-      "alcance": 6,
+      "alcance": 18,
       "salvos": 0,
       "envios": 0,
       "formato": "vhils"
+    },
+    "18119987999619488": {
+      "tipo": "FEED",
+      "quando": "2026-12-07T15:00:31+0000",
+      "curtidas": 1,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/Dgps47zFPfU/",
+      "alcance": 18,
+      "salvos": 1,
+      "envios": 0,
+      "formato": "editais"
     }
   }
 }
