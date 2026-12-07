@@ -65,7 +65,8 @@ function conta(nome) {
 function separarLegenda(txt) {
   const m = txt.split(/\n---\s*\nConvidar como Collab[^\n]*\n/);
   const legenda = m[0].trim();
-  const collab = m[1] ? (m[1].match(/@[\w.]+/g) || []).map(s => s.slice(1)) : [];
+  // só casa pequena ou artista (collab.js, 07/12/2026): casa grande não aceita
+  const collab = require('./collab.js').pequenos(m[1] ? (m[1].match(/@[\w.]+/g) || []).map(s => s.slice(1)) : []);
   return { legenda, collab };
 }
 
@@ -155,7 +156,7 @@ async function publicarPost(post, dir, cfg, token) {
   const fluxo = cfg.fluxo || 'instagram';
   const A = (m, c, p) => api(m, c, p, token, fluxo);
   // Collab só foi documentado no fluxo Facebook; no Instagram Login fica opt-in.
-  const collab = cfg.collab === false ? [] : post.collab;
+  const collab = cfg.collab === false ? [] : require('./collab.js').pequenos(post.collab);
   // Collab é opcional: se a API recusar (conta que não aceita convite, fluxo sem
   // suporte), o post sai SEM ele em vez de falhar. Registra em post.collabUsado.
   const criar = async lista => {

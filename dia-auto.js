@@ -80,7 +80,8 @@ function gerarEditais() {
 function gerarFeed() {
   const ed = gerarEditais();
   if (ed) return ed;
-  const ordem = dow === 4 ? ['agenda', 'encerra', 'obra'] : ['encerra', 'obra', 'estreia', 'agenda'];
+  // 'obra' (peça solta) saiu em 07/12/2026: enchia a grade e não trazia ninguém. Sem peça boa, o dia fica sem feed.
+  const ordem = dow === 4 ? ['agenda', 'encerra'] : ['encerra', 'estreia', 'agenda'];
   const motivos = [];
   for (const f of ordem) {
     // limpa o que uma tentativa anterior deixou, para a próxima não herdar config
@@ -148,6 +149,14 @@ function fase1() {
       const n = fatos(feed); console.log(`feed ${feed}: ${n} mostra(s) nos fatos`);
       /* legenda por regra (legenda-regra.js), sem IA: só o que está na base; sem fatos suficientes, o feed fica sem legenda e não sai */
       if (!arquivos().some(x => /-LEGENDA.md$/.test(x))) { try { console.log(rodar('legenda-regra.js', [path.join(path.relative(RAIZ, PASTA), '_feed.json')])); } catch (e) { console.log('legenda: ' + String(e.stdout || e.message).trim().split(String.fromCharCode(10)).pop()); } }
+      /* 07/12/2026: feed sem Collab de casa pequena não sai (o alcance sem Collab é ~10 pessoas). Agenda passa se tiver ao menos uma. */
+      const leg = arquivos().find(x => /-LEGENDA.md$/.test(x));
+      if (leg) {
+        const bloco = fs.readFileSync(path.join(PASTA, leg), 'utf8').split(/\n---\s*\nConvidar como Collab[^\n]*\n/)[1] || '';
+        const ok = require('./collab.js').pequenos((bloco.match(/@[\w.]+/g) || []));
+        if (!ok.length) { fs.rmSync(path.join(PASTA, leg)); console.log(`feed ${feed}: sem casa pequena para Collab, não sai hoje`); }
+        else console.log(`feed ${feed}: Collab com ${ok.map(h => '@' + h).join(' ')}`);
+      }
     }
   }
   return feed;
