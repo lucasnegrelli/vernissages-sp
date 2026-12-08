@@ -4209,7 +4209,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-08",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4288,7 +4288,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-08",
     "sem": "manual: as duas candidatas do site são a régua de patrocinadores (07/12)",
     "semEm": "2026-12-07"
   },
@@ -4322,18 +4322,18 @@
       },
       {
         "n": 3,
-        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/capa-site-03-12-2026-14-52.png",
-        "md5": "b3a8bb6e0e6079ecd3afbf18238b3d21",
+        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/ensaio-03-12-2026-16-52.png",
+        "md5": "9b6bd2dc69fbd71367874aded2e50090",
         "fonte": "site",
         "w": 1277,
         "h": 510,
-        "kb": 1166,
+        "kb": 1701,
         "serveObra": false,
         "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-08",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
