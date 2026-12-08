@@ -252,6 +252,12 @@
       "seguidores": 138,
       "seguindo": 107,
       "posts": 65
+    },
+    {
+      "data": "2026-12-08",
+      "seguidores": 137,
+      "seguindo": 107,
+      "posts": 65
     }
   ],
   "midias": {
@@ -1081,7 +1087,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 24,
+      "alcance": 25,
       "salvos": 0,
       "envios": 1,
       "formato": "vikmuniz"
@@ -1092,7 +1098,7 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgfZrH3lgXw/",
-      "alcance": 38,
+      "alcance": 39,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
@@ -1103,7 +1109,7 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgkjQ1Nm6kl/",
-      "alcance": 144,
+      "alcance": 187,
       "salvos": 1,
       "envios": 1,
       "formato": "orbitas"
@@ -1111,10 +1117,10 @@
     "18342302650259956": {
       "tipo": "FEED",
       "quando": "2026-12-06T15:00:37+0000",
-      "curtidas": 4,
+      "curtidas": 6,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgnIGkNkcHh/",
-      "alcance": 28,
+      "alcance": 35,
       "salvos": 0,
       "envios": 0,
       "formato": "vhils"
@@ -1122,10 +1128,10 @@
     "18119987999619488": {
       "tipo": "FEED",
       "quando": "2026-12-07T15:00:31+0000",
-      "curtidas": 1,
+      "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgps47zFPfU/",
-      "alcance": 25,
+      "alcance": 31,
       "salvos": 1,
       "envios": 0,
       "formato": "editais"
