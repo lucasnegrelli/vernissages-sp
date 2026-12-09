@@ -1,0 +1,23 @@
+{
+  "conta": "vernissagessp",
+  "id": "2026-12-09_agenda",
+  "status": "aprovado",
+  "tipo": "carrossel",
+  "quando": "2026-12-09T12:00:00-03:00",
+  "imagens": [
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg"
+  ],
+  "legenda": "Arte em SP de 09.12 a 13.12.\n\nABRE\n• QUA 09.12, Bicho é gente · Galeria Estação @galeriaestacao, Pinheiros\n• QUI 10.12, Resiliências, Fellipe Lopes · Museu da Imigração @museudaimigracao, Mooca\n• SEX 11.12, Tomar a Palavra/Reescrever o Mapa, Arthur Bispo do Rosário, Vik Muniz · Museu da Língua Portuguesa @museudalinguaportuguesa, Luz\n\nÚLTIMOS DIAS\n• SÁB 12.12, Longitudes, Johanna Calle · Galeria Marília Razuk @galeriamariliarazuk, Itaim Bibi\n• SÁB 12.12, Frater, Artur Matuck, Carlos Matuck, Rubens Matuck · Gravura Brasileira @gravurabrasileira, Cerqueira César\n• SÁB 12.12, Órbitas Cruzadas, Alice Leite Flores, Gabriela Siqueira, Chiko, Diogo Costa Pinto, Eduardo Mattos, João Faveret, João Rietmann, Maltchique, Maria do Carmo Verdi, Mariana Guardani, Patricia Peixoto, Inou, Pedro Sodré, Raphael Tepedino, Weslley Ferreira · Objeto Particular @objetoparticular, Pacaembu\n• SÁB 12.12, Gestos · Galeria Superfície @galeriasuperficie, Cerqueira César\n• DOM 13.12, Afropindorama: tecnologia do afeto. Práticas de bem viver · Museu Afro Brasil Emanoel Araujo @museuafrobrasil, Ibirapuera\n\nSalva e manda pra quem vai com você. Mapa, horários e o resto da agenda no link da bio.",
+  "collab": [
+    "galeriaestacao",
+    "galeriamariliarazuk",
+    "gravurabrasileira"
+  ],
+  "collabExtra": [
+    "objetoparticular",
+    "galeriasuperficie"
+  ]
+}
