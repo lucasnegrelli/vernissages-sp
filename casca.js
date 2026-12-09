@@ -241,12 +241,15 @@ function capaDaVez(dia, conta = 'vernissagessp') {
   if (/^(obra|cor)$/.test(process.env.VSP_CAPA || '')) return process.env.VSP_CAPA;
   const raiz = path.join(RAIZ, 'fila', conta);
   if (!dia || !fs.existsSync(raiz)) return 'obra';
-  let n = 0;
+  let n = 0, ultimo = '';
   for (const id of fs.readdirSync(raiz)) {
-    if (id.slice(0, 10) >= dia || FORA_DA_GRADE.test(id)) continue;
+    if (!/^\d{4}-\d\d-\d\d/.test(id) || id.slice(0, 10) >= dia || FORA_DA_GRADE.test(id)) continue;
     let p = {}; try { p = JSON.parse(fs.readFileSync(path.join(raiz, id, 'post.json'), 'utf8')); } catch (e) { continue; }
-    if (p.status === 'postado' || p.status === 'aprovado') n++;
+    if (p.status === 'postado' || p.status === 'aprovado') { n++; if (id.slice(0, 10) > ultimo) ultimo = id.slice(0, 10); }
   }
+  /* peça feita com antecedência: os dias de hoje em diante ainda vazios antes do dia contam um post cada (regra de um feed por dia) */
+  const ontem = new Date(Date.now() - 27 * 3600e3).toISOString().slice(0, 10), desde = ultimo > ontem ? ultimo : ontem;
+  n += Math.max(0, Math.round((Date.parse(dia) - Date.parse(desde)) / 864e5) - 1);
   return n % 2 ? 'cor' : 'obra';
 }
 const rot = (a, b, c) => `<div class="rot"><span><b>${esc(a)}</b>${b ? ` <em>· ${esc(b)}</em>` : ''}</span>${c ? `<span>${esc(c)}</span>` : ''}</div>`;
