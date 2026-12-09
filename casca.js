@@ -75,7 +75,13 @@ async function prepararObra(arquivo, op = {}) {
   await sharp(buf).flatten({ background: '#fff' }).resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 93 }).toFile(obra);
   const m = await sharp(obra).metadata();
   const rgb = await D.corDaObra(sharp, obra);
-  const pal = D.paletaDaCor(rgb);
+  let pal = D.paletaDaCor(rgb);
+  /* obra pouco saturada: em vez do terracota de sempre (a grade de cor ficava toda igual), a dominante
+     da obra já aparada; se ela for cinza, campo quase preto com letra de papel */
+  if (!rgb) {
+    const d = (await sharp(obra).stats()).dominant, c = [d.r, d.g, d.b];
+    pal = (Math.max(...c) - Math.min(...c)) / 255 >= .15 ? { ...D.paletaDaCor(c), cor: false } : { ...pal, campo: '#1C1B19', sobre: D.PAPEL };
+  }
   return { arq: obra, w: m.width, h: m.height, pal, tex: await textura(obra, pal) };
 }
 
@@ -105,9 +111,28 @@ body{background:#888}
 .p{--ac:${D.TERRA};position:relative;width:1080px;height:1350px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;padding:50px 64px 40px;display:flex;flex-direction:column}
 .p.st{height:1920px;padding:250px 60px 250px}
 .p.tinta{background:${D.TINTA};color:${D.PAPEL}}
-.logo{flex:none;align-self:flex-start;font-weight:800;font-size:132px;line-height:.82;letter-spacing:-.055em;padding:0 .06em .03em 0;white-space:nowrap;text-transform:uppercase;background:var(--tex,var(--ac)) center/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
-.p.tinta .logo{background:none;color:${D.PAPEL}}
-.fio{flex:none;border-top:4px solid currentColor;margin:20px 0 16px}
+.marca{flex:none;font-weight:800;font-size:22px;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.fio{flex:none;border-top:4px solid currentColor;margin:18px 0 16px}
+/* capa de cor (09/12/2026): campo chapado na cor da obra, nada de imagem por baixo */
+.p.cor{background:var(--campo);color:var(--sobre);padding:56px 64px 52px}
+.p.cor .rot b,.p.cor .seta,.p.cor .sit{color:inherit}
+.cor .tit{text-transform:none;letter-spacing:-.05em;line-height:.88;font-weight:800}
+.cor .quem{font-size:44px;margin-top:22px}
+.cor .dtg{flex:none;font-weight:800;line-height:.88;letter-spacing:-.05em;white-space:nowrap}
+.cor .dtg .seta{margin:0 .08em}
+.cor .pe{flex:none;border-top:4px solid currentColor;margin-top:26px;padding-top:16px;display:flex;justify-content:space-between;gap:24px;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+/* etiqueta de parede (09/12/2026): a obra manda, o texto fica embaixo como legenda de galeria */
+.p.et{padding:64px 64px 50px}
+.et .area{margin:0 0 34px;justify-content:center;align-items:center}
+.et .area img{align-self:center}
+.et .tit{text-transform:none;letter-spacing:-.035em;line-height:.95}
+.et .quem{font-size:32px;margin-top:8px}
+.et .eq{flex:none;border-top:3px solid currentColor;padding-top:20px;display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:start}
+.et .eq .dt{font-size:44px;text-align:right}
+.et .eq .sit{font-size:19px;text-align:right;margin-top:10px}
+.et .pe{flex:none;display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:21px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.et .pe .marca{font-size:19px}
+.et .cred{margin-top:10px}
 .rot{flex:none;display:flex;justify-content:space-between;gap:30px;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .rot b{font-weight:800;color:var(--ac)}
 .rot span:last-child{white-space:nowrap}
@@ -139,8 +164,6 @@ body{background:#888}
 const AJUSTE = () => {
   document.querySelectorAll('.p').forEach(p => {
     const cs = getComputedStyle(p), larg = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const logo = p.querySelector('.logo');
-    if (logo) { let t = 200; logo.style.fontSize = t + 'px'; t = t * larg / (logo.getBoundingClientRect().width - t * .06); logo.style.fontSize = t + 'px'; }
     p.querySelectorAll('[data-max]').forEach(el => {
       const linhas = Number(el.dataset.linhas || 3);
       let t = Number(el.dataset.max);
@@ -151,6 +174,17 @@ const AJUSTE = () => {
       }
     });
     /* obra: se sobra uma coluna, a data vai para o lado; senão, a obra ocupa a largura e a data fica embaixo */
+    /* data em linha só (capa de cor): diminui até caber na largura */
+    p.querySelectorAll('.dtg').forEach(el => { for (let t = parseFloat(getComputedStyle(el).fontSize); t > 40 && el.scrollWidth > larg; t -= 4) el.style.fontSize = t + 'px'; });
+    /* etiqueta: a obra cabe inteira na área que sobrou, centrada; nada cresce */
+    const fixa = p.querySelector('.area[data-fixo]');
+    if (fixa) {
+      const r = Number(fixa.dataset.r), img = fixa.querySelector('img');
+      let h = fixa.clientHeight, w = h * r;
+      if (w > larg) { w = larg; h = w / r; }
+      img.style.width = Math.round(w) + 'px'; img.style.height = Math.round(h) + 'px';
+      return;
+    }
     const area = p.querySelector('.area[data-r]');
     if (area) {
       const r = Number(area.dataset.r), img = area.querySelector('img'), lado = area.querySelector('.lado'), baixo = p.querySelector('.qd.baixo');
@@ -188,17 +222,38 @@ const AJUSTE = () => {
   /* devolve o que vazou da peça: quem chama aborta em vez de publicar cortado */
   return [...document.querySelectorAll('.p')].map((p, i) => {
     const r = p.getBoundingClientRect();
-    const ruim = [...p.querySelectorAll('.tit,.gancho,.dt,.quem,.li,.tx,.rot,.sit')].find(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > r.right - 20 || b.bottom > r.bottom - 14); });
+    const ruim = [...p.querySelectorAll('.tit,.gancho,.dt,.dtg,.quem,.li,.tx,.rot,.sit,.pe')].find(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > r.right - 20 || b.bottom > r.bottom - 14); });
     return ruim ? `peça ${i + 1}: ${ruim.className} vazou` : null;
   }).filter(Boolean);
 };
 
 /* ---------- blocos ---------- */
-const abre = (o, classe = '') => `<div class="p ${classe}" style="${o ? `--ac:${o.pal.texto};--tex:url('${url(o.tex)}')` : ''}"><div class="logo">Vernissages SP</div><div class="fio"></div>`;
+/* 09/12/2026: o logo gigante com textura saiu de todas as peças (na grade virava parede de "VERNISSAGES SP").
+   Fica a marca pequena, como assinatura. */
+const abre = (o, classe = '') => `<div class="p ${classe}" style="${o ? `--ac:${o.pal.texto};--tex:url('${url(o.tex)}');--campo:${o.pal.campo};--sobre:${o.pal.sobre}` : ''}"><div class="marca">Vernissages SP</div><div class="fio"></div>`;
+
+/* ---------- a grade em xadrez (direção C, 09/12/2026) ----------
+   As capas do feed alternam: obra (etiqueta de parede) e cor (campo chapado da obra, tipografia gigante).
+   A vez sai da ordem dos posts de feed na fila: par = obra, ímpar = cor. Com grade de 3 colunas, a
+   alternância vira xadrez. VSP_CAPA=obra|cor força. */
+const FORA_DA_GRADE = /story|reel/i;
+function capaDaVez(dia, conta = 'vernissagessp') {
+  if (/^(obra|cor)$/.test(process.env.VSP_CAPA || '')) return process.env.VSP_CAPA;
+  const raiz = path.join(RAIZ, 'fila', conta);
+  if (!dia || !fs.existsSync(raiz)) return 'obra';
+  let n = 0;
+  for (const id of fs.readdirSync(raiz)) {
+    if (id.slice(0, 10) >= dia || FORA_DA_GRADE.test(id)) continue;
+    let p = {}; try { p = JSON.parse(fs.readFileSync(path.join(raiz, id, 'post.json'), 'utf8')); } catch (e) { continue; }
+    if (p.status === 'postado' || p.status === 'aprovado') n++;
+  }
+  return n % 2 ? 'cor' : 'obra';
+}
 const rot = (a, b, c) => `<div class="rot"><span><b>${esc(a)}</b>${b ? ` <em>· ${esc(b)}</em>` : ''}</span>${c ? `<span>${esc(c)}</span>` : ''}</div>`;
 
 /* a peça de uma mostra. o = prepararObra(); m = {titulo, quem, casa, bairro, cred, e}; op = {hoje, story, gancho, extra} */
 function pecaMostra(o, m, op) {
+  if (!op.story) return pecaEtiqueta(o, m, op);
   const dt = periodo(m.e, op.hoje), st = op.sit || situacao(m.e, op.hoje);
   const [qIni, qFim] = dt.split(SETA), ano = t => t.replace(/ (20\d\d)$/, '<br>$1');
   const ladoDt = qFim ? ano(qIni) + '<br>' + SETA + '<br>' + ano(qFim) : ano(dt).replace(/^(abre|desde|até) /, '$1<br>');
@@ -210,6 +265,33 @@ function pecaMostra(o, m, op) {
     ${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}
     <div class="qd baixo"><div class="dt">${dt}</div><div class="sit">${esc(st)}</div></div>
     ${m.cred ? `<div class="cred">${esc(m.cred)}</div>` : ''}
+  </div>`;
+}
+
+/* etiqueta de parede: a obra inteira ocupa a peça; embaixo, título, artista, casa e data, como legenda de galeria */
+function pecaEtiqueta(o, m, op) {
+  const dt = periodo(m.e, op.hoje), st = op.sit || situacao(m.e, op.hoje);
+  return `<div class="p et" style="--ac:${o.pal.texto}">
+    <div class="area" data-r="${o.w / o.h}" data-fixo><img src="${url(o.arq)}"></div>
+    <div class="eq"><div><div class="tit" data-max="84" data-linhas="2">${esc(m.titulo)}</div>${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}</div>
+      <div><div class="dt">${dt}</div><div class="sit">${esc(st)}</div></div></div>
+    <div class="pe"><span>${esc(m.casa)}${m.bairro ? ` · ${esc(m.bairro)}` : ''}</span><span class="marca">${op.pag ? esc(op.pag) + ' · ' : ''}Vernissages SP</span></div>
+    ${m.cred ? `<div class="cred">${esc(m.cred)}</div>` : ''}
+  </div>`;
+}
+
+/* capa de cor: o campo chapado vem da obra; a obra entra inteira no slide seguinte. Nada de imagem aqui.
+   m pode trazer titulo, quem, casa, bairro, e (para a data) ou dt/sit prontos. */
+function pecaCor(o, m, op = {}) {
+  const dt = m.dt || periodo(m.e, op.hoje), st = m.sit || op.sit || situacao(m.e, op.hoje);
+  const lin = String(m.titulo).length > 26 ? 4 : 3;
+  return `${abre(o, 'cor')}
+    ${rot(m.casa, m.bairro, op.pag)}
+    <div class="tit" style="margin-top:30px" data-max="176" data-linhas="${lin}">${esc(m.titulo)}</div>
+    ${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}
+    <div style="flex:1"></div>
+    <div class="dtg" style="font-size:132px">${dt}</div>
+    <div class="pe"><span>${esc(st)}</span><span>${esc(m.rodape || 'arraste')}</span></div>
   </div>`;
 }
 
@@ -244,4 +326,4 @@ async function render(pecas, op = {}) {
   } finally { await b.close(); }
 }
 
-module.exports = { prepararObra, pecaMostra, dadosMostra, render, abre, rot, periodo, situacao, dataCurta, SETA, esc, url, CSS, AJUSTE };
+module.exports = { prepararObra, pecaMostra, pecaEtiqueta, pecaCor, capaDaVez, dadosMostra, render, abre, rot, periodo, situacao, dataCurta, SETA, esc, url, CSS, AJUSTE };

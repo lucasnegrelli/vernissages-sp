@@ -183,7 +183,9 @@ async function principal() {
   fs.mkdirSync(saida, { recursive: true });
   const C = require('./casca.js');
   const img = await C.prepararObra(path.resolve(RAIZ, o.rel));
-  const bufs = await C.render([C.pecaMostra(img, C.dadosMostra(o.e, o.v, base), { hoje })]);
+  /* grade em xadrez (09/12/2026): na vez da cor, a capa é o campo chapado e a obra vem no slide 2 */
+  const dm = C.dadosMostra(o.e, o.v, base), vez = C.capaDaVez(flag('pub', hoje));
+  const bufs = await C.render(vez === 'cor' ? [C.pecaCor(img, dm, { hoje }), C.pecaMostra(img, dm, { hoje })] : [C.pecaMostra(img, dm, { hoje })]);
   bufs.forEach((buf, i) => {
     const p = path.join(saida, (cfg.nome || 'obra') + '-' + String(i + 1).padStart(2, '0') + '.png');
     fs.writeFileSync(p, buf);

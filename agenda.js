@@ -114,7 +114,10 @@ async function montar(sel, cfg, hoje) {
   const abre = sel.itens.filter(x => x.tipo === 'abre'), fecha = sel.itens.filter(x => x.tipo === 'fecha');
   const conta = [abre.length ? abre.length + (abre.length > 1 ? ' abrem' : ' abre') : '', fecha.length ? fecha.length + (fecha.length > 1 ? ' fecham' : ' fecha') : ''].filter(Boolean).join(', ');
   /* capa: só recortes das obras, lado a lado; a obra inteira vem no slide dela */
-  const capa = C.abre(p0, 'capa') + C.rot('Agenda', 'São Paulo', conta) +
+  /* grade em xadrez (09/12/2026): na vez da cor, a capa é campo chapado da primeira obra, sem recorte nenhum */
+  const capa = C.capaDaVez(cfg.pub || hoje) === 'cor'
+    ? C.pecaCor(p0, { titulo: 'Arte em SP este fim de semana', casa: 'Agenda', bairro: 'São Paulo', dt: C.dataCurta(sel.de) + C.SETA + C.dataCurta(sel.domingo), sit: conta })
+    : C.abre(p0, 'capa') + C.rot('Agenda', 'São Paulo', conta) +
     '<div class="mos">' + comObra.slice(0, 3).map(x => '<img src="' + C.url(x.o.arq) + '">').join('') + '</div>' +
     '<div class="tit" data-max="132" data-linhas="2">Arte em SP este fim de semana</div>' +
     '<div class="qd"><div class="dt">' + C.dataCurta(sel.de) + C.SETA + C.dataCurta(sel.domingo) + '</div><div class="sit">arraste</div></div></div>';
