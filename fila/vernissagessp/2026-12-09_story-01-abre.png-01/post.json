@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-09_story-01-abre.png-01",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "story",
   "quando": "2026-12-09T07:45:00-03:00",
   "imagens": [
@@ -9,5 +9,9 @@
   ],
   "legenda": "",
   "collab": [],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "18167744347497569",
+  "postadoEm": "2026-12-09T10:45:16.188Z"
 }
