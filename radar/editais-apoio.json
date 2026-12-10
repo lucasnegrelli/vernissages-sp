@@ -1,19 +1,7 @@
 {
- "gerado": "2026-12-08",
+ "gerado": "2026-12-10",
  "aviso": "Listado por apoio.art; a página do programa é a oficial. Confirme prazo e requisitos nela.",
  "itens": [
-  {
-   "t": "Prêmio Descoberta 2027 – Fundação Louis Roederer",
-   "fonte": "apoio.art · Fondation Louis Roederer",
-   "link": "https://www.rencontres-arles.com/fr/prix-decouverte-2027-fondation-louis-roederer",
-   "pub": "",
-   "prazo": "2026-12-08",
-   "cat": "premio",
-   "onde": "exterior",
-   "resumo": "Organizado pelo festival Les Rencontres d’Arles, com o apoio da Fundação Louis Roederer, o Prêmio Descoberta tem como objetivo promover a produção fotográfica emergente e dar visibilidade internacional a artistas cujo trabalho foi recenteme",
-   "visto": "2026-12-08",
-   "via": "plataforma"
-  },
   {
    "t": "Chamada aberta para a residência ZK/U Berlin 2026",
    "fonte": "apoio.art · ZK/U Center for Art and Urbanistics",
@@ -23,7 +11,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A ZK/U é uma residência artística independente e um espaço de projetos dirigido por artistas. Ele abriga um programa de residência multidisciplinar, oferecendo um espaço de vida e trabalho para profissionais de todos os tipos (artistas, pes",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -35,7 +23,7 @@
    "cat": "bolsa",
    "onde": "exterior",
    "resumo": "Uma das principais atividades da Stiftung Arp e.V. (Fundação Arp) é a promoção de um debate sobre o trabalho de Hans Arp e Sophie Taeuber-Arp. Por esse motivo, a fundação concede as bolsas de pesquisa ARP. As bolsas de arquivo e biblioteca ",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -47,7 +35,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A Associação Cultural do Prieuré (ACP) abre inscrições para a residência fotográfica Chambre Noire, destinada a apoiar a criação contemporânea em territórios rurais. A iniciativa busca incentivar projetos experimentais que articulem imagem,",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -59,7 +47,7 @@
    "cat": "chamada",
    "onde": "exterior",
    "resumo": "A Galeria POLLAKS está abrindo suas portas para artistas, curadores, coletivos e mentes criativas de diversas disciplinas. A galeria convida você a propor uma exposição para uma apresentação de um mês em julho de 2027 em nossa galeria no Ka",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -71,7 +59,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "No antigo ateliê do artista Martin Kippenberger, artistas alemães e internacionais têm a oportunidade, no âmbito de uma residência financiada, de aprofundar sua prática artística, explorar novos temas, desenvolver novos trabalhos no local e",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -83,7 +71,7 @@
    "cat": "chamada",
    "onde": "exterior",
    "resumo": "A cidade de Schwabach abre as inscrições para a “Bienal de Arte Ortung 15” que acontecerá de 7 a 22 de agosto de 2027 e que inclui o Prêmio de Arte de Schwabach. Em 2025, a técnica de martelagem de ouro de Schwabach foi incluída no Registro",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -95,7 +83,7 @@
    "cat": "fomento",
    "onde": "exterior",
    "resumo": "A Kulturstiftung des Bundes, uma entidade pública da federação alemã, recebe, duas vezes ao ano, solicitações de financiamento para projetos de todos os campos artísticos: artes visuais, artes cênicas ou performativas, literatura, música, d",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
    "via": "plataforma"
   },
   {
@@ -107,7 +95,19 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A Maison Julien Gracq, em Saint-Florent-le-Vieil, (França), abre inscrições para suas residências de criação literária de 2028. Destinadas a autores com pelo menos um livro publicado por editora — e, no caso de estrangeiros, com obra traduz",
-   "visto": "2026-12-08",
+   "visto": "2026-12-10",
+   "via": "plataforma"
+  },
+  {
+   "t": "Estadias de Pesquisa para Professores Universitários de Artes e Arquitetura – DAAD",
+   "fonte": "apoio.art · DAAD - Deutscher Akademischer Austauschdienst",
+   "link": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?origin=48&status=2&subjectGrps=&daad=&q=&page=2&detail=50110016#voraussetzungen",
+   "pub": "",
+   "prazo": "2027-03-11",
+   "cat": "chamada",
+   "onde": "exterior",
+   "resumo": "Criado para professores de artes e arquitetura vinculados a uma instituição de ensino superior, o programa “Study Visits for Academics – Artists and Architects” oferece um auxílio para estadias de pesquisa de um a três meses na Alemanha em ",
+   "visto": "2026-12-10",
    "via": "plataforma"
   }
  ]
