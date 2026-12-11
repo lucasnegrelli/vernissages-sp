@@ -385,11 +385,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Misteriosa manhã radiosa — Clara Moreira",
-  v: "Galeria Lume",
-  quem: "Clara Moreira",
-  txt: "Trabalhos sobre manhãs e luz, com alusões a alegorias antigas e seres imaginários. Texto de Rita Vênus. Abertura em 5 de dezembro, até 6 de fevereiro.",
-  link: "https://www.galerialume.com",
+  t: "The Color of Time — Marina Hachem",
+  v: "Casa Triângulo",
+  quem: "Marina Hachem",
+  txt: "Curadoria de Priscyla Gomes. A partir de um texto de Proust sobre os jardins de Paris e Versalhes, a artista trata a cor como marca do tempo. Abertura em 12 de novembro, até 19 de dezembro.",
+  link: "https://www.casatriangulo.com",
   publi: false
 };
 
@@ -404,6 +404,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-11", k:"The Color of Time — Marina Hachem|Casa Triângulo"},
   {d:"2026-12-10", k:"Misteriosa manhã radiosa — Clara Moreira|Galeria Lume"},
   {d:"2026-12-09", k:"Bicho é gente|Galeria Estação"},
   {d:"2026-12-08", k:"(entre parênteses: a arte de Florian Raiss)|Paço das Artes"},
@@ -540,5 +541,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "10/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "11/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
