@@ -1,81 +1,7 @@
 {
- "gerado": "2026-12-10",
+ "gerado": "2026-12-11",
  "aviso": "Listado pelo Res Artis; a página da chamada leva ao programa. Confirme prazo e requisitos nela.",
  "itens": [
-  {
-   "t": "Open Call Residency Spring '27, LATERA (ITALY)",
-   "fonte": "Res Artis · Italy",
-   "link": "https://resartis.org/open-call/open-call-for-summer-residency-italy/",
-   "pub": "",
-   "prazo": "2026-12-10",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em Italy. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-05",
-   "via": "plataforma",
-   "custo": "indefinido",
-   "taxaTxt": "",
-   "cita": [
-    "hospedagem",
-    "ateliê"
-   ]
-  },
-  {
-   "t": "OPEN CALL Residency 2027 l México City",
-   "fonte": "Res Artis · Mexico",
-   "link": "https://resartis.org/open-call/art-residency-in-mexico-city-fall-2026/",
-   "pub": "",
-   "prazo": "2026-12-10",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em Mexico. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-05",
-   "via": "plataforma",
-   "custo": "taxa",
-   "taxaTxt": "a partir de 30.000 USD",
-   "cita": [
-    "hospedagem",
-    "ateliê",
-    "exposição"
-   ]
-  },
-  {
-   "t": "CALL FOR ARTISTS 2027 – A.I.R. Vallauris – Standard Residency / Atelier Tremplin",
-   "fonte": "Res Artis · France",
-   "link": "https://resartis.org/open-call/call-for-artists-2027-atelier-tremplin-residencies-a-i-r-vallauris/",
-   "pub": "",
-   "prazo": "2026-12-10",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em France. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-05",
-   "via": "plataforma",
-   "custo": "indefinido",
-   "taxaTxt": "",
-   "cita": [
-    "hospedagem",
-    "ateliê",
-    "exposição"
-   ]
-  },
-  {
-   "t": "Winter season at Skogshyddan AIR",
-   "fonte": "Res Artis · Finland",
-   "link": "https://resartis.org/open-call/winter-season-at-skogshyddan-air/",
-   "pub": "",
-   "prazo": "2026-12-10",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em Finland. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-05",
-   "via": "plataforma",
-   "custo": "taxa",
-   "taxaTxt": "a partir de 450 EUR",
-   "cita": [
-    "hospedagem",
-    "ateliê"
-   ]
-  },
   {
    "t": "Buinho Creatives Residency (Portugal) — 2027",
    "fonte": "Res Artis · Portugal",
@@ -1100,7 +1026,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "Residência artística em Portugal. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-10",
+   "visto": "2026-12-11",
    "via": "plataforma",
    "custo": "taxa",
    "taxaTxt": "a partir de 200 EUR",
@@ -1120,7 +1046,7 @@
    "cat": "residencia",
    "onde": "brasil",
    "resumo": "Residência artística em Brazil. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-10",
+   "visto": "2026-12-11",
    "via": "plataforma",
    "custo": "taxa",
    "taxaTxt": "a partir de 1.980 USD",
@@ -1140,7 +1066,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "Residência artística em Japan. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-10",
+   "visto": "2026-12-11",
    "via": "plataforma",
    "custo": "indefinido",
    "taxaTxt": "",
@@ -1148,6 +1074,418 @@
     "hospedagem",
     "ateliê",
     "refeições"
+   ]
+  },
+  {
+   "t": "ARCUS Research Winter 2028 – Short-term Residency Program in Japan",
+   "fonte": "Res Artis · Japan",
+   "link": "https://resartis.org/open-call/arcus-research-short-term-residency-program-in-winter-2028/",
+   "pub": "",
+   "prazo": "2026-12-16",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Japan. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Indigenous Fashion Creation Residency: Embellishments and Accessories",
+   "fonte": "Res Artis · Canada",
+   "link": "https://resartis.org/open-call/indigenous-fashion-creation-residency-embellishments-and-accessories/",
+   "pub": "",
+   "prazo": "2026-12-16",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Canada. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 8.605 USD, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "tutoria",
+    "exposição"
+   ]
+  },
+  {
+   "t": "CALL FOR ARTISTS 2027 – A.I.R. Vallauris – Standard Residency / Atelier Tremplin",
+   "fonte": "Res Artis · France",
+   "link": "https://resartis.org/open-call/call-for-artists-2027-atelier-tremplin-residencies-a-i-r-vallauris/",
+   "pub": "",
+   "prazo": "2026-12-17",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em France. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Respite Time at Dorland Mountain Arts",
+   "fonte": "Res Artis · United States",
+   "link": "https://resartis.org/open-call/your-time-at-dorland-mountain-arts/",
+   "pub": "",
+   "prazo": "2026-12-17",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em United States. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 450 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Printmaking residencies at the APR",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/printmaking-residencies-at-the-apr/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Palimpsest Project 2026 | Mural Painting Open Call",
+   "fonte": "Res Artis · Argentina",
+   "link": "https://resartis.org/open-call/palimpsest-project-2026-mural-painting-open-call/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Argentina. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "micro-Residency 2026 | ´acePIRAR Artist-in-Residence International Program—Buenos Aires, ARGENTINA",
+   "fonte": "Res Artis · Argentina",
+   "link": "https://resartis.org/open-call/micro-residency-2026-acepirar-artist-in-residence-international-program-buenos-aires-argentina/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Argentina. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Guatemalan Artist Residency | Surf, Yoga, Art",
+   "fonte": "Res Artis · Guatemala",
+   "link": "https://resartis.org/open-call/guatemalan-artist-residency-on-the-pacific-coast/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Guatemala. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 500 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Innovation in Relief Printmaking – Encaustic Paper Staining, Woodblock and Mokuhanga Workshop",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/innovation-in-relief-printmaking-encaustic-paper-staining-woodblock-and-mokuhanga-workshop/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "ZK/U Berlin Residency Open Call – Deadline: Dec 18, 2026",
+   "fonte": "Res Artis · Germany",
+   "link": "https://resartis.org/open-call/zk-u-berlin-residency-open-call-deadline-dec-18-2026/",
+   "pub": "",
+   "prazo": "2026-12-18",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Germany. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 750 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Belgrade Art Studio Residency",
+   "fonte": "Res Artis · Serbia",
+   "link": "https://resartis.org/open-call/belgrade-art-studio-residency-49/",
+   "pub": "",
+   "prazo": "2026-12-19",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Serbia. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "apoio",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Ninth Open Call: Two Individual Scholarships for 2027 For Fine Arts and Printmaking graduates under the age of 30",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/novena-convocatoria-abierta-para-dos-becas-individuales-en-2027-para-posgraduados-en-bellas-artes-y-grabado-menores-de-treinta-anos/",
+   "pub": "",
+   "prazo": "2026-12-19",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 625 EUR, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "R.A.R.O. BARCELONA | SPRING 2027 OPEN CALL &#x1f41d;&#x1f331;",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/r-a-r-o-barcelona-fall-2026-open-call-%f0%9f%8d%81/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 750 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "SUMMER IN PATAGONIA Long days and starry nights EXTENDED",
+   "fonte": "Res Artis · Argentina",
+   "link": "https://resartis.org/open-call/south-america-in-winter-non-toxic-printmaking/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Argentina. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 500 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Express Print Residency / Spring- Barcelona – 2027",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/express-print-residency-summer-barcelona-2026/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Last Call- January 2027_Interdisciplinary artists, Ecovillage, Andalusia",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/visual-artists-open-call-for-october-2026_ecovillage_-andalusia/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 700 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "tutoria",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Residencia de investigación, producción y exposición en Barcelona.",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/residencia-de-investigacion-produccion-y-exposicion-en-barcelona/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 300 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "4-DAY INTENSIVE EMBROIDERY RESIDENCY & WORKSHOP IN ATHENS",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/4-day-intensive-embroidery-residency-workshop-in-athens-2/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "THE ROAD TO ELEFSINA – 4-day artist residency on the Mysteries of art in Athens & Elefsina",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/the-road-to-elefsina-8-day-intensive-artist-residency-on-the-mysteries-of-art-in-athens-elefsina-2/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "WHAR 2027 SPRING",
+   "fonte": "Res Artis · China",
+   "link": "https://resartis.org/open-call/whar-2027-spring/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em China. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Rural Creative Coliving in Northern Portugal in 2027 (year-round application)",
+   "fonte": "Res Artis · Portugal",
+   "link": "https://resartis.org/open-call/rural-creative-coliving-in-northern-portugal-year-round-application/",
+   "pub": "",
+   "prazo": "2026-12-21",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Portugal. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Nature art residency Thassos island, Greece",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/nature-art-residency-thassos-island-greece-4/",
+   "pub": "",
+   "prazo": "2026-12-21",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-11",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 1.350 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê"
    ]
   }
  ]
