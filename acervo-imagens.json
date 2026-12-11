@@ -4249,30 +4249,30 @@
   },
   "Tomar a Palavra/Reescrever o Mapa|Museu da Língua Portuguesa": {
     "links": {
-      "site": "https://www.museudalinguaportuguesa.org.br/tomar-a-palavra-reescrever-o-mapa-a-nova-exposicao-temporaria-do-museu-a-partir-de-11-de-dezembro/",
+      "site": "https://www.museudalinguaportuguesa.org.br/memoria/exposicoes-temporarias/tomar-a-palavra-reescrever-o-mapa/",
       "siteConfianca": 13
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022-scaled2025.png",
-        "md5": "5107821f33233db8738558a905c1f543",
+        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022_vert-scaled2025.png",
+        "md5": "327fed881a0ccb4b2d62b2b6f1a3c13e",
         "fonte": "site",
-        "w": 11883,
-        "h": 6473,
-        "kb": 996,
-        "serveObra": false,
+        "w": 1600,
+        "h": 2844,
+        "kb": 349,
+        "serveObra": true,
         "serveComFoco": true
       },
       {
         "n": 2,
-        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022_vert-scaled2025.png",
-        "md5": "3c47583707cfc4a3c13d3b9dd1dc3e7a",
+        "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022-scaled2025.png",
+        "md5": "79db4fca90b7f7939eb4baad76bc715d",
         "fonte": "site",
-        "w": 4501,
-        "h": 8001,
-        "kb": 487,
-        "serveObra": true,
+        "w": 1600,
+        "h": 872,
+        "kb": 211,
+        "serveObra": false,
         "serveComFoco": true
       },
       {
@@ -4288,18 +4288,29 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-09",
+    "atualizado": "2026-12-11",
     "sem": "manual: as duas candidatas do site são a régua de patrocinadores (07/12)",
     "semEm": "2026-12-07"
   },
   "Resiliências|Museu da Imigração": {
     "links": {
-      "site": "https://museudaimigracao.org.br/eventos/presencial/abertura-de-exposicao-resiliencias",
+      "site": "https://museudaimigracao.org.br/exposicoes/temporarias/resiliencias",
       "siteConfianca": 4
     },
     "candidatos": [
       {
         "n": 1,
+        "url": "https://museudaimigracao.org.br//uploads//portal//eventos//exposicoes//design-sem-nome-9-05-12-2026-13-29.png",
+        "md5": "36c6288cee22d8270bc3182eb60b28cb",
+        "fonte": "site",
+        "w": 1366,
+        "h": 707,
+        "kb": 2068,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
         "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/expo-26-11-2026-13-20.png",
         "md5": "23d9ff5c7109ab694dba7440b5283229",
         "fonte": "site",
@@ -4308,32 +4319,10 @@
         "kb": 596,
         "serveObra": false,
         "serveComFoco": false
-      },
-      {
-        "n": 2,
-        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/1-27-01-2026-14-52-20-11-2026-10-27.png",
-        "md5": "236d538b4a21383c947f0fd574838f7f",
-        "fonte": "site",
-        "w": 1277,
-        "h": 510,
-        "kb": 709,
-        "serveObra": false,
-        "serveComFoco": false
-      },
-      {
-        "n": 3,
-        "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/ensaio-03-12-2026-16-52.png",
-        "md5": "9b6bd2dc69fbd71367874aded2e50090",
-        "fonte": "site",
-        "w": 1277,
-        "h": 510,
-        "kb": 1701,
-        "serveObra": false,
-        "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-09",
+    "atualizado": "2026-12-11",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
