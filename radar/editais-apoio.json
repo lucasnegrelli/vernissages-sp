@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-11",
+ "gerado": "2026-12-12",
  "aviso": "Listado por apoio.art; a página do programa é a oficial. Confirme prazo e requisitos nela.",
  "itens": [
   {
@@ -11,7 +11,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A ZK/U é uma residência artística independente e um espaço de projetos dirigido por artistas. Ele abriga um programa de residência multidisciplinar, oferecendo um espaço de vida e trabalho para profissionais de todos os tipos (artistas, pes",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -23,7 +23,7 @@
    "cat": "bolsa",
    "onde": "exterior",
    "resumo": "Uma das principais atividades da Stiftung Arp e.V. (Fundação Arp) é a promoção de um debate sobre o trabalho de Hans Arp e Sophie Taeuber-Arp. Por esse motivo, a fundação concede as bolsas de pesquisa ARP. As bolsas de arquivo e biblioteca ",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -35,7 +35,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A Associação Cultural do Prieuré (ACP) abre inscrições para a residência fotográfica Chambre Noire, destinada a apoiar a criação contemporânea em territórios rurais. A iniciativa busca incentivar projetos experimentais que articulem imagem,",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -47,7 +47,19 @@
    "cat": "chamada",
    "onde": "exterior",
    "resumo": "A Galeria POLLAKS está abrindo suas portas para artistas, curadores, coletivos e mentes criativas de diversas disciplinas. A galeria convida você a propor uma exposição para uma apresentação de um mês em julho de 2027 em nossa galeria no Ka",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
+   "via": "plataforma"
+  },
+  {
+   "t": "Residência de ilustração de livros infantojuvenis",
+   "fonte": "apoio.art · Provence Alpes Agglomération (PAA)",
+   "link": "https://www.livre-provencealpescotedazur.fr/la-vie-du-livre/appels-a-projets/residence-de-creation-pour-illustrateur-ou-illustratrice-de-litterature-jeunesse-a-digne-les-bains?utm_source=alternatif-art.com",
+   "pub": "",
+   "prazo": "2026-12-31",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "A Provence Alpes Agglomération (PAA), por meio de sua rede de bibliotecas públicas, promove a 7ª edição de sua residência artística destinada a ilustradores de literatura infantojuvenil. A iniciativa visa apoiar a criação literária e artíst",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -59,7 +71,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "No antigo ateliê do artista Martin Kippenberger, artistas alemães e internacionais têm a oportunidade, no âmbito de uma residência financiada, de aprofundar sua prática artística, explorar novos temas, desenvolver novos trabalhos no local e",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -71,7 +83,43 @@
    "cat": "chamada",
    "onde": "exterior",
    "resumo": "A cidade de Schwabach abre as inscrições para a “Bienal de Arte Ortung 15” que acontecerá de 7 a 22 de agosto de 2027 e que inclui o Prêmio de Arte de Schwabach. Em 2025, a técnica de martelagem de ouro de Schwabach foi incluída no Registro",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
+   "via": "plataforma"
+  },
+  {
+   "t": "42º Festival de Hyères – Concurso de Moda 2027",
+   "fonte": "apoio.art · Villa Noailles",
+   "link": "https://concoursvillanoailles.wiin.io/fr/applications/appels-a-candidatures-mode-hyeres-42?programId=6acded67b5537f9be3b24856",
+   "pub": "",
+   "prazo": "2027-01-15",
+   "cat": "premio",
+   "onde": "exterior",
+   "resumo": "Organizado pela associação Villa Noailles, o Festival de Moda, Fotografia e Acessórios de Hyères visa identificar, promover e apoiar talentos emergentes da cena internacional. O concurso de moda selecionará dez finalistas, proporcionando op",
+   "visto": "2026-12-12",
+   "via": "plataforma"
+  },
+  {
+   "t": "42º Festival de Hyères – Concurso de Fotografia 2027",
+   "fonte": "apoio.art · Villa Noailles",
+   "link": "https://concoursvillanoailles.wiin.io/fr/applications/appels-a-candidatures-photographie-hyeres-41-duplicate-aa002f?programId=6acded4314baa253ec61bf1b",
+   "pub": "",
+   "prazo": "2027-01-15",
+   "cat": "premio",
+   "onde": "exterior",
+   "resumo": "Organizado pela associação Villa Noailles, o Festival de Moda, Fotografia e Acessórios de Hyères visa identificar, promover e apoiar talentos emergentes da cena internacional. O concurso de fotografia selecionará dez finalistas, favorecendo",
+   "visto": "2026-12-12",
+   "via": "plataforma"
+  },
+  {
+   "t": "42º Festival de Hyères – Concurso de Acessórios 2027",
+   "fonte": "apoio.art · Villa Noailles",
+   "link": "https://concoursvillanoailles.wiin.io/fr/applications/appels-a-candidatures-accessoires-hyeres-41-duplicate-3a6039?programId=6acded6214baa253ec61eab8",
+   "pub": "",
+   "prazo": "2027-01-15",
+   "cat": "premio",
+   "onde": "exterior",
+   "resumo": "Organizado pela associação Villa Noailles, o Festival de Moda, Fotografia e Acessórios de Hyères visa identificar, promover e apoiar talentos emergentes da cena internacional. O concurso de acessórios selecionará dez finalistas, favorecendo",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -83,7 +131,7 @@
    "cat": "fomento",
    "onde": "exterior",
    "resumo": "A Kulturstiftung des Bundes, uma entidade pública da federação alemã, recebe, duas vezes ao ano, solicitações de financiamento para projetos de todos os campos artísticos: artes visuais, artes cênicas ou performativas, literatura, música, d",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
@@ -95,7 +143,7 @@
    "cat": "residencia",
    "onde": "exterior",
    "resumo": "A Maison Julien Gracq, em Saint-Florent-le-Vieil, (França), abre inscrições para suas residências de criação literária de 2028. Destinadas a autores com pelo menos um livro publicado por editora — e, no caso de estrangeiros, com obra traduz",
-   "visto": "2026-12-11",
+   "visto": "2026-12-12",
    "via": "plataforma"
   },
   {
