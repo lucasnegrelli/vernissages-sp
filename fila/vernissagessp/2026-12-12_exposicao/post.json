@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-12_exposicao",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-12T12:00:00-03:00",
   "imagens": [
@@ -15,5 +15,9 @@
   ],
   "legenda": "Certas coisas em certos lugares, Pedro Zylbersztajn, em 6 slides.\n\nDeslize para passear pela exposição na Galeria Luisa Strina @galerialuisastrina.\n\nDuas instalações inéditas criadas para o espaço da galeria. Texto crítico de Marilia Loureiro.\n\nServiço: Galeria Luisa Strina, R. Padre João Manuel, 755, Cerqueira César. Até 30 de janeiro.\n\nImagens: Cortesia Galeria Luisa Strina.\n\nOs slides de texto são trecho do texto da exposição, de Marilia Loureiro. Texto completo em https://www.luisastrina.com.br/exhibitions/297-pedro-zylbersztajn-certas-coisas-em-certos-lugares/\n\nSalva para ir e manda para quem vai com você. Agenda completa de exposições em vernissagessp.com.br\n\n#exposicaosp #arteemsp #saopaulo #artecontemporanea #galeriadearte",
   "collab": [],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "18138586756740718",
+  "postadoEm": "2026-12-12T15:00:42.476Z"
 }
