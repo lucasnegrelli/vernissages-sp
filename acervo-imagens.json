@@ -104,76 +104,122 @@
   "Brasil das Múltiplas Faces|Itaú Cultural": {
     "links": {
       "aqa": "https://artequeacontece.com.br/evento/brasil-das-multiplas-faces-no-itau-cultural/",
-      "site": "https://www.itaucultural.org.br/secoes/noticias/velhice-que-outro-nao-enxerga-um-romance-por-dayse-torres",
+      "site": "https://www.itaucultural.org.br/secoes/agenda/pioneiro-da-educacao-do-brasil-anisio-teixeira-e-homenageado-pelo-ocupacao",
       "siteConfianca": 3
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2025/10/42_VendedorasDePeixe_1952_EmilianoDiCavalcanti_FotoJoaoLMusa.jpg",
-        "md5": "b6a28293d2172245cb299463f9cf5d18",
-        "fonte": "aqa",
-        "w": 1025,
-        "h": 485,
-        "kb": 84,
-        "serveObra": false,
-        "serveComFoco": false
-      },
-      {
-        "n": 2,
-        "url": "https://s3.sa-east-1.amazonaws.com/prd.editor.fundacaoitau.org.br/public/image/20935/file/optimized-1f3fa8bbbbe1d11432cf5d9ee3eb093d.jpeg",
-        "md5": "bc6db54569c22c0dc1dcbc83910208b2",
+        "url": "https://s3.sa-east-1.amazonaws.com/prd.editor.fundacaoitau.org.br/public/image/20488/file/optimized-ee9df9dc167d7c0f75b22a62005de66a.jpeg",
+        "md5": "c9ca9f4349f0e67029fb401f73d2aa5e",
         "fonte": "site",
-        "w": 383,
-        "h": 205,
-        "kb": 23,
+        "w": 1920,
+        "h": 1080,
+        "kb": 546,
         "serveObra": false,
-        "serveComFoco": false
+        "serveComFoco": true
       }
     ],
-    "credLegenda": "Emiliano di Cavalcanti, \"Vendedoras de Peixe\" 1952. Divulgação.",
-    "atualizado": "2026-11-27",
+    "credLegenda": null,
+    "atualizado": "2026-12-12",
     "escolhida": 1,
     "img": "img/brasil-das-multiplas-faces-itau-cultural.webp",
     "cred": "Emiliano di Cavalcanti, Vendedoras de Peixe, 1952. Divulgação Itaú Cultural",
     "motivo": "pintura do acervo (Di Cavalcanti), só 1025x485: serve ao site, o formato obra recusa pela régua",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Casa María Lionza — Sol Calero|MASP": {
     "links": {
-      "aqa": "https://artequeacontece.com.br/evento/sol-calero-casa-maria-lionza-masp-sao-paulo/"
+      "aqa": "https://artequeacontece.com.br/evento/sol-calero-casa-maria-lionza-masp-sao-paulo/",
+      "site": "https://masp.org.br/exposicoes/sol-calero",
+      "siteConfianca": 16
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/06/Sol-Calero-Casa-Maria-Lionza-2026_1-scaled.jpg",
-        "md5": "25da125b5218f81a3b774ea7c00b3323",
-        "fonte": "aqa",
-        "w": 2560,
-        "h": 1808,
-        "kb": 375,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exposure-sponsors/CcoR9D0m1tvXfOx0XwZs-bHHOMf3e7v0AV3y2m9j4.png",
+        "md5": "4ee638e242d92c2d34e3d70c5352dca4",
+        "fonte": "site",
+        "w": 1920,
+        "h": 515,
+        "kb": 33,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://assets.masp.org.br/uploads/exhibition-views/x0YLYGHt0C7LzYelW5tm-axYnpzj6CcPRmRdlMXas.jpg",
+        "md5": "d0233795754602feb897603ac08dc3bf",
+        "fonte": "site",
+        "w": 4000,
+        "h": 2182,
+        "kb": 3860,
         "serveObra": false,
         "serveComFoco": true
       },
       {
-        "n": 2,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/06/Sol-Calero-Casa-Maria-Lionza-2026_1.jpg",
-        "md5": "4cc9a34ccb2200f68bcac2f2d50154cf",
-        "fonte": "aqa",
-        "w": 9933,
-        "h": 7016,
-        "kb": 3146,
+        "n": 3,
+        "url": "https://assets.masp.org.br/uploads/exhibition-views/1h5QL9jWockDpsN5lavM-AFJF80NyTJ2FdgnswvUo.jpg",
+        "md5": "71cf6a279c024dc4e242a9b2f4a2b900",
+        "fonte": "site",
+        "w": 4000,
+        "h": 3418,
+        "kb": 4933,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://assets.masp.org.br/uploads/exhibition-views/rHueiRRPwQQn34aR88HZ-SUaqY95l9vSwouoWMAh9.jpg",
+        "md5": "289dba742b1a60c7c9567a040ee8f0b5",
+        "fonte": "site",
+        "w": 4000,
+        "h": 2151,
+        "kb": 4603,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/KXIDvu13Tei8maroG2My-ZrDK3fcKoFdH8CCpIPmw.jpg",
+        "md5": "43f91563baebe132d850c9e53d870379",
+        "fonte": "site",
+        "w": 4000,
+        "h": 2667,
+        "kb": 3204,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/NTCbw2L6b6ZrrnNbZ9vK-iHZBug7eUVixswKM1A4e.jpg",
+        "md5": "8f784f07f7d1efd0705971f8dca8eb97",
+        "fonte": "site",
+        "w": 4000,
+        "h": 2666,
+        "kb": 4506,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/RS8QUYgu3SU4HOar3PLt-9qvsEy6mQf7RvKhhlyAh.jpg",
+        "md5": "76bf9b00fdb68545c04fbfc8e7ab9f03",
+        "fonte": "site",
+        "w": 4000,
+        "h": 2667,
+        "kb": 4882,
         "serveObra": false,
         "serveComFoco": true
       }
     ],
-    "credLegenda": "Foto: Divulgação",
-    "atualizado": "2026-11-27",
-    "escolhida": 1,
-    "img": "img/casa-maria-lionza-masp.webp",
+    "credLegenda": null,
+    "atualizado": "2026-12-12",
+    "escolhida": 3,
+    "img": "img/casa-maria-lionza-masp.jpg",
     "cred": "Cortesia MASP",
-    "motivo": "obra da mostra, casas coloridas, 2560x1808; foco central",
+    "motivo": "auto: 4000x3418, fonte site",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-27"
   },
@@ -437,9 +483,9 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Beatriz Milhazes: gravuras do acervo da Pinacoteca|Estação Pinacoteca": {
     "links": {
@@ -894,12 +940,12 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2025/04/img_apoie_01.jpg",
-        "md5": "73b1d09f84dfda9f5b626a1f19c6554d",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/expo_uma-historia-do-poder-na-africa.jpg",
+        "md5": "ceacdd77b703a32d14d158afddc4904b",
         "fonte": "site",
         "w": 1920,
         "h": 1240,
-        "kb": 383,
+        "kb": 1293,
         "serveObra": false,
         "serveComFoco": true
       },
@@ -913,23 +959,12 @@
         "kb": 20,
         "serveObra": false,
         "serveComFoco": false
-      },
-      {
-        "n": 3,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/Afriquia_feed_sem_data_1254x1254px.png",
-        "md5": "df7c2a013f66640b44a635c8b1233da1",
-        "fonte": "site",
-        "w": 1254,
-        "h": 1254,
-        "kb": 719,
-        "serveObra": false,
-        "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Coordenadas Improváveis|MITS Galeria": {
     "links": {
@@ -1179,31 +1214,31 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2025/04/img_apoie_01.jpg",
-        "md5": "73b1d09f84dfda9f5b626a1f19c6554d",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/expo_uma-historia-do-poder-na-africa.jpg",
+        "md5": "ceacdd77b703a32d14d158afddc4904b",
         "fonte": "site",
         "w": 1920,
         "h": 1240,
-        "kb": 383,
+        "kb": 1293,
         "serveObra": false,
         "serveComFoco": true
       },
       {
         "n": 2,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/Afriquia_feed_sem_data_1254x1254px.png",
-        "md5": "df7c2a013f66640b44a635c8b1233da1",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/Revista_Raca_1254x1254_sem_desfoque.png",
+        "md5": "10cd312c4207182025ae3ed3d4e0ccde",
         "fonte": "site",
         "w": 1254,
         "h": 1254,
-        "kb": 719,
+        "kb": 1185,
         "serveObra": false,
         "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Tinta sobre Memória — Luiz Fukushiro|Museu da Imigração": {
     "links": {
@@ -1550,12 +1585,12 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2025/04/img_apoie_01.jpg",
-        "md5": "73b1d09f84dfda9f5b626a1f19c6554d",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/expo_uma-historia-do-poder-na-africa.jpg",
+        "md5": "ceacdd77b703a32d14d158afddc4904b",
         "fonte": "site",
         "w": 1920,
         "h": 1240,
-        "kb": 383,
+        "kb": 1293,
         "serveObra": false,
         "serveComFoco": true
       },
@@ -1569,23 +1604,12 @@
         "kb": 20,
         "serveObra": false,
         "serveComFoco": false
-      },
-      {
-        "n": 3,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/Afriquia_feed_sem_data_1254x1254px.png",
-        "md5": "df7c2a013f66640b44a635c8b1233da1",
-        "fonte": "site",
-        "w": 1254,
-        "h": 1254,
-        "kb": 719,
-        "serveObra": false,
-        "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Quarto de hora — Elisa Arruda|AM Galeria": {
     "links": {
@@ -1970,19 +1994,19 @@
   "Caleidoscópio Xapiri Yanomami — Leão Serva|MIS — Museu da Imagem e do Som": {
     "links": {
       "site": "https://mis-sp.org.br/exposicao/caleidoscopio-xapiri-yanomam/",
-      "siteConfianca": 7
+      "siteConfianca": 10
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://mis-sp.org.br/wp-content/uploads/2026/08/reguas_mis_posit_SITE-PAREDE-TV_V3_periodo-eleitoral-scaled.png",
-        "md5": "afd4d8de8fb65bc8ddd12c62deb3b0d2",
+        "url": "https://mis-sp.org.br/wp-content/uploads/2023/08/img_expo_linha-fotografia-tb.jpg",
+        "md5": "fbf38d8e59baf13aa31321f72a2eaf2c",
         "fonte": "site",
-        "w": 2560,
-        "h": 970,
-        "kb": 166,
+        "w": 1920,
+        "h": 1240,
+        "kb": 225,
         "serveObra": false,
-        "serveComFoco": false
+        "serveComFoco": true
       },
       {
         "n": 2,
@@ -1997,6 +2021,17 @@
       },
       {
         "n": 3,
+        "url": "https://mis-sp.org.br/wp-content/uploads/2026/08/reguas_mis_posit_SITE-PAREDE-TV_V3_periodo-eleitoral-scaled.png",
+        "md5": "afd4d8de8fb65bc8ddd12c62deb3b0d2",
+        "fonte": "site",
+        "w": 2560,
+        "h": 970,
+        "kb": 166,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 4,
         "url": "https://mis-sp.org.br/wp-content/uploads/2026/08/reguas_mis_posit_SITE-PAREDE-TV_V3_periodo-eleitoral.png",
         "md5": "1451cfb10a86fee5dc16c503160ba87b",
         "fonte": "site",
@@ -2008,9 +2043,9 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Encantário Ibejis: Salve as crianças!|Museu Afro Brasil Emanoel Araujo": {
     "links": {
@@ -2020,12 +2055,12 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2025/04/img_apoie_01.jpg",
-        "md5": "73b1d09f84dfda9f5b626a1f19c6554d",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/expo_uma-historia-do-poder-na-africa.jpg",
+        "md5": "ceacdd77b703a32d14d158afddc4904b",
         "fonte": "site",
         "w": 1920,
         "h": 1240,
-        "kb": 383,
+        "kb": 1293,
         "serveObra": false,
         "serveComFoco": true
       },
@@ -2039,23 +2074,12 @@
         "kb": 20,
         "serveObra": false,
         "serveComFoco": false
-      },
-      {
-        "n": 3,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/Afriquia_feed_sem_data_1254x1254px.png",
-        "md5": "df7c2a013f66640b44a635c8b1233da1",
-        "fonte": "site",
-        "w": 1254,
-        "h": 1254,
-        "kb": 719,
-        "serveObra": false,
-        "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Diáfana — Gretta Sarfaty|Museu Judaico de São Paulo": {
     "links": {
@@ -2357,36 +2381,27 @@
   },
   "Sara Ramo: a fúria dos restos vivos|Estação Pinacoteca": {
     "links": {
-      "aqa": "https://artequeacontece.com.br/evento/sara-ramo-a-furia-dos-restos-vivos-na-pinacoteca-de-sao-paulo/"
+      "aqa": "https://artequeacontece.com.br/evento/sara-ramo-a-furia-dos-restos-vivos-na-pinacoteca-de-sao-paulo/",
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/sara-ramo/",
+      "siteConfianca": 16
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/sara-ramo-exposicao-pinacoteca-sao-paulo-scaled.jpg",
-        "md5": "c92c032ee68be0ea9dfc4c80449096a5",
-        "fonte": "aqa",
-        "w": 2560,
-        "h": 1707,
-        "kb": 679,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2025/12/regua-sara-ramo_horizontal_out26-branco-1.png",
+        "md5": "f08deaf6a77cfd259eba2b09fda9555c",
+        "fonte": "site",
+        "w": 1980,
+        "h": 385,
+        "kb": 31,
         "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 2,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/10/sara-ramo-exposicao-pinacoteca-sao-paulo.jpg",
-        "md5": "492ba488995cd9ae48f10644c4dae815",
-        "fonte": "aqa",
-        "w": 4000,
-        "h": 2667,
-        "kb": 6710,
-        "serveObra": false,
-        "serveComFoco": true
+        "serveComFoco": false
       }
     ],
-    "credLegenda": "Detalhe de Destino Amoroso, 2026. Foto: Levi Fanan para Pinacoteca, 2026",
-    "atualizado": "2026-11-27",
+    "credLegenda": null,
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Oikografías — Fabio Miguez e Raul Mourão|Galeria Nara Roesler": {
     "links": {
@@ -2473,9 +2488,9 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-27",
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Southern Conversations|Galeria Marília Razuk": {
     "links": {
@@ -2538,36 +2553,60 @@
   },
   "Dois de paus — David Almeida e Mauricio Parra|Casa de Cultura do Parque": {
     "links": {
-      "aqa": "https://artequeacontece.com.br/evento/dois-de-paus-de-david-almeida-e-mauricio-parra-na-casa-de-cultura-do-parque/"
+      "aqa": "https://artequeacontece.com.br/evento/dois-de-paus-de-david-almeida-e-mauricio-parra-na-casa-de-cultura-do-parque/",
+      "site": "https://ccparque.com.br/gabinete-dois-de-paus/",
+      "siteConfianca": 16
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/Mauricio-Parra_The-School-Backyard-Gludsted-DM-2014_Foto_-Raphaela-Campano-scaled.jpg",
-        "md5": "f4292845468b5446e83adb265b2e92c8",
-        "fonte": "aqa",
-        "w": 2560,
-        "h": 1707,
-        "kb": 493,
+        "url": "https://ccparque.com.br/wp-content/uploads/2025/04/tear_cred_raphaela_campano_1_2.png",
+        "md5": "bb11fa0624f8413d1dbbf5d8c79fb7c8",
+        "fonte": "site",
+        "w": 2048,
+        "h": 1365,
+        "kb": 3768,
         "serveObra": false,
         "serveComFoco": true
       },
       {
         "n": 2,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/Mauricio-Parra_The-School-Backyard-Gludsted-DM-2014_Foto_-Raphaela-Campano.jpg",
-        "md5": "da0ac79fa1781209218b3088077fcace",
-        "fonte": "aqa",
-        "w": 5157,
-        "h": 3438,
-        "kb": 6925,
+        "url": "https://ccparque.com.br/wp-content/uploads/2026/10/SITE_SLIDER_PRINCIPAL-5-scaled.png",
+        "md5": "f1cf29c40a078ea651da347238971804",
+        "fonte": "site",
+        "w": 2560,
+        "h": 553,
+        "kb": 937,
         "serveObra": false,
-        "serveComFoco": true
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://ccparque.com.br/wp-content/uploads/2026/01/251010_III_ciclo_obras_cred_raphaela_campano_91.png",
+        "md5": "022e647f8755aa054333fa321c8fa49e",
+        "fonte": "site",
+        "w": 930,
+        "h": 525,
+        "kb": 215,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 4,
+        "url": "https://ccparque.com.br/wp-content/uploads/2026/01/Design-sem-nome-2.png",
+        "md5": "2afefd413668053441f6bbe22553f18c",
+        "fonte": "site",
+        "w": 930,
+        "h": 525,
+        "kb": 181,
+        "serveObra": false,
+        "serveComFoco": false
       }
     ],
-    "credLegenda": "Mauricio Parra, The School Backyard - Gludsted (DM), 2014. Foto: Raphaela Campano",
-    "atualizado": "2026-11-27",
+    "credLegenda": null,
+    "atualizado": "2026-12-12",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
-    "semEm": "2026-11-27"
+    "semEm": "2026-12-12"
   },
   "Linhas de origem — Kaya Agari|Casa de Cultura do Parque": {
     "links": {
@@ -4080,7 +4119,9 @@
   },
   "Natureza Contraintuitiva — Elvis Almeida|Marli Matsumoto Arte Contemporânea": {
     "links": {
-      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)",
+      "site": "https://marlimatsumoto.com.br/exposicoes/natureza-contraintuitiva/",
+      "siteConfianca": 13
     },
     "candidatos": []
   },
@@ -4121,7 +4162,8 @@
   "35º Programa de Exposições do CCSP|Centro Cultural São Paulo (CCSP)": {
     "links": {
       "site": "https://centrocultural.sp.gov.br/35o-programa-de-exposicoes-do-ccsp/",
-      "siteConfianca": 10
+      "siteConfianca": 10,
+      "siteErro": "site fora do ar ou sem html"
     },
     "candidatos": []
   },
