@@ -211,7 +211,7 @@ const VENUES = [
 /* ================= EXPOS ================= */
 const EXPOS = [
 {t:"The Color of Time — Marina Hachem",a:"Marina Hachem",v:"Casa Triângulo",ini:"2026-11-12",fim:"2026-12-19",d:"Curadoria de Priscyla Gomes. A partir de um texto de Proust sobre os jardins de Paris e Versalhes, a artista trata a cor como marca do tempo.",img:"img/the-color-of-time-casa-triangulo.webp",cred:"Cortesia Casa Triângulo"},
-{t:"Estrada, caminhos retos — Adolfo Estrada",a:"Adolfo Estrada",v:"DAN Galeria",ini:"2026-11-21",fim:"2027-01-21",d:"Individual na DAN Contemporânea, na R. Amauri, 73.",img:"",cred:""},
+{t:"Estrada, caminhos retos — Adolfo Estrada",a:"Adolfo Estrada",v:"DAN Galeria",ini:"2026-11-21",fim:"2027-02-27",d:"Individual na DAN Contemporânea, na R. Amauri, 73.",img:"https://www.dangaleria.com.br/app/uploads/2026/11/capa-2-2848x1734.png",cred:"Cortesia DAN Galeria"},
 {t:"Do Alto da Pedra — Sergio Lucena",a:"Sergio Lucena",v:"Simões de Assis",ini:"2026-11-17",fim:"2026-12-19",d:"Pinturas de vários tamanhos sobre cor e forma, ligadas à memória e à luz do Sertão. Texto de Galciani Neves.",img:"",cred:""},
 {t:"Incorpóreo é o desejo — Isabelle Passos",a:"Isabelle Passos",v:"Danielian São Paulo",ini:"2026-11-07",fim:"2026-12-19",d:"Primeira individual da artista na galeria, com curadoria de Ana Paula Cohen. Desenhos em carvão, pastel, grafite e aquarela sobre o corpo, entre abstração e figuração.",img:"img/incorporeo-e-o-desejo-danielian-sao-paulo.jpg",cred:"Cortesia Danielian São Paulo"},
 {t:"Misteriosa manhã radiosa — Clara Moreira",a:"Clara Moreira",v:"Galeria Lume",ini:"2026-12-05",fim:"2027-02-06",d:"Trabalhos sobre manhãs e luz, com alusões a alegorias antigas e seres imaginários. Texto de Rita Vênus.",img:"img/misteriosa-manha-radiosa-galeria-lume.jpg",cred:"Cortesia Galeria Lume"},
@@ -236,7 +236,7 @@ const EXPOS = [
 {t:"No olho da rua — Sato do Brasil",a:"Sato do Brasil",v:"Memorial da Resistência",ini:"2026-06-27",fim:"2027-03-28",d:"Fotografias de São Paulo, de 2015 a 2025, sobre formas de organização coletiva no espaço urbano. Curadoria de Juliana Caffé.",img:"",cred:""},
 {t:"Tomar a Palavra/Reescrever o Mapa",a:"Arthur Bispo do Rosário, Vik Muniz",v:"Museu da Língua Portuguesa",ini:"2026-12-11",fim:null,d:"Cerca de 50 trabalhos sobre como a língua portuguesa cria comunidade entre territórios da América, Ásia, África e Europa. Curadoria de Keyna Eleison. Fica até junho de 2027.",img:"",cred:""},
 {t:"Resiliências",a:"Fellipe Lopes",v:"Museu da Imigração",ini:"2026-12-10",fim:"2027-04-25",d:"Fotojornalismo sobre experiências migratórias contemporâneas. Abertura em 10 de dezembro, às 11h.",img:"",cred:""},
-{t:"Reatar",a:"",v:"Museu da Imigração",ini:"2026-07-31",fim:"2027-02-28",d:"Cinco módulos sobre memória, corpos migrantes e vínculos com o lugar de origem, a partir de fios.",img:"",cred:""},
+{t:"Reatar",a:"",v:"Museu da Imigração",ini:"2026-07-31",fim:"2027-02-28",d:"Cinco módulos sobre memória, corpos migrantes e vínculos com o lugar de origem, a partir de fios.",img:"https://museudaimigracao.org.br/uploads/portal/eventos/exposicoes/img-6054jpg-04-08-2026-15-40.jpeg",vista:true,cred:"Cortesia Museu da Imigração"},
 {t:"56º Anual de Arte FAAP",a:"",v:"MAB FAAP",ini:"2026-12-01",fim:"2027-03-28",d:"Obras de 41 alunos selecionadas por comissão de premiação, na Sala Annie Alvares Penteado. O museu fecha para recesso de 21/12 a 4/1.",img:"img/56-anual-de-arte-faap-mab-faap.jpg",cred:"Cortesia MAB FAAP"},
 {t:"Cerne — Oto Ferreira",a:"Oto Ferreira",v:"Verve Galeria",ini:"2026-11-14",fim:"2027-01-30",d:"Curadoria de Renato de Cara. Esculturas em madeira policromada: troncos e pranchas trabalhados em superfícies texturizadas, sem figuração.",img:"img/cerne-verve-galeria.jpg",cred:"Cortesia Verve Galeria"},
 {t:"Netso Terego — Ziel Karapotó",a:"Ziel Karapotó",v:"Galeria Aura",ini:"2026-11-25",fim:"2027-01-30",d:"Primeira individual do artista em São Paulo, com texto curatorial de Melissa Alves. Pintura, objeto instalativo, performance e fotoperformance a partir de rituais como o Toré e o Ouricuri e das cosmologias do povo Karapotó.",img:"img/netso-terego-galeria-aura.webp",cred:"Reprodução Flavio Freire / Cortesia Galeria Aura"},
@@ -542,5 +542,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "12/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "13/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
