@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-13_story-03-semana.png-01",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "story",
   "quando": "2026-12-13T06:30:00-03:00",
   "imagens": [
@@ -9,5 +9,9 @@
   ],
   "legenda": "",
   "collab": [],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "18046688342842559",
+  "postadoEm": "2026-12-13T09:30:36.958Z"
 }
