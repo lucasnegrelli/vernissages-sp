@@ -179,3 +179,9 @@ Não confirmado (falta fato concreto no `d`, ou página sem dado): Almeida & Dal
 - Galeria Vermelho: "To Love" e "No meio da pedra" seguem com `fim: null`; site devolveu 403 ao robô, conferir na mão.
 - Imagens do garimpo rejeitadas/pendentes: Dois de paus (foto de abr/2025, outra mostra), Oikografías (render CGI 790px), Paço (sem prova de ser obra de Raiss), Museu Afro Brasil (mesma imagem em 5 mostras = genérica), Tomie Ohtake/Pinacoteca/MIS/Oscar Americano (logo/régua/banner), Cerne (já tinha img).
 - Editais "Possíveis novos" do radar (Zanine Caldas, Parque Global, Luis Maluf, CULTSP PRO etc.) não confirmados na fonte oficial nesta rodada.
+
+## 2026-12-13 — rotina de domingo (não confirmado)
+- Imagem Casa do Povo (Mir Zaynen Do!): página sem crédito/legenda, não dá pra afirmar que é a obra; ficou sem img.
+- Imagens do Museu Afro Brasil: mesma imagem em 5 mostras (genérica) — rejeitadas. Réguas/banners (Memorial, Tomie, Pinacoteca, MIS), Resiliências, Oca/Nara Roesler (790px), CCParque (upload 2025), FMLOA: rejeitadas/duvidosas.
+- Edital Parque Global Cultural "Do Atelier Direto a Você" (prazo 30/01/2027, SP, gratuito): só confirmado por imprensa (Dasartes/Portas), falta fonte oficial. Luis Maluf residência (prazo 26/02/2027) e Zanine Caldas/CRUZO: não verificados.
+- Radar: 30 casas "site anuncia exposição, base vazia" e 8 "mostra pode ter trocado" — varredura manual pendente.
