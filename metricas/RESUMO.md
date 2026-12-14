@@ -13,8 +13,8 @@
 
 - piso: 200 seguidores. Faltam 59, 1.2 por dia.
 - alvo: 300 seguidores. Faltam 159, 3.2 por dia.
-- últimos 14 dias: 11 posts, 0 comentários, 25 curtidas, 4 salvamentos, 5 envios, alcance 487
-- mais enviado e salvo por alcance: https://www.instagram.com/p/Dg2k3zuliwW/ (1 salvos, 0 envios, alcance 9)
+- últimos 14 dias: 11 posts, 0 comentários, 25 curtidas, 4 salvamentos, 5 envios, alcance 491
+- mais enviado e salvo por alcance: https://www.instagram.com/p/Dg2k3zuliwW/ (1 salvos, 0 envios, alcance 12)
 - mais enviado e salvo por alcance: https://www.instagram.com/p/Dgc04O9EZws/ (0 salvos, 1 envios, alcance 26)
 - mais enviado e salvo por alcance: https://www.instagram.com/p/DgiHVnxFpYQ/ (0 salvos, 1 envios, alcance 27)
 
