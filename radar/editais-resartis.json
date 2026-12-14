@@ -1070,6 +1070,45 @@
    ]
   },
   {
+   "t": "Textile Art Residency, Arraiolos Portugal, March 2027",
+   "fonte": "Res Artis · Portugal",
+   "link": "https://resartis.org/open-call/textile-art-arraiolos-portugal-2026/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Portugal. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-14",
+   "via": "plataforma",
+   "custo": "parcial",
+   "taxaTxt": "financiada em parte, confira o valor",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Artist Residencies MARCH 2027, Arraiolos, Portugal",
+   "fonte": "Res Artis · Portugal",
+   "link": "https://resartis.org/open-call/march-2027-arraiolos-portugal/",
+   "pub": "",
+   "prazo": "2026-12-20",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Portugal. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-14",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 900 EUR, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "tutoria",
+    "exposição"
+   ]
+  },
+  {
    "t": "Rural Creative Coliving in Northern Portugal in 2027 (year-round application)",
    "fonte": "Res Artis · Portugal",
    "link": "https://resartis.org/open-call/rural-creative-coliving-in-northern-portugal-year-round-application/",
