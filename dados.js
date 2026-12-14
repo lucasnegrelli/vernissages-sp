@@ -36,7 +36,7 @@ const VENUES = [
 /* site tirado em 23/09/2026: certificado SSL de galeriasuperficie.com.br
    aponta pra "battlemap.live" — dominio mal configurado ou tomado. Nao
    investigar mais sem checar primeiro se e seguro. */
-{name:"Galeria Superfície",ig:"galeriasuperficie",soIG:true,site:"",addr:"R. Oscar Freire, 240 ~",b:"Cerqueira César",z:"Oeste",tipo:"galeria",lat:-23.5614,lng:-46.6642,info:"Arte conceitual brasileira dos anos 1970 em diante."},
+{name:"Galeria Superfície",ig:"galeriasuperficie",soIG:true,site:"",addr:"R. Mourato Coelho, 790a",b:"Vila Madalena",z:"Oeste",tipo:"galeria",lat:-23.5607,lng:-46.6895,info:"Arte conceitual brasileira dos anos 1970 em diante."},
 {name:"Paulo Kuczynski Escritório de Arte",ig:"pkgaleria",site:"https://www.pkgaleria.com",addr:"Al. Lorena, 1661",b:"Jardim Paulista",z:"Oeste",tipo:"galeria",lat:-23.5657,lng:-46.6661,info:"Mercado secundário de alto nível; mostras curadas."},
 {name:"Ricardo Camargo Galeria",ig:"ricardocamargogaleria",soIG:true,addr:"R. Bento de Andrade ~",b:"Jardim Paulista",z:"Oeste",tipo:"galeria",lat:-23.5768,lng:-46.6662,info:"Arte brasileira moderna."},
 {name:"Danielian São Paulo",ig:"danielian_galeria",site:"https://www.danielian.com.br",addr:"R. Estados Unidos, 2114 e 2157",b:"Jardim Paulista",z:"Oeste",tipo:"galeria",lat:-23.5695,lng:-46.6760,info:"Galeria carioca com espaço recente em SP."},

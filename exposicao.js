@@ -242,7 +242,8 @@ function trechos(par, max, n) {
     }
     const m = await sharp(buf).metadata(), ar = m.width / m.height;
     const dest = path.join(out, `exposicao-${String(++nSlide).padStart(2, '0')}.png`);
-    if (ar < 1.2 || k === 0) await sharp(buf).resize(W, H, { fit: 'cover', position: 'attention' }).png().toFile(dest);
+    /* a obra entra inteira (14/12/2026): só preenche o slide quando o corte fica abaixo de 5% */
+    if (Math.abs(ar / (W / H) - 1) < 0.05) await sharp(buf).resize(W, H, { fit: 'cover', position: 'attention' }).png().toFile(dest);
     else await sharp(buf).resize(W, H, { fit: 'contain', background: fundo }).png().toFile(dest);
   }
   /* slides de texto (--texto=N): trecho do texto da exposição, com a assinatura de quem escreveu */
