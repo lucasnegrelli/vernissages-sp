@@ -104,35 +104,35 @@ async function textura(obra, pal) {
 }
 
 /* ---------- estilo ---------- */
+const NOITE = '#0B0B0B', SINAL = '#FF3B14';
 const CSS = () => `
 @font-face{font-family:'Switzer';src:url('${url(path.join(RAIZ, 'fontes/Switzer-Variable.woff2'))}') format('woff2-variations');font-weight:100 900;font-display:block}
+@font-face{font-family:'Barlow Condensed';src:url('${url(path.join(RAIZ, 'fontes/BarlowCondensed-Bold.ttf'))}');font-weight:700;font-display:block}
+@font-face{font-family:'Barlow Condensed';src:url('${url(path.join(RAIZ, 'fontes/BarlowCondensed-ExtraBold.ttf'))}');font-weight:800 900;font-display:block}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#888}
-.p{--ac:${D.TERRA};position:relative;width:1080px;height:1350px;overflow:hidden;background:${D.PAPEL};color:${D.TINTA};font-family:'Switzer',sans-serif;padding:50px 64px 40px;display:flex;flex-direction:column}
+.p{--ac:${D.TERRA};position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--campo,${NOITE});color:var(--sobre,#fff);font-family:'Switzer',sans-serif;padding:50px 64px 40px;display:flex;flex-direction:column}
 .p.st{height:1920px;padding:250px 60px 250px}
-.p.tinta{background:${D.TINTA};color:${D.PAPEL}}
+.p.tinta{background:${NOITE};color:#fff;--ac:var(--vivo,${SINAL})!important}
+.p.branco{background:#fff;color:${NOITE};--ac:${SINAL}!important}
 .marca{flex:none;font-weight:800;font-size:22px;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .fio{flex:none;border-top:4px solid currentColor;margin:18px 0 16px}
-/* capa de cor (09/12/2026): campo chapado na cor da obra, nada de imagem por baixo */
-.p.cor{background:var(--campo);color:var(--sobre);padding:56px 64px 52px}
-.p.cor .rot b,.p.cor .seta,.p.cor .sit{color:inherit}
-.cor .tit{text-transform:none;letter-spacing:-.05em;line-height:.88;font-weight:800}
-.cor .quem{font-size:44px;margin-top:22px}
-.cor .dtg{flex:none;font-weight:800;line-height:.88;letter-spacing:-.05em;white-space:nowrap}
-.cor .dtg .seta{margin:0 .08em}
-.cor .pe{flex:none;border-top:4px solid currentColor;margin-top:26px;padding-top:16px;display:flex;justify-content:space-between;gap:24px;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-/* etiqueta de parede (09/12/2026): a obra manda, o texto fica embaixo como legenda de galeria */
-.p.et{padding:64px 64px 50px}
-.et .area{margin:0 0 34px;justify-content:center;align-items:center}
-.et .area img{align-self:center}
-.et .tit{text-transform:none;letter-spacing:-.035em;line-height:.95}
-.et .quem{font-size:32px;margin-top:8px}
-.et .eq{flex:none;border-top:3px solid currentColor;padding-top:20px;display:grid;grid-template-columns:1fr auto;column-gap:32px;align-items:start}
-.et .eq .dt{font-size:44px;text-align:right}
-.et .eq .sit{font-size:19px;text-align:right;margin-top:10px}
-.et .pe{flex:none;display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:21px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.et .pe .marca{font-size:19px}
-.et .cred{margin-top:10px}
+/* cor cheia (14/12/2026): o fundo de toda peça vem da obra, sem creme; título condensado gigante */
+.p.cor{padding:56px 64px 52px}
+.mega{flex:none;width:100%;font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;text-wrap:balance}
+.cor .quem{font-size:48px;margin-top:26px;font-weight:700}
+.cor .pe{flex:none;margin-top:34px;display:flex;justify-content:space-between;gap:24px;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cor .rot{font-size:30px}
+.p.et{padding:70px 80px 46px}
+.et .area{margin:0 0 42px;justify-content:center;align-items:center}
+.et .area img{align-self:center;box-shadow:0 30px 60px rgba(0,0,0,.32)}
+.et .eq{flex:none;display:grid;grid-template-columns:1fr auto;column-gap:36px;align-items:end}
+.et .quem{font-size:30px;font-weight:700;margin-top:10px}
+.et .dt{font-size:104px;text-align:right}
+.et .sit{font-size:22px;text-align:right;margin-bottom:6px}
+.et .pe{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:30px;margin-top:30px}
+.et .pe .marca{font-size:18px}
+.et .cred{margin:0;min-width:0}
 .rot{flex:none;display:flex;justify-content:space-between;gap:30px;font-size:23px;line-height:1.2;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .rot b{font-weight:800;color:var(--ac)}
 .rot span:last-child{white-space:nowrap}
@@ -140,24 +140,23 @@ body{background:#888}
 .area{flex:1;min-height:0;display:flex;gap:32px;margin:22px 0 24px;align-items:stretch;position:relative}
 .area img{display:block;flex:none;align-self:flex-start;object-fit:contain}
 .lado{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
-.tit{flex:none;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;word-spacing:.05em;line-height:.92;text-wrap:balance}
+.tit{flex:none;font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.92;text-wrap:balance}
 .quem{flex:none;font-weight:500;font-size:34px;letter-spacing:-.015em;line-height:1.1;margin-top:14px}
 .qd{flex:none;border-top:4px solid currentColor;margin-top:20px;padding-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .lado .qd{flex-direction:column;align-items:flex-start;gap:14px;margin-top:0}
-.dt{font-weight:800;font-size:68px;line-height:.9;letter-spacing:-.045em;word-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.dt{font-family:'Barlow Condensed';font-weight:800;font-size:68px;line-height:.9;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
 .lado .dt{font-size:60px}.lado .seta{margin:0}
 .seta{font-style:normal;font-weight:500;color:var(--ac);margin:0 .12em}
 .sit{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);white-space:nowrap}
 .lado .sit{font-size:19px;letter-spacing:.06em}
-.cred{flex:none;font-size:15px;font-weight:500;color:#8a857b;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st .gancho{flex:none;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.86;color:var(--ac)}
+.cred{flex:none;font-size:15px;font-weight:500;opacity:.7;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .gancho{flex:none;font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.86;color:var(--ac)}
 .st .quem{font-size:40px}.st .rot{font-size:26px}.st .dt{font-size:76px}
 .tx{font-weight:500;letter-spacing:-.02em;line-height:1.18}
 .li{display:grid;grid-template-columns:190px 1fr;gap:24px;border-top:2px solid currentColor;padding:15px 0 14px;align-items:baseline}
-.li b{font-weight:800;font-size:40px;letter-spacing:-.04em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.li b{font-family:'Barlow Condensed';font-weight:800;font-size:50px;letter-spacing:0;text-transform:uppercase;line-height:1;white-space:nowrap}
 .li span{font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.02em}
-.li small{display:block;font-weight:500;font-size:23px;letter-spacing:-.005em;color:#6f6a60;margin-top:4px}
-.p.tinta .li small{color:#b7b1a4}
+.li small{display:block;font-weight:500;font-size:23px;letter-spacing:-.005em;opacity:.75;margin-top:4px}
 `;
 
 /* roda na página: ajusta logo, título (data-max, data-linhas) e encaixa a obra */
@@ -171,6 +170,14 @@ const AJUSTE = () => {
         el.style.fontSize = t + 'px';
         const lh = parseFloat(getComputedStyle(el).lineHeight);
         if (el.scrollWidth <= el.clientWidth + 1 && Math.round(el.scrollHeight / lh) <= linhas) break;
+      }
+    });
+    p.querySelectorAll('.mega').forEach(el => {
+      const linhas = Number(el.dataset.linhas || 3), alt = Number(el.dataset.alt || 820);
+      let t = Number(el.dataset.max || 440);
+      for (; t > 60; t -= 4) {
+        el.style.fontSize = t + 'px';
+        if (el.scrollWidth <= el.clientWidth + 1 && el.offsetHeight <= alt && Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight)) <= linhas) break;
       }
     });
     /* obra: se sobra uma coluna, a data vai para o lado; senão, a obra ocupa a largura e a data fica embaixo */
@@ -222,7 +229,7 @@ const AJUSTE = () => {
   /* devolve o que vazou da peça: quem chama aborta em vez de publicar cortado */
   return [...document.querySelectorAll('.p')].map((p, i) => {
     const r = p.getBoundingClientRect();
-    const ruim = [...p.querySelectorAll('.tit,.gancho,.dt,.dtg,.quem,.li,.tx,.rot,.sit,.pe')].find(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > r.right - 20 || b.bottom > r.bottom - 14); });
+    const ruim = [...p.querySelectorAll('.mega,.tit,.gancho,.dt,.dtg,.quem,.li,.tx,.rot,.sit,.pe')].find(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > r.right - 20 || b.bottom > r.bottom - 14); });
     return ruim ? `peça ${i + 1}: ${ruim.className} vazou` : null;
   }).filter(Boolean);
 };
@@ -230,7 +237,9 @@ const AJUSTE = () => {
 /* ---------- blocos ---------- */
 /* 09/12/2026: o logo gigante com textura saiu de todas as peças (na grade virava parede de "VERNISSAGES SP").
    Fica a marca pequena, como assinatura. */
-const abre = (o, classe = '') => `<div class="p ${classe}" style="${o ? `--ac:${o.pal.texto};--tex:url('${url(o.tex)}');--campo:${o.pal.campo};--sobre:${o.pal.sobre}` : ''}"><div class="marca">Vernissages SP</div><div class="fio"></div>`;
+const clara = c => (c === D.PAPEL ? '#FFFFFF' : c);
+const cores = o => (o ? `--ac:${clara(o.pal.sobre)};--vivo:${o.pal.campo};--campo:${o.pal.campo};--sobre:${clara(o.pal.sobre)}` : '');
+const abre = (o, classe = '') => `<div class="p ${classe}" style="${o ? cores(o) + `;--tex:url('${url(o.tex)}')` : ''}"><div class="marca">Vernissages SP</div><div class="fio"></div>`;
 
 /* ---------- a grade em xadrez (direção C, 09/12/2026) ----------
    As capas do feed alternam: obra (etiqueta de parede) e cor (campo chapado da obra, tipografia gigante).
@@ -271,30 +280,35 @@ function pecaMostra(o, m, op) {
   </div>`;
 }
 
-/* etiqueta de parede: a obra inteira ocupa a peça; embaixo, título, artista, casa e data, como legenda de galeria */
+/* a data que manda: abre (se ainda não abriu), até (se tem fim) ou em cartaz */
+function dataGrande(e, hoje) {
+  if (e.ini && e.ini > hoje) return { rotulo: 'abre', data: dataCurta(e.ini, hoje) };
+  if (e.fim) return { rotulo: 'até', data: dataCurta(e.fim, hoje) };
+  return { rotulo: '', data: 'em cartaz' };
+}
+
+/* obra: inteira sobre o campo na cor dela; título e data condensados embaixo */
 function pecaEtiqueta(o, m, op) {
-  const dt = periodo(m.e, op.hoje), st = op.sit || situacao(m.e, op.hoje);
-  return `<div class="p et" style="--ac:${o.pal.texto}">
+  const d = dataGrande(m.e, op.hoje);
+  return `<div class="p et" style="${cores(o)}">
     <div class="area" data-r="${o.w / o.h}" data-fixo><img src="${url(o.arq)}"></div>
-    <div class="eq"><div><div class="tit" data-max="84" data-linhas="2">${esc(m.titulo)}</div>${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}</div>
-      <div><div class="dt">${dt}</div><div class="sit">${esc(st)}</div></div></div>
-    <div class="pe"><span>${esc(m.casa)}${m.bairro ? ` · ${esc(m.bairro)}` : ''}</span><span class="marca">${op.pag ? esc(op.pag) + ' · ' : ''}Vernissages SP</span></div>
-    ${m.cred ? `<div class="cred">${esc(m.cred)}</div>` : ''}
+    <div class="eq"><div><div class="tit" data-max="104" data-linhas="2">${esc(m.titulo)}</div><div class="quem">${m.quem ? esc(m.quem) + '<br>' : ''}${[m.casa, m.bairro].filter(Boolean).map(esc).join(' · ')}</div></div>
+      <div><div class="sit">${esc(op.sit || d.rotulo)}</div><div class="dt">${esc(d.data)}</div></div></div>
+    <div class="pe"><div class="cred">${esc(m.cred || '')}</div><span class="marca">${op.pag ? esc(op.pag) + ' · ' : ''}Vernissages SP</span></div>
   </div>`;
 }
 
-/* capa de cor: o campo chapado vem da obra; a obra entra inteira no slide seguinte. Nada de imagem aqui.
-   m pode trazer titulo, quem, casa, bairro, e (para a data) ou dt/sit prontos. */
+/* capa de cor: campo na cor da obra e o título ocupando o quadro; a obra entra inteira no slide seguinte.
+   m pode trazer titulo, quem, casa, bairro, e (para a data) ou dt pronto. */
 function pecaCor(o, m, op = {}) {
-  const dt = m.dt || periodo(m.e, op.hoje), st = m.sit || op.sit || situacao(m.e, op.hoje);
-  const lin = String(m.titulo).length > 26 ? 4 : 3;
-  return `${abre(o, 'cor')}
-    ${rot(m.casa, m.bairro, op.pag)}
-    <div class="tit" style="margin-top:30px" data-max="176" data-linhas="${lin}">${esc(m.titulo)}</div>
-    ${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}
+  const d = m.dt ? null : dataGrande(m.e, op.hoje);
+  const quando = m.dt || esc([d.rotulo, d.data].filter(Boolean).join(' '));
+  return `<div class="p cor" style="${cores(o)}">
+    <div class="rot"><span>${esc(m.casa)}</span><span>${quando}</span></div>
     <div style="flex:1"></div>
-    <div class="dtg" style="font-size:132px">${dt}</div>
-    <div class="pe"><span>${esc(st)}</span><span>${esc(m.rodape || 'arraste')}</span></div>
+    <div class="mega" data-max="440" data-linhas="${String(m.titulo).length > 26 ? 5 : 3}" data-alt="860">${esc(m.titulo)}</div>
+    ${m.quem ? `<div class="quem">${esc(m.quem)}</div>` : ''}
+    <div class="pe"><span>${m.bairro ? esc(m.bairro) + ' · ' : ''}Vernissages SP</span><span>${esc(m.rodape || 'arraste')}</span></div>
   </div>`;
 }
 
@@ -329,4 +343,4 @@ async function render(pecas, op = {}) {
   } finally { await b.close(); }
 }
 
-module.exports = { prepararObra, pecaMostra, pecaEtiqueta, pecaCor, capaDaVez, dadosMostra, render, abre, rot, periodo, situacao, dataCurta, SETA, esc, url, CSS, AJUSTE };
+module.exports = { prepararObra, pecaMostra, pecaEtiqueta, pecaCor, capaDaVez, dadosMostra, render, abre, rot, periodo, situacao, dataCurta, cores, NOITE, SINAL, SETA, esc, url, CSS, AJUSTE };

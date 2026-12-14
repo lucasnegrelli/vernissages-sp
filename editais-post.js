@@ -61,8 +61,8 @@ const lugarDe = c => c.online ? 'Online' : c.cidade || c.pais || (c.onde === 'sp
 async function montar(pick, imgs) {
   const total = pick.length + 2, um = pick.length === 1;
   const tex = Object.values(imgs)[0] ? await K.prepararObra(Object.values(imgs)[0].arquivo) : null;
-  const capa = K.abre(tex, 'ed') + K.rot('Editais', C.porExtenso(hoje), '1/' + total) +
-    '<div style="flex:1"></div><div class="tit" data-max="170" data-linhas="3">' + (um ? 'Edital da semana' : 'Aberto para artista') + '</div><div style="margin-top:30px">' +
+  const capa = K.abre(tex, 'ed branco') + K.rot('Editais', C.porExtenso(hoje), '1/' + total) +
+    '<div style="flex:1"></div><div class="mega" data-max="300" data-linhas="3" data-alt="640">' + (um ? 'Edital da semana' : 'Aberto para artista') + '</div><div style="margin-top:30px">' +
     pick.map(c => '<div class="li"><b>' + K.dataCurta(c.prazo) + '</b><span>' + esc(C.titulo(c)) + '<small>' + esc(lugarDe(c)) + '</small></span></div>').join('') +
     '</div><div class="qd"><div class="dt" style="font-size:44px">Prazo conferido na página</div><div class="sit">arraste</div></div></div>';
   const itens = [];

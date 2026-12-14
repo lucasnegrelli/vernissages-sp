@@ -204,7 +204,7 @@ function trechos(par, max, n) {
   /* Cada foto: tira a margem lisa (parede e passe-partout de foto emoldurada) e depois
      - retrato ou quadrado: preenche o slide inteiro (corte inteligente);
      - paisagem larga: cabe inteira na largura, sobre o papel, para não decepar a foto. */
-  const fundo = { r: 242, g: 239, b: 233 };
+  const fundo = (await C.prepararObra(lista[ordem[0]].arq)).pal.campo;
   const pano = (flag('pano', '') || '').split(':'); const panoI = pano[0] === '' ? -1 : parseInt(pano[0], 10), panoN = parseInt(pano[1], 10) || 0;
   let nSlide = 0;
   /* grade em xadrez (09/12/2026): na vez da cor, abre com o campo chapado da primeira foto; as fotos vêm depois */

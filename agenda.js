@@ -98,11 +98,11 @@ async function escolher(DATA, hoje, cfg) {
 
 /* ---------- desenho (casca.js) ---------- */
 const CSS_AGENDA = `
-.capa .mos{flex:1;min-height:0;display:flex;gap:10px;margin:22px 0 24px}
-.capa .mos img{flex:1 1 0;min-width:0;height:100%;object-fit:cover}
+.p.cartaz{background:#FF3B14;color:#0B0B0B;--ac:#0B0B0B}
+.cartaz .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;border-top:5px solid;padding:14px 0 10px;font-family:'Barlow Condensed';font-weight:800;font-size:62px;line-height:1;text-transform:uppercase}
+.cartaz .ln span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lst .sec{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:22px 0 10px}
-.p.tinta{--ac:#C96F4A !important}
-.p.tinta .li small{color:#b7b1a4}
+.p.tinta{--ac:#FF3B14 !important}
 .lst .pe{margin-top:auto;padding-top:18px;font-weight:700;font-size:27px;letter-spacing:-.01em;line-height:1.2}
 `;
 async function montar(sel, cfg, hoje) {
@@ -113,14 +113,16 @@ async function montar(sel, cfg, hoje) {
   const total = comObra.length + 2, p0 = comObra[0] && comObra[0].o;
   const abre = sel.itens.filter(x => x.tipo === 'abre'), fecha = sel.itens.filter(x => x.tipo === 'fecha');
   const conta = [abre.length ? abre.length + (abre.length > 1 ? ' abrem' : ' abre') : '', fecha.length ? fecha.length + (fecha.length > 1 ? ' fecham' : ' fecha') : ''].filter(Boolean).join(', ');
-  /* capa: só recortes das obras, lado a lado; a obra inteira vem no slide dela */
-  /* grade em xadrez (09/12/2026): na vez da cor, a capa é campo chapado da primeira obra, sem recorte nenhum */
-  const capa = C.capaDaVez(cfg.pub || hoje) === 'cor'
-    ? C.pecaCor(p0, { titulo: 'Arte em SP este fim de semana', casa: 'Agenda', bairro: 'São Paulo', dt: C.dataCurta(sel.de) + C.SETA + C.dataCurta(sel.domingo), sit: conta })
-    : C.abre(p0, 'capa') + C.rot('Agenda', 'São Paulo', conta) +
-    '<div class="mos">' + comObra.slice(0, 3).map(x => '<img src="' + C.url(x.o.arq) + '">').join('') + '</div>' +
-    '<div class="tit" data-max="132" data-linhas="2">Arte em SP este fim de semana</div>' +
-    '<div class="qd"><div class="dt">' + C.dataCurta(sel.de) + C.SETA + C.dataCurta(sel.domingo) + '</div><div class="sit">arraste</div></div></div>';
+  /* capa cartaz (14/12/2026): vermelho, período gigante e os primeiros da lista. Sem obra. */
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const d1 = Number(sel.de.slice(8, 10)), d2 = Number(sel.domingo.slice(8, 10)), mesmo = sel.de.slice(5, 7) === sel.domingo.slice(5, 7);
+  const periodoG = sel.de === sel.domingo ? String(d1) : mesmo ? d1 + ' — ' + d2 : curto(sel.de) + ' — ' + curto(sel.domingo);
+  const mesG = mesmo ? MESES[Number(sel.de.slice(5, 7)) - 1] : 'fim de semana';
+  const linhaC = x => '<div class="ln"><span>' + esc(tituloCurto(x.e)) + '</span><b>' + diaSemana(x.dia) + ' ' + Number(x.dia.slice(8, 10)) + '</b></div>';
+  const capa = '<div class="p cartaz"><div class="rot"><span><b>Arte em SP</b></span><span>' + esc(conta) + '</span></div>' +
+    '<div class="mega" style="margin-top:24px" data-max="520" data-linhas="1" data-alt="500">' + periodoG + '</div>' +
+    '<div class="mega" data-max="300" data-linhas="1" data-alt="300">' + mesG + '</div><div style="flex:1"></div>' +
+    sel.itens.slice(0, 4).map(linhaC).join('') + '<div class="rot" style="margin-top:22px"><span>Vernissages SP</span><span>arraste</span></div></div>';
   const pecas = comObra.map((x, i) => C.pecaMostra(x.o, C.dadosMostra(x.e, x.v, base), { hoje, pag: (i + 2) + '/' + total,
     sit: x.tipo === 'abre' ? 'abre ' + diaSemana(x.dia).toLowerCase() + (x.hora ? ', ' + x.hora : '') : 'último dia ' + diaSemana(x.dia).toLowerCase() }));
   const li = x => '<div class="li"><b>' + diaSemana(x.dia) + ' ' + Number(x.dia.slice(8, 10)) + '</b><span>' + esc(tituloCurto(x.e)) + '<small>' + esc(x.v.name.replace(/ [—–] /g, ', ')) + ' · ' + esc(x.v.b) + '</small></span></div>';
