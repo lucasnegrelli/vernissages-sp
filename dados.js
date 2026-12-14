@@ -336,7 +336,6 @@ const EXPOS = [
 {t:"Tomie Ohtake – O sol daqui",a:"Tomie Ohtake",v:"Instituto Tomie Ohtake",ini:"2026-11-18",fim:"2027-02-21",d:"Reúne cerca de 150 itens, entre eles cerca de 100 pinturas, ao longo de mais de seis décadas de produção da artista. Curadoria de Ana Roman, Ariana Nuala, Sabrina Fontenele e Tálisson Melo.",img:"img/tomie-ohtake-o-sol-daqui-instituto-tomie-ohtake.jpg",cred:"Cortesia Instituto Tomie Ohtake"},
 {t:"Emanoel Araujo – Ventos do Benim",a:"Emanoel Araujo",v:"Museu Afro Brasil Emanoel Araujo",ini:"2026-11-20",fim:"2027-02-21",d:"Fotografias de um arquivo de cerca de 600 imagens que Emanoel Araujo fez em viagens ao Benim, na África Ocidental, entre 2007 e 2013.",img:"",cred:""},
 {t:"Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri",a:"biarritzzz, Christine Sun Kim, Jane Jin Kaisen, Vivian Caccuri",v:"Pinacoteca Contemporânea",ini:"2026-11-28",fim:"2027-04-18",d:"Segunda parte da retrospectiva de Nam June Paik no Pina Contemporânea, com quatro artistas em diálogo com o pioneiro da videoarte. A performance Knots and Folds II, de Jane Jin Kaisen, abre a etapa em 28 de novembro.",img:"img/hyundai-translocal-series-via-satelite-dialogos-com-nam-june.jpg",cred:"Foto: Coleção Nam June Paik Art Center, ⓒ Nam June Paik Estate / Pinacoteca Contemporânea"},
-{t:"Trickster — Sérgio Free",a:"Sérgio Free",v:"A7MA Galeria",ini:"2026-11-07",fim:"2026-12-05",d:"Em TRICKSTER, Sérgio Free apresenta o palhaço como uma figura que transita entre mundos. Nascido de sua pesquisa com a pixação nos anos 1990, o personagem ultrapassa o campo do lúdico para assumir um papel provocador, capaz de questionar valores, desestabilizar certezas e revelar aquilo que muitas vezes permanece oculto no cotidiano.",img:"img/trickster-a7ma-galeria.webp",cred:"Cortesia A7MA Galeria"},
 {t:"Das vistas que não vi — Aline Moreno",a:"Aline Moreno",v:"Casa Seva",ini:"2026-10-29",fim:"2026-12-19",d:"Individual com curadoria de Marina Frúgoli, em parceria com a Galeria Luis Maluf. Obras inéditas em pedra e madeira, óleos sobre madeira e trabalhos de papéis e pedras sobrepostos.",img:"img/artistas-representados-galeria-luis-maluf.jpg",cred:"Cortesia Galeria Luis Maluf"},
 ];
 
@@ -385,11 +384,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Cerne — Oto Ferreira",
-  v: "Verve Galeria",
-  quem: "Oto Ferreira",
-  txt: "Curadoria de Renato de Cara. Esculturas em madeira policromada: troncos e pranchas trabalhados em superfícies texturizadas, sem figuração. Abertura em 14 de novembro, até 30 de janeiro.",
-  link: "https://www.vervegaleria.com",
+  t: "Tomie Ohtake – O sol daqui",
+  v: "Instituto Tomie Ohtake",
+  quem: "Tomie Ohtake",
+  txt: "Reúne cerca de 150 itens, entre eles cerca de 100 pinturas, ao longo de mais de seis décadas de produção da artista. Curadoria de Ana Roman, Ariana Nuala, Sabrina Fontenele e Tálisson Melo. Abertura em 18 de novembro, até 21 de fevereiro.",
+  link: "https://www.institutotomieohtake.org.br",
   publi: false
 };
 
@@ -404,6 +403,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-14", k:"Tomie Ohtake – O sol daqui|Instituto Tomie Ohtake"},
   {d:"2026-12-12", k:"Cerne — Oto Ferreira|Verve Galeria"},
   {d:"2026-12-11", k:"The Color of Time — Marina Hachem|Casa Triângulo"},
   {d:"2026-12-10", k:"Misteriosa manhã radiosa — Clara Moreira|Galeria Lume"},
@@ -542,5 +542,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "13/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "14/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
