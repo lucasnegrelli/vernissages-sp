@@ -1099,6 +1099,39 @@ function carregaImgMarca(url){
   setTimeout(marcaPronta,3500);   /* rede lenta: nunca deixa o logo sumido */
   analisa(url).then(info=>{if(!info){marcaPronta();return;}IMG_MARCA=info.im;IMG_BOX=info.box;desenhaMarca();});
 }
+/* Zoom da marca em obra esparsa (15/12/2026). px = a caixa da obra reduzida (cols x sh, RGBA); a faixa padrão é
+   a de largura inteira, altura 'rows', começando em y0. Se mais de 30% dela for fundo liso (cor do anel da
+   caixa) ou sobra de borda, procura janelas menores, na proporção do título, e fica com a maior que passa de
+   75% de conteúdo. Só pixels da própria obra: nada é pintado nem inventado. Para antes de ampliar além de 2x. */
+function zoomMarca(px,cols,sh,rows,y0,asp,srcW,destW){
+  const base={x:0,y:y0,w:cols,h:rows};
+  try{
+    const rx=Math.max(1,Math.round(cols*.06)),ry=Math.max(1,Math.round(sh*.06)),R=[],G=[],B=[];
+    for(let j=0;j<sh;j++)for(let i=0;i<cols;i++)if(i<rx||i>=cols-rx||j<ry||j>=sh-ry){const o=(j*cols+i)*4;R.push(px[o]);G.push(px[o+1]);B.push(px[o+2]);}
+    const med=a=>a.sort((p,q)=>p-q)[a.length>>1],bg=[med(R),med(G),med(B)];
+    const ex=Math.max(1,Math.round(cols*.03)),ey=Math.max(1,Math.round(sh*.03)),S=new Int32Array((cols+1)*(sh+1));
+    for(let j=0;j<sh;j++)for(let i=0;i<cols;i++){
+      const o=(j*cols+i)*4,dentro=i>=ex&&i<cols-ex&&j>=ey&&j<sh-ey;
+      const v=dentro&&Math.hypot(px[o]-bg[0],px[o+1]-bg[1],px[o+2]-bg[2])>38?1:0;
+      S[(j+1)*(cols+1)+i+1]=v+S[j*(cols+1)+i+1]+S[(j+1)*(cols+1)+i]-S[j*(cols+1)+i];
+    }
+    const soma=(x0,y1,w,h)=>S[(y1+h)*(cols+1)+x0+w]-S[y1*(cols+1)+x0+w]-S[(y1+h)*(cols+1)+x0]+S[y1*(cols+1)+x0];
+    const f0=soma(0,y0,cols,rows)/(cols*rows);
+    if(f0>=.7)return base;
+    let melhor=base,fm=f0;
+    for(const z of [.8,.65,.5,.4,.3]){
+      const w=Math.round(cols*z),h=Math.round(w/asp);
+      if(h<2||h>sh)continue;
+      if(srcW*z<destW*.5)break;                     /* ampliaria demais: a textura estoura */
+      let fb=-1,bx_=0,by_=0;
+      for(let j=0;j+h<=sh;j++)for(let i=0;i+w<=cols;i++){const f=soma(i,j,w,h);if(f>fb){fb=f;bx_=i;by_=j;}}
+      fb/=(w*h);
+      if(fb>fm){fm=fb;melhor={x:bx_,y:by_,w:w,h:h};}
+      if(fb>=.75)break;
+    }
+    return melhor;
+  }catch(_){return base;}
+}
 function desenhaMarca(){
   const sp=document.getElementById('marcaTx'),mh=document.getElementById('marca');
   if(!IMG_MARCA||!sp||!mh)return;
@@ -1124,11 +1157,14 @@ function desenhaMarca(){
     }
     /* a fatia escolhida é pintada direto nas letras, na resolução real da obra: o grão, a pincelada e a
        textura da foto aparecem como são, sem trama de pontos por cima */
-    const kx=bx.h/sh,sy=bx.y+y0*kx,shh=Math.min(bx.y+bx.h-sy,rows*kx);
     const W=Math.round(cw*dpr),H=Math.round(ch*dpr);
+    /* obra com muito vazio: em vez da faixa inteira (fundo branco virando cinza, sobra de moldura), dá um
+       zoom numa janela cheia da própria obra, na proporção do título */
+    const J=zoomMarca(px,cols,sh,rows,y0,cw/ch,bx.w,W),kx=bx.h/sh,kh=bx.w/cols;
+    const sx=bx.x+J.x*kh,sw=J.w*kh,sy=bx.y+J.y*kx,shh=Math.min(bx.y+bx.h-sy,J.h*kx);
     const c=document.createElement('canvas');c.width=W;c.height=H;
     const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
-    x.drawImage(im,bx.x,sy,bx.w,shh,0,0,W,H);
+    x.drawImage(im,sx,sy,sw,shh,0,0,W,H);
     const d=x.getImageData(0,0,W,H),q=d.data,TETO=.56;
     let ar=0,ag=0,ab=0;
     for(let i=0;i<q.length;i+=4){
