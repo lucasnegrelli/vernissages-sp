@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-15_exposicao",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-15T12:00:00-03:00",
   "imagens": [
@@ -20,5 +20,11 @@
   "collab": [
     "zielkarapoto"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "zielkarapoto"
+  ],
+  "midiaId": "18123416114092046",
+  "postadoEm": "2026-12-15T15:00:54.098Z"
 }
