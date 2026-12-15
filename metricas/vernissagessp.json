@@ -282,6 +282,12 @@
       "seguidores": 141,
       "seguindo": 107,
       "posts": 67
+    },
+    {
+      "data": "2026-12-15",
+      "seguidores": 142,
+      "seguindo": 107,
+      "posts": 68
     }
   ],
   "midias": {
@@ -351,9 +357,6 @@
       "curtidas": 20,
       "comentarios": 2,
       "link": "https://www.instagram.com/p/DefRfgjAaaP/",
-      "alcance": 233,
-      "salvos": 0,
-      "envios": 2,
       "formato": null
     },
     "18125030800687437": {
@@ -801,7 +804,7 @@
       "curtidas": 11,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dfh-tkPIzxi/",
-      "alcance": 58,
+      "alcance": 59,
       "salvos": 3,
       "envios": 1,
       "formato": "editais"
@@ -1094,7 +1097,7 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgc04O9EZws/",
-      "alcance": 26,
+      "alcance": 27,
       "salvos": 0,
       "envios": 1,
       "formato": "fixado"
@@ -1105,7 +1108,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 27,
+      "alcance": 28,
       "salvos": 0,
       "envios": 1,
       "formato": "vikmuniz"
@@ -1135,12 +1138,12 @@
     "18342302650259956": {
       "tipo": "FEED",
       "quando": "2026-12-06T15:00:37+0000",
-      "curtidas": 7,
+      "curtidas": 8,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgnIGkNkcHh/",
-      "alcance": 46,
+      "alcance": 104,
       "salvos": 0,
-      "envios": 0,
+      "envios": 1,
       "formato": "vhils"
     },
     "18119987999619488": {
@@ -1149,7 +1152,7 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgps47zFPfU/",
-      "alcance": 37,
+      "alcance": 38,
       "salvos": 1,
       "envios": 0,
       "formato": "editais"
@@ -1175,6 +1178,17 @@
       "salvos": 1,
       "envios": 0,
       "formato": "exposicao"
+    },
+    "17982196086132815": {
+      "tipo": "FEED",
+      "quando": "2026-12-14T15:30:30+0000",
+      "curtidas": 1,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/Dg7x4fbGw7r/",
+      "alcance": 15,
+      "salvos": 0,
+      "envios": 2,
+      "formato": "editais"
     }
   }
 }
