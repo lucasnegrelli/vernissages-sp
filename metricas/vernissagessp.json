@@ -288,6 +288,12 @@
       "seguidores": 142,
       "seguindo": 107,
       "posts": 68
+    },
+    {
+      "data": "2026-12-16",
+      "seguidores": 143,
+      "seguindo": 107,
+      "posts": 69
     }
   ],
   "midias": {
@@ -338,9 +344,6 @@
       "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DejprwrnGAw/",
-      "alcance": 12,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18116150084123167": {
@@ -1141,7 +1144,7 @@
       "curtidas": 8,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgnIGkNkcHh/",
-      "alcance": 104,
+      "alcance": 107,
       "salvos": 0,
       "envios": 1,
       "formato": "vhils"
@@ -1185,10 +1188,21 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dg7x4fbGw7r/",
-      "alcance": 15,
+      "alcance": 16,
       "salvos": 0,
       "envios": 2,
       "formato": "editais"
+    },
+    "18123416114092046": {
+      "tipo": "FEED",
+      "quando": "2026-12-15T15:00:47+0000",
+      "curtidas": 3,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/Dg-TSGPGW1d/",
+      "alcance": 7,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "exposicao"
     }
   }
 }
