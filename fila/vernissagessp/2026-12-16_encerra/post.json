@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-16_encerra",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-16T13:00:00-03:00",
   "imagens": [
@@ -12,5 +12,11 @@
   "collab": [
     "casatriangulo"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": true,
+  "collabConvidados": [
+    "casatriangulo"
+  ],
+  "midiaId": "17919359160560383",
+  "postadoEm": "2026-12-16T16:00:33.586Z"
 }
