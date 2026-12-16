@@ -291,9 +291,9 @@
     },
     {
       "data": "2026-12-16",
-      "seguidores": 143,
+      "seguidores": 144,
       "seguindo": 107,
-      "posts": 69
+      "posts": 70
     }
   ],
   "midias": {
@@ -325,9 +325,6 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DewiGEOnCXs/",
-      "alcance": 16,
-      "salvos": 0,
-      "envios": 0,
       "formato": null
     },
     "18494188033106239": {
@@ -1111,7 +1108,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DgiHVnxFpYQ/",
-      "alcance": 28,
+      "alcance": 29,
       "salvos": 0,
       "envios": 1,
       "formato": "vikmuniz"
@@ -1155,7 +1152,7 @@
       "curtidas": 2,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dgps47zFPfU/",
-      "alcance": 38,
+      "alcance": 39,
       "salvos": 1,
       "envios": 0,
       "formato": "editais"
@@ -1188,7 +1185,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dg7x4fbGw7r/",
-      "alcance": 16,
+      "alcance": 17,
       "salvos": 0,
       "envios": 2,
       "formato": "editais"
@@ -1196,13 +1193,24 @@
     "18123416114092046": {
       "tipo": "FEED",
       "quando": "2026-12-15T15:00:47+0000",
-      "curtidas": 3,
+      "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dg-TSGPGW1d/",
-      "alcance": 7,
-      "salvos": 0,
+      "alcance": 24,
+      "salvos": 1,
       "envios": 0,
       "formato": "exposicao"
+    },
+    "17919359160560383": {
+      "tipo": "FEED",
+      "quando": "2026-12-16T16:00:25+0000",
+      "curtidas": 2,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DhA-5RFls-4/",
+      "alcance": 6,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "encerra"
     }
   }
 }
