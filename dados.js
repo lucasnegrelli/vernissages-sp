@@ -384,11 +384,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Netso Terego — Ziel Karapotó",
-  v: "Galeria Aura",
-  quem: "Ziel Karapotó",
-  txt: "Primeira individual do artista em São Paulo, com texto curatorial de Melissa Alves. Pintura, objeto instalativo, performance e fotoperformance a partir de rituais como o Toré e o Ouricuri e das cosmologias do povo Karapotó. Abertura em 25 de novembro, até 30 de janeiro.",
-  link: "https://aura.art.br",
+  t: "Certas coisas em certos lugares — Pedro Zylbersztajn",
+  v: "Galeria Luisa Strina",
+  quem: "Pedro Zylbersztajn",
+  txt: "Duas instalações inéditas criadas para o espaço da galeria. Texto crítico de Marilia Loureiro. Abertura em 28 de novembro, até 30 de janeiro.",
+  link: "https://www.luisastrina.com.br",
   publi: false
 };
 
@@ -403,6 +403,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-17", k:"Certas coisas em certos lugares — Pedro Zylbersztajn|Galeria Luisa Strina"},
   {d:"2026-12-16", k:"Netso Terego — Ziel Karapotó|Galeria Aura"},
   {d:"2026-12-15", k:"a boca é um lugar — Raphaela Melsohn|Central Galeria"},
   {d:"2026-12-14", k:"Tomie Ohtake – O sol daqui|Instituto Tomie Ohtake"},
@@ -544,5 +545,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "16/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "17/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
