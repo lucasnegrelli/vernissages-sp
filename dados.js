@@ -384,11 +384,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Certas coisas em certos lugares — Pedro Zylbersztajn",
-  v: "Galeria Luisa Strina",
-  quem: "Pedro Zylbersztajn",
-  txt: "Duas instalações inéditas criadas para o espaço da galeria. Texto crítico de Marilia Loureiro. Abertura em 28 de novembro, até 30 de janeiro.",
-  link: "https://www.luisastrina.com.br",
+  t: "Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri",
+  v: "Pinacoteca Contemporânea",
+  quem: "biarritzzz, Christine Sun Kim, Jane Jin Kaisen, Vivian Caccuri",
+  txt: "Segunda parte da retrospectiva de Nam June Paik no Pina Contemporânea, com quatro artistas em diálogo com o pioneiro da videoarte. A performance Knots and Folds II, de Jane Jin Kaisen, abre a etapa em 28 de novembro. Abertura em 28 de novembro, até 18 de abril.",
+  link: "https://pinacoteca.org.br",
   publi: false
 };
 
@@ -403,6 +403,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-18", k:"Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri|Pinacoteca Contemporânea"},
   {d:"2026-12-17", k:"Certas coisas em certos lugares — Pedro Zylbersztajn|Galeria Luisa Strina"},
   {d:"2026-12-16", k:"Netso Terego — Ziel Karapotó|Galeria Aura"},
   {d:"2026-12-15", k:"a boca é um lugar — Raphaela Melsohn|Central Galeria"},
@@ -545,5 +546,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "17/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "18/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
