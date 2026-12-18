@@ -2652,17 +2652,6 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/Galeria-Lume-Florian-Raiss-Large.jpeg",
-        "md5": "6252a477b67ebc60abd28af676072865",
-        "fonte": "aqa",
-        "w": 1280,
-        "h": 1087,
-        "kb": 242,
-        "serveObra": false,
-        "serveComFoco": false
-      },
-      {
-        "n": 2,
         "url": "https://pacodasartes.org.br/wp-content/uploads/2026/11/STD_EntreParenteses_abertura_01.png",
         "md5": "b60c9144fa7cf1108178055b03f726a1",
         "fonte": "site",
@@ -2673,8 +2662,8 @@
         "serveComFoco": false
       }
     ],
-    "credLegenda": "Foto: Divulgação",
-    "atualizado": "2026-12-06",
+    "credLegenda": null,
+    "atualizado": "2026-12-18",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
@@ -2732,7 +2721,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-30",
+    "atualizado": "2026-12-18",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
@@ -2807,34 +2796,36 @@
   },
   "Revolta em preto e branco|Pinakotheke São Paulo": {
     "links": {
-      "aqa": "https://artequeacontece.com.br/evento/revolta-em-preto-e-branco-na-pinakotheke-sao-paulo/"
+      "aqa": "https://artequeacontece.com.br/evento/revolta-em-preto-e-branco-na-pinakotheke-sao-paulo/",
+      "site": "https://pinakotheke.com.br/news/26-agora-em-sp-revolta-em-preto-e-branco-a-partir-de-30-de-nov.-a-exposicao/",
+      "siteConfianca": 10
     },
     "candidatos": [
       {
         "n": 1,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/ROBERTO-BURLE-MARX-1909-1994-Jose-Piquet-Carneiro-1979_JA-154396_tratada-scaled.jpg",
-        "md5": "72ac600f32c37f80aa97f07402265d34",
-        "fonte": "aqa",
-        "w": 2560,
-        "h": 1845,
-        "kb": 1359,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite2007/usr/images/news/main_image/26/whatsapp-image-2026-11-23-at-15.49.20.jpeg",
+        "md5": "68ee8c8ea53388b1e739c49cdcc54b00",
+        "fonte": "site",
+        "w": 635,
+        "h": 804,
+        "kb": 20,
         "serveObra": false,
-        "serveComFoco": true
+        "serveComFoco": false
       },
       {
         "n": 2,
-        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/11/ROBERTO-BURLE-MARX-1909-1994-Jose-Piquet-Carneiro-1979_JA-154396_tratada.jpg",
-        "md5": "f269141e83f08ab4f9517cbe8c09ed81",
-        "fonte": "aqa",
-        "w": 6958,
-        "h": 5016,
-        "kb": 5867,
+        "url": "https://pinakotheke.com.br/custom_images/1200x630c/usr/images/news/main_image/26/whatsapp-image-2026-11-23-at-15.49.20.jpeg",
+        "md5": "21b100704e5b071907fd19722d30675a",
+        "fonte": "site",
+        "w": 1200,
+        "h": 630,
+        "kb": 88,
         "serveObra": false,
-        "serveComFoco": true
+        "serveComFoco": false
       }
     ],
-    "credLegenda": "Roberto Burle Marx, “José Piquet Carneiro”, (1979). Foto: Divulgação",
-    "atualizado": "2026-12-03",
+    "credLegenda": null,
+    "atualizado": "2026-12-18",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
