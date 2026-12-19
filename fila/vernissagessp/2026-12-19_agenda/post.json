@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-19_agenda",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-19T12:00:00-03:00",
   "imagens": [
@@ -16,5 +16,15 @@
     "danielian_galeria",
     "marlimatsumoto_"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabRecusados": [
+    "danielian_galeria"
+  ],
+  "collabUsado": true,
+  "collabConvidados": [
+    "casatriangulo",
+    "marlimatsumoto_"
+  ],
+  "midiaId": "18096716714235799",
+  "postadoEm": "2026-12-19T15:01:52.492Z"
 }
