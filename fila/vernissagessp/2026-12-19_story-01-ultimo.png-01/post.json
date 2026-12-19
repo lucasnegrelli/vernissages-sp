@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-19_story-01-ultimo.png-01",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "story",
   "quando": "2026-12-19T07:30:00-03:00",
   "imagens": [
@@ -9,5 +9,9 @@
   ],
   "legenda": "",
   "collab": [],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "17963964897298027",
+  "postadoEm": "2026-12-19T10:30:16.477Z"
 }
