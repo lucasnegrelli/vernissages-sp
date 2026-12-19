@@ -306,6 +306,12 @@
       "seguidores": 149,
       "seguindo": 100,
       "posts": 72
+    },
+    {
+      "data": "2026-12-19",
+      "seguidores": 150,
+      "seguindo": 100,
+      "posts": 73
     }
   ],
   "midias": {
@@ -715,9 +721,6 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DfAMwiznO1Q/",
-      "alcance": 14,
-      "salvos": 0,
-      "envios": 0,
       "formato": "agenda"
     },
     "17907416766666734": {
@@ -1180,7 +1183,7 @@
       "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dg2k3zuliwW/",
-      "alcance": 15,
+      "alcance": 16,
       "salvos": 1,
       "envios": 0,
       "formato": "exposicao"
@@ -1202,7 +1205,7 @@
       "curtidas": 5,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Dg-TSGPGW1d/",
-      "alcance": 31,
+      "alcance": 32,
       "salvos": 1,
       "envios": 0,
       "formato": "exposicao"
@@ -1213,7 +1216,7 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DhA-5RFls-4/",
-      "alcance": 111,
+      "alcance": 112,
       "salvos": 0,
       "envios": 2,
       "formato": "encerra"
@@ -1224,7 +1227,7 @@
       "curtidas": 4,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DhDdGZom3ap/",
-      "alcance": 23,
+      "alcance": 27,
       "salvos": 1,
       "envios": 0,
       "formato": "agenda"
@@ -1232,10 +1235,21 @@
     "18229289161342467": {
       "tipo": "FEED",
       "quando": "2026-12-18T15:02:18+0000",
-      "curtidas": 0,
+      "curtidas": 3,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DhGB1CHnI_3/",
-      "alcance": 6,
+      "alcance": 16,
+      "salvos": 0,
+      "envios": 0,
+      "formato": "agenda"
+    },
+    "18096716714235799": {
+      "tipo": "FEED",
+      "quando": "2026-12-19T15:01:47+0000",
+      "curtidas": 0,
+      "comentarios": 0,
+      "link": "https://www.instagram.com/p/DhImkkGFHq8/",
+      "alcance": 4,
       "salvos": 0,
       "envios": 0,
       "formato": "agenda"
