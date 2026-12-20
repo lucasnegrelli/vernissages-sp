@@ -229,7 +229,6 @@ const EXPOS = [
 {t:"Mir Zaynen Do! Estamos aqui! — Yael Bartana",a:"Yael Bartana",v:"Casa do Povo",ini:"2026-12-02",fim:"2027-01-30",d:"Filme de Yael Bartana rodado no TAIB com o Coral Tradição e o Ilú Obá de Min, acompanhado de arquivos, partituras e estandartes. Terça a sábado, 14h às 19h.",img:"",cred:""},
 {t:"35º Programa de Exposições do CCSP",a:"Alex Oliveira, Arivanio Kixelô, Beá Meira, Blecaute, Chris Ameln, Dani Cavalier, Douglas de Souza, Frederico Ravioli, Gabriel Pessoto, Gu da Cei, João Nascimento, Marcelle Nascimento, Mari Dagli, Marlan Cotrim, Mitsy Queiroz, Orimà, Oto Ferreira, Rafael Pagatini, Rodrigo Linhares, Sylvana Lobo, Talita Hoffmann, Valentina Tedeschi, Walter Pimentel, Yanaki Herrera, Raphael Escobar, Lídia Lisboa",v:"Centro Cultural São Paulo (CCSP)",ini:"2026-11-14",fim:"2027-02-28",d:"Mostra do edital anual de exposições, com 24 artistas selecionados e projetos inéditos de Raphael Escobar e Lídia Lisboa. Pisos Caio Graco e Flávio de Carvalho. Gratuito.",img:"",cred:""},
 {t:"Tecnologias baixas — Lucas Almeida",a:"Lucas Almeida",v:"Galeria Pilar",ini:"2026-11-17",fim:"2027-01-16",d:"Pinturas e colagens recentes que misturam acrílica, papelão e cerâmica. Texto de Caio Bonifácio.",img:"",cred:""},
-{t:"Frater — Artur, Carlos e Rubens Matuck",a:"Artur Matuck, Carlos Matuck, Rubens Matuck",v:"Gravura Brasileira",ini:"2026-10-31",fim:"2026-12-12",d:"Primeira mostra que reúne os três irmãos Matuck, com curadoria de Miguel Paladino.",img:"",cred:""},
 {t:"1:1",a:"Fyodor Pavlov Andreevich, Aline Setton, Beatriz Lindenberg",v:"MITS Galeria",ini:"2026-11-26",fim:null,d:"Curadoria de Lara Maia. Trabalhos na escala do corpo, o da artista ou o do visitante. Fica até fevereiro de 2027; dia de encerramento não divulgado.",img:"",cred:""},
 {t:"Cláudio Pastro — Uma ponte entre dois mundos",a:"Cláudio Pastro",v:"Museu de Arte Sacra de São Paulo",ini:"2026-11-07",fim:"2027-03-28",d:"As séries Parábolas e Cântico dos Cânticos, do fim dos anos 1980, pela primeira vez em São Paulo, nos dez anos da morte do artista. Curadoria de Silvana Borges e Christiane Meier.",img:"",cred:""},
 {t:"Igreja dos Remédios — Reconstruindo Memórias",a:"",v:"Museu de Arte Sacra de São Paulo",ini:"2026-12-05",fim:"2027-03-28",d:"Documentos, pinturas e realidade aumentada recuperam a igreja demolida em 1942 e 1943. Curadoria de Yasmine Machado Lima, Lucas Almeida e Andrew Britt.",img:"",cred:""},
@@ -246,7 +245,6 @@ const EXPOS = [
 {t:"África: ancestralidade e sincretismos",a:"",v:"Fundação Maria Luisa e Oscar Americano",ini:"2026-10-24",fim:"2027-03-01",d:"Reúne 94 peças, entre máscaras, esculturas, bustos e objetos ligados à religiosidade de povos do continente africano.",img:"",cred:""},
 {t:"Atrito: arqueologia do presente — Vhils",a:"Vhils",v:"Galleria Continua São Paulo",ini:"2026-11-14",fim:"2027-02-20",d:"Curadoria de Ana Carolina Ralston. Exposição do artista português Alexandre Farto, o Vhils. De terça a sexta, das 10h às 18h, e sábado, das 10h às 15h. Entrada gratuita.",img:"img/atrito-galleria-continua-sao-paulo.jpg",cred:"Foto: Jose Pando Lucas. Cortesia Galleria Continua"},
 {t:"Tédio — Daniel Lannes",a:"Daniel Lannes",v:"Galeria Luis Maluf",ini:"2026-11-28",fim:"2026-12-18",d:"Pinturas que revisitam a história de Adão e Eva no Éden. Integra a programação dos 12 anos da galeria. Na unidade da Barra Funda, R. Brigadeiro Galvão, 996. Entrada gratuita.",img:"img/tedio-galeria-luis-maluf.jpg",cred:"Daniel Lannes, detalhe. Cortesia Galeria Luis Maluf"},
-{t:"Órbitas Cruzadas",a:"Alice Leite Flores, Gabriela Siqueira, Chiko, Diogo Costa Pinto, Eduardo Mattos, João Faveret, João Rietmann, Maltchique, Maria do Carmo Verdi, Mariana Guardani, Patricia Peixoto, Inou, Pedro Sodré, Raphael Tepedino, Weslley Ferreira",v:"Objeto Particular",ini:"2026-11-28",fim:"2026-12-12",d:"Quinze obras de 15 artistas do Antes do Futuro, grupo de estudos fundado em 2019 e organizado pela artista Luiza Crosman. Entrada gratuita.",img:"img/orbitas-cruzadas-objeto-particular.jpg",cred:"João Rietmann, Arrasto. Foto: Antes do Futuro"},
 {t:"(entre parênteses: a arte de Florian Raiss)",a:"Florian Raiss",v:"Paço das Artes",ini:"2026-12-03",fim:null,d:"Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",img:"img/entre-parenteses-a-arte-de-florian-raiss-paco-das-artes.png",cred:"Cortesia Paço das Artes"},
 {t:"Lost in Translation (Encontros e desencontros) — Vik Muniz",a:"Vik Muniz",v:"Casa-ateliê Tomie Ohtake",ini:"2026-11-29",fim:"2027-02-28",d:"Curadoria de Tálisson Melo. Fotografias da série Metachrome, de 2024 e 2025, e trabalhos de 2026 reinterpretam composições de Tomie Ohtake na casa em que a artista viveu. Entrada paga.",img:"img/lost-in-translation-casa-atelie-tomie-ohtake.jpg",cred:"Vik Muniz, Color Studies 13, after Tomie Ohtake. Cortesia Instituto Tomie Ohtake"},
 {t:"Jesús Soto",a:"Jesús Soto",v:"MASP",ini:"2026-11-27",fim:"2027-04-04",d:"Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis.",img:"img/jesus-soto-masp.jpg",cred:"Jesús Soto, Materia y vibración, 1961. Cortesia Archives Soto, Paris"},
@@ -283,7 +281,6 @@ const EXPOS = [
 {t:"Constelação em trânsito: uma escuta cartográfica",v:"Galpão da Lapa",ini:"2025-09-06",fim:"2027-03-01",d:"Mostra de longa duração da coleção privada de arte contemporânea brasileira do Galpão da Lapa, organizada em três eixos - Arquiteturas do Inconsciente, Geometrias do Sul e Topologias do Orgânico - a partir de uma escuta do próprio acervo. Visitas guiadas gratuitas mediante agendamento, quintas e sábados.",img:"img/constelacao-em-transito-uma-escuta-cartografica-galpao-da-la.jpg",cred:"Cortesia Galpão da Lapa",foco:50},
 
 /* --- confirmadas na fonte primária em 14/09/2026, casas já mapeadas sem nada em cartaz na base --- */
-{t:"Longitudes",a:"Johanna Calle",v:"Galeria Marília Razuk",ini:"2026-09-12",fim:"2026-12-12",d:"Exposição individual.",img:"img/longitudes-galeria-marilia-razuk.jpg",cred:"Cortesia Galeria Marília Razuk"},
 
 /* --- casas novas mapeadas hoje: mostra atual confirmada na fonte --- */
 
@@ -304,7 +301,6 @@ const EXPOS = [
    tirada do cartaz da 2a edicao (imagem do post); flyer tipografico, sem
    imagem de obra disponivel. */
 /* confirmado no Instagram (@galeriasuperficie, 17 e 23/09/2026). */
-{t:"Gestos",v:"Galeria Superfície",ini:"2026-08-29",fim:"2026-12-12",d:"Coletiva com 27 artistas de diferentes gerações, a partir da ideia de gesto do livro de Vilém Flusser. Curadoria de Paulo Venancio Filho e Gustavo Nóbrega, inaugura a nova sede da galeria na Vila Madalena.",img:"img/gestos-galeria-superficie.jpg",cred:"Cortesia Galeria Superfície",vista:true},
 /* confirmado no Instagram (@massape_projetos, 21/09/2026). */
 {t:"Pablo Delano: Museu da Antiga Colônia",a:"Pablo Delano",v:"MASP",ini:"2026-10-30",fim:"2027-01-31",d:"Individual no Edifício Lina Bo Bardi, com curadoria de Adriano Pedrosa e Fernando Oliva.",img:"img/pablo-delano-museu-da-antiga-colonia-masp.webp",cred:"Pablo Delano, As duas bandeiras (2020-em processo). Divulgação MASP",foco:50},
 {t:"Rosa Elena Curruchich: crônicas de Comalapa",a:"Rosa Elena Curruchich",v:"MASP",ini:"2026-10-30",fim:"2027-04-04",d:"Primeira mostra da artista guatemalteca no Brasil: mais de 80 obras de pequeno formato. Curadoria de Yudi Rafael e Guilherme Giufrida.",img:"img/rosa-elena-curruchich-cronicas-de-comalapa-masp.webp",cred:"Rosa Elena Curruchich, Van a escoger capitana del nuevo año, c. 1980. Acervo MASP. Foto: Eduardo Ortega",foco:53,img2:"img/rosa-elena-curruchich-cronicas-de-comalapa-masp-2.jpg"},
@@ -384,11 +380,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Estrada, caminhos retos — Adolfo Estrada",
-  v: "DAN Galeria",
-  quem: "Adolfo Estrada",
-  txt: "Individual na DAN Contemporânea, na R. Amauri, 73. Abertura em 21 de novembro, até 27 de fevereiro.",
-  link: "https://www.dangaleria.com.br",
+  t: "Jesús Soto",
+  v: "MASP",
+  quem: "Jesús Soto",
+  txt: "Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis. Abertura em 27 de novembro, até 4 de abril.",
+  link: "https://masp.org.br",
   publi: false
 };
 
@@ -403,6 +399,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-20", k:"Jesús Soto|MASP"},
   {d:"2026-12-19", k:"Estrada, caminhos retos — Adolfo Estrada|DAN Galeria"},
   {d:"2026-12-18", k:"Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri|Pinacoteca Contemporânea"},
   {d:"2026-12-17", k:"Certas coisas em certos lugares — Pedro Zylbersztajn|Galeria Luisa Strina"},
@@ -547,5 +544,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "19/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "20/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
