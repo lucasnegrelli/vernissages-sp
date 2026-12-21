@@ -81,7 +81,9 @@ function gerarFeed() {
   const ed = gerarEditais();
   if (ed) return ed;
   // 'obra' (peça solta) saiu em 07/12/2026: enchia a grade e não trazia ninguém. Sem peça boa, o dia fica sem feed.
-  const ordem = dow === 4 ? ['agenda', 'encerra'] : ['encerra', 'estreia', 'agenda'];
+  /* 21/12/2026: agenda SÓ na quinta. Antes ela era reserva nos outros dias e saiu 3x seguidas (17, 18 e 19/12),
+     quase igual; o Lucas detestou. Sem encerra/estreia boa, o dia fica sem feed (stories seguem). */
+  const ordem = dow === 4 ? ['agenda', 'encerra'] : ['encerra', 'estreia'];
   const motivos = [];
   for (const f of ordem) {
     // limpa o que uma tentativa anterior deixou, para a próxima não herdar config
