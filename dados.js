@@ -313,7 +313,6 @@ const EXPOS = [
 {t:"Jacqueline Humphries e JH Studio",a:"Jacqueline Humphries, Peter Granados, Paul Kopkau, Ciccio",v:"Auroras",ini:"2026-10-17",fim:"2027-01-16",d:"Primeira exposição de Humphries no Brasil, com pinturas e seis livros de artista, e obras de três artistas do seu ateliê. Abertura em 17 de outubro, das 14h às 17h, com performance de Arto Lindsay às 16h. Em cartaz até 16 de janeiro de 2027.",img:"img/jacqueline-humphries-e-jh-studio-auroras.jpg",cred:"Cortesia Auroras"},
 {t:"Pequenos Afetos",a:"",v:"Farol Santander",ini:"2026-10-16",fim:"2027-01-10",d:"Nova exposição temporária do Farol Santander, que estreia em 16 de outubro. Visitação de terça a domingo, das 9h às 20h, com última entrada às 19h.",img:"img/pequenos-afetos-farol-santander.jpg",cred:"Cortesia Farol Santander"},
 {t:"Belezas Brasileiras",a:"Adriano Gambarini, Gabriel Bonatto, Ricardo Rojas, Toni Pires",v:"MIS — Museu da Imagem e do Som",ini:"2026-10-13",fim:null,d:"Quatro ensaios fotográficos percorrem a Caatinga, a Serra da Mantiqueira, a paisagem urbana paulistana e cenas do cotidiano. Abertura em 13 de outubro, às 19h; encerramento não divulgado.",img:"",cred:""},
-{t:"Afropindorama: tecnologia do afeto. Práticas de bem viver",a:"",v:"Museu Afro Brasil Emanoel Araujo",ini:"2026-10-10",fim:"2026-12-13",d:"Curadoria de Vera Nunes, a partir das reflexões de Nego Bispo dos Santos, Célia Tupinambá e Alberto Acosta, com obras do acervo e produções contemporâneas. Galeria da Marquise; entrada gratuita.",img:"",cred:""},
 {t:"Troca de segredos — Barrão",a:"Barrão",v:"Fortes D'Aloia & Gabriel — Galeria",ini:"2026-11-03",fim:"2027-01-16",d:"Esculturas feitas de fragmentos de porcelana de objetos decorativos e utilitários coletados em feiras de usados, e aquarelas do mesmo pensamento escultórico. Abertura em 3 de novembro, das 18h às 21h.",img:"img/troca-de-segredos-fortes-d-aloia-gabriel-galeria.jpg",cred:"Cortesia Fortes D'Aloia & Gabriel",img2:"img/troca-de-segredos-fortes-d-aloia-gabriel-galeria-2.jpg"},
 {t:"Ver o mundo — João Luiz Musa",a:"João Luiz Musa",v:"Luciana Brito Galeria",ini:"2026-11-07",fim:"2026-12-19",d:"Primeira individual do artista desde 2012. Reúne fotografias da pesquisa de livre-docência na ECA-USP. Abertura em 7 de novembro.",img:"img/ver-o-mundo-luciana-brito-galeria.webp",cred:"Cortesia Luciana Brito Galeria",foco:55,img2:"img/ver-o-mundo-luciana-brito-galeria-2.jpg",img3:"img/ver-o-mundo-luciana-brito-galeria-3.jpg"},
 {t:"Mucki Botkay: pinturas bordadas",a:"Mucki Botkay",v:"Galatea",ini:"2026-11-05",fim:null,d:"Curadoria e texto crítico de Tomás Toledo. Reúne 18 trabalhos de 2025 e 2026, feitos com milhares de miçangas de vidro bordadas à mão sobre tela, com fauna e flora brasileiras. Abertura em 5 de novembro, das 18h às 21h, na unidade Oscar Freire; encerramento não divulgado.",img:"img/mucki-botkay-pinturas-bordadas-galatea.jpg",cred:"Cortesia Galatea"},
@@ -380,11 +379,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Jesús Soto",
-  v: "MASP",
-  quem: "Jesús Soto",
-  txt: "Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis. Abertura em 27 de novembro, até 4 de abril.",
-  link: "https://masp.org.br",
+  t: "56º Anual de Arte FAAP",
+  v: "MAB FAAP",
+  quem: "",
+  txt: "Obras de 41 alunos selecionadas por comissão de premiação, na Sala Annie Alvares Penteado. O museu fecha para recesso de 21/12 a 4/1. Abertura em 1 de dezembro, até 28 de março.",
+  link: "https://www.faap.br/museu",
   publi: false
 };
 
@@ -399,6 +398,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-21", k:"56º Anual de Arte FAAP|MAB FAAP"},
   {d:"2026-12-20", k:"Jesús Soto|MASP"},
   {d:"2026-12-19", k:"Estrada, caminhos retos — Adolfo Estrada|DAN Galeria"},
   {d:"2026-12-18", k:"Hyundai Translocal Series: Via Satélite – Diálogos com Nam June Paik – biarritzzz, Christine Sun Kim, Jane Jin Kaisen e Vivian Caccuri|Pinacoteca Contemporânea"},
@@ -544,5 +544,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "20/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "21/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
