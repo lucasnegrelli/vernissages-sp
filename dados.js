@@ -379,11 +379,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "56º Anual de Arte FAAP",
-  v: "MAB FAAP",
-  quem: "",
-  txt: "Obras de 41 alunos selecionadas por comissão de premiação, na Sala Annie Alvares Penteado. O museu fecha para recesso de 21/12 a 4/1. Abertura em 1 de dezembro, até 28 de março.",
-  link: "https://www.faap.br/museu",
+  t: "Aquilo que nos resiste — Ani Cuenca",
+  v: "Galeria Lume",
+  quem: "Ani Cuenca",
+  txt: "Individual da artista, aberta junto com a mostra de Clara Moreira. Abertura em 5 de dezembro, até 6 de fevereiro.",
+  link: "https://www.galerialume.com",
   publi: false
 };
 
@@ -398,6 +398,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-22", k:"Aquilo que nos resiste — Ani Cuenca|Galeria Lume"},
   {d:"2026-12-21", k:"56º Anual de Arte FAAP|MAB FAAP"},
   {d:"2026-12-20", k:"Jesús Soto|MASP"},
   {d:"2026-12-19", k:"Estrada, caminhos retos — Adolfo Estrada|DAN Galeria"},
@@ -544,5 +545,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "21/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "22/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
