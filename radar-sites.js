@@ -26,7 +26,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { acharPrazo, prazoRelativo, categoriaDe, escopoDe, norm, decodeHTML, HOJE } = require('./radar-editais.js');
+const { acharPrazo } = require('./prazo.js');
+const { prazoRelativo, categoriaDe, escopoDe, norm, decodeHTML, HOJE } = require('./radar-editais.js');
 
 const RAIZ = __dirname;
 const argv = process.argv.slice(2);
@@ -50,7 +51,7 @@ async function pegar(url) {
   } catch (e) { return { erro: (e.name === 'AbortError' ? 'timeout' : String(e.message || e)).slice(0, 60) }; }
   finally { clearTimeout(t); }
 }
-const texto = h => decodeHTML(String(h || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/gi, ' '));
+const texto = h => decodeHTML(String(h || '').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<\/(p|li|h\d|div)>|<br[^>]*>/gi, ' . ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/gi, ' '));
 
 /* links candidatos de uma página-índice */
 function candidatos(html, base, fonte) {
@@ -78,16 +79,37 @@ function candidatos(html, base, fonte) {
 function tituloDaPagina(html, fallback) {
   const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
   const ti = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
-  let t = decodeHTML(h1 || ti || fallback || '').replace(/\s+[|–—-]\s+[^|–—-]{3,40}$/, '').trim();
+  let t = decodeHTML((h1 || ti || fallback || '').replace(/<!--[\s\S]*?-->/g, ' ')).replace(/\s+[|–—-]\s+[^|–—-]{3,40}$/, '').trim();
   if (norm(t).length < 8) t = decodeHTML(fallback || '');
   return t.length > 130 ? t.slice(0, 127).replace(/\s+\S*$/, '') + '…' : t;
+}
+
+/* lê uma página de chamada; null se fechou ou não é chamada */
+function lerPagina(p, c, f) {
+  const corpo = texto(p.html);
+  const n = norm(corpo.slice(0, 9000));
+  if (ENCERRADO.test(n) && !/(abertas|abre|prorrog)/.test(n.slice(0, 1500))) return null;
+  /* fonte que mistura linguagens (Funarte, Prefeitura) só vale se a página falar de artes visuais */
+  if (f.exigeTexto && !new RegExp(f.exigeTexto).test(n)) return null;
+  const titulo = tituloDaPagina(p.html, c.tx);
+  if (!GATILHO.test(norm(titulo + ' ' + c.href)) || /^abertura d[ae] exposi|\bresultado\b/.test(norm(titulo))) return null;
+  const prazo = acharPrazo(corpo) || prazoRelativo(corpo.slice(0, 3000), HOJE);
+  if (prazo && prazo < HOJE) return null;                       /* prazo lido já passou */
+  /* sem prazo: só vale se a página fala de inscrição ou candidatura (descarta página institucional de programa) */
+  if (!prazo && !/(inscri|candidat|aberta|abertas|open call|apply|submiss|selecao|formulario)/.test(n)) return null;
+  const resu = corpo.replace(/\s+/g, ' ').replace(/(?: \.)+(?= )/g, '').trim().slice(0, 240);
+  const it = { titulo, resumo: resu };
+  return {
+    t: titulo, fonte: f.nome + ' (site oficial)', link: p.url || c.href, pub: '', prazo: prazo || null,
+    cat: categoriaDe(it), onde: f.escopo || escopoDe(it), resumo: resu, visto: HOJE, via: 'site'
+  };
 }
 
 (async () => {
   const cfg = lerJSON(path.join(RAIZ, 'radar/fontes-sites.json'), { fontes: [] });
   const fontes = (cfg.fontes || []).filter(f => f && f.url);
   console.log(`radar-sites · ${HOJE} · ${fontes.length} fonte(s) oficial(is)`);
-  const itens = [], resumo = [];
+  const itens = [], resumo = [], vistos = new Set();
 
   for (const f of fontes) {
     const r = await pegar(f.url);
@@ -101,23 +123,10 @@ function tituloDaPagina(html, fallback) {
       const p = await pegar(c.href);
       lidos++;
       if (p.erro) continue;
-      const corpo = texto(p.html);
-      const n = norm(corpo.slice(0, 9000));
-      if (ENCERRADO.test(n) && !/(abertas|abre|prorrog)/.test(n.slice(0, 1500))) continue;
-      /* fonte que mistura linguagens (Funarte, Prefeitura) só vale se a página falar de artes visuais */
-      if (f.exigeTexto && !new RegExp(f.exigeTexto).test(n)) continue;
-      const titulo = tituloDaPagina(p.html, c.tx);
-      if (!GATILHO.test(norm(titulo + ' ' + c.href))) continue;
-      const prazo = acharPrazo(corpo.slice(0, 6000)) || prazoRelativo(corpo.slice(0, 3000), HOJE);
-      if (prazo && prazo < HOJE) continue;                       /* prazo lido já passou */
-      /* sem prazo: só vale se a página fala de inscrição ou candidatura (descarta página institucional de programa) */
-      if (!prazo && !/(inscri|candidat|aberta|abertas|open call|apply|submiss|selecao|formulario)/.test(n)) continue;
-      const resu = corpo.replace(/\s+/g, ' ').trim().slice(0, 240);
-      const it = { titulo, resumo: resu };
-      itens.push({
-        t: titulo, fonte: f.nome + ' (site oficial)', link: p.url || c.href, pub: '', prazo: prazo || null,
-        cat: categoriaDe(it), onde: f.escopo || escopoDe(it), resumo: resu, visto: HOJE, via: 'site'
-      });
+      vistos.add(c.href); vistos.add(p.url);
+      const it = lerPagina(p, c, f);
+      if (!it) continue;
+      itens.push(it);
       vivos++;
     }
     resumo.push(`  ✓ ${f.nome.padEnd(28)} ${String(cands.length).padStart(2)} links · ${lidos} páginas lidas · ${vivos} chamada(s) viva(s)`);
@@ -126,7 +135,15 @@ function tituloDaPagina(html, fallback) {
   /* o que já estava no arquivo continua enquanto a fonte ainda o mostra (visto há ≤ 10 dias) ou o prazo não passou */
   const dif = (a, b) => Math.round((Date.parse(b + 'T12:00') - Date.parse(a + 'T12:00')) / 864e5);
   const vivo = x => x.prazo ? x.prazo >= HOJE : (x.visto && dif(x.visto, HOJE) <= 10);
-  const antigos = (lerJSON(SAIDA, {}).itens) || [];
+  /* o que já estava no ar é reaberto todo dia: fechou, sai */
+  const antigos = [];
+  for (const x of (lerJSON(SAIDA, {}).itens) || []) {
+    if (vistos.has(x.link)) continue;
+    const p = await pegar(x.link);
+    if (p.erro) { antigos.push(x); continue; }
+    const nome = String(x.fonte).replace(' (site oficial)', ''), it = lerPagina(p, { href: x.link, tx: x.t }, fontes.find(f => f.nome === nome) || { nome, escopo: x.onde });
+    if (it) antigos.push({ ...x, prazo: it.prazo }); else console.log('  saiu: ' + x.t.slice(0, 70));
+  }
   const porLink = new Map();
   [...antigos, ...itens].forEach(x => { if (x.link && vivo(x)) porLink.set(x.link, Object.assign({}, porLink.get(x.link) || {}, x)); });
   const finais = [...porLink.values()].sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999'));

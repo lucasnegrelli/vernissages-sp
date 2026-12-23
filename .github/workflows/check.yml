@@ -26,6 +26,9 @@ jobs:
       - name: guarda do layout da home (Abre esta semana)
         run: node check-layout.test.js
 
+      - name: Leitor de prazo dos editais
+        run: node prazo.test.js
+
       # Checagens que dependem do calendario (carimbo do dia, destaque de hoje,
       # mostras encerradas, editais vencidos) so travam quando o commit mexe no
       # dados.js. Assim um push de README numa terca qualquer nao fica vermelho.

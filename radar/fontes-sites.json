@@ -32,12 +32,19 @@
   },
   {
    "nome": "Funarte",
-   "url": "https://www.gov.br/funarte/pt-br/assuntos/editais",
+   "url": "https://www.gov.br/funarte/pt-br/editais-1/em-andamento",
    "escopo": "brasil",
-   "hrefOk": "/editais/20(25|26)|fomento|premio|residenc",
+   "hrefOk": "/editais(-1)?/20(26|27)|fomento|premio|residenc",
    "hrefNao": "forca-de-trabalho|notificacao|licitac|acesso-a-informacao",
    "textoNao": "plataforma|linktr",
    "exigeTexto": "artes visuais|artista visual|artistas visuais|fotograf|arte contemporanea|artes plasticas"
+  },
+  {
+   "nome": "Museu da Cidade de São Paulo",
+   "url": "https://www.museudacidade.prefeitura.sp.gov.br/",
+   "escopo": "sp",
+   "hrefOk": "/edital",
+   "hrefNao": "educativ|licitac"
   }
  ]
 }

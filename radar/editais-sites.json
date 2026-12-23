@@ -3,39 +3,15 @@
  "aviso": "Lido nas páginas oficiais de quem abriu a chamada. Regulamento e prazo podem mudar: confirme antes de se inscrever.",
  "itens": [
   {
-   "t": "Residência Juntó",
-   "fonte": "Instituto Tomie Ohtake (site oficial)",
-   "link": "https://www.institutotomieohtake.org.br/residencia-junto/",
+   "t": "Edital de Artes Visuais – MCSP",
+   "fonte": "Museu da Cidade de São Paulo (site oficial)",
+   "link": "https://www.museudacidade.prefeitura.sp.gov.br/editalartenomuseudacidade/",
    "pub": "",
-   "prazo": "2026-12-24",
-   "cat": "residencia",
+   "prazo": "2027-01-19",
+   "cat": "fomento",
    "onde": "sp",
-   "resumo": "Residência Juntó - Instituto Tomie Ohtake Pular para conteúdo Menu Instituto Tomie Ohtake CALENDÁRIO DE FINAL DE ANO O Instituto Tomie Ohtake estará fechado entre 24—28.dez 2026 e em 31.dez 2026 e 1.jan 2027. A Casa-ateliê Tomie Ohtake esta",
+   "resumo": "Edital de Artes Visuais – MCSP | Museu da Cidade de São Paulo Skip to content MCSP | Museu da Cidade de São Paulo O Museu da Cidade de São Paulo – complexo cultural museológico, de natureza socioantropológica, geográfica e histórica – propõ",
    "visto": "2026-12-23",
-   "via": "site"
-  },
-  {
-   "t": "Abertura da exposição Mezanino Aberto no MAB FAAP",
-   "fonte": "FAAP MAB (site oficial)",
-   "link": "https://www.faap.br/noticia/mab-faap-abre-exposicao-do-programa-mezanino-aberto-e-lanca-edital-para-2027/",
-   "pub": "",
-   "prazo": "2027-02-28",
-   "cat": "chamada",
-   "onde": "sp",
-   "resumo": "--> --> Abertura da exposição Mezanino Aberto no MAB FAAP - FAAP --> --> --> --> ‹ › × &times; Previous Next Página Inicial Nossos Cursos Arte e Cultura A FAAP Área Logada Notícias Eventos Nossos Cursos Nossos Cursos Graduação Pós-Graduação",
-   "visto": "2026-12-23",
-   "via": "site"
-  },
-  {
-   "t": "Pivô Boulevard lança Chamada Aberta para Residências Artísticas em 2027",
-   "fonte": "Pivô (site oficial)",
-   "link": "https://pivo.org.br/noticias/pivo-boulevard-lanca-chamada-aberta-para-residencias-artisticas-em-2027/",
-   "pub": "",
-   "prazo": "2027-06-30",
-   "cat": "residencia",
-   "onde": "sp",
-   "resumo": "Pivô Boulevard lança Chamada Aberta para Residências Artísticas em 2027 - Pivô PT | EN | MENU // SP // // --> SP Exposições SP Pivô Pesquisa Pivô Recebe Biblioteca Pivô Satélite // SSA // // --> SSA Exposições SSA Pivô Residência Pivô Progr",
-   "visto": "2026-12-08",
    "via": "site"
   },
   {
@@ -46,7 +22,19 @@
    "prazo": null,
    "cat": "residencia",
    "onde": "sp",
-   "resumo": "Pivô Residência - Pivô PT | EN | MENU // SP // // --> SP Exposições SP Pivô Pesquisa Pivô Recebe Biblioteca Pivô Satélite // SSA // // --> SSA Exposições SSA Pivô Residência Pivô Programa público Pivô Projetos Sala de leitura Pivô SSA Receb",
+   "resumo": "Pivô Residência - Pivô PT | EN | MENU SP Exposições SP Pivô Pesquisa Pivô Recebe Biblioteca Pivô Satélite SSA Exposições SSA Pivô Residência Pivô Programa público Pivô Projetos Sala de leitura Pivô SSA Recebe Idioma: Português English O Piv",
+   "visto": "2026-12-23",
+   "via": "site"
+  },
+  {
+   "t": "Residência Artística FAAP – São Paulo",
+   "fonte": "FAAP MAB (site oficial)",
+   "link": "https://www.faap.br/residencia-artistica/",
+   "pub": "",
+   "prazo": null,
+   "cat": "residencia",
+   "onde": "sp",
+   "resumo": "Residência Artística FAAP – São Paulo - FAAP ‹ › × &times; Previous Next Residência Artística FAAP São Paulo Residência Artística FAAP São Paulo Inscrições Abertas Inscreva-se Página Inicial Nossos Cursos Arte e Cultura A FAAP Área Logada N",
    "visto": "2026-12-23",
    "via": "site"
   },
@@ -59,18 +47,6 @@
    "cat": "chamada",
    "onde": "sp",
    "resumo": "MAB FAAP APRESENTAÇÃO DE PROPOSTAS PARA EXPOSIÇÕES NO MAB FAAP 1 Login 2 Curso 3 Dados 4 Inscrição IDENTIFICAÇÃO DO PROPONENTE Nome Completo ou Razão Social CPF CNPJ (apenas se indicou a Razão Social. Caso contrário, N/A) E-mail Endereço Nú",
-   "visto": "2026-12-23",
-   "via": "site"
-  },
-  {
-   "t": "Residência Artística FAAP – São Paulo",
-   "fonte": "FAAP MAB (site oficial)",
-   "link": "https://www.faap.br/residencia-artistica/",
-   "pub": "",
-   "prazo": null,
-   "cat": "residencia",
-   "onde": "sp",
-   "resumo": "--> --> Residência Artística FAAP – São Paulo - FAAP --> --> --> --> ‹ › × &times; Previous Next Residência Artística FAAP São Paulo Residência Artística FAAP São Paulo Inscrições Abertas Inscreva-se Página Inicial Nossos Cursos Arte e Cult",
    "visto": "2026-12-23",
    "via": "site"
   }

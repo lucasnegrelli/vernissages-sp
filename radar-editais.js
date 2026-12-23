@@ -46,6 +46,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { acharPrazo } = require('./prazo.js');
 
 const RAIZ = __dirname;
 const DADOS = path.join(RAIZ, 'dados.js');
@@ -106,48 +107,7 @@ const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'e',
   'cultura', 'cultural', 'culturais', 'arte', 'artes', 'visuais', 'ano', '2026', '2027']);
 const toks = s => norm(s).split(' ').filter(t => t.length > 2 && !STOP.has(t));
 
-/* ---------- prazo no texto ---------- */
-const MESES = { janeiro: 1, fevereiro: 2, marco: 3, abril: 4, maio: 5, junho: 6, julho: 7,
-  agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12,
-  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8,
-  september: 9, october: 10, november: 11, december: 12,
-  jan: 1, fev: 2, feb: 2, mar: 3, abr: 4, apr: 4, mai: 5, jun: 6, jul: 7, ago: 8, aug: 8, set: 9, sep: 9, out: 10, oct: 10, nov: 11, dez: 12, dec: 12 };
-const pad = n => String(n).padStart(2, '0');
-
-/* Acha a data de encerramento mais provável no título + descrição. Devolve ISO
-   ou null. Prefere trechos com "até / prazo / inscrições / encerra" por perto. */
-function acharPrazo(txt) {
-  const t = norm(txt);
-  /* versão que preserva a barra, só para DD/MM[/AAAA] */
-  const tb = String(txt || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s\/]/g, ' ').replace(/\s+/g, ' ');
-  const achados = [];
-  const push = (iso, ctx) => { if (iso) achados.push({ iso, forte: /(ate|prazo|inscri|encerr|termin|deadline)/.test(ctx) }); };
-
-  // DD/MM/AAAA ou DD/MM
-  for (const m of tb.matchAll(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/g)) {
-    const d = +m[1], mo = +m[2]; let y = m[3] ? +m[3] : +HOJE.slice(0, 4);
-    if (y < 100) y += 2000;
-    if (d >= 1 && d <= 31 && mo >= 1 && mo <= 12) push(`${y}-${pad(mo)}-${pad(d)}`, tb.slice(Math.max(0, m.index - 30), m.index));
-  }
-  // "DD de mês [de AAAA]"
-  for (const m of t.matchAll(/\b(\d{1,2})\s+(?:de\s+)?([a-z]{3,9})(?:\s+(?:de\s+)?(\d{4}))?/g)) {
-    const mo = MESES[m[2]]; if (!mo || +m[1] < 1 || +m[1] > 31) continue;
-    const y = m[3] ? +m[3] : +HOJE.slice(0, 4);
-    push(`${y}-${pad(mo)}-${pad(+m[1])}`, t.slice(Math.max(0, m.index - 30), m.index));
-  }
-  for (const m of t.matchAll(/\b([a-z]{3,9})\s+(\d{1,2})(?:\s+(\d{4}))?\b/g)) {
-    const mo = MESES[m[1]]; if (!mo || +m[2] < 1 || +m[2] > 31) continue;
-    const y = m[3] ? +m[3] : +HOJE.slice(0, 4);
-    push(`${y}-${pad(mo)}-${pad(+m[2])}`, t.slice(Math.max(0, m.index - 30), m.index));
-  }
-  if (!achados.length) return null;
-  // futura e "forte" primeiro; senão a futura mais próxima; senão a mais tardia
-  const fut = achados.filter(a => a.iso >= HOJE);
-  const pool = fut.length ? fut : achados;
-  pool.sort((a, b) => (b.forte - a.forte) || a.iso.localeCompare(b.iso));
-  return pool[0].iso;
-}
-
+/* ---------- prazo no texto: ver prazo.js ---------- */
 /* "encerra nesta segunda", "inscrições até amanhã", "termina hoje": a data da matéria ancora o dia */
 const DIAS_SEM = { domingo: 0, segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6 };
 function prazoRelativo(txt, pubISO) {
@@ -205,7 +165,7 @@ async function buscarWP(f, apos) {
         link: String(p.link || '').replace(/[?&]utm_[^"'\s]+/g, '').trim(),
         pub: (p.date || '').slice(0, 10),
         resumo: desc.slice(0, 400),
-        prazo: acharPrazo(titulo + ' . ' + desc) || prazoRelativo(titulo + ' . ' + desc, (p.date || '').slice(0, 10))
+        prazo: acharPrazo(titulo + ' . ' + desc, (p.date || '').slice(0, 10)) || prazoRelativo(titulo + ' . ' + desc, (p.date || '').slice(0, 10))
       });
     }
   }
@@ -229,7 +189,7 @@ function itensDoFeed(xml, nomeFonte) {
       link: (link || '').replace(/[?&]utm_[^"'\s]+/g, '').trim(),
       pub: pubISO,
       resumo: desc.slice(0, 400),
-      prazo: acharPrazo(titulo + ' . ' + desc) || prazoRelativo(titulo + ' . ' + desc, pubISO)
+      prazo: acharPrazo(titulo + ' . ' + desc, pubISO) || prazoRelativo(titulo + ' . ' + desc, pubISO)
     });
   }
   return out;
@@ -237,7 +197,7 @@ function itensDoFeed(xml, nomeFonte) {
 
 /* Filtra o que claramente não é chamada aberta: notícia de resultado, cobertura
    de prêmio já entregue, resenha, entrevista, obituário. */
-const RUIDO = /(conquista|recebem|entrega d[eo]|homenage|concedid|resultad|selecionad|vencedor|contemplad|prorrog|retifica|inaugura|ganha (o |um )?premio|ganhou|recebe (o )?premio|recebeu|finalist|conheca os |vence(u|dora)|leva o premio|morre|falece|resenha|entrevista|lanca livro|livro de |critica de|é o vencedor)/i;
+const RUIDO = /(conquista|recebem|entrega d[eo]|homenage|concedid|resultad|selecionad|vencedor|contemplad|prorrog|retifica|inaugura|ganha (o |um )?premio|ganhou|recebe (o )?premio|recebeu|finalist|conheca os |vence(u|dora)?\b|\bpremia\b|podcast|\bconversa\b|bate-papo|palestra|abre exposi|audic|audiç|leva o premio|morre|falece|resenha|entrevista|lanca livro|livro de |critica de|é o vencedor)/i;
 function pareceOportunidade(it) {
   const cabeca = norm(it.titulo);
   if (RUIDO.test(it.titulo)) return false;
@@ -343,8 +303,21 @@ function relatorio(r, DATA, erros) {
   return L.join('\n');
 }
 
+/* ---------- a matéria inteira ----------
+   O resumo quase nunca traz o prazo. Antes de ir ao ar, e de novo todo dia, cada item tem a matéria aberta
+   (API do WordPress, que devolve só o texto, sem as notícias relacionadas) e o prazo lido ali. */
+async function conferir(x) {
+  let u; try { u = new URL(x.link); } catch (_) { return x; }
+  const slug = u.pathname.split('/').filter(Boolean).pop();
+  const r = await pegarJSON(u.origin + '/wp-json/wp/v2/posts?slug=' + encodeURIComponent(slug) + '&_fields=content,date');
+  const p = Array.isArray(r.json) && r.json[0];
+  if (!p || !p.content) { console.log('  ? não abriu a matéria: ' + x.t.slice(0, 60)); return x; }
+  const txt = x.t + ' . ' + decodeHTML(p.content.rendered.replace(/<\/(p|li|h\d|div)>|<br[^>]*>/gi, ' . '));
+  return { ...x, prazo: acharPrazo(txt, x.pub) || prazoRelativo(txt, x.pub) };
+}
+
 /* ---------- saída para o site ---------- */
-function escreverJSON(r, caminho) {
+async function escreverJSON(r, caminho) {
   const alvo = path.resolve(RAIZ, caminho);
   /* o que já estava no arquivo e ainda está vivo continua (a busca só olha a janela recente) */
   let antigos = [];
@@ -356,7 +329,11 @@ function escreverJSON(r, caminho) {
   }));
   const porLink = new Map();
   [...antigos, ...novos].forEach(x => { if (x.link && vivo(x)) porLink.set(x.link, Object.assign({}, porLink.get(x.link) || {}, x)); });
-  const itens = [...porLink.values()].sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.pub || '').localeCompare(a.pub || ''));
+  r.velhos.forEach(x => porLink.delete(x.link));   /* a rodada de hoje viu que fechou */
+  const lidos = [];
+  for (const x of porLink.values()) if (!RUIDO.test(x.t)) lidos.push(await conferir(x));
+  lidos.filter(x => !vivo(x)).forEach(x => console.log('  fechou em ' + x.prazo + ': ' + x.t.slice(0, 70)));
+  const itens = lidos.filter(vivo).sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.pub || '').localeCompare(a.pub || ''));
   fs.mkdirSync(path.dirname(alvo), { recursive: true });
   fs.writeFileSync(alvo, JSON.stringify({ gerado: HOJE, aviso: 'Detectado automaticamente em feeds e buscas. O prazo vem do texto da matéria: confirme na fonte oficial.', itens }, null, 1), 'utf8');
   console.log('  json do site: ' + itens.length + ' oportunidade(s) viva(s) em ' + caminho);
@@ -388,7 +365,7 @@ async function principal() {
   if (erros.length) erros.forEach(e => console.log('  ! ' + e));
 
   const jsonSaida = flag('json', null);
-  if (jsonSaida) escreverJSON(r, jsonSaida);
+  if (jsonSaida) await escreverJSON(r, jsonSaida);
 
   const md = relatorio(r, DATA, erros);
   const saida = flag('saida', null);
@@ -402,4 +379,4 @@ async function principal() {
 }
 /* roda como script; importado por radar-ig.js, só expõe as funções de leitura */
 if (require.main === module) principal().catch(e => { console.error(e); process.exit(1); });
-module.exports = { acharPrazo, prazoRelativo, categoriaDe, escopoDe, norm, decodeHTML, HOJE };
+module.exports = { prazoRelativo, categoriaDe, escopoDe, norm, decodeHTML, HOJE };

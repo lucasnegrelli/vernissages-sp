@@ -406,6 +406,8 @@ function paginaEditais(editais) {
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const ondeDe = txt => /são paulo|sp\b/i.test(txt || '') ? 'sp' : /exterior|internacional|londres|lisboa|paris|berlim/i.test(txt || '') ? 'exterior' : 'brasil';
 
+  /* o conferido à mão vale mais que o mesmo link achado pelo radar */
+  const semBarra = l => String(l || '').replace(/\/$/, ''), conferidos = new Set(editais.map(e => semBarra(e.link)));
   /* uma lista só: os editais conferidos à mão e os achados do radar, ordenados pelo prazo */
   const todos = [
     ...editais.map(e => {
@@ -413,7 +415,7 @@ function paginaEditais(editais) {
       return { conf: true, t: e.t, org: e.org || '', cat, onde: ondeDe(e.onde), prazo: e.prazo || '', link: e.link || '#', d: e.d || '', taxa: e.taxa || '',
         meta: [e.quem ? 'Quem pode: ' + e.quem : '', e.onde ? 'Abrangência: ' + e.onde : '', e.valor || '', e.taxa ? 'Inscrição ' + e.taxa : '', e.fonte ? 'Fonte: ' + e.fonte : ''].filter(Boolean).join(' · ') };
     }),
-    ...radar.map(r => {
+    ...radar.filter(r => !conferidos.has(semBarra(r.link))).map(r => {
       const cat = r.cat in CAT_EDITAL ? r.cat : 'chamada';
       return { conf: false, t: r.t, org: r.fonte || '', cat, onde: r.onde in ONDE_EDITAL ? r.onde : 'brasil', prazo: r.prazo || '', link: r.link, d: r.resumo || '', pub: r.pub, custo: r.custo || '', taxaTxt: r.taxaTxt || '', cita: r.cita || [],
         meta: r.via === 'site' ? 'Lido na página oficial de quem abriu a chamada' : r.via === 'plataforma' ? 'Listado por ' + String(r.fonte || '').split(' · ')[0] + '; o link leva à página do programa' : 'Achado automaticamente' + (r.via === 'instagram' ? ' no Instagram' : '') };

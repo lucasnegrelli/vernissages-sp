@@ -32,7 +32,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { acharPrazo, prazoRelativo, categoriaDe, escopoDe, norm, HOJE } = require('./radar-editais.js');
+const { acharPrazo } = require('./prazo.js');
+const { prazoRelativo, categoriaDe, escopoDe, norm, HOJE } = require('./radar-editais.js');
 
 const RAIZ = __dirname;
 const argv = process.argv.slice(2);
@@ -86,7 +87,7 @@ function lerPosts(posts, perfis) {
     const linha = titulo(cap);
     if (!TITULO_FORTE.test(norm(linha))) continue;
     const pub = String(p.timestamp || p.takenAtTimestamp || '').slice(0, 10) || HOJE;
-    const prazo = acharPrazo(cap) || prazoRelativo(cap, pub);
+    const prazo = acharPrazo(String(p.caption || ''), pub) || prazoRelativo(cap, pub);
     if (prazo && prazo < HOJE) continue;                                  /* já venceu */
     if (!prazo && (Date.parse(HOJE) - Date.parse(pub)) / 864e5 > 21) continue;   /* sem data e velho */
     /* sem data: só vale se o texto convoca de fato (descarta opinião e notícia que cita "edital" de passagem) */
