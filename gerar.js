@@ -150,10 +150,9 @@ function itemMostra(m, extra) {
   return `<li class="${st.k}" data-s="${st.k}" data-y="${(m.ini || '').slice(0, 4)}" data-v="${esc(slug(m.v))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + (m.bairro || '')).toLowerCase())}">
 ${m.img ? `<a class="thl" href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'p'), 'th')}</a>` : ''}
 <div class="tx">
-<div class="qdt"><span>${periodo}</span><span class="tag ${st.k}">${st.txt}</span></div>
-<a class="t" href="${SITE}/m/${m.id}.html">${esc(m.t)}</a>
-${arts.length ? `<div class="l2">${esc(arts.join(', '))}</div>` : ''}
-<div class="l3">${esc(m.v)}${m.bairro ? ' · ' + esc(m.bairro) : ''}${extra || ''}</div>
+<a class="t" href="${SITE}/m/${m.id}.html">${esc(titCurto(m))}</a>
+${quemMostra(m) ? `<div class="l2">${esc(quemMostra(m))}</div>` : ''}
+<div class="l3">${linkCasa(m.v)}<br>${quandoCurto(m)}${extra || ''}</div>
 </div>
 </li>`;
 }
@@ -171,6 +170,17 @@ const rotaUrl = (nome, addr) => `https://www.google.com/maps/dir/?api=1&destinat
 const endLink = (nome, addr) => `<a class="end" href="${rotaUrl(nome, addr)}" target="_blank" rel="noopener" title="Como chegar">${esc(String(addr).replace(' ~', ''))}</a>`;
 const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" target="_blank" rel="noopener" aria-label="Site" title="Site">${ICO.site}</a>` : '') + (x.ig ? `<a class="${cls}" href="https://instagram.com/${esc(x.ig)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '');
 
+/* título sem o " — Artista", que vai na linha de baixo */
+const titCurto = e => e.t.split(' — ')[0];
+const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
+const trilhoMostras = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(titCurto(e))}</b>${quemMostra(e) ? `<em>${esc(quemMostra(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
+/* em cartaz primeiro, com foto primeiro, depois as que já fecharam */
+const vaiAo = l => [...l].sort((a, b) => (estado(a).k === 'off') - (estado(b).k === 'off') || !a.img - !b.img || (b.ini || '').localeCompare(a.ini || ''));
+const quandoCurto = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : estado(e).k === 'off' ? (e.ini || '').slice(0, 4) : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
+const secao = (t, c) => `<section class="cz-g"><h2>${t}</h2>${c}</section>`;
+const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Boolean).map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
+  return h.length ? `<dl>${h.map(([d, x]) => `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''; };
+
 /* ---------- páginas de exposição ---------- */
 function paginaExpo(e, acervo) {
   const st = estado(e);
@@ -180,37 +190,29 @@ function paginaExpo(e, acervo) {
     : `a partir de ${dataLonga(e.ini)}`;
   const desc = corta(`${e.t}${arts.length ? ', ' + arts.join(', ') : ''} na ${e.v} (${e.bairro}, São Paulo). ${periodo}.${e.d ? ' ' + e.d : ''}`, 165);
   const img = imgUrl(e);
-  const outras = acervo.expos.filter(x => x.v === e.v && x.id !== e.id)
-    .sort((a, b) => (b.ini || '').localeCompare(a.ini || '')).slice(0, 6);
-  const duasLinhas = String(e.t);
+  const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
+  const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
+  const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && e.t.split(' — ').slice(1).join(', ');
+  const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? `Encerrada em ${dataLonga(e.fim)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
+  const nota = e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
   const corpo = `
-<article class="expo${img ? ' com' : ''}">
-<div class="ex-tx">
-<p class="kick">${st.txt} <span>· ${esc(e.v)} · ${esc(e.bairro)}</span></p>
-<h1>${esc(duasLinhas)}</h1>
-${arts.length ? `<div class="sub">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</div>` : ''}
-<div class="quando"><div class="dt">${e.fim ? `${esc(dCurta(e.ini))}<i>→</i>${esc(dCurta(e.fim))}` : `desde ${esc(dCurta(e.ini))}`}</div><div class="sit">${esc(situacao(e))}</div></div>
-${e.d ? `<p class="txt">${esc(e.d)}</p>` : ''}
-<div class="box">
-<dl>
-<dt>Período</dt><dd>${periodo}</dd>
-<dt>Espaço</dt><dd>${linkCasa(e.v)}${e.tipo ? ` <span style="color:var(--mute)">(${esc(e.tipo)})</span>` : ''}</dd>
-<dt>Endereço</dt><dd>${endLink(e.v, e.addr)}, ${esc(e.bairro)}</dd>
-${horarioTxt(e.v) ? `<dt>Horário</dt><dd>${esc(horarioTxt(e.v))}. Em feriado, confirme com a casa.</dd>` : ''}
-</dl>
-</div>
-<div class="btns">
-${icones(e, 'btn ico')}
-<a class="btn" href="${SITE}/">Ver agenda atual</a>
+<article class="mx${img ? '' : ' so'}">
+<h1${t.length > 34 ? ' class="l"' : ''}>${esc(t)}</h1>
+${arts.length ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
+<div class="mx-g">
+${img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
+<div class="mx-t">
+<p class="q">${quando}<small>${esc(nota)}</small></p>
+${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
+<div class="mx-c"><p class="n">${linkCasa(e.v)}</p>
+<p>${endLink(e.v, e.addr)}, ${esc(e.bairro)}<span class="i">${icones(e, '')}</span></p>
+${st.k === 'off' ? '' : horasDl(e.v)}</div>
 </div>
 </div>
-${img ? `<figure class="ex-fig">${rc(leveUrl(e, 'g'))}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
-</article>
-${outras.length ? `<h2>Mais em ${linkCasa(e.v)}<small>${outras.length}</small></h2>
-<ul class="lista">
-${outras.map(m => itemMostra(m)).join('\n')}
-</ul>` : ''}`;
+${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${(x.ini || '').slice(0, 4)}`]))) : ''}
+${outras.length ? secao(`Na mesma casa`, trilhoMostras(outras.map(x => [x, quandoCurto(x)]))) : ''}
+</article>`;
 
   const jsonld = {
     '@context': 'https://schema.org',
@@ -232,7 +234,7 @@ ${outras.map(m => itemMostra(m)).join('\n')}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: !!img
+    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true
   });
 }
 
@@ -244,20 +246,23 @@ function paginaArtista(k, at, porId) {
   const desc = corta(`${at.nome} em São Paulo: ${ms.length} exposição(ões) registrada(s)${espacos.length ? ' em ' + espacos.slice(0, 3).join(', ') : ''}. Histórico de mostras, datas e galerias.`, 165);
   const agora = ms.filter(m => estado(m).k !== 'off');
 
+  /* galeria que publica o nome na própria lista de artistas (artistas-casas.json); sedes da mesma galeria contam uma vez */
+  const vistas = new Set(), gal = Object.entries(ARTISTAS_CASA).filter(([, c]) => c.n.some(n => slug(n) === k) && !vistas.has(c.u) && vistas.add(c.u)).map(([n]) => n);
+  const foi = ms.filter(m => estado(m).k === 'off');
+  const junto = [...new Set(ms.map(artistasDe).filter(a => a.length > 1 && a.length <= 12).flat())].filter(n => slug(n) !== k).sort((a, b) => a.localeCompare(b, 'pt')).slice(0, 30);
+  /* foto grande só de individual: na coletiva a obra da foto pode ser de outra pessoa */
+  const so = m => m.img && artistasDe(m).length === 1, agoraF = agora.filter(so), agoraT = agora.filter(m => !so(m));
+  const txt = m => `<a href="${SITE}/m/${m.id}.html"><h2>${esc(titCurto(m))}</h2></a><p class="n">${linkCasa(m.v)}</p><p>${quandoCurto(m)}</p>`;
+
   const corpo = `
-<p class="kick">Artista${agora.length ? ` <span>· ${agora.length} em cartaz ou por abrir</span>` : ''}</p>
-<h1>${esc(at.nome)}</h1>
-<div class="meta">${ms.length} mostra${ms.length > 1 ? 's' : ''} no acervo${espacos.length ? ` · ${espacos.length} espaço${espacos.length > 1 ? 's' : ''}` : ''}</div>
-<h2>Exposições<small>${ms.length}</small></h2>
-<ul class="lista">
-${ms.map(m => itemMostra(m)).join('\n')}
-</ul>
-${espacos.length > 1 ? `<h2>Espaços<small>${espacos.length}</small></h2>
-<div class="chips">${espacos.map(v => `<span class="chip">${linkCasa(v)}</span>`).join('')}</div>` : ''}
-<div class="btns">
-<a class="btn cheio" href="${SITE}/artistas.html">Todos os artistas</a>
-<a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(at.nome + ' artista')}" target="_blank" rel="noopener">Buscar no Google</a>
-</div>`;
+<article class="mx ar">
+<h1${at.nome.length > 18 ? ' class="l"' : ''}>${esc(at.nome)}</h1>
+${gal.length ? `<p class="ar-g">Na lista de artistas de ${gal.map(linkCasa).join(', ')}</p>` : ''}
+${agoraF.map(m => `<div class="mx-g"><figure><a href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'g'))}</a>${m.cred ? `<figcaption>${esc(m.cred)}</figcaption>` : ''}</figure><div class="mx-t">${txt(m)}</div></div>`).join('\n')}
+${agoraT.length ? secao('Em cartaz', `<div class="ar-t">${agoraT.map(m => `<div>${txt(m)}</div>`).join('')}</div>`) : ''}
+${foi.length ? secao('Já mostrou', trilhoMostras(vaiAo(foi).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${(m.ini || '').slice(0, 4)}`]))) : ''}
+${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a></li>`).join('')}</ul>`) : ''}
+</article>`;
 
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Person', name: at.nome,
@@ -265,7 +270,7 @@ ${espacos.length > 1 ? `<h2>Espaços<small>${espacos.length}</small></h2>
     ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, startDate: m.ini, url: `${SITE}/m/${m.id}.html` })) } : {})
   };
 
-  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld });
+  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */
@@ -278,9 +283,8 @@ function paginaArquivo(expos) {
   const nAgora = ord.filter(e => estado(e).k !== 'off').length;
 
   const corpo = `
-<p class="kick">Acervo <span>· desde ${anos.length ? anos[anos.length - 1] : ''}</span></p>
 <h1 class="g">Acervo</h1>
-<p class="lede">Todas as mostras que passaram pela agenda do Vernissages SP, em cartaz e encerradas. <b>${expos.length}</b> registros, ${nAgora} em cartaz ou por abrir.</p>
+<p class="lede">${expos.length} mostras desde ${anos.length ? anos[anos.length - 1] : ''}, ${nAgora} em cartaz ou por abrir.</p>
 <input class="busca" id="q" type="search" placeholder="Buscar título, artista, espaço ou bairro" autocomplete="off">
 <div class="chips" id="fs"><span class="rot">Situação</span>
 <button type="button" class="chip on" data-s="all">Todas</button><button type="button" class="chip" data-s="on">Em cartaz</button><button type="button" class="chip" data-s="soon">Por abrir</button><button type="button" class="chip" data-s="off">Encerradas</button></div>
@@ -288,7 +292,7 @@ function paginaArquivo(expos) {
 <button type="button" class="chip on" data-y="all">Todos</button>${anos.map(y => `<button type="button" class="chip" data-y="${y}">${y}</button>`).join('')}</div>
 <div class="chips"><span class="rot">Espaço</span><select class="sel" id="fv" aria-label="Espaço"><option value="all">Todos os espaços</option>${espacos.map(v => `<option value="${esc(slug(v))}">${esc(v)}</option>`).join('')}</select></div>
 <div class="cont" id="cont" aria-live="polite"></div>
-${anos.map(y => `<section class="ano" data-y="${y}"><h2>${y}<small>${porAno[y].length} mostras</small></h2>
+${anos.map(y => `<section class="ano" data-y="${y}"><h2>${y}</h2>
 <ul class="lista">
 ${porAno[y].map(e => itemMostra(e)).join('\n')}
 </ul></section>`).join('\n')}`;
@@ -327,19 +331,18 @@ function paginaArtistas(artistas) {
   const grupos = {};
   ks.forEach(k => (grupos[letra(k)] = grupos[letra(k)] || []).push(k));
   const letras = Object.keys(grupos).sort((a, b) => a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b));
-  const link = k => `<a href="${SITE}/a/${k}.html" data-b="${esc(artistas[k].nome.toLowerCase())}">${esc(artistas[k].nome)}<small>${artistas[k].mostras.length}</small></a>`;
+  const link = k => `<a href="${SITE}/a/${k}.html" data-b="${esc(artistas[k].nome.toLowerCase())}">${esc(artistas[k].nome)}</a>`;
   const porQtd = [...ks].sort((a, b) => artistas[b].mostras.length - artistas[a].mostras.length || artistas[a].nome.localeCompare(artistas[b].nome, 'pt'));
 
   const corpo = `
-<p class="kick">Índice</p>
 <h1 class="g">Artistas</h1>
-<p class="lede"><b>${ks.length}</b> artistas com exposições registradas em São Paulo. O número ao lado do nome é a quantidade de mostras no acervo.</p>
+<p class="lede">${ks.length} artistas que expuseram em São Paulo.</p>
 <input class="busca" id="q" type="search" placeholder="Buscar artista" autocomplete="off">
 <div class="chips" id="ord"><span class="rot">Ordem</span><button type="button" class="chip on" data-o="az">A–Z</button><button type="button" class="chip" data-o="qtd">Mais mostras</button></div>
 <div class="chips" id="az"><span class="rot">Ir para</span>${letras.map(l => `<a class="chip" href="#l-${l === '#' ? 'num' : l}">${l}</a>`).join('')}</div>
 <div class="cont" id="cont" aria-live="polite"></div>
 <div id="porletra">
-${letras.map(l => `<section class="let" id="l-${l === '#' ? 'num' : l}"><h2>${l}<small>${grupos[l].length}</small></h2><div class="grid2">
+${letras.map(l => `<section class="let" id="l-${l === '#' ? 'num' : l}"><h2>${l}</h2><div class="grid2">
 ${grupos[l].map(link).join('\n')}
 </div></section>`).join('\n')}
 </div>
@@ -695,10 +698,9 @@ function paginaCartaz(lista) {
   const on = lista.filter(e => estado(e).k === 'on').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
   const logo = on.filter(e => e.fim && difDias(HOJE, e.fim) <= 14), resto = on.filter(e => !logo.includes(e));
   const soon = lista.filter(e => estado(e).k === 'soon').sort((a, b) => a.ini.localeCompare(b.ini));
-  const bloco = (t, l) => l.length ? `<h2>${t}<small>${l.length}</small></h2>\n<ul class="lista">\n${l.map(e => itemMostra(e)).join('\n')}\n</ul>` : '';
+  const bloco = (t, l) => l.length ? `<h2 class="sc">${t}</h2>\n<ul class="lista">\n${l.map(e => itemMostra(e)).join('\n')}\n</ul>` : '';
   const casas = new Set(on.map(e => e.v)).size;
   const corpo = `
-<p class="kick">São Paulo <span>· ${dataLonga(HOJE)}</span></p>
 <h1>Exposições em cartaz</h1>
 <p class="lede"><b>${on.length}</b> exposições em cartaz hoje em <b>${casas}</b> museus, galerias e centros culturais de São Paulo, das que fecham primeiro às que ficam mais tempo.</p>
 ${bloco('Fecham em até 14 dias', logo)}
@@ -765,10 +767,9 @@ function paginaCasa(v, acervo, casas) {
   const foto = on.filter(e => e.img).sort((a, b) => abre(a) - abre(b)), semFoto = on.filter(e => !e.img);
   const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span class="q">${quando(e)}</span>`;
   const dc = id => CORES[id] ? ` data-f="${CORES[id].f}" data-t="${CORES[id].t}"` : '';
-  const abreCor = (foto.length && CORES[foto[0].id]) || CORES['casa:' + slug(v.name)];
   const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}"${dc(e.id)}><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
-  const trilho = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${url(e)}">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(tit(e))}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
-  const corpo = `${abreCor ? `<style>:root{--paper:${abreCor.f};--ink:${abreCor.t};--terra:${abreCor.t};--mute:${abreCor.t}}</style>\n` : ''}<div class="cz"${foto.length && CORES[foto[0].id] ? '' : dc('casa:' + slug(v.name))}>
+  const trilho = trilhoMostras;
+  const corpo = `<div class="cz">
 <h1 aria-label="${esc(v.name)}">${esc(v.name)}</h1>
 <div class="cz-s">
 <div>${endLink(v.name, v.addr)}, ${esc(v.b)}<span class="i">${contato}</span>${q.tel ? `<a class="tl" href="tel:+55${q.tel.replace(/\D/g, '')}">${esc(q.tel)}</a>` : ''}</div>
@@ -778,12 +779,14 @@ ${on.length ? '' : '<p class="so">Sem mostra em cartaz na agenda agora.</p>'}
 </div>
 ${on.length ? '' : quemE}
 ${foto.map(cena).join('\n')}
+${foto.length ? '<div data-f="#FFFFFF" data-t="#0A0A0A">' : ''}
 ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
 ${on.length ? quemE : ''}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}</section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${acervo.artistas[slug(n)] ? `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>` : esc(n)}</li>`).join('')}</ul></section>` : ''}
 ${perto.length ? `<section class="cz-g cz-p"><h2>Aqui perto</h2><div>${perto.map(x => `<a href="${url(x.e)}"><em>${esc(tit(x.e))}</em><span>${esc(x.o.name)}</span><span>${km(x.d)}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
+${foto.length ? '</div>' : ''}
 </div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }

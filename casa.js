@@ -33,7 +33,8 @@
   /* ---------- cor da obra ---------- */
   var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
   function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; }
-  function mede() { marcado = 0; if (!cenas.length) return; var alvo = cenas[0], meio = innerHeight * .55; cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); pinta(alvo.dataset.f, alvo.dataset.t); }
+  /* começa branca; a cor entra quando a obra entra e sai quando as obras acabam */
+  function mede() { marcado = 0; if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
   addEventListener('scroll', function () { if (!marcado) marcado = requestAnimationFrame(mede); }, { passive: true });
   mede(); requestAnimationFrame(function () { requestAnimationFrame(function () { cz.classList.add('viva'); document.body.classList.add('cz-b'); }); });
 
