@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://vernissagessp.com.br/og-image.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2EFE9">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="https://vernissagessp.com.br/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="https://vernissagessp.com.br/icon-192.png"><link rel="apple-touch-icon" href="https://vernissagessp.com.br/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,10 +21,10 @@
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Switzer;src:url(https://vernissagessp.com.br/fontes/Switzer-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--paper:#F2EFE9;--ink:#0E0E0E;--terra:#C96F4A;--mute:#6f6a60;--mute2:#b7b1a4;--gut:clamp(16px,3vw,48px);--serif:"Instrument Serif",Georgia,serif;
+:root{--paper:#FFFFFF;--ink:#0A0A0A;--terra:var(--ink);--mute:#6E6E6E;--mute2:#B4B4B4;--gut:clamp(16px,3vw,48px);--serif:"Instrument Serif",Georgia,serif;
  /* nomes do tema escuro antigo, apontando para o novo */
- --bg:var(--paper);--text:var(--ink);--text2:#3d3a35;--muted:var(--mute);--accent:var(--terra);--accent2:var(--terra);
- --panel:transparent;--panel2:transparent;--glass:transparent;--glass2:transparent;--border:rgba(14,14,14,.24);--line:rgba(14,14,14,.24);--line2:var(--ink);--hair:rgba(14,14,14,.14);
+ --bg:var(--paper);--text:var(--ink);--text2:#3a3a3a;--muted:var(--mute);--accent:var(--terra);--accent2:var(--terra);
+ --panel:transparent;--panel2:transparent;--glass:transparent;--glass2:transparent;--border:rgba(10,10,10,.24);--line:rgba(10,10,10,.24);--line2:var(--ink);--hair:rgba(10,10,10,.14);
  --radius:0px;--radius-sm:0px;--onaccent:var(--ink);--blue:var(--ink);--green:var(--terra);--red:var(--terra);--violet:var(--terra);--blur:none;--font:Switzer,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
@@ -81,12 +81,12 @@ p.txt{margin:14px 0;font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:
 
 /* busca, filtros */
 .busca{width:100%;background:transparent;border:0;border-bottom:2px solid var(--ink);color:var(--ink);font:800 clamp(22px,3.2vw,46px)/1 Switzer,sans-serif;letter-spacing:-.04em;text-transform:uppercase;padding:6px 0 10px;outline:0;border-radius:0;margin:6px 0 18px}
-.busca::placeholder{color:#a9a399}
+.busca::placeholder{color:#A6A6A6}
 .busca:focus{border-color:var(--terra)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .chips .rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-right:4px}
 .chip{border:1.5px solid var(--ink);padding:7px 12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;transition:background .12s,color .12s}
-.chip:hover{background:rgba(14,14,14,.08)}
+.chip:hover{background:rgba(10,10,10,.08)}
 .chip.on{background:var(--ink);color:var(--paper)}
 select.sel{background:transparent;border:0;border-bottom:1.5px solid var(--ink);font:800 12px Switzer,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 22px 8px 0;border-radius:0;appearance:none;-webkit-appearance:none;cursor:pointer;max-width:260px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 9px) 55%,calc(100% - 4px) 55%;background-size:5px 5px;background-repeat:no-repeat;color:var(--ink)}
 .cont{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:8px 0 4px}
@@ -103,7 +103,7 @@ ul.lista li .l3{color:var(--mute);font-size:13px;margin-top:5px;letter-spacing:.
 ul.lista li .qdt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:7px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 ul.lista li .qdt .terra{color:var(--terra)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 var(--gut)}
-.grid2 a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1.5px solid rgba(14,14,14,.3);padding:11px 0;font-weight:700;letter-spacing:-.01em;font-size:17px}
+.grid2 a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1.5px solid rgba(10,10,10,.3);padding:11px 0;font-weight:700;letter-spacing:-.01em;font-size:17px}
 .grid2 a small{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;white-space:nowrap}
 .grid2 a:hover{color:var(--terra)}
 
@@ -160,7 +160,7 @@ ul.lista .th img{height:100%;width:auto;object-fit:contain}
 .qd{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:800;margin-bottom:5px}
 li.fecha .qd{color:var(--ink)}
 ul.mini{list-style:none}
-ul.mini li{display:block;padding:9px 0;border-top:1.5px solid rgba(14,14,14,.2)}
+ul.mini li{display:block;padding:9px 0;border-top:1.5px solid rgba(10,10,10,.2)}
 ul.mini a{font-weight:700}ul.mini a:hover{color:var(--terra)}
 ul.mini span{color:var(--mute);font-size:13px}
 h3.zona{font-size:12px;color:var(--terra);letter-spacing:.14em;text-transform:uppercase;margin:26px 0 4px;font-weight:800}
@@ -173,11 +173,81 @@ h3.zona{font-size:12px;color:var(--terra);letter-spacing:.14em;text-transform:up
   .box dl{grid-template-columns:1fr;gap:2px 0}.box dt{margin-top:10px}
   ul.lista{grid-template-columns:minmax(0,1fr)}ul.lista li .tx{min-width:0;flex:1}ul.lista li .thl,ul.lista li .th{max-width:40vw}ul.lista li .t{overflow-wrap:anywhere}
 }
+
+/* logo pequeno vivo (logo.js): camadas com a obra dentro das letras */
+.vivo{position:relative;display:inline-block;line-height:1;font-weight:900;letter-spacing:-.05em}
+.vivo i{font-style:normal;display:block;padding:.06em .08em .06em 0}
+.vivo i+i{position:absolute;inset:0;opacity:0;transition:opacity .7s;background-size:100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.vivo.ok i:first-child{opacity:0}
+
+/* ---------- respiro no lugar de traço ---------- */
+.topo{border-bottom:0;min-height:64px}.topo .logo.vivo{font-size:clamp(20px,2.1vw,29px);padding:0}
+.topo nav a[aria-current]{opacity:.45}.topo nav a[aria-current]::after{display:none}
+.topo nav a.cta:hover,.btn.cheio:hover{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+h2{border-bottom:0;padding-bottom:0}
+ul.lista{gap:clamp(26px,3vw,46px) var(--gut)}
+ul.lista li{border-top:0;padding:0}
+.box,.quando{border-top:0;padding-top:0}
+.tag{border:0;padding:0;color:var(--mute)!important}
+.tag.cheio{background:none}
+ul.lista li .thl{max-width:42%;overflow:hidden}
+footer{border-top:0;padding-top:0;display:block}
+footer nav{gap:4px 28px;font-size:clamp(19px,1.8vw,27px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1.15;margin-bottom:16px}
+footer .ig,footer .ig svg{display:block}footer .ig{align-self:center}
+.end{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.end:hover{opacity:.55}
+.btn.ico{padding:0 13px;display:inline-flex;align-items:center;font-size:18px}
+footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .peq a{color:inherit}
+@media(max-width:700px){.topo .logo.vivo{font-size:19px}}
+
+/* ---------- página da casa ----------
+   Uma régua só: coluna estreita com o que é serviço ou título, coluna larga com o que se vê. */
+.cs{--col:minmax(0,3.4fr) minmax(0,8.6fr)}
+.cs h1{font-size:clamp(40px,min(calc((100vw - 2*var(--gut))/var(--n)),11vw),168px);line-height:.86;letter-spacing:-.055em;margin:0 0 clamp(20px,2.6vw,40px)}
+.cs h1.lg{font-size:clamp(36px,min(calc((100vw - 2*var(--gut))/var(--n)),7vw),108px);line-height:.88}
+.cs-l{display:grid;grid-template-columns:var(--col);gap:0 clamp(24px,3.4vw,56px);align-items:start}
+.cs-l+.cs-l{margin-top:clamp(56px,7vw,112px)}
+.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block;text-wrap:balance}
+.cs-s{font-size:16px;line-height:1.45;position:sticky;top:88px}
+.cs-s>*+*{margin-top:18px}
+.cs-e{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:700;font-size:clamp(18px,1.45vw,22px);line-height:1.25;letter-spacing:-.02em}
+.cs-i{display:inline-flex;gap:12px;font-size:1.15em}.cs-i svg{display:block}.cs-i a:hover{opacity:.5}
+.cs-h{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}.cs-h dd{margin:0;font-variant-numeric:tabular-nums}
+.cs-s p{text-wrap:pretty}.cs-s .m{color:var(--mute)}
+.cs-on{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,64px) clamp(20px,2.4vw,40px);align-items:start}
+.cs-on a{display:block;min-width:0}.cs-on a:first-child:nth-last-child(odd){grid-column:1/-1}
+.cs-on:has(>a:nth-child(2):last-child){grid-template-columns:1.55fr 1fr}
+.cs-on a:first-child .rc{width:min(100%,calc(76vh*var(--ar,1.3)))}
+.cs-on b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-top:14px;text-wrap:balance}
+.cs-on a:first-child b{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em}
+.cs em{display:block;font-family:var(--serif);font-size:clamp(19px,1.5vw,24px);line-height:1.12;margin-top:5px}
+.cs-on span,.cs-g span,.cs-t span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.cs-on+.cs-t{margin-top:clamp(34px,4vw,64px)}
+.cs-t{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(20px,2.4vw,40px)}
+.cs-t b{display:block;font-weight:800;font-size:clamp(20px,1.8vw,28px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.cs-t.so{grid-template-columns:1fr}.cs-t.so b{font-size:clamp(28px,3.6vw,58px);line-height:.92;letter-spacing:-.05em}
+.cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(16px,2vw,32px);align-items:start}
+.cs-g+.cs-t{margin-top:36px}
+.cs-g b,.cs-g+.cs-t b,.cs-t.pq b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.025em;margin-top:10px;text-transform:none;text-wrap:balance}
+.cs-g em,.cs-t.pq em{font-size:17px;margin-top:3px}
+.cs a b{transition:opacity .15s}.cs a:hover b{opacity:.5}
+.cs-v{font-weight:800;font-size:clamp(24px,2.7vw,44px);line-height:1;letter-spacing:-.045em;max-width:16em;text-wrap:balance}
+.cs-ar{font-weight:800;font-size:clamp(19px,1.9vw,30px);line-height:1.18;letter-spacing:-.035em}.cs-ar a:hover{opacity:.4}
+.cs-fim{margin-top:clamp(50px,6vw,96px);font-size:16px}.cs-fim a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.cs-l{display:block}.cs-l h2{margin-bottom:20px}.cs-s{position:static;margin-bottom:34px}.cs-s>*+*{margin-top:14px}.cs-on{display:block}.cs-on a+a{margin-top:34px}.cs-g{grid-template-columns:1fr 1fr}.cs-g a:first-child:nth-last-child(odd){grid-column:1/-1}.cs-t{grid-template-columns:1fr}}
+
+/* ---------- fontes e robô ---------- */
+.rb h1{font-size:clamp(50px,11vw,190px);line-height:.82;letter-spacing:-.06em;margin-bottom:clamp(26px,4vw,60px)}
+.rb .ab{font-weight:800;font-size:clamp(23px,3vw,50px);line-height:1.04;letter-spacing:-.04em;max-width:22em;text-wrap:balance}
+.rb-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:34px clamp(28px,4vw,72px);margin:clamp(44px,6vw,100px) 0}
+.rb-c h3{font-weight:800;font-size:21px;letter-spacing:-.03em;margin-bottom:8px}.rb-c p{font-size:17px;line-height:1.45;margin-bottom:10px;text-wrap:pretty}
+.rb a{text-decoration:underline;text-underline-offset:3px}.rb code{font:inherit;font-weight:700;overflow-wrap:anywhere}
+.rb-f .fontes{font-size:inherit;margin:10px 0;max-width:none}.rb-f b{color:inherit;font-weight:400;letter-spacing:0}
+.rb-f{font-size:15px;line-height:1.7;color:var(--mute);max-width:90ch}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>try{var a=localStorage.getItem('vspAcento');if(a&&/^#[0-9a-f]{6}$/i.test(a))document.documentElement.style.setProperty('--terra',a)}catch(e){}</script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
+<script defer src="https://vernissagessp.com.br/logo.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Damián Ortega","url":"https://vernissagessp.com.br/a/damian-ortega.html","jobTitle":"Artista visual","performerIn":[{"@type":"ExhibitionEvent","name":"Matéria e Energia — Damián Ortega","startDate":"2026-05-15","url":"https://vernissagessp.com.br/m/materia-e-energia-damian-ortega--masp.html"}]}</script>
 </head>
 <body>
@@ -214,9 +284,8 @@ h3.zona{font-size:12px;color:var(--terra);letter-spacing:.14em;text-transform:up
 <a class="btn" href="https://www.google.com/search?q=Dami%C3%A1n%20Ortega%20artista" target="_blank" rel="noopener">Buscar no Google</a>
 </div>
 <footer>
-<nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener">Instagram</a></nav>
-<div class="fontes"><b>Editais e chamadas, fontes monitoradas:</b> <a href="https://pivo.org.br/" target="_blank" rel="noopener">Pivô</a> · <a href="https://capacete.org/" target="_blank" rel="noopener">CAPACETE</a> · <a href="https://www.institutotomieohtake.org.br/" target="_blank" rel="noopener">Instituto Tomie Ohtake</a> · <a href="https://www.faap.br/mab/" target="_blank" rel="noopener">FAAP MAB</a> · <a href="https://prefeitura.sp.gov.br/web/cultura/editais" target="_blank" rel="noopener">Secretaria Municipal de Cultura SP</a> · <a href="https://www.gov.br/funarte/pt-br/editais-1/em-andamento" target="_blank" rel="noopener">Funarte</a> · <a href="https://www.museudacidade.prefeitura.sp.gov.br/" target="_blank" rel="noopener">Museu da Cidade de São Paulo</a> · <a href="https://dasartes.com.br" target="_blank" rel="noopener">Dasartes</a> · <a href="https://www.premiopipa.com" target="_blank" rel="noopener">Prêmio PIPA</a> · <a href="https://www.select.art.br" target="_blank" rel="noopener">seLecT</a> · <a href="https://artebrasileiros.com.br" target="_blank" rel="noopener">ArteBrasileiros</a> · <a href="https://artequeacontece.com.br" target="_blank" rel="noopener">Arte Que Acontece</a> · <a href="https://www.sescsp.org.br" target="_blank" rel="noopener">Sesc SP</a> · <a href="https://apoio.art/" target="_blank" rel="noopener">apoio.art</a> · <a href="https://www.resartis.org/open-calls/" target="_blank" rel="noopener">Res Artis</a><br>Instagram: <a href="https://instagram.com/editais_culturais" target="_blank" rel="noopener">@editais_culturais</a> · <a href="https://instagram.com/premiopipa" target="_blank" rel="noopener">@premiopipa</a> · <a href="https://instagram.com/iacbrasil" target="_blank" rel="noopener">@iacbrasil</a> · <a href="https://instagram.com/openairbrasil" target="_blank" rel="noopener">@openairbrasil</a> · <a href="https://instagram.com/mudas.museudeartecontemporanea" target="_blank" rel="noopener">@mudas.museudeartecontemporanea</a> · <a href="https://instagram.com/caixaculturalsp" target="_blank" rel="noopener">@caixaculturalsp</a> · <a href="https://instagram.com/caixaculturalbrasilia" target="_blank" rel="noopener">@caixaculturalbrasilia</a> · <a href="https://instagram.com/opencallforartists_" target="_blank" rel="noopener">@opencallforartists_</a> · <a href="https://instagram.com/opencallpalette" target="_blank" rel="noopener">@opencallpalette</a> · <a href="https://instagram.com/res_artis" target="_blank" rel="noopener">@res_artis</a> · <a href="https://instagram.com/residencyunlimited" target="_blank" rel="noopener">@residencyunlimited</a></div>
-Vernissages SP, mapa vivo das galerias e aberturas de São Paulo, atualizado diariamente. Datas conforme divulgação dos espaços; confirme antes de visitar. <a class="disc" href="https://vernissagessp.com.br/exposicoes-em-cartaz.html">Lista em cartaz</a> · <a class="disc" href="https://vernissagessp.com.br/robo.html">sobre o robô</a>
+<nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/exposicoes-em-cartaz.html">Em cartaz</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav>
+<div class="peq"><span>Datas conforme divulgação das casas. Confirme antes de sair.</span><a href="https://vernissagessp.com.br/robo.html">Fontes e robô</a></div>
 </footer>
 </main>
 <script>

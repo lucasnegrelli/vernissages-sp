@@ -663,6 +663,26 @@
     "hospedagem",
     "ateliê"
    ]
+  },
+  {
+   "t": "OPEN CALL 2027 “Ceramics Symposium, Meteora, Greece”",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/open-call-ceramics-symposium-meteora-greece-2026/",
+   "pub": "",
+   "prazo": "2026-12-31",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-23",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 2.780 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "tutoria"
+   ]
   }
  ]
 }
