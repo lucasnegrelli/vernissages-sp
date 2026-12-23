@@ -677,6 +677,72 @@ ap();
   });
 }
 
+/* ---------- em cartaz, em texto puro ----------
+   A home monta a agenda com JavaScript, e buscador ou IA que não roda script via só o menu. Esta página
+   leva a mesma agenda pronta no HTML. */
+const emCartaz = acervo => { const atuais = new Set(acervo.atuais); return acervo.expos.filter(e => atuais.has(e.id) && estado(e).k !== 'off'); };
+function paginaCartaz(lista) {
+  const on = lista.filter(e => estado(e).k === 'on').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
+  const logo = on.filter(e => e.fim && difDias(HOJE, e.fim) <= 14), resto = on.filter(e => !logo.includes(e));
+  const soon = lista.filter(e => estado(e).k === 'soon').sort((a, b) => a.ini.localeCompare(b.ini));
+  const bloco = (t, l) => l.length ? `<h2>${t}<small>${l.length}</small></h2>\n<ul class="lista">\n${l.map(e => itemMostra(e)).join('\n')}\n</ul>` : '';
+  const casas = new Set(on.map(e => e.v)).size;
+  const corpo = `
+<p class="kick">São Paulo <span>· ${dataLonga(HOJE)}</span></p>
+<h1>Exposições em cartaz</h1>
+<p class="lede"><b>${on.length}</b> exposições em cartaz hoje em <b>${casas}</b> museus, galerias e centros culturais de São Paulo, das que fecham primeiro às que ficam mais tempo.</p>
+${bloco('Fecham em até 14 dias', logo)}
+${bloco('Em cartaz', resto)}
+${bloco('Abrem em breve', soon)}`;
+  return pagina({
+    titulo: 'Exposições em cartaz em São Paulo hoje | Vernissages SP',
+    desc: `${on.length} exposições em cartaz em ${casas} museus, galerias e centros culturais de São Paulo: datas, endereço e artistas. Atualizado em ${dataLonga(HOJE)}.`,
+    canonical: `${SITE}/exposicoes-em-cartaz.html`, corpo, wide: true, ogTipo: 'website',
+    jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em São Paulo', numberOfItems: on.length,
+      itemListElement: [...logo, ...resto].map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.t, url: `${SITE}/m/${e.id}.html` })) }
+  });
+}
+/* llms.txt: a mesma agenda em Markdown, para assistentes de IA */
+function textoIA(lista) {
+  const on = lista.filter(e => estado(e).k === 'on').sort((a, b) => a.v.localeCompare(b.v, 'pt') || a.t.localeCompare(b.t, 'pt'));
+  const linha = e => `- [${e.t}](${SITE}/m/${e.id}.html)${e.a && !e.t.includes(e.a) ? ', ' + e.a : ''}. ${e.v}, ${String(e.addr).replace(' ~', '')}, ${e.bairro}. ${e.fim ? `De ${dataLonga(e.ini)} a ${dataLonga(e.fim)}` : `Desde ${dataLonga(e.ini)}, encerramento não divulgado`}.`;
+  return `# Vernissages SP\n\n> Guia gratuito das exposições de arte em cartaz em São Paulo, atualizado todo dia. Dados de ${dataLonga(HOJE)}.\n\nDatas conforme divulgação das casas; confirmar antes de visitar.\n\n## Páginas\n\n- [Exposições em cartaz](${SITE}/exposicoes-em-cartaz.html)\n- [Editais e chamadas para artistas](${SITE}/editais.html)\n- [Acervo de exposições](${SITE}/arquivo.html)\n- [Artistas](${SITE}/artistas.html)\n\n## Em cartaz (${on.length})\n\n${on.map(linha).join('\n')}\n`;
+}
+
+/* ---------- página da casa (prévia: só gera com CASAS=1) ---------- */
+function paginaCasa(v, acervo) {
+  const minhas = acervo.expos.filter(e => e.v === v.name);
+  const atuais = new Set(acervo.atuais || []);   // saiu da agenda sem data de fim: não se sabe, não aparece
+  const on = minhas.filter(e => atuais.has(e.id) && estado(e).k !== 'off').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
+  const foi = minhas.filter(e => estado(e).k === 'off').sort((a, b) => (b.fim || '').localeCompare(a.fim || ''));
+  const capa = on.find(e => e.img), end = String(v.addr).replace(' ~', '');
+  const arts = [...new Set(minhas.flatMap(artistasDe))].sort((a, b) => a.localeCompare(b, 'pt'));
+  const corpo = `<style>ul.lista li .l3{display:none}</style>
+<article class="expo${capa ? ' com' : ''}">
+<div class="ex-tx">
+<p class="kick">${esc({ galeria: 'Galeria', institucional: 'Museu ou centro cultural', hibrido: 'Espaço' }[v.tipo] || 'Espaço')} <span>· ${esc(v.b)}</span></p>
+<h1>${esc(v.name)}</h1>
+${v.info ? `<p class="txt">${esc(v.info)}</p>` : ''}
+<div class="box"><dl>
+<dt>Endereço</dt><dd>${esc(end)}, ${esc(v.b)}, São Paulo</dd>
+${horarioTxt(v.name) ? `<dt>Horário</dt><dd>${esc(horarioTxt(v.name))}. Em feriado, confirme com a casa.</dd>` : ''}
+${v.ing && v.ing.g ? `<dt>Entrada</dt><dd>Gratuita</dd>` : ''}
+</dl></div>
+<div class="btns">
+<a class="btn cheio" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.name + ', ' + end + ', São Paulo')}" target="_blank" rel="noopener">Como chegar</a>
+${v.site ? `<a class="btn" href="${esc(v.site)}" target="_blank" rel="noopener">Site</a>` : ''}
+${v.ig ? `<a class="btn" href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}
+</div>
+</div>
+${capa ? `<figure class="ex-fig">${rc(leveUrl(capa, 'g'))}<figcaption>${esc(capa.t)}${capa.cred ? ' · ' + esc(capa.cred) : ''}</figcaption></figure>` : ''}
+</article>
+${on.length ? `<h2>Agora na casa<small>${on.length}</small></h2>\n<ul class="lista">${on.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
+${foi.length ? `<h2>Já passaram por aqui<small>${foi.length}</small></h2>\n<ul class="lista">${foi.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
+${arts.length ? `<h2>Artistas<small>${arts.length}</small></h2>\n<p class="sub">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
+<p class="nota">É da casa? <a href="${SITE}/#divulgue">Corrija ou envie a próxima mostra</a>.</p>`;
+  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true });
+}
+
 /* ---------- sobre o nosso robô ----------
    Endereço que o robô de mostras manda junto quando visita o site de uma casa. Só afirmar aqui o que o
    sites-mostras.js faz de verdade. */
@@ -734,11 +800,16 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
+  acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
+  fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
+  fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
+  if (process.env.CASAS) { fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true }); DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo))); }
+  delete acervo.atuais;
   fs.writeFileSync(path.join(RAIZ, 'fim-de-semana.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
-  const urls = [`${SITE}/`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/robo.html`]
+  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/robo.html`]
     .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
     .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));
   fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
