@@ -840,23 +840,6 @@
    "primeiroRegistro": "2026-07-31"
   },
   {
-   "id": "beatriz-milhazes-gravuras-do-acervo-da-pinacoteca--pinacoteca-de-sao-paulo",
-   "t": "Beatriz Milhazes: gravuras do acervo da Pinacoteca",
-   "a": "Beatriz Milhazes",
-   "v": "Pinacoteca de São Paulo",
-   "ini": "2026-05-16",
-   "fim": "2027-03-14",
-   "d": "27 gravuras feitas entre 1996 e 2019 com a Durham Press (Pina Estação).",
-   "bairro": "Luz",
-   "zona": "Centro",
-   "addr": "Praça da Luz, 2",
-   "tipo": "institucional",
-   "site": "https://pinacoteca.org.br",
-   "ig": "pinasp",
-   "visto": "2026-09-21",
-   "primeiroRegistro": "2026-07-31"
-  },
-  {
    "id": "tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo",
    "t": "trágico subúrbio — Paulo Pedro Leal",
    "a": "Paulo Pedro Leal",
@@ -3655,44 +3638,6 @@
    "cred": "Cortesia Instituto Tomie Ohtake"
   },
   {
-   "id": "hino-as-galaxias-ivan-campos--almeida-e-dale",
-   "t": "Hino às galáxias — Ivan Campos",
-   "a": "Ivan Campos",
-   "v": "Almeida & Dale",
-   "ini": "2026-11-07",
-   "fim": "2027-01-09",
-   "d": "Primeira mostra panorâmica do artista em São Paulo, com curadoria de Lisette Lagnado. Reúne obras inéditas e pinturas feitas desde os anos 1990. Abertura em 7 de novembro, das 11h às 15h, na Rua Fradique Coutinho, 1430.",
-   "img": "img/hino-as-galaxias-almeida-dale.jpg",
-   "cred": "Cortesia Almeida & Dale",
-   "bairro": "Jardim Paulista",
-   "zona": "Oeste",
-   "addr": "R. Caconde, 152",
-   "tipo": "galeria",
-   "site": "https://www.almeidaedale.com.br",
-   "ig": "almeidaedale",
-   "visto": "2026-12-23",
-   "primeiroRegistro": "2026-11-04"
-  },
-  {
-   "id": "amarelinha-alice-shintani--almeida-e-dale",
-   "t": "Amarelinha — Alice Shintani",
-   "a": "Alice Shintani",
-   "v": "Almeida & Dale",
-   "ini": "2026-11-07",
-   "fim": "2027-01-09",
-   "d": "Primeira individual da artista na galeria, com texto crítico de José Augusto Ribeiro. Pinturas novas em grande formato e fitas amarelas de demarcação que traçam uma amarelinha no piso. Abertura em 7 de novembro, das 11h às 15h, na Rua Fradique Coutinho, 1360.",
-   "img": "img/amarelinha-almeida-dale.jpg",
-   "cred": "Cortesia Almeida & Dale",
-   "bairro": "Jardim Paulista",
-   "zona": "Oeste",
-   "addr": "R. Caconde, 152",
-   "tipo": "galeria",
-   "site": "https://www.almeidaedale.com.br",
-   "ig": "almeidaedale",
-   "visto": "2026-12-23",
-   "primeiroRegistro": "2026-11-04"
-  },
-  {
    "id": "glauco-rodrigues-devorador-de-imagens--galatea",
    "t": "Glauco Rodrigues: devorador de imagens",
    "a": "Glauco Rodrigues",
@@ -4145,25 +4090,6 @@
    "tipo": "galeria",
    "site": "https://agentilcarioca.com.br",
    "ig": "agentilcarioca",
-   "visto": "2026-12-23",
-   "primeiroRegistro": "2026-11-30"
-  },
-  {
-   "id": "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale",
-   "t": "Ainda quero mergulhar na distância — Rebeca Carapiá",
-   "a": "Rebeca Carapiá",
-   "v": "Almeida & Dale",
-   "ini": "2026-11-07",
-   "fim": "2027-01-09",
-   "d": "Esculturas inéditas de ferro e cobre, da escala das mãos à das árvores. Na unidade da Rua Fradique Coutinho, 1430.",
-   "img": "img/ainda-quero-mergulhar-na-distancia-almeida-dale.jpg",
-   "cred": "Cortesia Almeida & Dale",
-   "bairro": "Jardim Paulista",
-   "zona": "Oeste",
-   "addr": "R. Caconde, 152",
-   "tipo": "galeria",
-   "site": "https://www.almeidaedale.com.br",
-   "ig": "almeidaedale",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-11-30"
   },
@@ -5061,25 +4987,6 @@
    "primeiroRegistro": "2026-12-23"
   },
   {
-   "id": "zona-serigrafica--a7ma-galeria",
-   "t": "Zona Serigráfica",
-   "a": "Cristiano Kana",
-   "v": "A7MA Galeria",
-   "ini": "2026-11-28",
-   "fim": null,
-   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
-   "img": "",
-   "cred": "",
-   "bairro": "Vila Madalena",
-   "zona": "Oeste",
-   "addr": "R. Medeiros de Albuquerque, 250",
-   "tipo": "galeria",
-   "site": "https://a7ma.com.br",
-   "ig": "a7magaleria",
-   "visto": "2026-12-23",
-   "primeiroRegistro": "2026-12-23"
-  },
-  {
    "id": "zona-serigrafica--choque-cultural",
    "t": "Zona Serigráfica",
    "a": "Cristiano Kana",
@@ -5629,6 +5536,60 @@
    "ig": "quadragaleria",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-23"
+  },
+  {
+   "id": "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale-millan",
+   "t": "Ainda quero mergulhar na distância — Rebeca Carapiá",
+   "a": "Rebeca Carapiá",
+   "v": "Almeida & Dale | Millan",
+   "ini": "2026-11-07",
+   "fim": "2027-01-09",
+   "d": "Esculturas inéditas de ferro e cobre, da escala das mãos à das árvores. Na unidade da Rua Fradique Coutinho, 1430.",
+   "img": "img/ainda-quero-mergulhar-na-distancia-almeida-dale.jpg",
+   "cred": "Cortesia Almeida & Dale",
+   "bairro": "Pinheiros",
+   "zona": "Oeste",
+   "addr": "R. Fradique Coutinho, 1360",
+   "tipo": "galeria",
+   "site": "https://almeidaedale.com.br",
+   "ig": "galeriamillan",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "hino-as-galaxias-ivan-campos--almeida-e-dale-millan",
+   "t": "Hino às galáxias — Ivan Campos",
+   "a": "Ivan Campos",
+   "v": "Almeida & Dale | Millan",
+   "ini": "2026-11-07",
+   "fim": "2027-01-09",
+   "d": "Primeira mostra panorâmica do artista em São Paulo, com curadoria de Lisette Lagnado. Reúne obras inéditas e pinturas feitas desde os anos 1990. Abertura em 7 de novembro, das 11h às 15h, na Rua Fradique Coutinho, 1430.",
+   "img": "img/hino-as-galaxias-almeida-dale.jpg",
+   "cred": "Cortesia Almeida & Dale",
+   "bairro": "Pinheiros",
+   "zona": "Oeste",
+   "addr": "R. Fradique Coutinho, 1360",
+   "tipo": "galeria",
+   "site": "https://almeidaedale.com.br",
+   "ig": "galeriamillan",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "amarelinha-alice-shintani--almeida-e-dale-millan",
+   "t": "Amarelinha — Alice Shintani",
+   "a": "Alice Shintani",
+   "v": "Almeida & Dale | Millan",
+   "ini": "2026-11-07",
+   "fim": "2027-01-09",
+   "d": "Primeira individual da artista na galeria, com texto crítico de José Augusto Ribeiro. Pinturas novas em grande formato e fitas amarelas de demarcação que traçam uma amarelinha no piso. Abertura em 7 de novembro, das 11h às 15h, na Rua Fradique Coutinho, 1360.",
+   "img": "img/amarelinha-almeida-dale.jpg",
+   "cred": "Cortesia Almeida & Dale",
+   "bairro": "Pinheiros",
+   "zona": "Oeste",
+   "addr": "R. Fradique Coutinho, 1360",
+   "tipo": "galeria",
+   "site": "https://almeidaedale.com.br",
+   "ig": "galeriamillan",
+   "visto": "2026-12-23"
   }
  ],
  "artistas": {
@@ -5905,7 +5866,6 @@
   "beatriz-milhazes": {
    "nome": "Beatriz Milhazes",
    "mostras": [
-    "beatriz-milhazes-gravuras-do-acervo-da-pinacoteca--pinacoteca-de-sao-paulo",
     "beatriz-milhazes-gravuras-do-acervo-da-pinacoteca--estacao-pinacoteca"
    ]
   },
@@ -7416,13 +7376,13 @@
   "ivan-campos": {
    "nome": "Ivan Campos",
    "mostras": [
-    "hino-as-galaxias-ivan-campos--almeida-e-dale"
+    "hino-as-galaxias-ivan-campos--almeida-e-dale-millan"
    ]
   },
   "alice-shintani": {
    "nome": "Alice Shintani",
    "mostras": [
-    "amarelinha-alice-shintani--almeida-e-dale"
+    "amarelinha-alice-shintani--almeida-e-dale-millan"
    ]
   },
   "glauco-rodrigues": {
@@ -7652,7 +7612,7 @@
   "rebeca-carapia": {
    "nome": "Rebeca Carapiá",
    "mostras": [
-    "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale"
+    "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale-millan"
    ]
   },
   "florian-raiss": {
@@ -8327,7 +8287,6 @@
   "cristiano-kana": {
    "nome": "Cristiano Kana",
    "mostras": [
-    "zona-serigrafica--a7ma-galeria",
     "zona-serigrafica--choque-cultural"
    ]
   },
