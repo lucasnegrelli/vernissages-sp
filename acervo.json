@@ -4764,7 +4764,7 @@
    "a": "Arthur Bispo do Rosário, Vik Muniz",
    "v": "Museu da Língua Portuguesa",
    "ini": "2026-12-11",
-   "fim": null,
+   "fim": "2027-06-13",
    "d": "Cerca de 50 trabalhos sobre como a língua portuguesa cria comunidade entre territórios da América, Ásia, África e Europa. Curadoria de Keyna Eleison. Fica até junho de 2027.",
    "img": "img/tomar-a-palavra-reescrever-o-mapa-museu-da-lingua-portuguesa.jpg",
    "cred": "Cortesia Museu da Língua Portuguesa",
@@ -5593,6 +5593,60 @@
    "ig": "galeriamillan",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-23"
+  },
+  {
+   "id": "rua-substantivo-feminino--sesc-santo-amaro",
+   "t": "RUA: Substantivo feminino",
+   "a": "",
+   "v": "Sesc Santo Amaro",
+   "ini": "2026-08-08",
+   "fim": "2027-02-28",
+   "d": "Exposição em diversos espaços da unidade. Visitação de terça a sexta, das 10h30 às 21h; sábados, domingos e feriados, das 11h às 18h.",
+   "img": "",
+   "cred": "",
+   "bairro": "Santo Amaro",
+   "zona": "Sul",
+   "addr": "R. Amador Bueno, 505",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/santo-amaro/",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "memorias-uchinanchu--sesc-casa-verde",
+   "t": "Memórias Uchinanchu",
+   "a": "",
+   "v": "Sesc Casa Verde",
+   "ini": "2026-08-22",
+   "fim": "2027-01-31",
+   "d": "Mural sobre a cultura de Okinawa.",
+   "img": "",
+   "cred": "",
+   "bairro": "Casa Verde",
+   "zona": "Norte",
+   "addr": "R. Leão XIII, 500",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/casa-verde/",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo",
+   "t": "Galeno, o mistério do simples",
+   "a": "Francisco Galeno",
+   "v": "Caixa Cultural São Paulo",
+   "ini": "2026-11-06",
+   "fim": "2027-02-07",
+   "d": "Individual de Francisco Galeno, com curadoria de Paulo Herkenhoff.",
+   "img": "",
+   "cred": "",
+   "bairro": "Sé",
+   "zona": "Centro",
+   "addr": "Praça da Sé, 111",
+   "tipo": "institucional",
+   "site": "https://www.caixacultural.gov.br",
+   "ig": "",
+   "visto": "2026-12-23"
   }
  ],
  "artistas": {
@@ -8412,6 +8466,12 @@
    "mostras": [
     "jokerman-marcelo-pacheco--quadra-galeria"
    ]
+  },
+  "francisco-galeno": {
+   "nome": "Francisco Galeno",
+   "mostras": [
+    "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo"
+   ]
   }
  },
  "venues": {
@@ -9924,6 +9984,36 @@
    "site": "https://www.sescsp.org.br/unidades/parque-dom-pedro-ii/",
    "ig": "sescpqdompedro",
    "info": "Unidade do Sesc São Paulo aberta em dezembro de 2026, com espaço expositivo."
+  },
+  "sesc-casa-verde": {
+   "name": "Sesc Casa Verde",
+   "addr": "R. Leão XIII, 500",
+   "b": "Casa Verde",
+   "z": "Norte",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/casa-verde/",
+   "ig": "",
+   "info": "Unidade do Sesc na Zona Norte."
+  },
+  "sesc-santo-amaro": {
+   "name": "Sesc Santo Amaro",
+   "addr": "R. Amador Bueno, 505",
+   "b": "Santo Amaro",
+   "z": "Sul",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/santo-amaro/",
+   "ig": "",
+   "info": "Unidade do Sesc na Zona Sul."
+  },
+  "caixa-cultural-sao-paulo": {
+   "name": "Caixa Cultural São Paulo",
+   "addr": "Praça da Sé, 111",
+   "b": "Sé",
+   "z": "Centro",
+   "tipo": "institucional",
+   "site": "https://www.caixacultural.gov.br",
+   "ig": "",
+   "info": "Centro cultural da Caixa na Praça da Sé."
   }
  },
  "atualizado": "2026-12-23"
