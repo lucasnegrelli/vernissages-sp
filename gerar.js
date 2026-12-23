@@ -191,7 +191,7 @@ ${e.d ? `<p class="txt">${esc(e.d)}</p>` : ''}
 <div class="box">
 <dl>
 <dt>Período</dt><dd>${periodo}</dd>
-<dt>Espaço</dt><dd>${esc(e.v)}${e.tipo ? ` <span style="color:var(--mute)">(${esc(e.tipo)})</span>` : ''}</dd>
+<dt>Espaço</dt><dd>${linkCasa(e.v)}${e.tipo ? ` <span style="color:var(--mute)">(${esc(e.tipo)})</span>` : ''}</dd>
 <dt>Endereço</dt><dd>${endLink(e.v, e.addr)}, ${esc(e.bairro)}</dd>
 ${horarioTxt(e.v) ? `<dt>Horário</dt><dd>${esc(horarioTxt(e.v))}. Em feriado, confirme com a casa.</dd>` : ''}
 </dl>
@@ -203,7 +203,7 @@ ${icones(e, 'btn ico')}
 </div>
 ${img ? `<figure class="ex-fig">${rc(leveUrl(e, 'g'))}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 </article>
-${outras.length ? `<h2>Mais em ${esc(e.v)}<small>${outras.length}</small></h2>
+${outras.length ? `<h2>Mais em ${linkCasa(e.v)}<small>${outras.length}</small></h2>
 <ul class="lista">
 ${outras.map(m => itemMostra(m)).join('\n')}
 </ul>` : ''}`;
@@ -249,7 +249,7 @@ function paginaArtista(k, at, porId) {
 ${ms.map(m => itemMostra(m)).join('\n')}
 </ul>
 ${espacos.length > 1 ? `<h2>Espaços<small>${espacos.length}</small></h2>
-<div class="chips">${espacos.map(v => `<span class="chip">${esc(v)}</span>`).join('')}</div>` : ''}
+<div class="chips">${espacos.map(v => `<span class="chip">${linkCasa(v)}</span>`).join('')}</div>` : ''}
 <div class="btns">
 <a class="btn cheio" href="${SITE}/artistas.html">Todos os artistas</a>
 <a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(at.nome + ' artista')}" target="_blank" rel="noopener">Buscar no Google</a>
@@ -715,7 +715,11 @@ function textoIA(lista) {
   return `# Vernissages SP\n\n> Guia gratuito das exposições de arte em cartaz em São Paulo, atualizado todo dia. Dados de ${dataLonga(HOJE)}.\n\nDatas conforme divulgação das casas; confirmar antes de visitar.\n\n## Páginas\n\n- [Exposições em cartaz](${SITE}/exposicoes-em-cartaz.html)\n- [Editais e chamadas para artistas](${SITE}/editais.html)\n- [Acervo de exposições](${SITE}/arquivo.html)\n- [Artistas](${SITE}/artistas.html)\n\n## Em cartaz (${on.length})\n\n${on.map(linha).join('\n')}\n`;
 }
 
-/* ---------- página da casa (prévia: só gera com CASAS=1) ---------- */
+/* ---------- página da casa (uma por casa; cor em cores-casas.json) ---------- */
+let temPagina = new Set();
+const linkCasa = n => temPagina.has(n) ? `<a href="${SITE}/casa/${slug(n)}.html">${esc(n)}</a>` : esc(n);
+/* no Google só entra casa que tem o que mostrar: página quase vazia atrapalha as outras */
+const casaCheia = (v, acervo) => acervo.expos.some(e => e.v === v.name);
 const CORES = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'cores-casas.json'), 'utf8')); } catch (e) { return {}; } })();
 function paginaCasa(v, acervo, casas) {
   const minhas = acervo.expos.filter(e => e.v === v.name);
@@ -766,7 +770,7 @@ ${arts.length > 1 ? `<h2 class="cz-h">Artistas</h2><p class="cz-a">${arts.map(n 
 ${perto.length ? `<section><h2 class="cz-h">Em cartaz aqui perto</h2>${trilho(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}</section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>`;
-  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
+  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }
 
 /* ---------- sobre o nosso robô ----------
@@ -812,6 +816,7 @@ function paginaRedireciona() {
 function main() {
   const DATA = carregarDados();
   const acervo = carregarAcervo();
+  temPagina = new Set(DATA.venues.map(v => v.name));
   const res = mesclarAcervo(acervo, DATA);
   /* foto que foi apagada do repositório (convite, régua de patrocínio) não fica pendurada no acervo */
   acervo.expos.forEach(e => { if (/^\/?img\//.test(e.img || '') && !fs.existsSync(path.join(RAIZ, e.img))) { e.img = ''; e.cred = ''; } });
@@ -832,13 +837,15 @@ function main() {
   acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
-  if (process.env.CASAS) { fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true }); DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo, DATA.venues))); }
+  fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true });
+  DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo, DATA.venues)));
   delete acervo.atuais;
   fs.writeFileSync(path.join(RAIZ, 'fim-de-semana.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
   const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/robo.html`]
+    .concat(DATA.venues.filter(v => casaCheia(v, acervo)).map(v => `${SITE}/casa/${slug(v.name)}.html`))
     .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
     .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));
   fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),

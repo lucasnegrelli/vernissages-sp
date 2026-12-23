@@ -57,7 +57,7 @@ function letra(G, f) {
 (async () => {
   const acervo = JSON.parse(fs.readFileSync(path.join(__dirname, 'acervo.json'), 'utf8')).expos;
   const antes = process.argv.includes('--zerar') || !fs.existsSync(ARQ) ? {} : JSON.parse(fs.readFileSync(ARQ, 'utf8'));
-  const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const arquivo = e => { const q = String(e.img || '').replace(/^https?:\/\/[^/]+\//, '').replace(/^\/?(img\/)?/, ''); return q && [`img/p/${q}.webp`, `img/${q}`].map(x => path.join(__dirname, x)).find(x => fs.existsSync(x)); };
   const vivos = new Set(DATA.expos.map(e => e.t + '|' + e.ini)), vale = e => (!e.fim || e.fim >= HOJE) && vivos.has(e.t + '|' + e.ini);
   const comFoto = acervo.filter(arquivo), T = [];

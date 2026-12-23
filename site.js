@@ -309,7 +309,7 @@ const NAV = [
   ['/', 'Agenda'], ['/arquivo.html', 'Acervo'], ['/artistas.html', 'Artistas'], ['/editais.html', 'Editais']
 ];
 
-function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo }) {
+function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo, noindex }) {
   const rel = String(canonical || '').replace(SITE, '') || '/';
   const ativo = href => rel === href || (href === '/arquivo.html' && rel.startsWith('/m/')) || (href === '/artistas.html' && rel.startsWith('/a/'));
   return `<!DOCTYPE html>
@@ -319,7 +319,7 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">
+<link rel="canonical" href="${canonical}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ''}
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
