@@ -51,8 +51,7 @@ img{max-width:100%}
 
 /* ---------- topo ---------- */
 .marca{font-weight:800;font-size:10.6vw;line-height:.82;letter-spacing:-.055em;padding:2.2vw 0 1.2vw;white-space:nowrap;text-transform:uppercase}
-.marca span{display:inline-block;padding-right:.07em;opacity:0;transition:opacity .45s ease;color:var(--ink)}
-.marca i{font-style:normal}
+.marca span{display:inline-block;padding-right:.07em;opacity:0;transition:opacity .45s ease;background:var(--ink);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .marca.ok span{opacity:1}
 
 /* ---------- menu ---------- */
@@ -1073,76 +1072,107 @@ function corDaObra(url){
 /* marca ocupa a largura inteira do topo, em qualquer tela */
 function ajustaMarca(){
   const h=document.getElementById('marca'),sp=document.getElementById('marcaTx');if(!h||!sp)return;
-  letrasMarca();
   h.style.fontSize='100px';
   const w100=sp.getBoundingClientRect().width;                 /* caixa já inclui o respiro à direita (.07em) */
   h.style.fontSize=(100*h.clientWidth/w100)+'px';
   medeTopo();
+  desenhaMarca();
 }
 
 /* ================= MARCA FEITA DA OBRA =================
-   Cada letra numa cor chapada da obra do dia, tirada do trecho da imagem onde a letra cai: a obra lida da
-   esquerda para a direita. Até 23/12/2026 a foto preenchia as letras e virava mancha (Lucas reprovou).
-   Parede e papel em volta não contam como cor; obra sem cor dá letra escura, nunca cinza-claro. */
+   O logo é um trecho da obra do dia dentro das letras. Qual trecho: melhorTrecho() compara recortes de vários
+   tamanhos em toda a obra e fica com o de mais cor, detalhe e contraste, sem parede. Pedido do Lucas, 23/12/2026
+   (cor chapada por letra foi testada nesse dia e recusada: ele quer a foto). */
+let IMG_MARCA=null;
 let IMG_URL='';
 function marcaPronta(){const m=document.getElementById('marca');if(m)m.classList.add('ok');}
-function letrasMarca(){
-  const sp=document.getElementById('marcaTx');if(!sp)return[];
-  if(!sp.children.length){const t=sp.textContent;sp.textContent='';for(const c of t){if(c===' ')sp.append(' ');else{const i=document.createElement('i');i.textContent=c;sp.append(i);}}}
-  return[...sp.children];
+function vesteMarca(d,base){
+  const sp=document.getElementById('marcaTx');if(!sp)return;
+  sp.style.backgroundImage=d?'url('+d+')':'';sp.style.backgroundSize='100% 100%';sp.style.backgroundRepeat='no-repeat';sp.style.backgroundColor=base||'';
 }
-function pintaMarca(cs){letrasMarca().forEach((l,i)=>{l.style.color=cs&&cs[i]||'';});marcaPronta();}
 function carregaImgMarca(url){
-  IMG_URL=url||'';
-  if(!url){pintaMarca(null);return;}
-  /* mesma obra do último acesso: as cores guardadas entram na hora, sem esperar a imagem */
-  try{const c=JSON.parse(LS.get('vspMarca2')||'null');if(c&&c.u===url&&c.c){pintaMarca(c.c);return;}}catch(_){}
+  IMG_MARCA=null;IMG_URL=url||'';
+  if(!url){vesteMarca('');marcaPronta();return;}
+  /* mesma obra do último acesso: a textura guardada entra na hora, sem esperar a imagem */
+  try{const c=JSON.parse(LS.get('vspMarca3')||'null');if(c&&c.u===url&&c.d){vesteMarca(c.d,c.b);marcaPronta();}}catch(_){}
   setTimeout(marcaPronta,3500);   /* rede lenta: nunca deixa o logo sumido */
-  analisa(url).then(info=>{
-    if(IMG_URL!==url)return;
-    const cs=info&&coresMarca(info,letrasMarca().length);
-    pintaMarca(cs);
-    if(cs)LS.set('vspMarca2',JSON.stringify({u:url,c:cs}));
-  });
+  analisa(url).then(info=>{if(IMG_URL!==url)return;if(!info){marcaPronta();return;}IMG_MARCA=info;desenhaMarca();});
 }
-function coresMarca(info,n){
+/* asp = largura/altura do título; destW = largura do logo em pixels. Devolve o recorte em pixels da imagem. */
+function melhorTrecho(info,asp,destW){
+  const b=info.box||{x:0,y:0,w:info.W,h:info.H};
+  const W=240,H=Math.max(8,Math.round(W*b.h/b.w)),N=W*H,L=W+1;
+  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(info.im,b.x,b.y,b.w,b.h,0,0,W,H);
+  const q=x.getImageData(0,0,W,H).data,Y=new Float32Array(N),C=new Float32Array(N);
+  for(let i=0;i<N;i++){const o=i*4,R=q[o],G=q[o+1],B=q[o+2];Y[i]=(.2126*R+.7152*G+.0722*B)/255;C[i]=(Math.max(R,G,B)-Math.min(R,G,B))/255;}
+  /* fundo = cor do contorno, quando é clara e neutra (parede, papel) ou lisa em quase toda a volta (parede pintada) */
+  const e=Math.max(2,Math.round(W*.03)),an=[[],[],[]],anel=[];
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(i<e||i>=W-e||j<e||j>=H-e){const o=(j*W+i)*4;anel.push(o);for(let k=0;k<3;k++)an[k].push(q[o+k]);}
+  const bg=an.map(v=>v.sort((p,r)=>p-r)[v.length>>1]),neutra=Math.max(...bg)-Math.min(...bg)<34&&Math.max(...bg)>120,
+    parede=neutra||anel.filter(o=>Math.hypot(q[o]-bg[0],q[o+1]-bg[1],q[o+2]-bg[2])<45).length>anel.length*.85;
+  /* tabelas de soma: conteúdo, cor, detalhe, luz, luz ao quadrado e 8 famílias de matiz */
+  const K=13,S=Array.from({length:K},()=>new Float64Array(L*(H+1))),v=new Float64Array(K);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    const p=j*W+i,o=p*4,R=q[o],G=q[o+1],B=q[o+2];
+    const liso=(parede&&Math.hypot(R-bg[0],G-bg[1],B-bg[2])<40)||(Y[p]>.8&&C[p]<.1);
+    v.fill(0);v[0]=liso?0:1;v[1]=liso?0:C[p];
+    v[2]=Math.min(.35,Math.abs(Y[p]-Y[i>1?p-2:p])+Math.abs(Y[p]-Y[j>1?p-2*W:p]));
+    v[3]=Y[p];v[4]=Y[p]*Y[p];
+    if(!liso&&C[p]>.12){const M=Math.max(R,G,B),d=C[p]*255;let h=M===R?((G-B)/d+6)%6:M===G?(B-R)/d+2:(R-G)/d+4;v[5+Math.min(7,Math.floor(h/6*8))]=C[p];}
+    for(let k=0;k<K;k++)S[k][(j+1)*L+i+1]=v[k]+S[k][j*L+i+1]+S[k][(j+1)*L+i]-S[k][j*L+i];
+  }
+  const som=(k,i,j,w,h)=>S[k][(j+h)*L+i+w]-S[k][j*L+i+w]-S[k][(j+h)*L+i]+S[k][j*L+i];
+  let top=null;
+  for(const z of [1,.85,.72,.6,.5,.42,.35,.29]){
+    const w=Math.round(W*z),h=Math.max(2,Math.round(w/asp));
+    if(h>H)continue;
+    if(top&&b.w*z<destW*.42)break;                 /* ampliar demais borra */
+    for(let j=0;j+h<=H;j++)for(let i=0;i+w<=W;i+=2){
+      const n=w*h,cheio=som(0,i,j,w,h)/n;
+      let pior=1;const t=Math.max(1,Math.floor(w/12));for(let k=0;k<12;k++)pior=Math.min(pior,som(0,i+k*t,j,t,h)/(t*h));   /* nenhuma letra pode cair no vazio */
+      const cor=som(1,i,j,w,h)/n,det=som(2,i,j,w,h)/n,m=som(3,i,j,w,h)/n,con=Math.sqrt(Math.max(0,som(4,i,j,w,h)/n-m*m));
+      let tot=0,ent=0;const f=[];for(let k=5;k<K;k++){const u=som(k,i,j,w,h);f.push(u);tot+=u;}
+      if(tot/n>.02)for(const u of f)if(u)ent-=u/tot*Math.log(u/tot);
+      const nota=1.1*cheio+1.3*pior+1.3*Math.min(1,cor*2)+Math.min(1,det*7)+.8*Math.min(1,con*4)+1.3*Math.min(1,ent/1.5)-.9*Math.max(0,.16-m)*6-Math.max(0,m-.36)*4+.3*z
+        -(parede&&cor<.07&&j+h>H*.68?4:0);          /* foto de sala: o chão tem textura, mas não é a obra */
+      if(!top||nota>top.nota)top={nota,i,j,w,h};
+    }
+  }
+  if(!top)return{x:b.x,y:b.y,w:b.w,h:b.h};          /* obra mais larga que o logo: entra inteira */
+  const k=b.w/W,ky=b.h/H;
+  return{x:b.x+top.i*k,y:b.y+top.j*ky,w:top.w*k,h:top.h*ky};
+}
+function desenhaMarca(){
+  const sp=document.getElementById('marcaTx');
+  if(!IMG_MARCA||!sp)return;
   try{
-    const b=info.box||{x:0,y:0,w:info.W,h:info.H},W=n*18,H=Math.max(24,Math.min(500,Math.round(W*b.h/b.w)));
+    const r=sp.getBoundingClientRect(),cw=Math.round(r.width),ch=Math.round(r.height);
+    if(cw<60||ch<12)return;
+    const dpr=Math.min(1.5,window.devicePixelRatio||1),W=Math.round(cw*dpr),H=Math.round(ch*dpr);
+    const t=melhorTrecho(IMG_MARCA,cw/ch,W);
     const c=document.createElement('canvas');c.width=W;c.height=H;
-    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(info.im,b.x,b.y,b.w,b.h,0,0,W,H);
-    const q=x.getImageData(0,0,W,H).data,sat=(r,g,z)=>{const M=Math.max(r,g,z);return M?(M-Math.min(r,g,z))/M:0;};
-    /* fundo: a cor do contorno, quando é clara e sem cor (parede, papel) */
-    const an=[[],[],[]],e=Math.max(2,Math.round(W*.03));
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(i<e||i>=W-e||j<e||j>=H-e){const o=(j*W+i)*4;for(let k=0;k<3;k++)an[k].push(q[o+k]);}
-    const bg=an.map(v=>v.sort((p,r)=>p-r)[v.length>>1]),temFundo=sat(...bg)<.16&&Math.max(...bg)>125;
-    const faixa=k=>{
-      const g={};let vale=0;
-      for(let j=0;j<H;j++)for(let i=k*18;i<(k+1)*18;i++){
-        const o=(j*W+i)*4,R=q[o],G=q[o+1],B=q[o+2],s=sat(R,G,B),M=Math.max(R,G,B);
-        if(temFundo&&((s<.16&&M>125)||Math.hypot(R-bg[0],G-bg[1],B-bg[2])<42))continue;
-        vale++;
-        const y=g[(R>>5)+','+(G>>5)+','+(B>>5)]||(g[(R>>5)+','+(G>>5)+','+(B>>5)]=[0,0,0,0,0]);
-        y[0]+=R;y[1]+=G;y[2]+=B;y[3]++;y[4]+=.12+s*(M/255)*2;
-      }
-      if(vale<H*18*.03)return null;
-      const m=Object.values(g).sort((p,r)=>r[4]-p[4])[0];
-      return hex(ajustaMarcaCor(m[0]/m[3],m[1]/m[3],m[2]/m[3]));
-    };
-    const cs=Array.from({length:n},(_,k)=>faixa(k));
-    if(!cs.some(Boolean))return null;                        /* só parede e papel: logo na tinta do site */
-    /* letra que caiu na parede repete a cor da letra pintada mais próxima */
-    return cs.map((v,i)=>{if(v)return v;for(let d=1;d<n;d++){if(cs[i-d])return cs[i-d];if(cs[i+d])return cs[i+d];}return v;});
-  }catch(_){return null;}
-}
-/* lê bem sobre o papel: cor viva até .32 de luminância, neutro só escuro */
-function ajustaMarcaCor(r,g,b){
-  const M=Math.max(r,g,b)/255,m=Math.min(r,g,b)/255,l=(M+m)/2,d=M-m;
-  let h=0;const s=d?d/(1-Math.abs(2*l-1)):0;
-  if(d){const R=r/255,G=g/255,B=b/255;h=M===R?((G-B)/d+6)%6:M===G?(B-R)/d+2:(R-G)/d+4;h*=60;}
-  const vivo=M?d/M:0;
-  const min=.012,max=vivo>.35?.32:vivo>.2?.2:.05,L=lumRel([r,g,b]);
-  if(L>=min&&L<=max)return[r,g,b].map(Math.round);
-  return ajustaLum(h,Math.min(.95,s),min,max);
+    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
+    x.drawImage(IMG_MARCA.im,t.x,t.y,t.w,t.h,0,0,W,H);
+    const d=x.getImageData(0,0,W,H),q=d.data,n=q.length/4,hist=new Uint32Array(256);
+    for(let i=0;i<q.length;i+=4)hist[Math.round(.2126*q[i]+.7152*q[i+1]+.0722*q[i+2])]++;
+    const pct=f=>{let k=0,a=0;while(k<255&&(a+=hist[k])<n*f)k++;return k/255;};
+    /* revelação única para o trecho todo: as claras descem numa curva suave, então a luz da obra continua lá
+       (o teto antigo achatava tudo que era claro no mesmo cinza) */
+    const lo=pct(.02),hi=Math.max(pct(.98),lo+.12),TOPO=Math.min(.66,Math.max(hi,.5)),g=hi>.66?1.25:1;
+    let ar=0,ag=0,ab=0;
+    for(let i=0;i<q.length;i+=4){
+      let R=q[i],G=q[i+1],B=q[i+2];
+      const y=(.2126*R+.7152*G+.0722*B)/255,alvo=.03+(TOPO-.03)*Math.pow(Math.max(0,Math.min(1,(y-lo)/(hi-lo))),g),f=y>.004?alvo/y:1,cr=1.18;
+      const y2=y*f*255;R=y2+(R*f-y2)*cr;G=y2+(G*f-y2)*cr;B=y2+(B*f-y2)*cr;
+      q[i]=R<0?0:R>255?255:R;q[i+1]=G<0?0:G>255?255:G;q[i+2]=B<0?0:B>255?255:B;
+      ar+=q[i];ag+=q[i+1];ab+=q[i+2];
+    }
+    x.putImageData(d,0,0);
+    const base='rgb('+[ar,ag,ab].map(v=>Math.round(v/n*.4)).join(',')+')',u=c.toDataURL('image/jpeg',.88);
+    vesteMarca(u,base);marcaPronta();
+    if(IMG_URL&&u.length<400000)LS.set('vspMarca3',JSON.stringify({u:IMG_URL,d:u,b:base}));
+  }catch(_){vesteMarca('');marcaPronta();}
 }
 
 /* ================= FILTROS ================= */
