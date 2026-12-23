@@ -1,0 +1,674 @@
+{
+ "casa:objeto-particular": {
+  "f": "#e6e6e6",
+  "t": "#0a0a0a"
+ },
+ "o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa-strina": {
+  "f": "#b79e81",
+  "t": "#0a0a0a"
+ },
+ "revolta-em-preto-e-branco--pinakotheke-sao-paulo": {
+  "f": "#e8d1b1",
+  "t": "#0a0a0a"
+ },
+ "casa:simoes-de-assis": {
+  "f": "#715c4e",
+  "t": "#ffffff"
+ },
+ "casa:almeida-dale": {
+  "f": "#feecd3",
+  "t": "#0a0a0a"
+ },
+ "casa:galeria-berenice-arvani": {
+  "f": "#807f5c",
+  "t": "#0a0a0a"
+ },
+ "casa:paulo-kuczynski-escritorio-de-arte": {
+  "f": "#433439",
+  "t": "#ffffff"
+ },
+ "casa:danielian-sao-paulo": {
+  "f": "#c2c2c2",
+  "t": "#0a0a0a"
+ },
+ "casa:arteedicoes-galeria": {
+  "f": "#fef9f3",
+  "t": "#0a0a0a"
+ },
+ "fernando-lemos-quanto-mais-desejo-mais-invento-o-que-vejo--ims-paulista": {
+  "f": "#272727",
+  "t": "#ffffff"
+ },
+ "mir-zaynen-do-estamos-aqui-yael-bartana--casa-do-povo": {
+  "f": "#61777f",
+  "t": "#ffffff"
+ },
+ "resiliencias--museu-da-imigracao": {
+  "f": "#929292",
+  "t": "#0a0a0a"
+ },
+ "jacqueline-humphries-e-jh-studio--auroras": {
+  "f": "#a9a4b3",
+  "t": "#0a0a0a"
+ },
+ "casa:atelie397": {
+  "f": "#ceb698",
+  "t": "#0a0a0a"
+ },
+ "casa:aparelha-luzia": {
+  "f": "#535353",
+  "t": "#ffffff"
+ },
+ "casa:am-galeria": {
+  "f": "#d3d3d3",
+  "t": "#0a0a0a"
+ },
+ "ensaios-da-permanencia--galeria-tato": {
+  "f": "#808080",
+  "t": "#0a0a0a"
+ },
+ "casa:martins-montero": {
+  "f": "#9e8572",
+  "t": "#0a0a0a"
+ },
+ "entre-parenteses-a-arte-de-florian-raiss--paco-das-artes": {
+  "f": "#6a6a6a",
+  "t": "#ffffff"
+ },
+ "casa:quadra-galeria": {
+  "f": "#404040",
+  "t": "#ffffff"
+ },
+ "casa:sesc-belenzinho": {
+  "f": "#b2b2b2",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-bom-retiro": {
+  "f": "#8db0aa",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-santana": {
+  "f": "#769a9e",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-itaquera": {
+  "f": "#a2a2a2",
+  "t": "#0a0a0a"
+ },
+ "casa:complexo-cultural-funarte": {
+  "f": "#323232",
+  "t": "#ffffff"
+ },
+ "desenhos-marcus-vinicius--galeria-marcelo-guarnieri": {
+  "f": "#c3b8ab",
+  "t": "#0a0a0a"
+ },
+ "casa:yehudi-hollander-pappi": {
+  "f": "#313f5a",
+  "t": "#ffffff"
+ },
+ "casa:mits-galeria": {
+  "f": "#3a6070",
+  "t": "#ffffff"
+ },
+ "casa:galeria-superficie": {
+  "f": "#412114",
+  "t": "#ffffff"
+ },
+ "cada-um-com-seu-cada-qual--galeria-dezoito": {
+  "f": "#5c442c",
+  "t": "#ffffff"
+ },
+ "casa:amoa-konoya-arte-indigena": {
+  "f": "#9f6e49",
+  "t": "#0a0a0a"
+ },
+ "netso-terego-ziel-karapoto--galeria-aura": {
+  "f": "#0f0f0f",
+  "t": "#ffffff"
+ },
+ "casa:mac-usp": {
+  "f": "#e6c290",
+  "t": "#0a0a0a"
+ },
+ "casa:gravura-brasileira": {
+  "f": "#e6dfcf",
+  "t": "#0a0a0a"
+ },
+ "casa:museu-de-arte-sacra-de-sao-paulo": {
+  "f": "#9ab8dc",
+  "t": "#0a0a0a"
+ },
+ "hyundai-translocal-series-via-satelite-dialogos-com-nam-june-paik-biarritzzz-chr--pinacoteca-contemporanea": {
+  "f": "#b3d2f7",
+  "t": "#0a0a0a"
+ },
+ "casa:galeria-luis-maluf": {
+  "f": "#824d2c",
+  "t": "#ffffff"
+ },
+ "o-enigma-da-pedra-nilda-neves--gomide-e-co": {
+  "f": "#335922",
+  "t": "#ffffff"
+ },
+ "bicho-e-gente--galeria-estacao": {
+  "f": "#c1876b",
+  "t": "#0a0a0a"
+ },
+ "casa:a7ma-galeria": {
+  "f": "#18427d",
+  "t": "#ffffff"
+ },
+ "casa:centro-cultural-sao-paulo-ccsp": {
+  "f": "#cea476",
+  "t": "#0a0a0a"
+ },
+ "diafana-gretta-sarfaty--museu-judaico-de-sao-paulo": {
+  "f": "#af8550",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-consolacao": {
+  "f": "#8c745b",
+  "t": "#000000"
+ },
+ "cosmo-chao--sesc-avenida-paulista": {
+  "f": "#fed8b1",
+  "t": "#0a0a0a"
+ },
+ "casa:casa-das-rosas": {
+  "f": "#be9467",
+  "t": "#0a0a0a"
+ },
+ "mundo-pequeno-martin-parr--centro-cultural-fiesp": {
+  "f": "#b65326",
+  "t": "#ffffff"
+ },
+ "casa:mata-lab-mata-sao-paulo": {
+  "f": "#e27b4f",
+  "t": "#0a0a0a"
+ },
+ "oikografias-fabio-miguez-e-raul-mourao--galeria-nara-roesler": {
+  "f": "#e7984d",
+  "t": "#0a0a0a"
+ },
+ "casa:janaina-torres-galeria": {
+  "f": "#566e48",
+  "t": "#ffffff"
+ },
+ "africa-ancestralidade-e-sincretismos--fundacao-maria-luisa-e-oscar-americano": {
+  "f": "#dfa962",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-santo-amaro": {
+  "f": "#fac37b",
+  "t": "#0a0a0a"
+ },
+ "casa:instituto-bardi-casa-de-vidro": {
+  "f": "#c59049",
+  "t": "#0a0a0a"
+ },
+ "o-avesso-kim-gordon-e-valentina-liernur--mazzucchelli-cardoso": {
+  "f": "#ed1a28",
+  "t": "#0a0a0a"
+ },
+ "misteriosa-manha-radiosa-clara-moreira--galeria-lume": {
+  "f": "#0a82b3",
+  "t": "#0a0a0a"
+ },
+ "casa:baro-galeria": {
+  "f": "#047a5d",
+  "t": "#ffffff"
+ },
+ "southern-conversations--galeria-marilia-razuk": {
+  "f": "#004f3a",
+  "t": "#ffffff"
+ },
+ "casa:galeria-mario-cohen": {
+  "f": "#3ca282",
+  "t": "#0a0a0a"
+ },
+ "56-anual-de-arte-faap--mab-faap": {
+  "f": "#642b00",
+  "t": "#daa47e"
+ },
+ "39-panorama-da-arte-brasileira-depois-que-tudo-foi-dito--mam-sao-paulo": {
+  "f": "#2a8863",
+  "t": "#0a0a0a"
+ },
+ "casa:museu-afro-brasil-emanoel-araujo": {
+  "f": "#016041",
+  "t": "#ebce96"
+ },
+ "casa:oca-pavilhao-lucas-nogueira-garcez": {
+  "f": "#ffd991",
+  "t": "#28664c"
+ },
+ "casa:fundacao-bienal-pavilhao-ciccillo-matarazzo": {
+  "f": "#568681",
+  "t": "#0a0a0a"
+ },
+ "casa:arca": {
+  "f": "#4e1700",
+  "t": "#ffffff"
+ },
+ "constelacao-em-transito-uma-escuta-cartografica--galpao-da-lapa": {
+  "f": "#2b0000",
+  "t": "#ffffff"
+ },
+ "casa:casa-seva": {
+  "f": "#b97238",
+  "t": "#0a0a0a"
+ },
+ "casa:casa-museu-ema-klabin": {
+  "f": "#179fbe",
+  "t": "#0a0a0a"
+ },
+ "casa:folio-galeria": {
+  "f": "#003525",
+  "t": "#ffffff"
+ },
+ "casa:galeria-carbono": {
+  "f": "#046992",
+  "t": "#ffffff"
+ },
+ "casa:instituto-care": {
+  "f": "#773921",
+  "t": "#ffffff"
+ },
+ "casa:lombardi-galeria": {
+  "f": "#44bbdc",
+  "t": "#592e00"
+ },
+ "casa:casa-guilherme-de-almeida": {
+  "f": "#a15d2d",
+  "t": "#ffffff"
+ },
+ "casa:museu-da-casa-brasileira": {
+  "f": "#036d53",
+  "t": "#ffffff"
+ },
+ "casa:choque-cultural": {
+  "f": "#c22314",
+  "t": "#ffffff"
+ },
+ "atlas-de-possiveis-destinos--almeida-e-dale-millan": {
+  "f": "#ffae2b",
+  "t": "#1a5100"
+ },
+ "fossil-ficcao-diego-bianchi--galeria-vermelho": {
+  "f": "#346dbe",
+  "t": "#ffffff"
+ },
+ "casa:blau-projects": {
+  "f": "#f3d60d",
+  "t": "#216100"
+ },
+ "casa:adelina-galeria": {
+  "f": "#46b200",
+  "t": "#0a0a0a"
+ },
+ "casa-maria-lionza-sol-calero--masp": {
+  "f": "#002c54",
+  "t": "#dd8571"
+ },
+ "casa:galeria-cafe": {
+  "f": "#c4ac0f",
+  "t": "#124200"
+ },
+ "tecnologias-baixas-lucas-almeida--galeria-pilar": {
+  "f": "#ffac74",
+  "t": "#005231"
+ },
+ "casa:galeria-virgilio": {
+  "f": "#e1960c",
+  "t": "#0e3d00"
+ },
+ "casa:casa-triangulo": {
+  "f": "#9c2f25",
+  "t": "#ffffff"
+ },
+ "casa:ricardo-camargo-galeria": {
+  "f": "#a06900",
+  "t": "#ffffff"
+ },
+ "casa:luciana-brito-galeria": {
+  "f": "#635a13",
+  "t": "#ffffff"
+ },
+ "troca-de-segredos-barrao--fortes-d-aloia-e-gabriel-galeria": {
+  "f": "#3e7828",
+  "t": "#ffffff"
+ },
+ "a-ressaca-da-democracia-alexander-apostol--galeria-raquel-arnaud": {
+  "f": "#0a2cc2",
+  "t": "#f6a8a8"
+ },
+ "casa:marli-matsumoto-arte-contemporanea": {
+  "f": "#7f7312",
+  "t": "#ffffff"
+ },
+ "le-amazzoni-elisa-sighicelli--galeria-leme": {
+  "f": "#e3bfa7",
+  "t": "#0a0a0a"
+ },
+ "casa:hoa-galeria": {
+  "f": "#9c3f01",
+  "t": "#ffffff"
+ },
+ "casa:galeria-jacques-ardies": {
+  "f": "#5d8cd1",
+  "t": "#0a0a0a"
+ },
+ "marilia-mendonca-sentimento-louco--mis-museu-da-imagem-e-do-som": {
+  "f": "#bf7f02",
+  "t": "#0a0a0a"
+ },
+ "casa:atelie-fidalga": {
+  "f": "#295bf0",
+  "t": "#ffffff"
+ },
+ "casa:galeria-contempo": {
+  "f": "#e7c057",
+  "t": "#743a06"
+ },
+ "casa:museu-lasar-segall": {
+  "f": "#295a98",
+  "t": "#ffffff"
+ },
+ "ecomusica-sons-da-natureza--sesc-vila-mariana": {
+  "f": "#82b0f5",
+  "t": "#0a0a0a"
+ },
+ "casa:sesc-ipiranga": {
+  "f": "#4470a7",
+  "t": "#ffffff"
+ },
+ "atrito-arqueologia-do-presente-vhils--galleria-continua-sao-paulo": {
+  "f": "#7e3000",
+  "t": "#ffffff"
+ },
+ "casa:museu-casa-modernista": {
+  "f": "#839ecf",
+  "t": "#0a0a0a"
+ },
+ "casa:galatea": {
+  "f": "#0d45a2",
+  "t": "#80cfea"
+ },
+ "casa:zipper-galeria": {
+  "f": "#7f0016",
+  "t": "#ffffff"
+ },
+ "eu-nao-vim-sozinha-carmezia-emiliano--central-galeria": {
+  "f": "#8f9a44",
+  "t": "#072352"
+ },
+ "lady-snowblood-sarah-morris--fortes-d-aloia-e-gabriel-galpao": {
+  "f": "#02951d",
+  "t": "#0a0a0a"
+ },
+ "danca-para-montanhas-diego-kohli--a-gentil-carioca-sp": {
+  "f": "#af5966",
+  "t": "#ffffff"
+ },
+ "casa:sesc-pompeia": {
+  "f": "#60da63",
+  "t": "#004b73"
+ },
+ "electric-feel--gruta-espaco-de-arte-contemporanea": {
+  "f": "#ea5558",
+  "t": "#041341"
+ },
+ "casa:memorial-da-america-latina": {
+  "f": "#65ad49",
+  "t": "#0a0a0a"
+ },
+ "as-sete-voltas-do-tamanduatei--sesc-parque-dom-pedro-ii": {
+  "f": "#a50d0f",
+  "t": "#ffffff"
+ },
+ "marlene-barros-tecitura-do-feminino--ccbb-sao-paulo": {
+  "f": "#c54b48",
+  "t": "#ffffff"
+ },
+ "casa:espaco-republica": {
+  "f": "#cbd26d",
+  "t": "#2b4b97"
+ },
+ "casa:galeria-olido": {
+  "f": "#f5fd98",
+  "t": "#385aa7"
+ },
+ "casa:caixa-cultural-sao-paulo": {
+  "f": "#cf7067",
+  "t": "#0a0a0a"
+ },
+ "kaabok-nos-existimos-em-todos-os-lugares--sesc-24-de-maio": {
+  "f": "#88bd77",
+  "t": "#1a3781"
+ },
+ "casa:museu-belas-artes-de-sao-paulo": {
+  "f": "#ee8c81",
+  "t": "#0a0a0a"
+ },
+ "casa:casa-da-imagem": {
+  "f": "#b25348",
+  "t": "#ffffff"
+ },
+ "cerne-oto-ferreira--verve-galeria": {
+  "f": "#eb6d84",
+  "t": "#0a0a0a"
+ },
+ "o-tudo-e-o-todo-andre-vargas--casa-de-cultura-do-parque": {
+  "f": "#284000",
+  "t": "#fbbe2a"
+ },
+ "kansai-noguchi-e-syotatsu--mendes-wood-dm": {
+  "f": "#5f0008",
+  "t": "#ffffff"
+ },
+ "casa:galeria-jaqueline-martins": {
+  "f": "#cf546c",
+  "t": "#0a0a0a"
+ },
+ "casa:pivo": {
+  "f": "#a22948",
+  "t": "#ffffff"
+ },
+ "pequenos-afetos--farol-santander": {
+  "f": "#fc6e54",
+  "t": "#5f0000"
+ },
+ "casa:cultura-artistica": {
+  "f": "#de801a",
+  "t": "#59001c"
+ },
+ "casa:vazio-criativo": {
+  "f": "#207fee",
+  "t": "#0a0a0a"
+ },
+ "casa:massape-projetos": {
+  "f": "#73cbaf",
+  "t": "#841134"
+ },
+ "casa:galeria-metropole": {
+  "f": "#80a06d",
+  "t": "#55001a"
+ },
+ "beatriz-milhazes-gravuras-do-acervo-da-pinacoteca--estacao-pinacoteca": {
+  "f": "#e0166c",
+  "t": "#ffffff"
+ },
+ "casa:sesc-casa-verde": {
+  "f": "#aa403b",
+  "t": "#ffffff"
+ },
+ "casa:memorial-da-resistencia": {
+  "f": "#ba0057",
+  "t": "#97f3db"
+ },
+ "estrada-caminhos-retos-adolfo-estrada--dan-galeria": {
+  "f": "#cc2a3c",
+  "t": "#ffffff"
+ },
+ "uma-obra-pintura-sem-fim--pinacoteca-de-sao-paulo": {
+  "f": "#628a0e",
+  "t": "#0a0a0a"
+ },
+ "casa:museu-da-lingua-portuguesa": {
+  "f": "#7a4c88",
+  "t": "#fae25a"
+ },
+ "brasil-das-multiplas-faces--itau-cultural": {
+  "f": "#562f21",
+  "t": "#d5a362"
+ },
+ "tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake": {
+  "f": "#d75a34",
+  "t": "#0a0a0a"
+ },
+ "lost-in-translation-encontros-e-desencontros-vik-muniz--casa-atelie-tomie-ohtake": {
+  "f": "#74dbfe",
+  "t": "#a30016"
+ },
+ "atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia": {
+  "f": "#db372d",
+  "t": "#000000"
+ },
+ "casa:sesc-pinheiros": {
+  "f": "#ad3301",
+  "t": "#ffffff"
+ },
+ "casa:mube": {
+  "f": "#f85446",
+  "t": "#0a0a0a"
+ },
+ "casa:vila-itororo": {
+  "f": "#854e04",
+  "t": "#ffffff"
+ },
+ "casa:galeria-frente": {
+  "f": "#fb8607",
+  "t": "#5b2000"
+ },
+ "a-pintura-em-movimento--galeria-nara-roesler": {
+  "f": "#7c8793",
+  "t": "#0a0a0a"
+ },
+ "metragens-pablo-accinelli-e-gustavo-silvamaral--casa-de-cultura-do-parque": {
+  "f": "#8c6567",
+  "t": "#ffffff"
+ },
+ "pablo-delano-museu-da-antiga-colonia--masp": {
+  "f": "#f0f0f0",
+  "t": "#0a0a0a"
+ },
+ "jesus-soto--masp": {
+  "f": "#a19682",
+  "t": "#0a0a0a"
+ },
+ "luiz-roque-urubu--pinacoteca-de-sao-paulo": {
+  "f": "#7e6f88",
+  "t": "#ffffff"
+ },
+ "certas-coisas-em-certos-lugares-pedro-zylbersztajn--galeria-luisa-strina": {
+  "f": "#6884b2",
+  "t": "#0a0a0a"
+ },
+ "aquilo-que-nos-resiste-ani-cuenca--galeria-lume": {
+  "f": "#d2c29c",
+  "t": "#0a0a0a"
+ },
+ "ainda-quero-mergulhar-na-distancia-rebeca-carapia--almeida-e-dale-millan": {
+  "f": "#cfa694",
+  "t": "#0a0a0a"
+ },
+ "longitudes-johanna-calle--galeria-marilia-razuk": {
+  "f": "#b3a89b",
+  "t": "#0a0a0a"
+ },
+ "historias-latino-americanas--masp": {
+  "f": "#934d43",
+  "t": "#ffffff"
+ },
+ "entre-nos-e-as-coisas--casa-de-cultura-do-parque": {
+  "f": "#32235e",
+  "t": "#ffffff"
+ },
+ "a-boca-e-um-lugar-raphaela-melsohn--central-galeria": {
+  "f": "#803f09",
+  "t": "#ffffff"
+ },
+ "residencia-fause-hauten-um-artista-em-processo--ccbb-sao-paulo": {
+  "f": "#020618",
+  "t": "#ffffff"
+ },
+ "tudo-que-paira-josias-teofilo--mis-museu-da-imagem-e-do-som": {
+  "f": "#694245",
+  "t": "#ffffff"
+ },
+ "plano-dos-desejos-andre-felipe-cardoso--central-galeria": {
+  "f": "#446087",
+  "t": "#ffffff"
+ },
+ "luana-vitra-bandeira-branca--pinacoteca-de-sao-paulo": {
+  "f": "#2d1301",
+  "t": "#ffffff"
+ },
+ "paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo": {
+  "f": "#c84323",
+  "t": "#ffffff"
+ },
+ "voice-leading-peter-shear--mendes-wood-dm-casa-iramaia": {
+  "f": "#5c2645",
+  "t": "#93addd"
+ },
+ "amarelinha-alice-shintani--almeida-e-dale-millan": {
+  "f": "#862122",
+  "t": "#edd69c"
+ },
+ "mare-baixa-joao-maria-gusmao--fortes-d-aloia-e-gabriel-galpao": {
+  "f": "#12a1db",
+  "t": "#023000"
+ },
+ "mezanino-alfredo-spampinato--gomide-e-co": {
+  "f": "#b9a24d",
+  "t": "#0a0a0a"
+ },
+ "hino-as-galaxias-ivan-campos--almeida-e-dale-millan": {
+  "f": "#308ca7",
+  "t": "#0a0a0a"
+ },
+ "linhas-de-origem-kaya-agari--casa-de-cultura-do-parque": {
+  "f": "#a1881b",
+  "t": "#0a0a0a"
+ },
+ "rosa-elena-curruchich-cronicas-de-comalapa--masp": {
+  "f": "#e289a4",
+  "t": "#292f5e"
+ },
+ "ismael-nery-armadilha-moderna--pinacoteca-de-sao-paulo": {
+  "f": "#b2d4b3",
+  "t": "#535119"
+ },
+ "sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca": {
+  "f": "#ff894e",
+  "t": "#073f09"
+ },
+ "historia-natural-a-danca-dos-monstros-estudio-campana--centro-cultural-fiesp": {
+  "f": "#27402d",
+  "t": "#dda466"
+ },
+ "tracando-verissimo-o-mundo-fabuloso-do-mestre-do-humor--centro-cultural-fiesp": {
+  "f": "#febe2a",
+  "t": "#704000"
+ },
+ "reatar--museu-da-imigracao": {
+  "f": "#ef7335",
+  "t": "#590001"
+ },
+ "sequencia-ritmada-melissa-de-oliveira--galeria-vermelho": {
+  "f": "#ce031e",
+  "t": "#ffffff"
+ }
+}

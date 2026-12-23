@@ -1,4 +1,4 @@
-/* Página da casa: o nome ocupa a tela, a página assume a cor da obra em cartaz e se repinta a cada mostra. */
+/* Página da casa: o nome ocupa a tela e a página assume a cor da obra (cores-casas.json), mudando a cada mostra. */
 (function () {
   var cz = document.querySelector('.cz'); if (!cz) return;
   var raiz = document.documentElement.style;
@@ -27,41 +27,13 @@
   nome(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(nome);
   var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; nome(); } });
 
+  /* obra em pé ou quadrada: o texto encosta nela em vez de ficar do outro lado da tela */
+  [].forEach.call(cz.querySelectorAll('.cz-c img'), function (im) { function ve() { if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.15) im.closest('.cz-c').classList.add('v'); } if (im.complete) ve(); else im.addEventListener('load', ve); });
+
   /* ---------- cor da obra ---------- */
-  function lum(c) { var f = c.map(function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; }
-  function rgb(h, s, l) { var a = s * Math.min(l, 1 - l), f = function (n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return [f(0), f(8), f(4)]; }
-  function cor(im) {
-    var N = 64, c = document.createElement('canvas'); c.width = c.height = N; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, N, N);
-    var d = x.getImageData(0, 0, N, N).data, b = {}, top = null;
-    for (var i = 0; i < d.length; i += 4) {
-      var r = d[i] / 255, g = d[i + 1] / 255, a = d[i + 2] / 255, mx = Math.max(r, g, a), mn = Math.min(r, g, a), df = mx - mn, l = (mx + mn) / 2; if (df < .16) continue;
-      var h = mx === r ? ((g - a) / df) % 6 : mx === g ? (a - r) / df + 2 : (r - g) / df + 4; h = (h * 60 + 360) % 360;
-      if (h > 8 && h < 82) continue;                   /* laranja, dourado e marrom ficam só na obra */
-      var s = df / (1 - Math.abs(2 * l - 1)), k = Math.floor(((h + 9) % 360) / 18), o = b[k] = b[k] || { w: 0, n: 0, x: 0, y: 0, s: 0, l: 0 }, w = df * df;
-      o.w += w; o.n++; o.x += Math.cos(h * Math.PI / 180) * w; o.y += Math.sin(h * Math.PI / 180) * w; o.s += Math.min(1, s) * w; o.l += l * w;
-    }
-    for (var k2 in b) if (b[k2].n > 40 && (!top || b[k2].w > top.w)) top = b[k2];
-    if (!top) return { f: '#0a0a0a', t: '#fff' };       /* obra sem cor: sala escura */
-    var hh = (Math.atan2(top.y, top.x) * 180 / Math.PI + 360) % 360, ss = Math.max(.62, Math.min(.92, top.s / top.w * 1.15)), ll = Math.max(.24, Math.min(.62, top.l / top.w));
-    /* o texto precisa ler: branco com 5:1 ou preto com 8:1, o que ficar mais perto da cor da obra */
-    var A = ll, B = ll; while (A > .08 && 1.05 / (lum(rgb(hh, ss, A)) + .05) < 5) A -= .01; while (B < .92 && (lum(rgb(hh, ss, B)) + .05) / .053 < 8) B += .01;
-    var branco = Math.abs(A - ll) <= Math.abs(B - ll) + .06, q = rgb(hh, ss, branco ? A : B); return { f: 'rgb(' + q + ')', t: branco ? '#fff' : '#0a0a0a' };
-  }
-  var atual = null, tema = document.querySelector('meta[name=theme-color]');
-  function pinta(c) { if (!c || c.f === atual) return; atual = c.f; raiz.setProperty('--paper', c.f); raiz.setProperty('--ink', c.t); raiz.setProperty('--terra', c.t); raiz.setProperty('--mute', c.t); if (tema) tema.content = c.f; }
-  var cenas = [].slice.call(cz.querySelectorAll('[data-cena]'));
-  function daCena(s) {
-    if (!s) return null; if (s._c) return s._c; var im = s.querySelector('img'); if (!im) return null;
-    if (!im.complete || !im.naturalWidth) { im.addEventListener('load', mede, { once: true }); return null; }
-    if (im.naturalWidth / im.naturalHeight < 1.15) s.classList.add('v');      /* obra em pé: o texto encosta nela */
-    try { s._c = cor(im); } catch (e) { s._c = { f: '#0a0a0a', t: '#fff' }; } return s._c;
-  }
-  var marcado = 0;
-  function mede() {
-    marcado = 0; var alvo = null, meio = innerHeight * .55;
-    cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; });
-    pinta(daCena(alvo || cenas[0]) || (cenas.length ? null : { f: '#0a0a0a', t: '#fff' }));
-  }
+  var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
+  function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; }
+  function mede() { marcado = 0; if (!cenas.length) return; var alvo = cenas[0], meio = innerHeight * .55; cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); pinta(alvo.dataset.f, alvo.dataset.t); }
   addEventListener('scroll', function () { if (!marcado) marcado = requestAnimationFrame(mede); }, { passive: true });
   mede(); requestAnimationFrame(function () { requestAnimationFrame(function () { cz.classList.add('viva'); document.body.classList.add('cz-b'); }); });
 

@@ -716,6 +716,7 @@ function textoIA(lista) {
 }
 
 /* ---------- página da casa (prévia: só gera com CASAS=1) ---------- */
+const CORES = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'cores-casas.json'), 'utf8')); } catch (e) { return {}; } })();
 function paginaCasa(v, acervo, casas) {
   const minhas = acervo.expos.filter(e => e.v === v.name);
   const atuais = new Set(acervo.atuais || []);   // saiu da agenda sem data de fim: não se sabe, não aparece
@@ -745,9 +746,11 @@ function paginaCasa(v, acervo, casas) {
   const ABRE = { 'Galeria Vermelho': 'Sequência ritmada' }, abre = e => ABRE[v.name] && e.t.startsWith(ABRE[v.name]) ? 0 : 1;
   const foto = on.filter(e => e.img).sort((a, b) => abre(a) - abre(b)), semFoto = on.filter(e => !e.img);
   const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span class="q">${quando(e)}</span>`;
-  const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}" data-cena><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
+  const dc = id => CORES[id] ? ` data-f="${CORES[id].f}" data-t="${CORES[id].t}"` : '';
+  const abreCor = (foto.length && CORES[foto[0].id]) || CORES['casa:' + slug(v.name)];
+  const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}"${dc(e.id)}><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
   const trilho = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${url(e)}">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(tit(e))}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
-  const corpo = `<div class="cz">
+  const corpo = `${abreCor ? `<style>:root{--paper:${abreCor.f};--ink:${abreCor.t};--terra:${abreCor.t};--mute:${abreCor.t}}</style>\n` : ''}<div class="cz"${foto.length && CORES[foto[0].id] ? '' : dc('casa:' + slug(v.name))}>
 <h1 aria-label="${esc(v.name)}">${esc(v.name)}</h1>
 <div class="cz-s">
 <div>${endLink(v.name, v.addr)}, ${esc(v.b)}<span class="i">${icones(v, '')}</span></div>
@@ -810,6 +813,8 @@ function main() {
   const DATA = carregarDados();
   const acervo = carregarAcervo();
   const res = mesclarAcervo(acervo, DATA);
+  /* foto que foi apagada do repositório (convite, régua de patrocínio) não fica pendurada no acervo */
+  acervo.expos.forEach(e => { if (/^\/?img\//.test(e.img || '') && !fs.existsSync(path.join(RAIZ, e.img))) { e.img = ''; e.cred = ''; } });
 
   fs.mkdirSync(path.join(RAIZ, 'm'), { recursive: true });
   fs.mkdirSync(path.join(RAIZ, 'a'), { recursive: true });

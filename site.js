@@ -222,7 +222,7 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 .cz em{display:block;font-family:var(--serif);font-size:clamp(23px,2.1vw,38px);line-height:1.05;margin-top:.45em}
 .cz-c .q{display:block;font-weight:700;font-size:clamp(16px,1.25vw,20px);letter-spacing:-.02em;margin-top:1em}
 .cz-c .x{font-size:clamp(16px,1.15vw,18px);line-height:1.42;margin-top:.9em;text-wrap:pretty}
-.cz-c .c{display:block;font-size:12px;margin-top:14px;opacity:.75}
+.cz-c .c{display:block;font-size:13px;margin-top:14px}
 .cz a h2,.cz a b{transition:opacity .15s}.cz a:hover h2,.cz a:hover b{opacity:.55}
 .cz-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(34px,4vw,64px) clamp(20px,2.4vw,40px);margin-top:clamp(90px,14vh,170px)}
 .cz-n.so{margin-top:clamp(20px,4vw,60px);grid-template-columns:1fr}.cz-n h2{font-size:clamp(30px,3.6vw,64px)}.cz-n.so h2{font-size:clamp(28px,3.1vw,58px)}.cz-n.so+.cz-h,.cz-n.so+section .cz-h{margin-top:9vh}.cz-n .q{display:block;font-weight:700;margin-top:.8em}
