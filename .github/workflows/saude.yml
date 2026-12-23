@@ -1,0 +1,26 @@
+name: Saúde dos robôs
+
+on:
+  schedule:
+    - cron: '30 15 * * *'   # 12h30 em São Paulo, depois da maioria das rotinas da manhã
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  saude:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Conferir os robôs e atualizar a issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node saude.js
