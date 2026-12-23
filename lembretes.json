@@ -1,0 +1,13 @@
+[
+ {
+  "dia": "2027-01-05",
+  "titulo": "Lembrete: mandar os e-mails para as casas que bloqueiam o robô",
+  "texto": "Hoje é o dia de escrever para as casas cujo site bloqueia o robô de mostras. Os textos prontos estão no computador, em SOCIAL/_previa/emails-robo-jan2027.md.\n\nAbra o Claude neste projeto e diga: vamos mandar os e-mails do robô."
+ },
+ {
+  "dia": "2027-01-20",
+  "titulo": "Lembrete: conferir o domínio vernissages.com",
+  "texto": "O registro de vernissages.com vencia em 19/01/2027. Vencer não libera na hora: o dono ainda tem algumas semanas para renovar. O vigia de domínio segue olhando todo dia e abre outro aviso se ele ficar livre.",
+  "dominio": "vernissages.com"
+ }
+]

@@ -677,6 +677,37 @@ ap();
   });
 }
 
+/* ---------- sobre o nosso robô ----------
+   Endereço que o robô de mostras manda junto quando visita o site de uma casa. Só afirmar aqui o que o
+   sites-mostras.js faz de verdade. */
+const UA_ROBO = 'Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissagessp.com.br/robo.html)';
+function paginaRobo(DATA) {
+  const email = (DATA.contato || {}).email || '';
+  const assunto = encodeURIComponent('Robô do Vernissages SP');
+  const corpo = `<div class="kick">Para museus, galerias e espaços</div>
+<h1>Sobre o nosso robô</h1>
+<p class="lede">O Vernissages SP é um guia gratuito das exposições em cartaz em São Paulo. Para as datas saírem certas, um robô lê a página de exposições de cada casa. Se ele passou pelo seu site, foi por isso.</p>
+<h2>O que ele faz</h2>
+<p class="txt">Passa uma vez por dia, de manhã cedo, e lê só as páginas públicas de exposição: título, artista, datas e foto de divulgação.</p>
+<p class="txt">No guia, a mostra aparece com o nome e o endereço da casa, e a foto leva o crédito divulgado.</p>
+<h2>O que ele não faz</h2>
+<p class="txt">Não entra em área com senha, não preenche formulário e não coleta dado de visitante.</p>
+<p class="txt">Segue as regras do robots.txt. Se o site bloqueia o acesso, ele não tenta contornar.</p>
+<h2>Como liberar</h2>
+<p class="txt">Muitos sites barram qualquer robô automaticamente. Para liberar o nosso, basta passar isto a quem cuida do site:</p>
+<div class="box"><dl><dt>Nome</dt><dd>vernissages-sp</dd><dt>Identificação</dt><dd style="overflow-wrap:anywhere">${esc(UA_ROBO)}</dd><dt>Frequência</dt><dd>Uma vez por dia</dd></dl></div>
+<p class="txt">Se for mais simples, mande a programação por e-mail e a gente cadastra.</p>
+<h2>Corrigir ou sair</h2>
+<p class="txt">Data errada, foto que não pode ser usada ou prefere que o robô não passe mais? Escreva e a gente resolve.</p>
+<div class="btns"><a class="btn cheio" href="mailto:${esc(email)}?subject=${assunto}">Escrever para o Vernissages SP</a></div>
+<p class="nota">${esc(email)}</p>`;
+  return pagina({
+    titulo: 'Sobre o nosso robô | Vernissages SP',
+    desc: 'O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.',
+    canonical: `${SITE}/robo.html`, corpo, ogTipo: 'website'
+  });
+}
+
 /* ---------- páginas aposentadas ----------
    "Este fim de semana" e "Monta seu sábado" saíram do site. Os endereços continuam existindo (link da
    bio, WhatsApp, buscadores) e levam para a home, sem entrar no sitemap. */
@@ -702,11 +733,12 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
+  fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
   fs.writeFileSync(path.join(RAIZ, 'fim-de-semana.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
-  const urls = [`${SITE}/`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`]
+  const urls = [`${SITE}/`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/robo.html`]
     .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
     .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));
   fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),

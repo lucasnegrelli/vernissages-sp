@@ -1,0 +1,25 @@
+name: Lembretes e domínios
+
+on:
+  schedule:
+    - cron: '47 11 * * *'   # 8h47 em São Paulo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  lembretes:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # falha aparece no Actions, sem e-mail
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Abrir os avisos do dia
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node lembretes.js

@@ -37,7 +37,7 @@ const { ehFlyer } = require('./flyer.js');
 const RAIZ = __dirname;
 const DADOS = path.join(RAIZ, 'dados.js');
 const FONTES = path.join(RAIZ, 'radar', 'fontes-mostras.json');
-const UA = 'Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissagessp.com.br)';
+const UA = 'Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissagessp.com.br/robo.html)';
 const argv = process.argv.slice(2);
 const flag = (n, d) => { const a = argv.find(x => x.startsWith(`--${n}=`)); return a ? a.split('=').slice(1).join('=') : d; };
 const SECO = argv.includes('--seco');
