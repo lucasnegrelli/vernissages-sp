@@ -330,6 +330,12 @@
       "seguidores": 154,
       "seguindo": 101,
       "posts": 74
+    },
+    {
+      "data": "2026-12-23",
+      "seguidores": 155,
+      "seguindo": 101,
+      "posts": 74
     }
   ],
   "midias": {
@@ -922,7 +928,7 @@
       "curtidas": 6,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/Df0JG49o1P6/",
-      "alcance": 35,
+      "alcance": 36,
       "salvos": 0,
       "envios": 0,
       "formato": "obra"
@@ -1272,10 +1278,10 @@
     "18361268596265784": {
       "tipo": "FEED",
       "quando": "2026-12-21T15:02:17+0000",
-      "curtidas": 0,
+      "curtidas": 1,
       "comentarios": 0,
       "link": "https://www.instagram.com/p/DhNwN_kFS2v/",
-      "alcance": 20,
+      "alcance": 25,
       "salvos": 0,
       "envios": 0,
       "formato": "editais"

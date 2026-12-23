@@ -1,19 +1,19 @@
-# Métricas (gerado em 2026-12-22)
+# Métricas (gerado em 2026-12-23)
 
 ## @vernissagessp
 
-- Seguidores hoje: **154** (74 posts)
-- Últimos 7 dias: +12
-- Últimos 30 dias: +30
-- No ritmo da última semana (1.7/dia), 200 seguidores em ~27 dias
-- No ritmo da última semana (1.7/dia), 500 seguidores em ~202 dias
-- No ritmo da última semana (1.7/dia), 1000 seguidores em ~494 dias
+- Seguidores hoje: **155** (74 posts)
+- Últimos 7 dias: +11
+- Últimos 30 dias: +31
+- No ritmo da última semana (1.6/dia), 200 seguidores em ~29 dias
+- No ritmo da última semana (1.6/dia), 500 seguidores em ~220 dias
+- No ritmo da última semana (1.6/dia), 1000 seguidores em ~538 dias
 
 ### Meta até 31/01/2027
 
-- piso: 200 seguidores. Faltam 46, 1.1 por dia.
-- alvo: 300 seguidores. Faltam 146, 3.6 por dia.
-- últimos 14 dias: 9 posts, 0 comentários, 21 curtidas, 4 salvamentos, 6 envios, alcance 433
+- piso: 200 seguidores. Faltam 45, 1.2 por dia.
+- alvo: 300 seguidores. Faltam 145, 3.7 por dia.
+- últimos 14 dias: 9 posts, 0 comentários, 22 curtidas, 4 salvamentos, 6 envios, alcance 438
 - mais enviado e salvo por alcance: https://www.instagram.com/p/Dg7x4fbGw7r/ (0 salvos, 2 envios, alcance 23)
 - mais enviado e salvo por alcance: https://www.instagram.com/p/Dg2k3zuliwW/ (1 salvos, 0 envios, alcance 18)
 - mais enviado e salvo por alcance: https://www.instagram.com/p/Dgu2eN-GiwD/ (1 salvos, 1 envios, alcance 77)
@@ -23,7 +23,7 @@
 - vhils: 8.0 (1 post)
 - raiox: 5.0 (1 post)
 - orbitas: 5.0 (1 post)
-- editais: 4.0 (4 posts)
+- editais: 4.3 (4 posts)
 - avesso: 4.0 (1 post)
 - agenda: 3.4 (7 posts)
 - obra: 3.1 (7 posts)
