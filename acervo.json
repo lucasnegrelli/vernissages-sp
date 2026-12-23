@@ -5610,7 +5610,8 @@
    "tipo": "institucional",
    "site": "https://www.sescsp.org.br/unidades/santo-amaro/",
    "ig": "",
-   "visto": "2026-12-23"
+   "visto": "2026-12-23",
+   "primeiroRegistro": "2026-12-23"
   },
   {
    "id": "memorias-uchinanchu--sesc-casa-verde",
@@ -5628,7 +5629,8 @@
    "tipo": "institucional",
    "site": "https://www.sescsp.org.br/unidades/casa-verde/",
    "ig": "",
-   "visto": "2026-12-23"
+   "visto": "2026-12-23",
+   "primeiroRegistro": "2026-12-23"
   },
   {
    "id": "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo",
@@ -5646,7 +5648,8 @@
    "tipo": "institucional",
    "site": "https://www.caixacultural.gov.br",
    "ig": "",
-   "visto": "2026-12-23"
+   "visto": "2026-12-23",
+   "primeiroRegistro": "2026-12-23"
   }
  ],
  "artistas": {
