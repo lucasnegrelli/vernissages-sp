@@ -722,48 +722,48 @@ function paginaCasa(v, acervo, casas) {
   const on = minhas.filter(e => atuais.has(e.id) && estado(e).k !== 'off').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
   const foi = minhas.filter(e => estado(e).k === 'off').sort((a, b) => (b.fim || '').localeCompare(a.fim || ''));
   const arts = [...new Set(minhas.flatMap(artistasDe))].sort((a, b) => a.localeCompare(b, 'pt'));
-  const linha = v.name.length <= 20 ? v.name.length * .6 : Math.max(...v.name.split(/\s+/).map(p => p.length)) * .62 + 1;
   const quando = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Encerramento não divulgado';
   const tit = e => e.t.split(' — ')[0];
   const quem = e => { const a = artistasDe(e).filter(n => !tit(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
-  const cartao = (e, d, sub) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, d)) : ''}<b>${esc(tit(e))}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${sub}</span></a>`;
-  /* foto em grade, sem foto em texto: assim não sobra buraco */
-  const bloco = (l, grade, d, sub, txt) => {
-    const f = l.filter(e => e.img), t = l.filter(e => !e.img);
-    return (f.length ? `<div class="${grade}">${f.map(e => cartao(e, d, sub(e))).join('\n')}</div>` : '') + (t.length ? `<div class="cs-t${f.length ? '' : ' ' + txt}">${t.map(e => cartao(e, d, sub(e))).join('\n')}</div>` : '');
-  };
   /* serviço: o horário sai da tabela conferida; sem ela, da frase de horário da ficha */
   const frases = String(v.info || '').split(/(?<=[\p{L}\d)]{3})\.\s+/u).map(x => x.replace(/\.$/, '').trim()).filter(Boolean);
   const ehHora = x => /\d\s?h/.test(x) && /segunda|terça|quarta|quinta|sexta|sábado|domingo|diariamente|todos os dias/i.test(x);
   const horas = (horarioTxt(v.name) || frases.filter(ehHora).join('; ')).split(/;\s*/).filter(Boolean)
     .map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   const sobre = frases.filter(x => !ehHora(x)).join('. ');
-  const ing = v.ing || {}, preco = ing.g ? 'Entrada gratuita' : ing.i ? `R$ ${ing.i}${ing.m ? `, meia R$ ${ing.m}` : ''}${ing.free ? `. Grátis: ${ing.free}` : ''}` : '';
+  const reais = n => String(n % 1 ? n.toFixed(2) : n).replace('.', ',');
+  const ing = v.ing || {}, preco = ing.g ? 'Entrada gratuita' : ing.i ? `R$ ${reais(ing.i)}${ing.m ? `, meia R$ ${reais(ing.m)}` : ''}${ing.free ? `. Grátis: ${ing.free}` : ''}` : '';
   const est = estadoCasa(v.name, HOJE, 720), recesso = est && est.s === 'recesso' && est.volta ? `Em recesso, volta em ${dataLonga(est.volta)}` : '';
   /* vizinhas com mostra em cartaz, da mais perto para a mais longe */
   const dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
   const perto = casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
-    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 3);
+    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 6);
   const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
-  const faixa = (h, c) => `<section class="cs-l"><h2>${h}</h2><div>${c}</div></section>`;
-  const corpo = `<div class="cs">
-<h1${v.name.length > 26 ? ' class="lg"' : ''} style="--n:${linha.toFixed(2)}">${esc(v.name)}</h1>
-<section class="cs-l">
-<div class="cs-s">
-<div class="cs-e"><span>${endLink(v.name, v.addr)}, ${esc(v.b)}</span><span class="cs-i">${icones(v, '')}</span></div>
-${recesso ? `<p><b>${esc(recesso)}</b></p>` : ''}
-${horas.length ? `<dl class="cs-h">${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(h)}</dd>` : `<dt style="grid-column:1/-1">${esc(d)}</dt>`).join('')}</dl>` : ''}
-${preco ? `<p>${esc(preco)}</p>` : ''}
-${sobre ? `<p class="m">${esc(sobre)}.</p>` : ''}
+  const url = e => `${SITE}/m/${e.id}.html`;
+  const maior = t => Math.max(6, ...t.split(/[\s-]+/).map(p => p.length));
+  /* mostra que abre a página, quando a ordem por encerramento não serve (a Vermelho abria azul) */
+  const ABRE = { 'Galeria Vermelho': 'Sequência ritmada' }, abre = e => ABRE[v.name] && e.t.startsWith(ABRE[v.name]) ? 0 : 1;
+  const foto = on.filter(e => e.img).sort((a, b) => abre(a) - abre(b)), semFoto = on.filter(e => !e.img);
+  const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span class="q">${quando(e)}</span>`;
+  const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}" data-cena><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
+  const trilho = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${url(e)}">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(tit(e))}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
+  const corpo = `<div class="cz">
+<h1 aria-label="${esc(v.name)}">${esc(v.name)}</h1>
+<div class="cz-s">
+<div>${endLink(v.name, v.addr)}, ${esc(v.b)}<span class="i">${icones(v, '')}</span></div>
+<div><span class="p" id="czEstado" data-v="${esc(v.name)}">${esc(recesso)}</span>${preco ? `<span class="p">${esc(preco)}</span>` : ''}</div>
+${horas.length ? `<dl>${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(h)}</dd>` : `<dt style="grid-column:1/-1">${esc(d)}</dt>`).join('')}</dl>` : ''}
+${sobre ? `<p class="so">${esc(sobre)}.</p>` : ''}
 </div>
-<div>${on.length ? bloco(on, 'cs-on', 'g', quando, 'so') : '<p class="cs-v">Nenhuma mostra em cartaz na agenda agora.</p>'}</div>
-</section>
-${foi.length ? faixa('Já passou por aqui', bloco(foi.slice(0, 9), 'cs-g', 'p', e => (e.ini || '').slice(0, 4), 'pq')) : ''}
-${arts.length > 1 ? faixa('Artistas', `<p class="cs-ar">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>`) : ''}
-${perto.length ? faixa('Em cartaz aqui perto', `<div class="cs-g">${perto.map(x => cartao(x.e, 'p', `${esc(x.o.name)}, a ${km(x.d)}`)).join('\n')}</div>`) : ''}
-<p class="cs-fim">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
+${foto.map(cena).join('\n')}
+${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
+${on.length ? '' : '<div class="cz-n so"><h2>Sem mostra em cartaz na agenda agora</h2></div>'}
+${foi.length ? `<h2 class="cz-h">Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}` : ''}
+${arts.length > 1 ? `<h2 class="cz-h">Artistas</h2><p class="cz-a">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
+${perto.length ? `<section><h2 class="cz-h">Em cartaz aqui perto</h2>${trilho(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}</section>` : ''}
+<p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>`;
-  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true });
+  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }
 
 /* ---------- sobre o nosso robô ----------
