@@ -4,7 +4,7 @@
 (function (raiz) {
 const ESCOLHAS = [
   { de: '2026-12-23', itens: [
-    { t: 'Ainda quero mergulhar', v: 'Almeida & Dale', por: 'Ferro e cobre torcidos em peças que vão do tamanho da mão ao de uma árvore.' },
+    { t: 'Ainda quero mergulhar', v: 'Almeida & Dale | Millan', por: 'Ferro e cobre torcidos em peças que vão do tamanho da mão ao de uma árvore.' },
     { t: 'Casa María Lionza', v: 'MASP', por: 'Um pavilhão em dezesseis cores montado no Vão Livre, com mosaico e pintura à mão.' },
     { t: 'Troca de segredos', v: "Fortes D'Aloia & Gabriel — Galeria", por: 'Louça quebrada de feira de usados vira escultura.' },
     { t: 'O enigma da pedra', v: 'Gomide&Co', por: 'Grutas e paisagens noturnas, na primeira individual de Nilda Neves na galeria.' },
@@ -16,7 +16,7 @@ const ESCOLHAS = [
     { t: 'Dança para montanhas', v: 'A Gentil Carioca SP', por: 'A estreia de Diego Kohli no Brasil, com telas feitas a partir de uma residência.' },
     { t: 'Jacqueline Humphries', v: 'Auroras', por: 'A primeira vez de Humphries no Brasil, ao lado de três artistas do ateliê dela.' } ] },
   { de: '2027-01-07', itens: [
-    { t: 'Amarelinha', v: 'Almeida & Dale', por: 'Alice Shintani leva a pintura para o piso, com uma amarelinha de fita de demarcação.' },
+    { t: 'Amarelinha', v: 'Almeida & Dale | Millan', por: 'Alice Shintani leva a pintura para o piso, com uma amarelinha de fita de demarcação.' },
     { t: 'A pintura em movimento', v: 'Galeria Nara Roesler', por: 'Julio Le Parc, Lucia Koch e Heinz Mack na mesma sala.' },
     { t: 'História Natural', v: 'Centro Cultural FIESP', por: 'Os móveis do Estúdio Campana, de graça, na Paulista.' },
     { t: 'Diáfana', v: 'Museu Judaico de São Paulo', por: 'Seis décadas de Gretta Sarfaty entre fotografia, performance, vídeo e pintura.' },

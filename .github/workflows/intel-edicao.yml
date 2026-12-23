@@ -6,9 +6,8 @@ name: Intel — edição da semana
 # Para não enviar uma edição: apagar a linha em newsletter_issues antes de domingo.
 
 on:
-  schedule:
-    # sábado 15:00 UTC = 12h SP: depois da raspagem de quarta e do radar de sábado
-    - cron: '0 15 * * 6'
+  # engavetado em 23/12/2026 até o site ter público (plano aprovado pelo Lucas); não enviava nada, sem chaves.
+  # Para voltar: schedule com cron '0 15 * * 6'.
   workflow_dispatch:
 
 jobs:

@@ -78,6 +78,16 @@ function mesclarAcervo(acervo, DATA) {
     }
   });
 
+  /* mostra que trocou de casa no dados.js (endereço corrigido): o registro antigo sai, senão aparece duas vezes */
+  const novo = new Map(DATA.expos.map(e => [e.t + '|' + e.ini, slug(e.t) + '--' + slug(e.v)])), atuais = new Set(novo.values());
+  const velhas = new Set(acervo.expos.filter(e => { const n = novo.get(e.t + '|' + e.ini); return n && n !== e.id && !atuais.has(e.id); }).map(e => e.id));
+  if (velhas.size) {
+    acervo.expos = acervo.expos.filter(e => !velhas.has(e.id));
+    Object.values(acervo.artistas || {}).forEach(a => { a.mostras = a.mostras.filter(m => !velhas.has(m)); });
+    velhas.forEach(id => fs.rmSync(path.join(RAIZ, 'm', id + '.html'), { force: true }));
+    console.log('trocaram de casa: ' + [...velhas].join(', '));
+  }
+
   acervo.artistas = acervo.artistas || {};
   acervo.expos.forEach(e => {
     artistasDe(e).forEach(nome => {
