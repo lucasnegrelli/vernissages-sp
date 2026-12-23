@@ -410,6 +410,10 @@ footer a:hover{color:var(--terra)}
 footer{border-top:0;padding:clamp(34px,4vw,64px) var(--gut) 40px;display:grid;grid-template-columns:1fr auto;gap:28px var(--gut);align-items:end;line-height:1.5}
 footer nav{margin:0;gap:4px 30px;font-size:clamp(20px,2vw,30px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1.15}
 footer .peq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 26px;font-size:13px;color:var(--mute)}
+footer .ig svg,footer .ig{display:block}footer .ig{align-self:center}
+.end{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.end:hover{opacity:.55}
+.painel .end{display:block;font-size:14px;margin:4px 0 6px}
+.botoes .bt.ico{padding:0 13px}.item .lk .ico svg{display:block}
 footer .peq a{color:inherit}.visits{margin:0}
 @media(max-width:700px){.barra-fixa{height:50px}.barra-fixa b.vivo{font-size:20px}footer{grid-template-columns:1fr}footer nav{flex-direction:column}}
 </style>
@@ -525,7 +529,7 @@ footer .peq a{color:inherit}.visits{margin:0}
     <a href="arquivo.html">Acervo</a>
     <a href="artistas.html">Artistas</a>
     <a href="editais.html">Editais</a>
-    <a href="https://instagram.com/vernissagessp" target="_blank" rel="me noopener">Instagram</a>
+    <a href="https://instagram.com/vernissagessp" target="_blank" rel="me noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   </nav>
   <div class="peq">
     <span class="updft">Agenda revista em <span id="upd"></span>. Confirme com a casa antes de sair.</span>
@@ -1011,7 +1015,7 @@ function renderHero(){
     '<div class="botoes">'+(v?'<button type="button" class="bt cheio" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button>':'')+
     (f.k!=null?'<button type="button" class="bt" data-act="ficha" data-id="'+f.k+'">Ficha completa</button>':'')+
     (f.link?'<a class="bt" href="'+esc(f.link)+'" target="_blank" rel="noopener">Saiba mais</a>':'')+
-    (v&&v.site?'<a class="bt" href="'+esc(v.site)+'" target="_blank" rel="noopener">Site</a>':'')+'</div></div>'+
+    (v?btnsCasa(v,'bt',true):'')+'</div></div>'+
     '<div class="fg"><figure>'+(imgOk?'':'<div class="capa">'+esc(f.v||f.t)+'</div>')+'</figure>'+
     (f.cred?'<figcaption>'+esc(f.cred)+'</figcaption>':'')+'</div></div>';
   { const h2=el.querySelector('h2'); if(h2){ const mw=Math.max(5,...String(f.t||'').split(/[\s\-—:·\/]+/).map(w=>w.length)); h2.style.setProperty('--mw',mw); } }
@@ -1344,11 +1348,11 @@ function renderPainel(){
   const L=expos.filter(e=>e.ven===v);
   const it=ingTxt(v);
   el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="k">'+esc(v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button></div>'+
-    '<h3>'+esc(v.name)+'</h3><div class="bairro">'+esc(v.b||'')+'</div><div class="k">'+esc(v.addr||'')+'</div>'+
+    '<h3>'+esc(v.name)+'</h3><div class="bairro">'+esc(v.b||'')+'</div>'+endLink(v)+
     (F.near&&userPos?'<div class="k" style="color:var(--terra)">'+distKm(v).toFixed(1).replace('.',',')+' km de você</div>':'')+
     '<div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(horaTxt(v))+(it?'<br>'+esc(it):'')+'</div>'+
     (L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="ex" style="cursor:default"><small>Sem mostra na agenda agora.</small></div>')+
-    '<div class="ac">'+btnsCasa(v,'bt')+'</div>';
+    '<div class="ac">'+btnsCasa(v,'bt',true)+'</div>';
 }
 
 /* ================= SEMANA (trilho fixado) ================= */
@@ -1403,8 +1407,7 @@ function renderAgenda(){
         artHtml(e)+
         '<div class="ca"><span>'+esc(v.b||'')+'</span>'+ingTag(v)+(F.near&&userPos?'<span>'+distKm(v).toFixed(1).replace('.',',')+' km</span>':'')+'</div>'+
         '<div class="lk"><button type="button" data-act="veremapa" data-v="'+esc(v.name)+'">Mapa</button>'+
-        (v.site?'<a href="'+esc(v.site)+'" target="_blank" rel="noopener">Site</a>':'')+
-        (v.ig?'<a href="https://instagram.com/'+esc(v.ig)+'" target="_blank" rel="noopener">Instagram</a>':'')+
+        btnsCasa(v,'',true)+
         '<a href="'+esc(gmaps(v))+'" target="_blank" rel="noopener">Rota</a>'+
         '<button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar">&#9829;</button></div></div></article>';
     }).join('')+'</div>';
@@ -1478,10 +1481,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalBg.style.displ
 /* ícones dos botões (SVG inline, herdam a cor do texto) */
 const ICO_SITE='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>';
 const ICO_IG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>';
-function btnsCasa(v,cls){
+/* o próprio endereço abre a rota */
+const endLink=(v,cls)=>v.addr?'<a class="end '+(cls||'')+'" href="'+esc(gmaps(v))+'" target="_blank" rel="noopener" title="Como chegar">'+esc(v.addr)+'</a>':'';
+function btnsCasa(v,cls,semRota){
   return (v.site?'<a class="'+cls+' ico" href="'+esc(v.site)+'" target="_blank" rel="noopener" aria-label="Site" title="Site">'+ICO_SITE+'</a>':'')+
     (v.ig?'<a class="'+cls+' ico" href="https://instagram.com/'+esc(v.ig)+'" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">'+ICO_IG+'</a>':'')+
-    '<a class="'+cls+' cheio" href="'+esc(gmaps(v))+'" target="_blank" rel="noopener">Rota</a>';
+    (semRota?'':'<a class="'+cls+' cheio" href="'+esc(gmaps(v))+'" target="_blank" rel="noopener">Rota</a>');
 }
 /* ficha da casa: abre na própria página (modal), sem subir para o mapa */
 function fichaCasa(nome){
@@ -1494,22 +1499,21 @@ function fichaCasa(nome){
   abreModal((comImg?'<div class="foto"><div class="rc" data-u="'+esc(leve(comImg.img,'p'))+'"><img src="'+esc(leve(comImg.img,'p'))+'" alt="'+esc(comImg.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div><div class="cred">'+esc(comImg.cred||'')+(comImg.cred?' · ':'')+'em cartaz: '+esc(tituloLimpo(comImg))+'</div>':'')+
     '<div class="sub" style="margin-top:'+(comImg?'10':'0')+'px">'+esc(rot[v.tipo]||v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div>'+
     '<h3>'+esc(v.name)+'</h3>'+
-    '<div class="sub">'+esc(v.addr||'')+(v.b?' · '+esc(v.b):'')+'</div>'+
+    '<div class="sub">'+endLink(v)+(v.b?' · '+esc(v.b):'')+'</div>'+
     (v.info?'<div class="corpo">'+esc(v.info)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="sub" style="margin-top:14px">Em cartaz e por vir</div>'+mostras+
-    '<div class="links"><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button>'+btnsCasa(v,'bt')+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
+    '<div class="links"><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button>'+btnsCasa(v,'bt',true)+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 function fichaMostra(id){
   const e=exById[id]; if(!e)return; const v=e.ven;
-  const links=[v.site?['Site',v.site]:null,v.ig?['Instagram','https://instagram.com/'+v.ig]:null,['Buscar',gsearch(e.t+' '+v.name)],['Rota',gmaps(v)]].filter(Boolean)
-    .map((l,i,a)=>'<a class="bt'+(l[0]==='Rota'?' cheio':'')+'" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+l[0]+'</a>').join('');
+  const links=btnsCasa(v,'bt',true)+'<a class="bt" target="_blank" rel="noopener" href="'+esc(gsearch(e.t+' '+v.name))+'">Buscar</a>';
   const it=ingTxt(v);
   abreModal((e.img?'<div class="foto"><div class="rc" data-u="'+esc(leve(e.img,'p'))+'"><img src="'+esc(leve(e.img,'p'))+'" alt="'+esc(e.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div>'+(e.cred?'<div class="cred">'+esc(e.cred)+'</div>':''):'')+
     '<div class="sub" style="margin-top:'+(e.img?'10':'0')+'px">'+(e.st==='closing'?'Últimos dias · ':'')+esc(datasE(e).replace(/^./,c=>c.toUpperCase()))+'</div>'+
     '<h3>'+esc(tituloLimpo(e))+'</h3>'+
     artHtml(e)+
-    '<div class="sub">'+esc(v.name)+' · '+esc(v.addr)+' · '+esc(v.b)+'</div>'+
+    '<div class="sub">'+esc(v.name)+' · '+endLink(v)+' · '+esc(v.b)+'</div>'+
     (e.d?'<div class="corpo">'+esc(e.d)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="links">'+links+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
@@ -1517,7 +1521,7 @@ function fichaMostra(id){
 function fichaArtista(name){
   const shows=expos.filter(e=>(e.a||'').split(', ').includes(name));
   const links=[['Google',gsearch(name+' artista')],['Obras','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name+' artista obras')],['Instagram',gsearch(name+' artista instagram')],['Wikipédia','https://pt.wikipedia.org/w/index.php?search='+encodeURIComponent(name)]]
-    .map(l=>'<a class="bt" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+l[0]+'</a>').join('');
+    .map(l=>'<a class="bt'+(l[0]==='Instagram'?' ico" aria-label="Instagram" title="Instagram':'')+'" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+(l[0]==='Instagram'?ICO_IG:l[0])+'</a>').join('');
   abreModal('<h3>'+esc(name)+'</h3><div class="sub">'+shows.length+' mostra'+(shows.length===1?'':'s')+' na agenda atual</div><div class="links">'+links+'</div>'+
     shows.map(e=>'<div class="exline" style="cursor:pointer" data-act="ficha" data-id="'+e.k+'"><b>'+esc(tituloLimpo(e))+'</b><span class="w">'+esc(e.ven.name)+' · '+esc(e.ven.b)+' · '+esc(datasE(e))+'</span></div>').join(''));
 }

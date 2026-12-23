@@ -189,31 +189,50 @@ ul.lista li{border-top:0;padding:0}
 .box,.quando{border-top:0;padding-top:0}
 .tag{border:0;padding:0;color:var(--mute)!important}
 .tag.cheio{background:none}
+ul.lista li .thl{max-width:42%;overflow:hidden}
 footer{border-top:0;padding-top:0;display:block}
 footer nav{gap:4px 28px;font-size:clamp(19px,1.8vw,27px);font-weight:800;letter-spacing:-.03em;text-transform:uppercase;line-height:1.15;margin-bottom:16px}
+footer .ig,footer .ig svg{display:block}footer .ig{align-self:center}
+.end{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.end:hover{opacity:.55}
+.btn.ico{padding:0 13px;display:inline-flex;align-items:center;font-size:18px}
 footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .peq a{color:inherit}
 @media(max-width:700px){.topo .logo.vivo{font-size:19px}}
 
-/* ---------- página da casa ---------- */
-.cs h1{font-size:clamp(38px,min(calc((100vw - 2*var(--gut))/var(--n)),13vw),210px);line-height:.84;letter-spacing:-.055em;margin:0 0 clamp(16px,2vw,30px)}
-.cs-in{display:flex;flex-wrap:wrap;gap:6px clamp(20px,3vw,48px);font-size:clamp(16px,1.25vw,19px);margin-bottom:clamp(26px,4vw,60px)}
-.cs-in:has(+.cs-in){margin-bottom:10px}
-.cs-in a{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
-.cs-on{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,5vw,90px) var(--gut);align-items:end}
-.cs-on a{display:block;grid-column:span 5}
-.cs-on a:nth-child(4n+1){grid-column:1/span 7}.cs-on a:nth-child(4n+2){grid-column:9/span 4}.cs-on a:nth-child(4n+3){grid-column:2/span 4}.cs-on a:nth-child(4n+4){grid-column:7/span 6}
-.cs-on.uma a{grid-column:1/span 9}
-.cs-on b{display:block;font-weight:800;font-size:clamp(24px,2.7vw,46px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;margin-top:16px;text-wrap:balance}
-.cs-on em,.cs-ja em{display:block;font-family:var(--serif);font-size:clamp(19px,1.6vw,26px);line-height:1.1;margin-top:6px}
-.cs-on span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
-.cs h2{font-size:clamp(28px,4vw,64px);letter-spacing:-.05em;margin:clamp(60px,9vw,150px) 0 clamp(18px,2.4vw,36px)}
-.cs-ja{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,210px),1fr));gap:clamp(24px,3vw,44px) var(--gut);align-items:end}
-.cs-ja b{display:block;font-weight:800;font-size:17px;line-height:1.05;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
-.cs-ja em{font-size:17px;margin-top:3px}.cs-ja span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
-.cs-ar{font-weight:800;font-size:clamp(20px,2.3vw,38px);line-height:1.12;letter-spacing:-.035em;max-width:34em}
-.cs-ar a:hover{opacity:.4}
-.cs-fim{margin-top:clamp(50px,7vw,110px);font-size:16px}.cs-fim a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:700px){.cs-on{display:block}.cs-on a{margin-bottom:38px}}
+/* ---------- página da casa ----------
+   Uma régua só: coluna estreita com o que é serviço ou título, coluna larga com o que se vê. */
+.cs{--col:minmax(0,3.4fr) minmax(0,8.6fr)}
+.cs h1{font-size:clamp(40px,min(calc((100vw - 2*var(--gut))/var(--n)),11vw),168px);line-height:.86;letter-spacing:-.055em;margin:0 0 clamp(20px,2.6vw,40px)}
+.cs h1.lg{font-size:clamp(36px,min(calc((100vw - 2*var(--gut))/var(--n)),7vw),108px);line-height:.88}
+.cs-l{display:grid;grid-template-columns:var(--col);gap:0 clamp(24px,3.4vw,56px);align-items:start}
+.cs-l+.cs-l{margin-top:clamp(56px,7vw,112px)}
+.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block;text-wrap:balance}
+.cs-s{font-size:16px;line-height:1.45;position:sticky;top:88px}
+.cs-s>*+*{margin-top:18px}
+.cs-e{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:700;font-size:clamp(18px,1.45vw,22px);line-height:1.25;letter-spacing:-.02em}
+.cs-i{display:inline-flex;gap:12px;font-size:1.15em}.cs-i svg{display:block}.cs-i a:hover{opacity:.5}
+.cs-h{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}.cs-h dd{margin:0;font-variant-numeric:tabular-nums}
+.cs-s p{text-wrap:pretty}.cs-s .m{color:var(--mute)}
+.cs-on{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,64px) clamp(20px,2.4vw,40px);align-items:start}
+.cs-on a{display:block;min-width:0}.cs-on a:first-child:nth-last-child(odd){grid-column:1/-1}
+.cs-on:has(>a:nth-child(2):last-child){grid-template-columns:1.55fr 1fr}
+.cs-on a:first-child .rc{width:min(100%,calc(76vh*var(--ar,1.3)))}
+.cs-on b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-top:14px;text-wrap:balance}
+.cs-on a:first-child b{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em}
+.cs em{display:block;font-family:var(--serif);font-size:clamp(19px,1.5vw,24px);line-height:1.12;margin-top:5px}
+.cs-on span,.cs-g span,.cs-t span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.cs-on+.cs-t{margin-top:clamp(34px,4vw,64px)}
+.cs-t{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(20px,2.4vw,40px)}
+.cs-t b{display:block;font-weight:800;font-size:clamp(20px,1.8vw,28px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.cs-t.so{grid-template-columns:1fr}.cs-t.so b{font-size:clamp(28px,3.6vw,58px);line-height:.92;letter-spacing:-.05em}
+.cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(16px,2vw,32px);align-items:start}
+.cs-g+.cs-t{margin-top:36px}
+.cs-g b,.cs-g+.cs-t b,.cs-t.pq b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.025em;margin-top:10px;text-transform:none;text-wrap:balance}
+.cs-g em,.cs-t.pq em{font-size:17px;margin-top:3px}
+.cs a b{transition:opacity .15s}.cs a:hover b{opacity:.5}
+.cs-v{font-weight:800;font-size:clamp(24px,2.7vw,44px);line-height:1;letter-spacing:-.045em;max-width:16em;text-wrap:balance}
+.cs-ar{font-weight:800;font-size:clamp(19px,1.9vw,30px);line-height:1.18;letter-spacing:-.035em}.cs-ar a:hover{opacity:.4}
+.cs-fim{margin-top:clamp(50px,6vw,96px);font-size:16px}.cs-fim a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){.cs-l{display:block}.cs-l h2{margin-bottom:20px}.cs-s{position:static;margin-bottom:34px}.cs-s>*+*{margin-top:14px}.cs-on{display:block}.cs-on a+a{margin-top:34px}.cs-g{grid-template-columns:1fr 1fr}.cs-g a:first-child:nth-last-child(odd){grid-column:1/-1}.cs-t{grid-template-columns:1fr}}
 
 /* ---------- fontes e robô ---------- */
 .rb h1{font-size:clamp(50px,11vw,190px);line-height:.82;letter-spacing:-.06em;margin-bottom:clamp(26px,4vw,60px)}
@@ -318,7 +337,7 @@ ${NAV.map(([h, t]) => `<a href="${SITE}${h}"${ativo(h) ? ' aria-current="page"' 
 <main class="wrap${wide ? ' wide' : ''}">
 ${corpo}
 <footer>
-<nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/exposicoes-em-cartaz.html">Em cartaz</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener">Instagram</a></nav>
+<nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/exposicoes-em-cartaz.html">Em cartaz</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav>
 <div class="peq"><span>Datas conforme divulgação das casas. Confirme antes de sair.</span><a href="${SITE}/robo.html">Fontes e robô</a></div>
 </footer>
 </main>
