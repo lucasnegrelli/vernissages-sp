@@ -31,7 +31,8 @@ async function main() {
   }));
   ruins.sort((a, b) => b.seguidas - a.seguidas || a.nome.localeCompare(b.nome));
   const titulo = ruins.length ? `Robôs: ${ruins.length} com problema` : 'Robôs: tudo certo';
-  const corpo = (ruins.length ? ruins.map(r => `- **[${r.nome}](${r.url})** parou em "${r.passo}" (${r.todas && r.seguidas > 1 ? 'as últimas ' + r.seguidas + ' rodadas' : r.seguidas > 1 ? r.seguidas + ' rodadas seguidas' : 'última rodada'}, ${r.quando})`).join('\n') : 'A última rodada de cada robô terminou bem.') +
+  const fila = require('./escolhas.js').fimDaFila(), falta = Math.round((Date.parse(fila) - Date.now()) / 864e5);
+  const corpo = (falta < 10 ? `- **Cinco para ver**: a seleção escrita ${falta < 0 ? 'acabou' : 'acaba'} em ${dia(fila + 'T12:00Z')}. É só pedir mais semanas no \`escolhas.js\`.\n` : '') + (ruins.length ? ruins.map(r => `- **[${r.nome}](${r.url})** parou em "${r.passo}" (${r.todas && r.seguidas > 1 ? 'as últimas ' + r.seguidas + ' rodadas' : r.seguidas > 1 ? r.seguidas + ' rodadas seguidas' : 'última rodada'}, ${r.quando})`).join('\n') : 'A última rodada de cada robô terminou bem.') +
     (cegos.length ? '\n\nNão consegui conferir:\n' + cegos.map(c => '- ' + c).join('\n') : '') + `\n\nConferido em ${dia(new Date().toISOString())}. Esta lista se atualiza sozinha todo dia.`;
   console.log(titulo + '\n\n' + corpo); if (DRY) return;
   const [i] = (await api('/issues?labels=saude&state=all&per_page=5')).filter(x => !x.pull_request);

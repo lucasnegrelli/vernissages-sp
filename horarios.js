@@ -23,7 +23,7 @@ const HORARIOS = {
   'Mendes Wood DM': { h: 'ter-sex 11-19; sab 10-17' },
   'Mendes Wood DM — Casa Iramaia': { h: 'seg-sex 11-19; sab 10-17' },
   'Galeria Nara Roesler': { h: 'seg-sex 10-19; sab 11-15' },
-  'MAM São Paulo': { h: 'ter-dom 10-18', fecha: ['2026-12-25', '2026-12-30>2027-01-01'] },
+  'MAM São Paulo': { h: 'ter-dom 10-18', fecha: ['2026-12-24>2026-12-25', '2026-12-30>2027-01-01'] },
   'Galeria Marília Razuk': { h: 'seg-sex 10:30-19; sab 11-16', fecha: ['2026-12-19>2027-01-13'] },
   'Galeria Aura': { h: 'seg-sex 10-19; sab 11-17' },
   'Galeria Lume': { h: 'seg-sex 10-19; sab 11-15' },
