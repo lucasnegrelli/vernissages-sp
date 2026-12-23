@@ -163,6 +163,10 @@ const ICO = {
   site: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg>`,
   ig: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>`
 };
+const ICO2 = {
+  zap: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8.2 19.3z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4l.6-1.9-2-1-1 1c-1.2-.5-1.9-1.2-2.4-2.4l1-1-1-2z" fill="currentColor" stroke="none"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M3 6.5l9 7 9-7"/></svg>`
+};
 const rotaUrl = (nome, addr) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(nome + ', ' + String(addr).replace(' ~', '') + ', São Paulo')}`;
 const endLink = (nome, addr) => `<a class="end" href="${rotaUrl(nome, addr)}" target="_blank" rel="noopener" title="Como chegar">${esc(String(addr).replace(' ~', ''))}</a>`;
 const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" target="_blank" rel="noopener" aria-label="Site" title="Site">${ICO.site}</a>` : '') + (x.ig ? `<a class="${cls}" href="https://instagram.com/${esc(x.ig)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '');
@@ -719,7 +723,8 @@ function textoIA(lista) {
 let temPagina = new Set();
 const linkCasa = n => temPagina.has(n) ? `<a href="${SITE}/casa/${slug(n)}.html">${esc(n)}</a>` : esc(n);
 /* no Google só entra casa que tem o que mostrar: página quase vazia atrapalha as outras */
-const casaCheia = (v, acervo) => acervo.expos.some(e => e.v === v.name);
+const INFO = require('./casas-info.js');
+const casaCheia = (v, acervo) => acervo.expos.some(e => e.v === v.name) || !!(INFO[v.name] || {}).txt;
 const CORES = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'cores-casas.json'), 'utf8')); } catch (e) { return {}; } })();
 function paginaCasa(v, acervo, casas) {
   const minhas = acervo.expos.filter(e => e.v === v.name);
@@ -736,13 +741,19 @@ function paginaCasa(v, acervo, casas) {
   const horas = (horarioTxt(v.name) || frases.filter(ehHora).join('; ')).split(/;\s*/).filter(Boolean)
     .map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   const sobre = frases.filter(x => !ehHora(x)).join('. ');
+  /* quem é a casa: casas-info.js; sem ficha lá, a frase da agenda */
+  const q = INFO[v.name] || {}, conta = q.txt || (sobre ? sobre + '.' : '');
+  const fatos = [q.ano && ['Desde', q.ano], q.fund && q.fund !== q.dir && ['Fundação', q.fund], q.dir && ['Direção', q.dir]].filter(Boolean);
+  const irma = q.irma && temPagina.has(q.irma) ? `<p class="ir">${linkCasa(q.irma)}</p>` : '';
+  const quemE = conta || fatos.length ? `<section class="cz-q"><h2 class="vh">Sobre a casa</h2>${conta ? `<div><p>${esc(conta)}</p>${irma}</div>` : ''}${fatos.length ? `<dl>${fatos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}</section>` : '';
+  const contato = icones(v, '') + (q.zap ? `<a href="https://wa.me/${q.zap}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">${ICO2.zap}</a>` : '') + (q.mail ? `<a href="mailto:${esc(q.mail)}" aria-label="E-mail" title="${esc(q.mail)}">${ICO2.mail}</a>` : '');
   const reais = n => String(n % 1 ? n.toFixed(2) : n).replace('.', ',');
   const ing = v.ing || {}, preco = ing.g ? 'Entrada gratuita' : ing.i ? `R$ ${reais(ing.i)}${ing.m ? `, meia R$ ${reais(ing.m)}` : ''}${ing.free ? `. Grátis: ${ing.free}` : ''}` : '';
   const est = estadoCasa(v.name, HOJE, 720), recesso = est && est.s === 'recesso' && est.volta ? `Em recesso, volta em ${dataLonga(est.volta)}` : '';
   /* vizinhas com mostra em cartaz, da mais perto para a mais longe */
   const dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
   const perto = casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
-    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 6);
+    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 3);
   const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
   const url = e => `${SITE}/m/${e.id}.html`;
   const maior = t => Math.max(6, ...t.split(/[\s-]+/).map(p => p.length));
@@ -757,20 +768,21 @@ function paginaCasa(v, acervo, casas) {
   const corpo = `${abreCor ? `<style>:root{--paper:${abreCor.f};--ink:${abreCor.t};--terra:${abreCor.t};--mute:${abreCor.t}}</style>\n` : ''}<div class="cz"${foto.length && CORES[foto[0].id] ? '' : dc('casa:' + slug(v.name))}>
 <h1 aria-label="${esc(v.name)}">${esc(v.name)}</h1>
 <div class="cz-s">
-<div>${endLink(v.name, v.addr)}, ${esc(v.b)}<span class="i">${icones(v, '')}</span></div>
+<div>${endLink(v.name, v.addr)}, ${esc(v.b)}<span class="i">${contato}</span>${q.tel ? `<a class="tl" href="tel:+55${q.tel.replace(/\D/g, '')}">${esc(q.tel)}</a>` : ''}</div>
 <div><span class="p" id="czEstado" data-v="${esc(v.name)}">${esc(recesso)}</span>${preco ? `<span class="p">${esc(preco)}</span>` : ''}</div>
 ${horas.length ? `<dl>${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(h)}</dd>` : `<dt style="grid-column:1/-1">${esc(d)}</dt>`).join('')}</dl>` : ''}
-${sobre ? `<p class="so">${esc(sobre)}.</p>` : ''}
+${on.length ? '' : '<p class="so">Sem mostra em cartaz na agenda agora.</p>'}
 </div>
+${on.length ? '' : quemE}
 ${foto.map(cena).join('\n')}
 ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
-${on.length ? '' : '<div class="cz-n so"><h2>Sem mostra em cartaz na agenda agora</h2></div>'}
+${on.length ? quemE : ''}
 ${foi.length ? `<h2 class="cz-h">Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}` : ''}
 ${arts.length > 1 ? `<h2 class="cz-h">Artistas</h2><p class="cz-a">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
-${perto.length ? `<section><h2 class="cz-h">Em cartaz aqui perto</h2>${trilho(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}</section>` : ''}
+${perto.length ? `<section class="cz-p"><h2>Aqui perto</h2>${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<span><b>${esc(tit(x.e))}</b>${esc(x.o.name)}, a ${km(x.d)}</span></a>`).join('')}</section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>`;
-  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
+  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }
 
 /* ---------- sobre o nosso robô ----------

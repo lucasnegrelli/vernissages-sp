@@ -7,6 +7,7 @@ on:
       - 'gerar.js'
       - 'site.js'
       - 'cores-casas.js'
+      - 'casas-info.js'
       - 'horarios.js'
       - 'radar/editais-ig.json'
       - 'radar/editais-perfis.json'
