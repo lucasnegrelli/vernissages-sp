@@ -48,21 +48,20 @@ img{max-width:100%}
 .topo nav a.cta:hover{background:var(--terra);color:var(--ink)}
 
 /* ---------- corpo ---------- */
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(28px,5vw,72px) var(--gut) 40px}
-.wide{max-width:1500px}
+.wrap{padding:clamp(28px,5vw,72px) var(--gut) 40px}
 .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:10px}
 .kick span{color:var(--ink)}
-h1{font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.9;letter-spacing:-.045em;margin:0 0 clamp(14px,2vw,26px);text-wrap:balance;overflow-wrap:break-word}
+h1{font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.9;letter-spacing:-.045em;margin:0 0 clamp(14px,2vw,26px);text-wrap:pretty;overflow-wrap:break-word}
 h1.g{font-size:clamp(46px,10vw,168px);line-height:.84}
 h1 .tag{font-size:12px;letter-spacing:.12em;vertical-align:middle;margin-left:14px;line-height:1}
-h2{font-weight:800;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.035em;text-transform:uppercase;line-height:.95;margin:clamp(36px,5vw,72px) 0 clamp(12px,1.6vw,20px);padding-bottom:12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.035em;text-transform:uppercase;line-height:.95;margin:clamp(36px,5vw,72px) 0 clamp(12px,1.6vw,20px);padding-bottom:12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-wrap:pretty}
 h2 small{font-size:12px;letter-spacing:.14em;color:var(--mute);font-weight:600}
-.lede{font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:62ch;margin:0 0 18px;text-wrap:pretty}
-p.txt{margin:14px 0;font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:68ch;text-wrap:pretty}
+.lede{font-size:clamp(18px,1.6vw,24px);line-height:1.4;margin:0 0 18px;text-wrap:pretty}
+p.txt{margin:14px 0;font-size:clamp(17px,1.35vw,20px);line-height:1.5;text-wrap:pretty}
 .sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,38px);line-height:1.1;margin:0 0 12px;text-wrap:pretty}
 .sub a:hover{color:var(--terra)}
 .meta{color:var(--mute);font-size:14px;letter-spacing:.04em;margin-bottom:20px}
-.nota{font-size:13px;color:var(--mute);max-width:78ch;line-height:1.5}
+.nota{font-size:13px;color:var(--mute);line-height:1.5}
 
 /* ---------- peças ---------- */
 .tag{display:inline-block;border:1.5px solid currentColor;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
@@ -95,7 +94,7 @@ select.sel{background:transparent;border:0;border-bottom:1.5px solid var(--ink);
 /* listas editoriais (acervo, artista, editais, fim de semana) */
 ul.lista{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 var(--gut)}
 ul.lista li{border-top:2px solid var(--ink);padding:16px 0 20px;position:relative}
-ul.lista li .t{font-weight:800;font-size:clamp(19px,1.7vw,26px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;display:block;text-wrap:balance}
+ul.lista li .t{font-weight:800;font-size:clamp(19px,1.7vw,26px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;display:block;text-wrap:pretty}
 ul.lista li a.t:hover{color:var(--terra)}
 ul.lista li .t + .tag,ul.lista li .tag{margin-left:0}
 ul.lista li .l2{font-family:var(--serif);font-style:italic;font-size:19px;margin-top:6px;line-height:1.15;color:var(--ink)}
@@ -120,7 +119,7 @@ footer a:hover{color:var(--terra)}
 footer nav{display:flex;gap:10px 24px;flex-wrap:wrap;margin-bottom:12px;font-weight:700;font-size:14px}
 footer nav a{border:0}
 footer a.disc{border:0;color:inherit}
-.fontes{margin:0 0 14px;font-size:12px;line-height:1.8;max-width:110ch}
+.fontes{margin:0 0 14px;font-size:12px;line-height:1.8}
 .fontes b{color:var(--ink);letter-spacing:.04em}
 
 /* ---------- página de mostra ---------- */
@@ -201,15 +200,15 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 
 /* ---------- página da casa ----------
    Uma régua só: coluna estreita com o que é serviço ou título, coluna larga com o que se vê. */
-.cs{--col:minmax(0,3.4fr) minmax(0,8.6fr)}
+:root{--col:minmax(0,3.4fr) minmax(0,8.6fr)}
 .cs h1{font-size:clamp(40px,min(calc((100vw - 2*var(--gut))/var(--n)),11vw),168px);line-height:.86;letter-spacing:-.055em;margin:0 0 clamp(20px,2.6vw,40px)}
 .cs h1.lg{font-size:clamp(36px,min(calc((100vw - 2*var(--gut))/var(--n)),7vw),108px);line-height:.88}
 .cs-l{display:grid;grid-template-columns:var(--col);gap:0 clamp(24px,3.4vw,56px);align-items:start}
 .cs-l+.cs-l{margin-top:clamp(56px,7vw,112px)}
-.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block;text-wrap:balance}
+.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block;text-wrap:pretty}
 .cs-s{font-size:16px;line-height:1.45;position:sticky;top:88px}
 .cs-s>*+*{margin-top:18px}
-.cs-e{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:700;font-size:clamp(18px,1.45vw,22px);line-height:1.25;letter-spacing:-.02em}
+.cs-e{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:700;font-size:clamp(17px,1.3vw,22px);line-height:1.25;letter-spacing:-.02em}
 .cs-i{display:inline-flex;gap:12px;font-size:1.15em}.cs-i svg{display:block}.cs-i a:hover{opacity:.5}
 .cs-h{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}.cs-h dd{margin:0;font-variant-numeric:tabular-nums}
 .cs-s p{text-wrap:pretty}.cs-s .m{color:var(--mute)}
@@ -217,32 +216,35 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 .cs-on a{display:block;min-width:0}.cs-on a:first-child:nth-last-child(odd){grid-column:1/-1}
 .cs-on:has(>a:nth-child(2):last-child){grid-template-columns:1.55fr 1fr}
 .cs-on a:first-child .rc{width:min(100%,calc(76vh*var(--ar,1.3)))}
-.cs-on b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-top:14px;text-wrap:balance}
+.cs-on b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-top:14px;text-wrap:pretty}
 .cs-on a:first-child b{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em}
 .cs em{display:block;font-family:var(--serif);font-size:clamp(19px,1.5vw,24px);line-height:1.12;margin-top:5px}
 .cs-on span,.cs-g span,.cs-t span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
 .cs-on+.cs-t{margin-top:clamp(34px,4vw,64px)}
 .cs-t{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(20px,2.4vw,40px)}
-.cs-t b{display:block;font-weight:800;font-size:clamp(20px,1.8vw,28px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.cs-t b{display:block;font-weight:800;font-size:clamp(20px,1.8vw,28px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-wrap:pretty}
 .cs-t.so{grid-template-columns:1fr}.cs-t.so b{font-size:clamp(28px,3.6vw,58px);line-height:.92;letter-spacing:-.05em}
 .cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(16px,2vw,32px);align-items:start}
 .cs-g+.cs-t{margin-top:36px}
-.cs-g b,.cs-g+.cs-t b,.cs-t.pq b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.025em;margin-top:10px;text-transform:none;text-wrap:balance}
+.cs-g b,.cs-g+.cs-t b,.cs-t.pq b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.025em;margin-top:10px;text-transform:none;text-wrap:pretty}
 .cs-g em,.cs-t.pq em{font-size:17px;margin-top:3px}
 .cs a b{transition:opacity .15s}.cs a:hover b{opacity:.5}
-.cs-v{font-weight:800;font-size:clamp(24px,2.7vw,44px);line-height:1;letter-spacing:-.045em;max-width:16em;text-wrap:balance}
+.cs-v{font-weight:800;font-size:clamp(24px,2.7vw,44px);line-height:1;letter-spacing:-.045em;text-wrap:pretty}
 .cs-ar{font-weight:800;font-size:clamp(19px,1.9vw,30px);line-height:1.18;letter-spacing:-.035em}.cs-ar a:hover{opacity:.4}
 .cs-fim{margin-top:clamp(50px,6vw,96px);font-size:16px}.cs-fim a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){.cs-l{display:block}.cs-l h2{margin-bottom:20px}.cs-s{position:static;margin-bottom:34px}.cs-s>*+*{margin-top:14px}.cs-on{display:block}.cs-on a+a{margin-top:34px}.cs-g{grid-template-columns:1fr 1fr}.cs-g a:first-child:nth-last-child(odd){grid-column:1/-1}.cs-t{grid-template-columns:1fr}}
 
-/* ---------- fontes e robô ---------- */
-.rb h1{font-size:clamp(50px,11vw,190px);line-height:.82;letter-spacing:-.06em;margin-bottom:clamp(26px,4vw,60px)}
-.rb .ab{font-weight:800;font-size:clamp(23px,3vw,50px);line-height:1.04;letter-spacing:-.04em;max-width:22em;text-wrap:balance}
-.rb-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:34px clamp(28px,4vw,72px);margin:clamp(44px,6vw,100px) 0}
-.rb-c h3{font-weight:800;font-size:21px;letter-spacing:-.03em;margin-bottom:8px}.rb-c p{font-size:17px;line-height:1.45;margin-bottom:10px;text-wrap:pretty}
-.rb a{text-decoration:underline;text-underline-offset:3px}.rb code{font:inherit;font-weight:700;overflow-wrap:anywhere}
-.rb-f .fontes{font-size:inherit;margin:10px 0;max-width:none}.rb-f b{color:inherit;font-weight:400;letter-spacing:0}
-.rb-f{font-size:15px;line-height:1.7;color:var(--mute);max-width:90ch}
+/* ---------- fontes e robô: mesma régua da página da casa ---------- */
+.rb h1{font-size:clamp(50px,11vw,190px);line-height:.82;letter-spacing:-.06em;margin-bottom:clamp(22px,2.6vw,42px)}
+.rb .ab{font-weight:800;font-size:clamp(22px,2.75vw,52px);line-height:1.06;letter-spacing:-.045em;text-wrap:pretty;margin-bottom:clamp(50px,6.5vw,110px)}
+.rb-c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,44px) clamp(24px,3vw,52px)}
+.rb-c h3{font-weight:800;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.035em;line-height:1.05;margin-bottom:8px}
+.rb-c p{font-size:17px;line-height:1.45;text-wrap:pretty}
+.rb-c a,.rb-id a{text-decoration:underline;text-underline-offset:3px}.rb code{font:inherit;font-weight:700}
+.rb-l{list-style:none;columns:3;column-gap:clamp(16px,2vw,32px);font-weight:700;font-size:clamp(16px,1.3vw,20px);line-height:1.3;letter-spacing:-.02em}
+.rb-l li{break-inside:avoid;padding:0 0 9px;overflow-wrap:anywhere}.rb-l li:has(a[href*="mudas."]){font-size:.86em;letter-spacing:-.045em}.rb-l a:hover{opacity:.45}
+.rb-id{margin-top:clamp(44px,5vw,80px);font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+@media(max-width:800px){.rb-c{grid-template-columns:1fr}.rb-l{columns:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -265,13 +267,16 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 <div class="rb">
 <h1>Nosso robô</h1>
 <p class="ab">Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.</p>
-<div class="rb-c">
+<section class="cs-l"><h2>Como funciona</h2><div><div class="rb-c">
 <div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas e foto de divulgação. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
 <div><h3>O que ele não faz</h3><p>Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.</p></div>
 <div><h3>Como liberar</h3><p>Se o seu site barra robôs, peça a quem cuida dele para liberar <code>vernissages-sp</code>. Ele passa uma vez por dia. Ou mande a programação por e-mail.</p></div>
 <div><h3>Corrigir ou sair</h3><p>Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para <a href="mailto:vernissagessp@gmail.com?subject=Rob%C3%B4%20do%20Vernissages%20SP">vernissagessp@gmail.com</a>.</p></div>
-</div>
-<div class="rb-f"><p>Além dos sites das casas, a agenda consulta <a href="https://www.sp-arte.com/exposicoes" target="_blank" rel="noopener">SP-Arte</a>, <a href="https://www.mapadasartes.com.br/#!/saloes" target="_blank" rel="noopener">Mapa das Artes</a>, <a href="https://dasartes.com.br" target="_blank" rel="noopener">Dasartes</a>, <a href="https://artequeacontece.com.br/eventos/categoria/sao-paulo/" target="_blank" rel="noopener">Arte Que Acontece</a>, <a href="https://ocula.com/cities/brazil/sao-paulo-art-galleries/exhibitions/" target="_blank" rel="noopener">Ocula</a>, <a href="https://arteref.com/galerias/o-mapa-de-galerias-em-sao-paulo/" target="_blank" rel="noopener">ArteRef</a>, <a href="https://saopaulosecreto.com/galerias-de-arte-em-sao-paulo/" target="_blank" rel="noopener">São Paulo Secreto</a>, <a href="https://www.guiadasartes.com.br/sao-paulo/sao-paulo/galerias-de-arte" target="_blank" rel="noopener">Guia das Artes</a>, <a href="https://abact.com.br" target="_blank" rel="noopener">ABACT</a>, <a href="https://www.agab.com.br" target="_blank" rel="noopener">AGAB</a>, <a href="https://latitudebrasil.org" target="_blank" rel="noopener">Latitude</a>, <a href="https://www.cnnbrasil.com.br/viagemegastronomia/" target="_blank" rel="noopener">CNN Viagem &amp; Gastronomia</a>.</p><div class="fontes"><b>Editais e chamadas, fontes monitoradas:</b> <a href="https://pivo.org.br/" target="_blank" rel="noopener">Pivô</a> · <a href="https://capacete.org/" target="_blank" rel="noopener">CAPACETE</a> · <a href="https://www.institutotomieohtake.org.br/" target="_blank" rel="noopener">Instituto Tomie Ohtake</a> · <a href="https://www.faap.br/mab/" target="_blank" rel="noopener">FAAP MAB</a> · <a href="https://prefeitura.sp.gov.br/web/cultura/editais" target="_blank" rel="noopener">Secretaria Municipal de Cultura SP</a> · <a href="https://www.gov.br/funarte/pt-br/editais-1/em-andamento" target="_blank" rel="noopener">Funarte</a> · <a href="https://www.museudacidade.prefeitura.sp.gov.br/" target="_blank" rel="noopener">Museu da Cidade de São Paulo</a> · <a href="https://dasartes.com.br" target="_blank" rel="noopener">Dasartes</a> · <a href="https://www.premiopipa.com" target="_blank" rel="noopener">Prêmio PIPA</a> · <a href="https://www.select.art.br" target="_blank" rel="noopener">seLecT</a> · <a href="https://artebrasileiros.com.br" target="_blank" rel="noopener">ArteBrasileiros</a> · <a href="https://artequeacontece.com.br" target="_blank" rel="noopener">Arte Que Acontece</a> · <a href="https://www.sescsp.org.br" target="_blank" rel="noopener">Sesc SP</a> · <a href="https://apoio.art/" target="_blank" rel="noopener">apoio.art</a> · <a href="https://www.resartis.org/open-calls/" target="_blank" rel="noopener">Res Artis</a><br>Instagram: <a href="https://instagram.com/editais_culturais" target="_blank" rel="noopener">@editais_culturais</a> · <a href="https://instagram.com/premiopipa" target="_blank" rel="noopener">@premiopipa</a> · <a href="https://instagram.com/iacbrasil" target="_blank" rel="noopener">@iacbrasil</a> · <a href="https://instagram.com/openairbrasil" target="_blank" rel="noopener">@openairbrasil</a> · <a href="https://instagram.com/mudas.museudeartecontemporanea" target="_blank" rel="noopener">@mudas.museudeartecontemporanea</a> · <a href="https://instagram.com/caixaculturalsp" target="_blank" rel="noopener">@caixaculturalsp</a> · <a href="https://instagram.com/caixaculturalbrasilia" target="_blank" rel="noopener">@caixaculturalbrasilia</a> · <a href="https://instagram.com/opencallforartists_" target="_blank" rel="noopener">@opencallforartists_</a> · <a href="https://instagram.com/opencallpalette" target="_blank" rel="noopener">@opencallpalette</a> · <a href="https://instagram.com/res_artis" target="_blank" rel="noopener">@res_artis</a> · <a href="https://instagram.com/residencyunlimited" target="_blank" rel="noopener">@residencyunlimited</a></div><p>Identificação técnica: Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissagessp.com.br/robo.html)</p></div>
+</div></div></section>
+<section class="cs-l"><h2>Fontes da agenda</h2><div><ul class="rb-l"><li><a href="https://www.sp-arte.com/exposicoes" target="_blank" rel="noopener">SP-Arte</a></li><li><a href="https://www.mapadasartes.com.br/#!/saloes" target="_blank" rel="noopener">Mapa das Artes</a></li><li><a href="https://dasartes.com.br" target="_blank" rel="noopener">Dasartes</a></li><li><a href="https://artequeacontece.com.br/eventos/categoria/sao-paulo/" target="_blank" rel="noopener">Arte Que Acontece</a></li><li><a href="https://ocula.com/cities/brazil/sao-paulo-art-galleries/exhibitions/" target="_blank" rel="noopener">Ocula</a></li><li><a href="https://arteref.com/galerias/o-mapa-de-galerias-em-sao-paulo/" target="_blank" rel="noopener">ArteRef</a></li><li><a href="https://saopaulosecreto.com/galerias-de-arte-em-sao-paulo/" target="_blank" rel="noopener">São Paulo Secreto</a></li><li><a href="https://www.guiadasartes.com.br/sao-paulo/sao-paulo/galerias-de-arte" target="_blank" rel="noopener">Guia das Artes</a></li><li><a href="https://abact.com.br" target="_blank" rel="noopener">ABACT</a></li><li><a href="https://www.agab.com.br" target="_blank" rel="noopener">AGAB</a></li><li><a href="https://latitudebrasil.org" target="_blank" rel="noopener">Latitude</a></li><li><a href="https://www.cnnbrasil.com.br/viagemegastronomia/" target="_blank" rel="noopener">CNN Viagem &amp; Gastronomia</a></li></ul></div></section>
+<section class="cs-l"><h2>Fontes de editais</h2><div><ul class="rb-l"><li><a href="https://pivo.org.br/" target="_blank" rel="noopener">Pivô</a></li><li><a href="https://capacete.org/" target="_blank" rel="noopener">CAPACETE</a></li><li><a href="https://www.institutotomieohtake.org.br/" target="_blank" rel="noopener">Instituto Tomie Ohtake</a></li><li><a href="https://www.faap.br/mab/" target="_blank" rel="noopener">FAAP MAB</a></li><li><a href="https://prefeitura.sp.gov.br/web/cultura/editais" target="_blank" rel="noopener">Secretaria Municipal de Cultura SP</a></li><li><a href="https://www.gov.br/funarte/pt-br/editais-1/em-andamento" target="_blank" rel="noopener">Funarte</a></li><li><a href="https://www.museudacidade.prefeitura.sp.gov.br/" target="_blank" rel="noopener">Museu da Cidade de São Paulo</a></li><li><a href="https://dasartes.com.br" target="_blank" rel="noopener">Dasartes</a></li><li><a href="https://www.premiopipa.com" target="_blank" rel="noopener">Prêmio PIPA</a></li><li><a href="https://www.select.art.br" target="_blank" rel="noopener">seLecT</a></li><li><a href="https://artebrasileiros.com.br" target="_blank" rel="noopener">ArteBrasileiros</a></li><li><a href="https://artequeacontece.com.br" target="_blank" rel="noopener">Arte Que Acontece</a></li><li><a href="https://www.sescsp.org.br" target="_blank" rel="noopener">Sesc SP</a></li><li><a href="https://apoio.art/" target="_blank" rel="noopener">apoio.art</a></li><li><a href="https://www.resartis.org/open-calls/" target="_blank" rel="noopener">Res Artis</a></li></ul></div></section>
+<section class="cs-l"><h2>Editais no Instagram</h2><div><ul class="rb-l"><li><a href="https://instagram.com/editais_culturais" target="_blank" rel="noopener">@editais_culturais</a></li><li><a href="https://instagram.com/premiopipa" target="_blank" rel="noopener">@premiopipa</a></li><li><a href="https://instagram.com/iacbrasil" target="_blank" rel="noopener">@iacbrasil</a></li><li><a href="https://instagram.com/openairbrasil" target="_blank" rel="noopener">@openairbrasil</a></li><li><a href="https://instagram.com/mudas.museudeartecontemporanea" target="_blank" rel="noopener">@mudas.museudeartecontemporanea</a></li><li><a href="https://instagram.com/caixaculturalsp" target="_blank" rel="noopener">@caixaculturalsp</a></li><li><a href="https://instagram.com/caixaculturalbrasilia" target="_blank" rel="noopener">@caixaculturalbrasilia</a></li><li><a href="https://instagram.com/opencallforartists_" target="_blank" rel="noopener">@opencallforartists_</a></li><li><a href="https://instagram.com/opencallpalette" target="_blank" rel="noopener">@opencallpalette</a></li><li><a href="https://instagram.com/res_artis" target="_blank" rel="noopener">@res_artis</a></li><li><a href="https://instagram.com/residencyunlimited" target="_blank" rel="noopener">@residencyunlimited</a></li></ul></div></section>
+<p class="rb-id">Identificação técnica: Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissagessp.com.br/robo.html)</p>
 </div>
 <footer>
 <nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/exposicoes-em-cartaz.html">Em cartaz</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav>
