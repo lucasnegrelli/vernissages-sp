@@ -1516,7 +1516,7 @@
    "a": "",
    "v": "MAM São Paulo",
    "ini": "2026-09-12",
-   "fim": "2027-01-24",
+   "fim": "2027-01-10",
    "d": "Curadoria de Diane Lima, com 33 artistas de 13 estados. A mostra marca o retorno do museu à sede do Ibirapuera após a reforma da marquise.",
    "bairro": "Ibirapuera",
    "zona": "Sul",
@@ -3056,8 +3056,8 @@
    "a": "",
    "v": "MIS — Museu da Imagem e do Som",
    "ini": "2026-10-09",
-   "fim": null,
-   "d": "Primeira grande exposição sobre a trajetória de Marília Mendonça, com memórias, objetos pessoais, música e audiovisual. Encerramento não divulgado.",
+   "fim": "2027-01-25",
+   "d": "Primeira grande exposição sobre a trajetória de Marília Mendonça, com memórias, objetos pessoais, música e audiovisual.",
    "bairro": "Jardim Europa",
    "zona": "Oeste",
    "addr": "Av. Europa, 158",
@@ -3527,8 +3527,8 @@
    "a": "Mucki Botkay",
    "v": "Galatea",
    "ini": "2026-11-05",
-   "fim": null,
-   "d": "Curadoria e texto crítico de Tomás Toledo. Reúne 18 trabalhos de 2025 e 2026, feitos com milhares de miçangas de vidro bordadas à mão sobre tela, com fauna e flora brasileiras. Abertura em 5 de novembro, das 18h às 21h, na unidade Oscar Freire; encerramento não divulgado.",
+   "fim": "2026-12-19",
+   "d": "Curadoria e texto crítico de Tomás Toledo. Reúne 18 trabalhos de 2025 e 2026, feitos com milhares de miçangas de vidro bordadas à mão sobre tela, com fauna e flora brasileiras. Abertura em 5 de novembro, das 18h às 21h, na unidade Oscar Freire.",
    "bairro": "Cerqueira César",
    "zona": "Oeste",
    "addr": "R. Oscar Freire, 379",
@@ -3565,8 +3565,8 @@
    "a": "Paulo Monteiro",
    "v": "Mendes Wood DM — Casa Iramaia",
    "ini": "2026-11-07",
-   "fim": null,
-   "d": "Grupo de pinturas de pequeno formato que revisitam a linha desenhada, com cor construída em camadas, umas transparentes e outras densas. Abertura em 7 de novembro; encerramento não divulgado.",
+   "fim": "2027-01-29",
+   "d": "Grupo de pinturas de pequeno formato que revisitam a linha desenhada, com cor construída em camadas, umas transparentes e outras densas. Abertura em 7 de novembro.",
    "bairro": "Jardim Europa",
    "zona": "Oeste",
    "addr": "R. Iramaia, 105",
@@ -3584,8 +3584,8 @@
    "a": "Leão Serva",
    "v": "MIS — Museu da Imagem e do Som",
    "ini": "2026-10-28",
-   "fim": null,
-   "d": "Curadoria de Ricardo Corrêa. Cerca de trinta fotografias feitas com celular na comunidade de Xihopi, rio Demini, nos trinta anos da homologação da Terra Indígena Yanomami, em 2022. Abertura em 28 de outubro, às 19h; encerramento não divulgado.",
+   "fim": "2027-01-04",
+   "d": "Curadoria de Ricardo Corrêa. Cerca de trinta fotografias feitas com celular na comunidade de Xihopi, rio Demini, nos trinta anos da homologação da Terra Indígena Yanomami, em 2022. Abertura em 28 de outubro, às 19h.",
    "bairro": "Jardim Europa",
    "zona": "Oeste",
    "addr": "Av. Europa, 158",
@@ -3603,8 +3603,8 @@
    "a": "",
    "v": "Museu Afro Brasil Emanoel Araujo",
    "ini": "2026-10-31",
-   "fim": null,
-   "d": "Curadoria de Vera Nunes e cocuradoria de Camila Tuon e Gabriela de Paula. Inspirada nos Ibejis, nos Erês e em outros seres encantados. Abertura em 31 de outubro, às 11h; encerramento não divulgado.",
+   "fim": "2027-02-28",
+   "d": "Curadoria de Vera Nunes e cocuradoria de Camila Tuon e Gabriela de Paula. Inspirada nos Ibejis, nos Erês e em outros seres encantados. Abertura em 31 de outubro, às 11h.",
    "bairro": "Ibirapuera",
    "zona": "Sul",
    "addr": "Parque Ibirapuera, portão 10",
@@ -3698,8 +3698,8 @@
    "a": "Glauco Rodrigues",
    "v": "Galatea",
    "ini": "2026-11-05",
-   "fim": null,
-   "d": "Individual em homenagem ao artista, com texto crítico de Ademar Britto Jr. Destaque para a série A Lenda do Coati-Puru, de 1977, com dez pinturas. Abertura em 5 de novembro, das 18h às 21h, na unidade Padre João Manuel; encerramento não divulgado.",
+   "fim": "2026-12-19",
+   "d": "Individual em homenagem ao artista, com texto crítico de Ademar Britto Jr. Destaque para a série A Lenda do Coati-Puru, de 1977, com dez pinturas. Abertura em 5 de novembro, das 18h às 21h, na unidade Padre João Manuel.",
    "img": "img/glauco-rodrigues-devorador-de-imagens-galatea.jpg",
    "cred": "Cortesia Galatea",
    "bairro": "Cerqueira César",
@@ -3717,8 +3717,8 @@
    "a": "Peter Shear",
    "v": "Mendes Wood DM — Casa Iramaia",
    "ini": "2026-11-07",
-   "fim": null,
-   "d": "Pinturas reunidas em pares, a partir da percepção do artista de que havia duplas entre seus trabalhos, com motivos que reaparecem de forma levemente diferente. Abertura em 7 de novembro; encerramento não divulgado.",
+   "fim": "2027-01-29",
+   "d": "Pinturas reunidas em pares, a partir da percepção do artista de que havia duplas entre seus trabalhos, com motivos que reaparecem de forma levemente diferente. Abertura em 7 de novembro.",
    "img": "img/voice-leading-mendes-wood-dm-casa-iramaia.jpg",
    "cred": "Cortesia Mendes Wood DM",
    "bairro": "Jardim Europa",
@@ -3736,8 +3736,8 @@
    "a": "Kansai Noguchi, Syotatsu",
    "v": "Mendes Wood DM",
    "ini": "2026-11-28",
-   "fim": null,
-   "d": "Mostra de dois artistas que reúne as cerâmicas de Noguchi, de tradição oleira japonesa antiga, e as obras de Syotatsu com sol, lua e estrelas. Abertura em 28 de novembro, na sede da Barra Funda; encerramento não divulgado.",
+   "fim": "2027-01-29",
+   "d": "Mostra de dois artistas que reúne as cerâmicas de Noguchi, de tradição oleira japonesa antiga, e as obras de Syotatsu com sol, lua e estrelas. Abertura em 28 de novembro, na sede da Barra Funda.",
    "img": "img/kansai-noguchi-e-syotatsu-mendes-wood-dm.webp",
    "cred": "Cortesia Mendes Wood DM",
    "bairro": "Barra Funda",
@@ -3831,7 +3831,7 @@
    "a": "Sara Ramo",
    "v": "Estação Pinacoteca",
    "ini": "2026-11-07",
-   "fim": "2027-04-18",
+   "fim": "2027-05-09",
    "d": "Apresentada pela Pinacoteca como a maior exposição da artista no Brasil, com objetos, entulhos e restos transformados em imagens de estranhamento e fantasia (Pina Estação).",
    "img": "",
    "cred": "",
@@ -3869,7 +3869,7 @@
    "a": "Fabio Miguez, Raul Mourão",
    "v": "Galeria Nara Roesler",
    "ini": "2026-11-12",
-   "fim": "2027-01-15",
+   "fim": "2027-01-30",
    "d": "Curadoria de Luis Pérez-Oramas, na sede da Av. Europa.",
    "img": "",
    "cred": "",
@@ -4192,8 +4192,8 @@
    "a": "Florian Raiss",
    "v": "Paço das Artes",
    "ini": "2026-12-03",
-   "fim": null,
-   "d": "Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h; encerramento não divulgado. Entrada gratuita.",
+   "fim": "2027-02-14",
+   "d": "Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h. Entrada gratuita.",
    "img": "img/entre-parenteses-a-arte-de-florian-raiss-paco-das-artes.png",
    "cred": "Cortesia Paço das Artes",
    "bairro": "Higienópolis",
@@ -4669,7 +4669,7 @@
    "ini": "2026-11-14",
    "fim": "2026-12-19",
    "d": "Pinturas em que formas, cores, letras e números se acumulam em ritmos intensos. Texto de José Augusto Ribeiro.",
-   "img": "https://marlimatsumoto.com.br/wp-content/uploads/2026/11/Elvis_Almeida_VISTAS1@EdouardFraipont13112026Mid-1080x720.jpg",
+   "img": "img/natureza-contraintuitiva-marli-matsumoto-arte-contemporanea.jpg",
    "cred": "Cortesia Marli Matsumoto Arte Contemporânea",
    "bairro": "Vila Madalena",
    "zona": "Oeste",
@@ -4926,6 +4926,672 @@
    "ig": "",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-07"
+  },
+  {
+   "id": "le-amazzoni-elisa-sighicelli--galeria-leme",
+   "t": "Le Amazzoni — Elisa Sighicelli",
+   "a": "Elisa Sighicelli",
+   "v": "Galeria Leme",
+   "ini": "2026-11-18",
+   "fim": "2027-02-05",
+   "d": "Doze fotografias de detalhes de esculturas greco-romanas de Amazonas, impressas diretamente sobre pedra travertino.",
+   "img": "img/le-amazzoni-elisa-sighicelli-galeria-leme.jpg",
+   "cred": "Elisa Sighicelli, Ephesia (2026). Cortesia Galeria Leme",
+   "bairro": "Butantã",
+   "zona": "Oeste",
+   "addr": "Av. Valdemar Ferreira, 130",
+   "tipo": "galeria",
+   "site": "https://galerialeme.com",
+   "ig": "galerialeme",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "fossil-ficcao-diego-bianchi--galeria-vermelho",
+   "t": "Fóssil Ficção — Diego Bianchi",
+   "a": "Diego Bianchi",
+   "v": "Galeria Vermelho",
+   "ini": "2026-11-28",
+   "fim": "2027-01-30",
+   "d": "Primeira individual do artista argentino na galeria, com esculturas feitas de objetos e materiais descartados. A galeria fica em recesso até 10 de janeiro.",
+   "img": "img/fossil-ficcao-diego-bianchi-galeria-vermelho.jpg",
+   "cred": "Cortesia Galeria Vermelho",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Minas Gerais, 350",
+   "tipo": "galeria",
+   "site": "https://galeriavermelho.com.br",
+   "ig": "galeriavermelho",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "sequencia-ritmada-melissa-de-oliveira--galeria-vermelho",
+   "t": "Sequência ritmada — Melissa de Oliveira",
+   "a": "Melissa de Oliveira",
+   "v": "Galeria Vermelho",
+   "ini": "2026-11-28",
+   "fim": "2027-01-30",
+   "d": "Fotografias de cortes de cabelo da série Cada Cabeça é um Mundo, com organização de Gabriel Zimbardi. A galeria fica em recesso até 10 de janeiro.",
+   "img": "img/sequencia-ritmada-melissa-de-oliveira-galeria-vermelho.jpg",
+   "cred": "Cortesia Galeria Vermelho",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "R. Minas Gerais, 350",
+   "tipo": "galeria",
+   "site": "https://galeriavermelho.com.br",
+   "ig": "galeriavermelho",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "ensaios-da-permanencia--galeria-tato",
+   "t": "Ensaios da Permanência",
+   "a": "Anna Guerra, Desirée Hirtenkauf, Lucas Quintas, Luiz 83, Pedro Hórak",
+   "v": "Galeria Tato",
+   "ini": "2026-12-12",
+   "fim": "2027-01-16",
+   "d": "Coletiva com curadoria de Rafael Tenius, que reúne cinco artistas na sede da galeria.",
+   "img": "img/ensaios-da-permanencia-galeria-tato.jpg",
+   "cred": "Cortesia Galeria Tato",
+   "bairro": "Barra Funda",
+   "zona": "Centro",
+   "addr": "R. Barra Funda, 893",
+   "tipo": "galeria",
+   "site": "https://www.galeriatato.com",
+   "ig": "galeriatato",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "coisas-que-brilham-no-escuro-e-ou-my-secret-life-leandersson--galeria-tato",
+   "t": "Coisas que brilham no escuro e/ou My Secret Life — Leandersson",
+   "a": "Leandersson",
+   "v": "Galeria Tato",
+   "ini": "2026-12-12",
+   "fim": "2027-01-16",
+   "d": "Individual com obras de 2020 a 2026, dentro do Dark Room, programação da galeria voltada à arte erótica.",
+   "img": "",
+   "cred": "",
+   "bairro": "Barra Funda",
+   "zona": "Centro",
+   "addr": "R. Barra Funda, 893",
+   "tipo": "galeria",
+   "site": "https://www.galeriatato.com",
+   "ig": "galeriatato",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "da-xilogravura-a-impressao-3d--galeria-tato",
+   "t": "Da Xilogravura à Impressão 3D",
+   "a": "",
+   "v": "Galeria Tato",
+   "ini": "2026-12-12",
+   "fim": "2027-01-16",
+   "d": "Coletiva de 11 artistas que participaram da Clínica para Artistas 26, com curadoria de Rejane Cintrão.",
+   "img": "",
+   "cred": "",
+   "bairro": "Barra Funda",
+   "zona": "Centro",
+   "addr": "R. Barra Funda, 893",
+   "tipo": "galeria",
+   "site": "https://www.galeriatato.com",
+   "ig": "galeriatato",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "mundos-em-construcao--mube",
+   "t": "Mundos em Construção",
+   "a": "",
+   "v": "MuBE",
+   "ini": "2026-12-19",
+   "fim": null,
+   "d": "Coletiva com curadoria de Guilherme Wisnik, que tem Carmela Gross entre os participantes. Encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "R. Alemanha, 221",
+   "tipo": "institucional",
+   "site": "",
+   "ig": "mube_sp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "zona-serigrafica--a7ma-galeria",
+   "t": "Zona Serigráfica",
+   "a": "Cristiano Kana",
+   "v": "A7MA Galeria",
+   "ini": "2026-11-28",
+   "fim": null,
+   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Madalena",
+   "zona": "Oeste",
+   "addr": "R. Medeiros de Albuquerque, 250",
+   "tipo": "galeria",
+   "site": "https://a7ma.com.br",
+   "ig": "a7magaleria",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "zona-serigrafica--choque-cultural",
+   "t": "Zona Serigráfica",
+   "a": "Cristiano Kana",
+   "v": "Choque Cultural",
+   "ini": "2026-11-28",
+   "fim": null,
+   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a A7MA. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "Al. Sarutaiá, 206",
+   "tipo": "galeria",
+   "site": "http://choquecultural.com.br",
+   "ig": "choquecultural",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia",
+   "t": "Rosa Magalhães: Esplendor Caleidoscópico",
+   "a": "Rosa Magalhães",
+   "v": "Sesc Pompeia",
+   "ini": "2026-11-12",
+   "fim": "2027-03-07",
+   "d": "Croquis, aquarelas, alegorias e fantasias da carnavalesca Rosa Magalhães.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pompeia",
+   "zona": "Oeste",
+   "addr": "R. Clélia, 93",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/sesc-pompeia",
+   "ig": "sescpompeia",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "trocas-e-olhares-2--sesc-santana",
+   "t": "Trocas e Olhares 2",
+   "a": "",
+   "v": "Sesc Santana",
+   "ini": "2026-10-08",
+   "fim": "2027-01-25",
+   "d": "Recorte do Acervo Sesc de Arte com obras que passaram pelas Bienais Naïfs do Brasil.",
+   "img": "",
+   "cred": "",
+   "bairro": "Santana",
+   "zona": "Norte",
+   "addr": "Av. Luiz Dumont Villares, 579",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/santana/",
+   "ig": "sescsantana",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "cosmo-chao--sesc-avenida-paulista",
+   "t": "Cosmo/Chão",
+   "a": "",
+   "v": "Sesc Avenida Paulista",
+   "ini": "2026-11-19",
+   "fim": "2027-07-25",
+   "d": "Obras em diálogo com o ceramista pernambucano Francisco Brennand. Curadoria de Gleyce Kelly Heitor e Germano Dushá.",
+   "img": "img/cosmo-chao-sesc-avenida-paulista.jpg",
+   "cred": "Foto: Fred Jordão. Divulgação Sesc São Paulo",
+   "bairro": "Paraíso",
+   "zona": "Centro",
+   "addr": "Av. Paulista, 119",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/avenida-paulista/",
+   "ig": "sescavpaulista",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "do-pranto-o-oceano-e-nadamos-no-amor-zeh-palito--sesc-belenzinho",
+   "t": "Do Pranto o Oceano, e Nadamos no Amor — Zéh Palito",
+   "a": "Zéh Palito",
+   "v": "Sesc Belenzinho",
+   "ini": "2026-11-10",
+   "fim": "2027-06-27",
+   "d": "Pinturas, esculturas, objetos e instalações do artista, com curadoria de Daniel Rangel.",
+   "img": "",
+   "cred": "",
+   "bairro": "Belenzinho",
+   "zona": "Leste",
+   "addr": "R. Padre Adelino, 1000",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/belenzinho/",
+   "ig": "sescbelenzinho",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "kaabok-nos-existimos-em-todos-os-lugares--sesc-24-de-maio",
+   "t": "KAABOK – Nós Existimos em Todos os Lugares",
+   "a": "Coletivo ORIAN",
+   "v": "Sesc 24 de Maio",
+   "ini": "2026-10-20",
+   "fim": "2027-01-17",
+   "d": "Exposição do Coletivo ORIAN na unidade da República, com fotografias entre os trabalhos.",
+   "img": "img/kaabok-nos-existimos-em-todos-os-lugares-sesc-24-de-maio.jpg",
+   "cred": "Tatiane Ursulino. Divulgação Sesc São Paulo",
+   "bairro": "República",
+   "zona": "Centro",
+   "addr": "R. 24 de Maio, 109",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/24-de-maio/",
+   "ig": "sesc24demaio",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "margem-de-dentro-nao-vi-o-bastante-do-que-pensei-ter-visto-demais--sesc-ipiranga",
+   "t": "Margem de Dentro – Não vi o bastante do que pensei ter visto demais",
+   "a": "",
+   "v": "Sesc Ipiranga",
+   "ini": "2026-10-03",
+   "fim": "2027-05-09",
+   "d": "Exposição com curadoria de Claudinei Roberto da Silva na unidade do Ipiranga.",
+   "img": "",
+   "cred": "",
+   "bairro": "Ipiranga",
+   "zona": "Sul",
+   "addr": "R. Bom Pastor, 822",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/ipiranga/",
+   "ig": "sescipiranga",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "ecomusica-sons-da-natureza--sesc-vila-mariana",
+   "t": "Ecomusica: sons da natureza",
+   "a": "Fabio Caramuru, Alexandre Barros",
+   "v": "Sesc Vila Mariana",
+   "ini": "2026-10-22",
+   "fim": "2027-04-25",
+   "d": "Percurso de escuta idealizado por Fabio Caramuru e Alexandre Barros, com curadoria de Fernando Limberger.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Mariana",
+   "zona": "Sul",
+   "addr": "R. Pelotas, 141",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/vila-mariana/",
+   "ig": "sescvilamariana",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "as-sete-voltas-do-tamanduatei--sesc-parque-dom-pedro-ii",
+   "t": "As sete voltas do Tamanduateí",
+   "a": "",
+   "v": "Sesc Parque Dom Pedro II",
+   "ini": "2026-12-19",
+   "fim": "2027-07-18",
+   "d": "Mostra de abertura da nova unidade do Sesc no centro, sobre o rio Tamanduateí. Curadoria de Eduardo Sterzi e Veronica Stigger.",
+   "img": "img/as-sete-voltas-do-tamanduatei-sesc-parque-dom-pedro-ii.jpg",
+   "cred": "Tommaso Rada, da série Saudade da garoa (2026). Divulgação Sesc São Paulo",
+   "bairro": "Centro",
+   "zona": "Centro",
+   "addr": "Praça São Vito, s/n",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/parque-dom-pedro-ii/",
+   "ig": "sescpqdompedro",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "objeto-360-cronicas-de-natal-entre-objetos-palavras-e-afetos--casa-guilherme-de-almeida",
+   "t": "Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos",
+   "a": "",
+   "v": "Casa Guilherme de Almeida",
+   "ini": "2026-12-22",
+   "fim": null,
+   "d": "Recorte do acervo da casa em torno das crônicas de Natal. Encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Sumaré",
+   "zona": "Oeste",
+   "addr": "R. Macapá, 187",
+   "tipo": "institucional",
+   "site": "https://www.casaguilhermedealmeida.org.br",
+   "ig": "casaguilhermedealmeida",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "historia-natural-a-danca-dos-monstros-estudio-campana--centro-cultural-fiesp",
+   "t": "História Natural: A Dança dos Monstros — Estúdio Campana",
+   "a": "Estúdio Campana",
+   "v": "Centro Cultural FIESP",
+   "ini": "2026-11-26",
+   "fim": "2027-04-25",
+   "d": "Móveis e objetos do Estúdio Campana, com curadoria de Marco Sammicheli. Terça a domingo, das 10h às 20h, com entrada gratuita.",
+   "img": "img/historia-natural-a-danca-dos-monstros-estudio-campana-centro.jpg",
+   "cred": "Foto: Everton Amaro/Fiesp-Sesi",
+   "bairro": "Cerqueira César",
+   "zona": "Oeste",
+   "addr": "Av. Paulista, 1313",
+   "tipo": "institucional",
+   "site": "https://centrocultural.fiesp.com.br",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "tracando-verissimo-o-mundo-fabuloso-do-mestre-do-humor--centro-cultural-fiesp",
+   "t": "Traçando Verissimo: o mundo fabuloso do mestre do humor",
+   "a": "Luis Fernando Verissimo",
+   "v": "Centro Cultural FIESP",
+   "ini": "2026-09-24",
+   "fim": "2027-02-28",
+   "d": "Mais de 300 itens sobre a obra do escritor e cartunista. Terça a domingo, das 10h às 20h, com entrada gratuita.",
+   "img": "",
+   "cred": "",
+   "bairro": "Cerqueira César",
+   "zona": "Oeste",
+   "addr": "Av. Paulista, 1313",
+   "tipo": "institucional",
+   "site": "https://centrocultural.fiesp.com.br",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "entrecodigos-imaginacao-e-realidade-na-era-da-ia--itau-cultural",
+   "t": "Entrecódigos: imaginação e realidade na era da IA",
+   "a": "",
+   "v": "Itaú Cultural",
+   "ini": "2026-12-03",
+   "fim": "2027-03-07",
+   "d": "Reúne 27 obras de 30 artistas e um coletivo sobre inteligência artificial. Terça a sábado, das 11h às 20h; domingo e feriado, até 19h.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "Av. Paulista, 149",
+   "tipo": "institucional",
+   "site": "https://www.itaucultural.org.br",
+   "ig": "itaucultural",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "ocupacao-hector-babenco--itau-cultural",
+   "t": "Ocupação Hector Babenco",
+   "a": "Hector Babenco",
+   "v": "Itaú Cultural",
+   "ini": "2026-11-16",
+   "fim": "2027-02-14",
+   "d": "Mostra dedicada à trajetória do cineasta. Terça a sábado, das 11h às 20h; domingo e feriado, das 11h às 19h. Classificação: 14 anos.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "Av. Paulista, 149",
+   "tipo": "institucional",
+   "site": "https://www.itaucultural.org.br",
+   "ig": "itaucultural",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "ocupacao-luiz-gonzaga--itau-cultural",
+   "t": "Ocupação Luiz Gonzaga",
+   "a": "Luiz Gonzaga",
+   "v": "Itaú Cultural",
+   "ini": "2026-12-16",
+   "fim": "2027-04-11",
+   "d": "Mostra dedicada à trajetória do músico pernambucano. Terça a sábado, das 11h às 20h; domingo e feriado, das 11h às 19h.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "Av. Paulista, 149",
+   "tipo": "institucional",
+   "site": "https://www.itaucultural.org.br",
+   "ig": "itaucultural",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "ismael-nery-armadilha-moderna--pinacoteca-de-sao-paulo",
+   "t": "Ismael Nery: armadilha moderna",
+   "a": "Ismael Nery",
+   "v": "Pinacoteca de São Paulo",
+   "ini": "2026-09-05",
+   "fim": "2027-01-31",
+   "d": "Individual dedicada ao pintor modernista, na sede da Pinacoteca na Luz.",
+   "img": "img/ismael-nery-armadilha-moderna-pinacoteca-de-sao-paulo.jpg",
+   "cred": "Divulgação Pinacoteca de São Paulo",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Praça da Luz, 2",
+   "tipo": "institucional",
+   "site": "https://pinacoteca.org.br",
+   "ig": "pinasp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "luana-vitra-bandeira-branca--pinacoteca-de-sao-paulo",
+   "t": "Luana Vitra: Bandeira Branca",
+   "a": "Luana Vitra",
+   "v": "Pinacoteca de São Paulo",
+   "ini": "2026-09-05",
+   "fim": "2027-03-07",
+   "d": "Instalação criada para o Octógono da Pina Luz, com terras-raras entre os materiais.",
+   "img": "img/luana-vitra-bandeira-branca-pinacoteca-de-sao-paulo.jpg",
+   "cred": "Foto: Rodrigo Reis. Divulgação Pinacoteca de São Paulo",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Praça da Luz, 2",
+   "tipo": "institucional",
+   "site": "https://pinacoteca.org.br",
+   "ig": "pinasp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "luiz-roque-urubu--pinacoteca-de-sao-paulo",
+   "t": "Luiz Roque, Urubu",
+   "a": "Luiz Roque",
+   "v": "Pinacoteca de São Paulo",
+   "ini": "2026-09-05",
+   "fim": "2027-01-31",
+   "d": "Vídeo do artista apresentado na programação de vídeos do acervo, na sede da Luz.",
+   "img": "img/luiz-roque-urubu-pinacoteca-de-sao-paulo.jpg",
+   "cred": "Divulgação Pinacoteca de São Paulo",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Praça da Luz, 2",
+   "tipo": "institucional",
+   "site": "https://pinacoteca.org.br",
+   "ig": "pinasp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo",
+   "t": "Paulo Pedro Leal: trágico subúrbio",
+   "a": "Paulo Pedro Leal",
+   "v": "Pinacoteca de São Paulo",
+   "ini": "2026-04-11",
+   "fim": "2027-01-25",
+   "d": "Mais de 50 pinturas do artista, reunidas em individual na sede da Pinacoteca na Luz.",
+   "img": "img/paulo-pedro-leal-tragico-suburbio-pinacoteca-de-sao-paulo.jpg",
+   "cred": "Divulgação Pinacoteca de São Paulo",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Praça da Luz, 2",
+   "tipo": "institucional",
+   "site": "https://pinacoteca.org.br",
+   "ig": "pinasp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "nos-jovens--pinacoteca-contemporanea",
+   "t": "Nós, Jovens",
+   "a": "",
+   "v": "Pinacoteca Contemporânea",
+   "ini": "2026-10-07",
+   "fim": "2027-06-01",
+   "d": "Vinte reproduções de obras feitas por adolescentes da Fundação CASA e de West Yorkshire, na Inglaterra.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Av. Tiradentes, 273",
+   "tipo": "institucional",
+   "site": "https://pinacoteca.org.br",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo",
+   "t": "Língua-Mãe — Pinky Wainer",
+   "a": "Pinky Wainer",
+   "v": "Museu Judaico de São Paulo",
+   "ini": "2026-12-05",
+   "fim": "2027-05-30",
+   "d": "Sete pinturas da artista no mezanino do museu, com curadoria de Érica Burini.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "R. Martinho Prado, 128",
+   "tipo": "institucional",
+   "site": "https://museujudaicosp.org.br",
+   "ig": "museujudaicosp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "gigantes-do-tamanho-de-uma-casa-andrea-tavares--mab-faap",
+   "t": "Gigantes, do tamanho de uma casa — Andréa Tavares",
+   "a": "Andréa Tavares",
+   "v": "MAB FAAP",
+   "ini": "2026-12-01",
+   "fim": "2027-02-28",
+   "d": "Individual da artista no mezanino do museu, com curadoria de Aline van Langendonck e Luana Fortes.",
+   "img": "",
+   "cred": "",
+   "bairro": "Pacaembu",
+   "zona": "Centro",
+   "addr": "R. Alagoas, 903",
+   "tipo": "institucional",
+   "site": "https://www.faap.br/museu",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "a-pintura-em-movimento--galeria-nara-roesler",
+   "t": "A pintura em movimento",
+   "a": "Julio Le Parc, Lucia Koch, Heinz Mack",
+   "v": "Galeria Nara Roesler",
+   "ini": "2026-11-12",
+   "fim": "2027-01-16",
+   "d": "Coletiva com curadoria de Ariel Jiménez, que tem Julio Le Parc, Lucia Koch e Heinz Mack entre os artistas.",
+   "img": "img/a-pintura-em-movimento-galeria-nara-roesler.jpg",
+   "cred": "Julio Le Parc. Foto: Erika Mayumi. Cortesia Galeria Nara Roesler",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "Av. Europa, 655",
+   "tipo": "galeria",
+   "site": "https://nararoesler.art",
+   "ig": "galerianararoesler",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "longitudes-johanna-calle--galeria-marilia-razuk",
+   "t": "Longitudes — Johanna Calle",
+   "a": "Johanna Calle",
+   "v": "Galeria Marília Razuk",
+   "ini": "2026-09-12",
+   "fim": "2027-01-30",
+   "d": "Individual da artista colombiana, com desenhos e trabalhos sobre papel. A galeria prorrogou a mostra até o fim de janeiro.",
+   "img": "img/longitudes-johanna-calle-galeria-marilia-razuk.jpg",
+   "cred": "Cortesia Galeria Marília Razuk",
+   "bairro": "Itaim Bibi",
+   "zona": "Sul",
+   "addr": "R. Jerônimo da Veiga, 131",
+   "tipo": "galeria",
+   "site": "https://www.galeriamariliarazuk.com.br",
+   "ig": "galeriamariliarazuk",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "tudo-que-paira-josias-teofilo--mis-museu-da-imagem-e-do-som",
+   "t": "Tudo que paira — Josias Teófilo",
+   "a": "Josias Teófilo",
+   "v": "MIS — Museu da Imagem e do Som",
+   "ini": "2026-12-01",
+   "fim": "2027-01-31",
+   "d": "Fotografias selecionadas pelo programa Nova Fotografia 2026, do museu.",
+   "img": "img/tudo-que-paira-josias-teofilo-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Josias Teófilo. Divulgação MIS",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "Av. Europa, 158",
+   "tipo": "institucional",
+   "site": "https://www.mis-sp.org.br",
+   "ig": "mis_sp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "sala-de-video-edgar-calel--masp",
+   "t": "Sala de vídeo: Edgar Calel",
+   "a": "Edgar Calel",
+   "v": "MASP",
+   "ini": "2026-10-30",
+   "fim": "2027-01-31",
+   "d": "Trabalhos em vídeo do artista maia-kaqchikel, da Guatemala, na sala de vídeo do museu.",
+   "img": "",
+   "cred": "",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "Av. Paulista, 1578",
+   "tipo": "institucional",
+   "site": "https://masp.org.br",
+   "ig": "masp",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "revista-raca-brasil-30-anos--museu-afro-brasil-emanoel-araujo",
+   "t": "Revista Raça Brasil: 30 Anos",
+   "a": "",
+   "v": "Museu Afro Brasil Emanoel Araujo",
+   "ini": "2026-12-12",
+   "fim": "2027-03-21",
+   "d": "Três décadas da revista voltada ao público negro, com curadoria de Hamalli Alcântara e Jacqueline Mouradian.",
+   "img": "",
+   "cred": "",
+   "bairro": "Ibirapuera",
+   "zona": "Sul",
+   "addr": "Parque Ibirapuera, portão 10",
+   "tipo": "institucional",
+   "site": "https://museuafrobrasil.org.br",
+   "ig": "museuafrobrasil",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "personagens-em-cena--museu-de-arte-sacra-de-sao-paulo",
+   "t": "Personagens em Cena",
+   "a": "",
+   "v": "Museu de Arte Sacra de São Paulo",
+   "ini": "2026-11-07",
+   "fim": "2027-01-10",
+   "d": "Exposição temporária do museu, instalado no Mosteiro da Luz, em cartaz até 10 de janeiro.",
+   "img": "",
+   "cred": "",
+   "bairro": "Luz",
+   "zona": "Centro",
+   "addr": "Av. Tiradentes, 676",
+   "tipo": "institucional",
+   "site": "https://museuartesacra.org.br",
+   "ig": "",
+   "visto": "2026-12-23"
+  },
+  {
+   "id": "jokerman-marcelo-pacheco--quadra-galeria",
+   "t": "Jokerman — Marcelo Pacheco",
+   "a": "Marcelo Pacheco",
+   "v": "Quadra Galeria",
+   "ini": "2026-11-14",
+   "fim": "2027-02-04",
+   "d": "Individual do artista na sede da galeria em São Paulo, com texto curatorial de José Augusto Ribeiro.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Buarque",
+   "zona": "Centro",
+   "addr": "R. Barão de Tatuí, 521",
+   "tipo": "galeria",
+   "site": "",
+   "ig": "quadragaleria",
+   "visto": "2026-12-23"
   }
  ],
  "artistas": {
@@ -5209,7 +5875,8 @@
   "paulo-pedro-leal": {
    "nome": "Paulo Pedro Leal",
    "mostras": [
-    "tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo"
+    "tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo",
+    "paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo"
    ]
   },
   "alice-yura": {
@@ -5792,7 +6459,8 @@
   "johanna-calle": {
    "nome": "Johanna Calle",
    "mostras": [
-    "longitudes--galeria-marilia-razuk"
+    "longitudes--galeria-marilia-razuk",
+    "longitudes-johanna-calle--galeria-marilia-razuk"
    ]
   },
   "carolina-colichio": {
@@ -7564,6 +8232,187 @@
    "mostras": [
     "das-vistas-que-nao-vi-aline-moreno--casa-seva"
    ]
+  },
+  "elisa-sighicelli": {
+   "nome": "Elisa Sighicelli",
+   "mostras": [
+    "le-amazzoni-elisa-sighicelli--galeria-leme"
+   ]
+  },
+  "diego-bianchi": {
+   "nome": "Diego Bianchi",
+   "mostras": [
+    "fossil-ficcao-diego-bianchi--galeria-vermelho"
+   ]
+  },
+  "melissa-de-oliveira": {
+   "nome": "Melissa de Oliveira",
+   "mostras": [
+    "sequencia-ritmada-melissa-de-oliveira--galeria-vermelho"
+   ]
+  },
+  "anna-guerra": {
+   "nome": "Anna Guerra",
+   "mostras": [
+    "ensaios-da-permanencia--galeria-tato"
+   ]
+  },
+  "desiree-hirtenkauf": {
+   "nome": "Desirée Hirtenkauf",
+   "mostras": [
+    "ensaios-da-permanencia--galeria-tato"
+   ]
+  },
+  "lucas-quintas": {
+   "nome": "Lucas Quintas",
+   "mostras": [
+    "ensaios-da-permanencia--galeria-tato"
+   ]
+  },
+  "luiz-83": {
+   "nome": "Luiz 83",
+   "mostras": [
+    "ensaios-da-permanencia--galeria-tato"
+   ]
+  },
+  "pedro-horak": {
+   "nome": "Pedro Hórak",
+   "mostras": [
+    "ensaios-da-permanencia--galeria-tato"
+   ]
+  },
+  "leandersson": {
+   "nome": "Leandersson",
+   "mostras": [
+    "coisas-que-brilham-no-escuro-e-ou-my-secret-life-leandersson--galeria-tato"
+   ]
+  },
+  "cristiano-kana": {
+   "nome": "Cristiano Kana",
+   "mostras": [
+    "zona-serigrafica--a7ma-galeria",
+    "zona-serigrafica--choque-cultural"
+   ]
+  },
+  "rosa-magalhaes": {
+   "nome": "Rosa Magalhães",
+   "mostras": [
+    "rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia"
+   ]
+  },
+  "zeh-palito": {
+   "nome": "Zéh Palito",
+   "mostras": [
+    "do-pranto-o-oceano-e-nadamos-no-amor-zeh-palito--sesc-belenzinho"
+   ]
+  },
+  "coletivo-orian": {
+   "nome": "Coletivo ORIAN",
+   "mostras": [
+    "kaabok-nos-existimos-em-todos-os-lugares--sesc-24-de-maio"
+   ]
+  },
+  "fabio-caramuru": {
+   "nome": "Fabio Caramuru",
+   "mostras": [
+    "ecomusica-sons-da-natureza--sesc-vila-mariana"
+   ]
+  },
+  "alexandre-barros": {
+   "nome": "Alexandre Barros",
+   "mostras": [
+    "ecomusica-sons-da-natureza--sesc-vila-mariana"
+   ]
+  },
+  "estudio-campana": {
+   "nome": "Estúdio Campana",
+   "mostras": [
+    "historia-natural-a-danca-dos-monstros-estudio-campana--centro-cultural-fiesp"
+   ]
+  },
+  "luis-fernando-verissimo": {
+   "nome": "Luis Fernando Verissimo",
+   "mostras": [
+    "tracando-verissimo-o-mundo-fabuloso-do-mestre-do-humor--centro-cultural-fiesp"
+   ]
+  },
+  "hector-babenco": {
+   "nome": "Hector Babenco",
+   "mostras": [
+    "ocupacao-hector-babenco--itau-cultural"
+   ]
+  },
+  "luiz-gonzaga": {
+   "nome": "Luiz Gonzaga",
+   "mostras": [
+    "ocupacao-luiz-gonzaga--itau-cultural"
+   ]
+  },
+  "ismael-nery": {
+   "nome": "Ismael Nery",
+   "mostras": [
+    "ismael-nery-armadilha-moderna--pinacoteca-de-sao-paulo"
+   ]
+  },
+  "luana-vitra": {
+   "nome": "Luana Vitra",
+   "mostras": [
+    "luana-vitra-bandeira-branca--pinacoteca-de-sao-paulo"
+   ]
+  },
+  "luiz-roque": {
+   "nome": "Luiz Roque",
+   "mostras": [
+    "luiz-roque-urubu--pinacoteca-de-sao-paulo"
+   ]
+  },
+  "pinky-wainer": {
+   "nome": "Pinky Wainer",
+   "mostras": [
+    "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo"
+   ]
+  },
+  "andrea-tavares": {
+   "nome": "Andréa Tavares",
+   "mostras": [
+    "gigantes-do-tamanho-de-uma-casa-andrea-tavares--mab-faap"
+   ]
+  },
+  "julio-le-parc": {
+   "nome": "Julio Le Parc",
+   "mostras": [
+    "a-pintura-em-movimento--galeria-nara-roesler"
+   ]
+  },
+  "lucia-koch": {
+   "nome": "Lucia Koch",
+   "mostras": [
+    "a-pintura-em-movimento--galeria-nara-roesler"
+   ]
+  },
+  "heinz-mack": {
+   "nome": "Heinz Mack",
+   "mostras": [
+    "a-pintura-em-movimento--galeria-nara-roesler"
+   ]
+  },
+  "josias-teofilo": {
+   "nome": "Josias Teófilo",
+   "mostras": [
+    "tudo-que-paira-josias-teofilo--mis-museu-da-imagem-e-do-som"
+   ]
+  },
+  "edgar-calel": {
+   "nome": "Edgar Calel",
+   "mostras": [
+    "sala-de-video-edgar-calel--masp"
+   ]
+  },
+  "marcelo-pacheco": {
+   "nome": "Marcelo Pacheco",
+   "mostras": [
+    "jokerman-marcelo-pacheco--quadra-galeria"
+   ]
   }
  },
  "venues": {
@@ -9066,6 +9915,16 @@
    "site": "",
    "ig": "objetoparticular",
    "info": "Espaço de exposições no Pacaembu."
+  },
+  "sesc-parque-dom-pedro-ii": {
+   "name": "Sesc Parque Dom Pedro II",
+   "addr": "Praça São Vito, s/n",
+   "b": "Centro",
+   "z": "Centro",
+   "tipo": "institucional",
+   "site": "https://www.sescsp.org.br/unidades/parque-dom-pedro-ii/",
+   "ig": "sescpqdompedro",
+   "info": "Unidade do Sesc São Paulo aberta em dezembro de 2026, com espaço expositivo."
   }
  },
  "atualizado": "2026-12-23"
