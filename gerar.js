@@ -724,6 +724,7 @@ let temPagina = new Set();
 const linkCasa = n => temPagina.has(n) ? `<a href="${SITE}/casa/${slug(n)}.html">${esc(n)}</a>` : esc(n);
 /* no Google só entra casa que tem o que mostrar: página quase vazia atrapalha as outras */
 const INFO = require('./casas-info.js');
+const ARTISTAS_CASA = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'artistas-casas.json'), 'utf8')).casas || {}; } catch (e) { return {}; } })();
 const casaCheia = (v, acervo) => acervo.expos.some(e => e.v === v.name) || !!(INFO[v.name] || {}).txt;
 const CORES = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'cores-casas.json'), 'utf8')); } catch (e) { return {}; } })();
 function paginaCasa(v, acervo, casas) {
@@ -732,6 +733,8 @@ function paginaCasa(v, acervo, casas) {
   const on = minhas.filter(e => atuais.has(e.id) && estado(e).k !== 'off').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
   const foi = minhas.filter(e => estado(e).k === 'off').sort((a, b) => (b.fim || '').localeCompare(a.fim || ''));
   const arts = [...new Set(minhas.flatMap(artistasDe))].sort((a, b) => a.localeCompare(b, 'pt'));
+  /* a lista que a própria galeria publica; sem ela, quem já passou pela nossa agenda */
+  const nomesCasa = (ARTISTAS_CASA[v.name] || {}).n || arts;
   const quando = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Encerramento não divulgado';
   const tit = e => e.t.split(' — ')[0];
   const quem = e => { const a = artistasDe(e).filter(n => !tit(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
@@ -777,9 +780,9 @@ ${on.length ? '' : quemE}
 ${foto.map(cena).join('\n')}
 ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
 ${on.length ? quemE : ''}
-${foi.length ? `<h2 class="cz-h">Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}` : ''}
-${arts.length > 1 ? `<h2 class="cz-h">Artistas</h2><p class="cz-a">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
-${perto.length ? `<section class="cz-p"><h2>Aqui perto</h2>${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<span><b>${esc(tit(x.e))}</b>${esc(x.o.name)}, a ${km(x.d)}</span></a>`).join('')}</section>` : ''}
+${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}</section>` : ''}
+${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${acervo.artistas[slug(n)] ? `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>` : esc(n)}</li>`).join('')}</ul></section>` : ''}
+${perto.length ? `<section class="cz-g cz-p"><h2>Aqui perto</h2><div>${perto.map(x => `<a href="${url(x.e)}"><em>${esc(tit(x.e))}</em><span>${esc(x.o.name)}</span><span>${km(x.d)}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
@@ -800,7 +803,7 @@ function paginaRobo(DATA) {
 <h1>Nosso robô</h1>
 <p class="ab">Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.</p>
 ${faixa('Como funciona', `<div class="rb-c">
-<div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas e foto de divulgação. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
+<div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas, foto de divulgação e a lista de artistas da galeria. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
 <div><h3>O que ele não faz</h3><p>Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.</p></div>
 <div><h3>Como liberar</h3><p>Se o seu site barra robôs, peça a quem cuida dele para liberar <code>vernissages-sp</code>. Ele passa uma vez por dia. Ou mande a programação por e-mail.</p></div>
 <div><h3>Corrigir ou sair</h3><p>Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para <a href="mailto:${esc(email)}?subject=${assunto}">${esc(email)}</a>.</p></div>

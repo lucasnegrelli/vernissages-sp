@@ -1359,13 +1359,11 @@ function renderPainel(){
 let wkTxt='';
 function renderSemana(){
   const fimISO=new Date(Date.parse(HOJE+'T12:00')+7*864e5).toISOString().slice(0,10);
-  /* Trilho que trava a tela e rola de lado: o Lucas gosta dele cheio (23/12/2026). Primeiro as vernissages de hoje a +7 dias;
-     depois as que abriram por último, até dar 10 cartões. Nunca mais de 60 dias para trás. */
-  const MIN=10,velha=maisDias(HOJE,-60),porVir=expos.filter(e=>e.ini>=HOJE&&e.ini<=fimISO).sort((a,c)=>a.ini.localeCompare(c.ini));
-  const ja=expos.filter(e=>e.ini<HOJE&&e.ini>=velha&&e.img&&String(e.img).trim()).sort((a,c)=>c.ini.localeCompare(a.ini));
-  const semana=ja.filter(e=>dias(e.ini,HOJE)<=6).length;
-  const wk=porVir.concat(ja.slice(0,Math.max(semana,MIN-porVir.filter(e=>e.img).length)));
-  const tit=porVir.length?'Aberturas da semana':'Acabaram de abrir';
+  /* Trilho que trava a tela e rola de lado. Pedido do Lucas em 23/12/2026: só a semana, uma para trás e uma para a frente.
+     Primeiro as que vão abrir, depois as que abriram por último. */
+  const semanaAtras=maisDias(HOJE,-7),porVir=expos.filter(e=>e.ini>=HOJE&&e.ini<=fimISO).sort((a,c)=>a.ini.localeCompare(c.ini));
+  const ja=expos.filter(e=>e.ini<HOJE&&e.ini>=semanaAtras).sort((a,c)=>c.ini.localeCompare(a.ini));
+  const wk=porVir.concat(ja),tit='Aberturas da semana';
   /* só entra no trilho mostra COM imagem: sem imagem não há cartão de reserva, a mostra simplesmente não aparece aqui */
   const comImg=wk.filter(e=>e.img&&String(e.img).trim());
   const sec=document.getElementById('semana');

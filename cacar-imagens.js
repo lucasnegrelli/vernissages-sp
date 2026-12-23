@@ -162,6 +162,16 @@ async function siteDaCasa(e, v) {
 }
 
 
+const nomeFoto = u => { try { return norm(decodeURIComponent(new URL(original(u)).pathname.split('/').pop())); } catch { return norm(u); } };
+const _capa = new Map();
+async function fotosDaCapa(site) {
+  if (!_capa.has(site)) {
+    const r = await pegar(site);
+    _capa.set(site, r.erro ? null : new Set([...r.html.matchAll(/[^"'(\s,]+\.(?:jpe?g|png|webp)/gi)].map(m => { try { return nomeFoto(new URL(m[0], site).href); } catch { return ''; } })));
+  }
+  return _capa.get(site);
+}
+
 /* Miniatura -> original. Listagem de galeria serve 600 px; o arquivo grande
    está um parâmetro adiante. Tenta as variantes da maior para a menor e fica
    com a primeira que responde. Artlogic/Cloudinary (w_600,c_limit) nunca
@@ -195,10 +205,11 @@ async function baixarCandidatos(e, urls, pasta, existentes = [], fonte = 'aqa') 
     if (jaVistos.has(md5)) continue; jaVistos.add(md5);
     let d; try { const m = await S(r.buf).metadata(); d = { w: m.width, h: m.height }; } catch { continue; }
     n++;
+    const chapa = await require('./flyer.js').chapado(r.buf).catch(() => 1);   // 1 = não mediu, trata como arte gráfica
     const ext = ({ 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' })[r.tipo] || '.jpg';
     const arq = `${String(n).padStart(2, '0')}${ext}`;
     fs.writeFileSync(path.join(pasta, arq), r.buf);
-    saida.push({ n, arquivo: arq, url, md5, fonte, ...d, kb: Math.round(r.buf.length / 1024), ...avalia(d),
+    saida.push({ n, arquivo: arq, url, md5, fonte, chapa: +chapa.toFixed(3), ...d, kb: Math.round(r.buf.length / 1024), ...avalia(d),
       jaNoFeed: fotosVetadas.get ? (fotosVetadas.get(md5) || null) : null });
   }
   return saida;
@@ -298,6 +309,9 @@ async function cacar() {
       if (st && st.pagina) {
         reg.links.site = st.pagina; reg.links.siteConfianca = st.confianca;
         const mais = await baixarCandidatos(e, st.imgs, pasta, cands, 'site');
+        /* foto que também está na capa do site é da casa (fachada, café, menu), não da mostra */
+        const capa = await fotosDaCapa(V[e.v].site), pal = norm(e.t.split(' — ')[0] + ' ' + (e.a || '')).split(' ').filter(p => p.length > 4);
+        mais.forEach(c => { const nome = nomeFoto(c.url); c.daCasa = !capa || (capa.has(nome) && !pal.some(p => nome.includes(p))); });
         cands = cands.concat(mais);
         credLegenda = credLegenda || st.cred || null;
       } else if (st && st.erro) reg.links.siteErro = st.erro;
@@ -305,7 +319,7 @@ async function cacar() {
     if (SECO) continue;
     if (!cands.length) { console.log(`  nenhuma imagem · ${e.t.slice(0, 48)} · ${e.v}`); continue; }
     const folha = await folhaDeContato(pasta, cands);
-    reg.candidatos = cands.map(({ n, url, md5, fonte, w, h, kb, serveObra, serveComFoco }) => ({ n, url, md5, fonte, w, h, kb, serveObra, serveComFoco }));
+    reg.candidatos = cands.map(({ n, url, md5, fonte, chapa, daCasa, w, h, kb, serveObra, serveComFoco }) => ({ n, url, md5, fonte, chapa, daCasa, w, h, kb, serveObra, serveComFoco }));
     reg.credLegenda = credLegenda;
     reg.atualizado = hoje;
     achadas++;
@@ -441,12 +455,21 @@ async function aplicar() {
    resolução boa, que não saiu no feed e cujo nome de arquivo/URL não tem cara de logo, cartaz ou convite.
    Entre as que servem, escolhe a de maior resolução (empate: a do site oficial). Dúvida = sem escolha:
    a mostra fica fora da seção "Abre esta semana" até alguém trazer a imagem. */
-const SUSPEITA = /logo|banner|cartaz|flyer|poster|convite|save-?the-?date|story|stories|post-?\d|whatsapp|screenshot|print|avatar|mapa|map-|selo|regua|r%C3%A9gua|patrocin|parceir|apoiador|realiza[cç]|assinatura|marcas|qr-?code|thumb|ico[n]?[-_.]/i;
+const SUSPEITA = /capa|slider|mobile|pop-?up|card|site[-_.]|logo|banner|cartaz|flyer|poster|convite|save-?the-?date|story|stories|post-?\d|whatsapp|screenshot|print|avatar|mapa|map-|selo|regua|r%C3%A9gua|patrocin|parceir|apoiador|realiza[cç]|assinatura|marcas|qr-?code|thumb|ico[n]?[-_.]/i;
 function autoDecidir() {
   const fila = lerJSON(path.join(TRIAGEM, 'fila.json'), []);
   const dec = {};
   for (const f of fila) {
-    const bons = (f.candidatos || []).filter(c => c.serveObra && !c.jaNoFeed && c.w >= 1200 && c.h / c.w <= 1.6 && !SUSPEITA.test(String(c.url || '')));
+    /* Foto do site da casa só vale se o nome do arquivo citar a mostra ou o artista. Sem isso o ensaio de 23/12/2026
+       trazia aviso de funcionamento, cartaz e obra de outra exposição. */
+    const pal = norm(f.t + ' ' + (f.a || '')).split(' ').filter(p => p.length > 3 && !/^(para|como|entre|sobre|arte|artes|artista|mais|brasil|paulo|museu|galeria|exposicao|mostra|obras?)$/.test(p));
+    const presa = c => c.fonte !== 'site' || pal.some(p => nomeFoto(c.url).includes(p));
+    const bons = (f.candidatos || []).filter(c => presa(c) && !(c.chapa >= .85) && c.serveObra && !c.jaNoFeed && c.w >= 1200 && c.h / c.w <= 1.6 && !SUSPEITA.test(String(c.url || '')));
+    /* Segunda régua, só para foto achada na página da mostra no site da própria casa (23/12/2026: 26 de 40 mostras
+       "sem imagem" tinham foto lá). Aceita foto deitada, mas exige cor chapada abaixo de 10%: em 45 imagens
+       classificadas no olho, nenhum dos 19 cartazes ficou abaixo disso. Foto repetida em outra mostra não vale. */
+    if (!bons.length) bons.push(...(f.candidatos || []).filter(c => c.fonte === 'site' && presa(c) && c.daCasa === false && !c.jaNoFeed && c.chapa < .10 && c.w >= 1000
+      && c.w / c.h <= 2.1 && c.h / c.w <= 1.6 && !SUSPEITA.test(String(c.url || '')) && !fila.some(o => o.key !== f.key && (o.candidatos || []).some(x => x.md5 === c.md5))));
     if (!bons.length) { dec[f.key] = { escolha: null, motivo: 'auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)' }; continue; }
     bons.sort((a, b) => (b.w * b.h) - (a.w * a.h) || (a.fonte === 'site' ? -1 : 1));
     const c = bons[0];
