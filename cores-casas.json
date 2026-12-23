@@ -155,6 +155,10 @@
   "f": "#32235e",
   "t": "#ffffff"
  },
+ "dois-de-paus-david-almeida-e-mauricio-parra--casa-de-cultura-do-parque": {
+  "f": "#c8b756",
+  "t": "#65310b"
+ },
  "linhas-de-origem-kaya-agari--casa-de-cultura-do-parque": {
   "f": "#a1881b",
   "t": "#0a0a0a"
@@ -311,6 +315,14 @@
   "f": "#562f21",
   "t": "#d5a362"
  },
+ "ocupacao-hector-babenco--itau-cultural": {
+  "f": "#ddd0c4",
+  "t": "#0a0a0a"
+ },
+ "ocupacao-luiz-gonzaga--itau-cultural": {
+  "f": "#927973",
+  "t": "#0a0a0a"
+ },
  "mundo-pequeno-martin-parr--centro-cultural-fiesp": {
   "f": "#b65326",
   "t": "#ffffff"
@@ -347,13 +359,17 @@
   "f": "#d75a34",
   "t": "#0a0a0a"
  },
+ "materia-impressa--instituto-tomie-ohtake": {
+  "f": "#84104a",
+  "t": "#e0cd54"
+ },
  "lost-in-translation-encontros-e-desencontros-vik-muniz--casa-atelie-tomie-ohtake": {
   "f": "#74dbfe",
   "t": "#a30016"
  },
- "casa:sesc-pompeia": {
-  "f": "#60da63",
-  "t": "#004b73"
+ "rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia": {
+  "f": "#953e8c",
+  "t": "#ffffff"
  },
  "39-panorama-da-arte-brasileira-depois-que-tudo-foi-dito--mam-sao-paulo": {
   "f": "#2a8863",
@@ -410,6 +426,10 @@
  "marilia-mendonca-sentimento-louco--mis-museu-da-imagem-e-do-som": {
   "f": "#bf7f02",
   "t": "#0a0a0a"
+ },
+ "caleidoscopio-xapiri-yanomami-leao-serva--mis-museu-da-imagem-e-do-som": {
+  "f": "#ffbc9c",
+  "t": "#853723"
  },
  "tudo-que-paira-josias-teofilo--mis-museu-da-imagem-e-do-som": {
   "f": "#694245",
@@ -547,8 +567,8 @@
   "f": "#9ab8dc",
   "t": "#0a0a0a"
  },
- "casa:museu-lasar-segall": {
-  "f": "#295a98",
+ "origens-michael-naify--museu-lasar-segall": {
+  "f": "#575c43",
   "t": "#ffffff"
  },
  "entre-parenteses-a-arte-de-florian-raiss--paco-das-artes": {
@@ -575,9 +595,9 @@
   "f": "#65ad49",
   "t": "#0a0a0a"
  },
- "casa:sesc-belenzinho": {
-  "f": "#b2b2b2",
-  "t": "#0a0a0a"
+ "do-pranto-o-oceano-e-nadamos-no-amor-zeh-palito--sesc-belenzinho": {
+  "f": "#feb1d1",
+  "t": "#2736bc"
  },
  "casa:sesc-bom-retiro": {
   "f": "#8db0aa",
@@ -591,17 +611,17 @@
   "f": "#769a9e",
   "t": "#0a0a0a"
  },
- "casa:sesc-casa-verde": {
-  "f": "#aa403b",
-  "t": "#ffffff"
+ "memorias-uchinanchu--sesc-casa-verde": {
+  "f": "#4a9bfa",
+  "t": "#0a0a0a"
  },
  "casa:sesc-santo-amaro": {
   "f": "#fac37b",
   "t": "#0a0a0a"
  },
- "casa:caixa-cultural-sao-paulo": {
-  "f": "#cf7067",
-  "t": "#0a0a0a"
+ "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo": {
+  "f": "#00296b",
+  "t": "#c2a306"
  },
  "casa:sesc-itaquera": {
   "f": "#a2a2a2",
@@ -651,13 +671,13 @@
   "f": "#036d53",
   "t": "#ffffff"
  },
- "casa:memorial-da-resistencia": {
-  "f": "#ba0057",
-  "t": "#97f3db"
+ "no-olho-da-rua-sato-do-brasil--memorial-da-resistencia": {
+  "f": "#d29c5b",
+  "t": "#0a0a0a"
  },
- "casa:museu-da-lingua-portuguesa": {
-  "f": "#7a4c88",
-  "t": "#fae25a"
+ "tomar-a-palavra-reescrever-o-mapa--museu-da-lingua-portuguesa": {
+  "f": "#c3d310",
+  "t": "#97192c"
  },
  "casa:museu-belas-artes-de-sao-paulo": {
   "f": "#ee8c81",
