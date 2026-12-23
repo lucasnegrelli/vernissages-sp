@@ -187,12 +187,9 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 
 /* ---------- hoje ---------- */
 .hj{padding:clamp(34px,5vw,84px) var(--gut) clamp(40px,5vw,90px)}
-.hj .cab{margin-bottom:clamp(12px,1.4vw,20px)}
+.hj .cab{border-bottom:2px solid var(--ink);padding-bottom:12px;align-items:center;margin-bottom:clamp(18px,2.4vw,36px)}
+.hj .cab span{margin-right:auto}
 .hj .cab span{color:var(--mute)}
-.hj-op{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:clamp(18px,2.4vw,36px)}
-.hj-op div{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;scrollbar-width:none}
-.hj-op button{padding:14px 0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--mute);border-bottom:3px solid transparent}
-.hj-op button.on{color:var(--ink);border-color:var(--terra)}
 .hj-gr{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px) var(--gut);align-items:start}
 .hj-it{text-align:left;display:block;min-width:0}
 .hj-it .rc{width:min(100%,calc(44vh*var(--ar,.8)))}
@@ -201,8 +198,7 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 .hj-it:hover b{color:var(--terra)}
 .hj-it small{display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
 .hj-nota{font-size:13px;color:var(--mute);margin-top:22px;max-width:70ch;line-height:1.5}
-@media(max-width:800px){.hj-gr{grid-template-columns:1fr 1fr;gap:26px 14px}.hj-op{gap:0 20px}.hj-it .rc{width:min(100%,calc(30vh*var(--ar,.8)))}}
-
+@media(max-width:800px){.hj-gr{grid-template-columns:1fr 1fr;gap:26px 14px}
 /* ---------- cinco para ver ---------- */
 .esc{background:var(--terra);background:color-mix(in srgb,var(--terra) 74%,#fff);color:var(--ink);padding:clamp(34px,5vw,84px) var(--gut) clamp(40px,5vw,90px)}
 .esc .cab span{color:var(--ink)}
@@ -461,11 +457,11 @@ footer a:hover{color:var(--terra)}
 
 <div class="wrap" id="hero"></div>
 
+<section class="noite" id="semana" hidden><div class="pino" id="pino"></div></section>
+
 <section class="hj" id="hoje" aria-label="O que está aberto"></section>
 
 <section class="esc" id="escolhas" aria-label="Seleção da semana" hidden></section>
-
-<section class="noite" id="semana" hidden><div class="pino" id="pino"></div></section>
 
 <section class="mapaSec" id="mapa-sec" aria-label="Mapa e filtros">
   <div class="cab" id="mapa"><h2>No mapa</h2><span id="mapaNum"></span></div>
@@ -1395,9 +1391,9 @@ function renderPainel(){
 /* ================= HOJE: o que dá para ver agora ================= */
 let hjDia=null,hjN=8;
 const hjTam=()=>matchMedia('(max-width:800px)').matches?6:8;
-function hjLista(dia){
+function hjLista(dia,geral){
   const min=dia===HOJE?minSP():null;
-  return EXPOS.map((e,k)=>({...e,k,ven:vByName[e.v]})).filter(e=>e.ven&&exById[e.k]&&e.ini<=dia&&(!e.fim||e.fim>=dia)&&okV(e.ven)).map(e=>({...e,c:casaEm(e.ven,dia,min)})).filter(e=>e.c.s==='aberto'||e.c.s==='abre');
+  return EXPOS.map((e,k)=>({...e,k,ven:vByName[e.v]})).filter(e=>e.ven&&exById[e.k]&&e.ini<=dia&&(!e.fim||e.fim>=dia)&&(geral||okV(e.ven))).map(e=>({...e,c:casaEm(e.ven,dia,min)})).filter(e=>e.c.s==='aberto'||e.c.s==='abre');
 }
 function hjOrdena(l){
   l.sort((a,b)=>F.near&&userPos?distKm(a.ven)-distKm(b.ven):(a.fim||'9').localeCompare(b.fim||'9'));
@@ -1409,12 +1405,11 @@ function hjOrdena(l){
 function renderHoje(){
   const sec=document.getElementById('hoje');if(!sec)return;
   const ds=[0,1,2,3,4].map(k=>maisDias(HOJE,k));
-  if(!hjDia)hjDia=ds.find(d=>hjLista(d).length>2)||HOJE;
+  /* sem filtro de dia (Lucas, 23/12/2026): mostra hoje; com quase tudo fechado, passa sozinho para o próximo dia com casa aberta */
+  hjDia=ds.find(d=>hjLista(d,true).length>2)||HOJE;
   const l=hjOrdena(hjLista(hjDia)),casas=new Set(l.map(e=>e.v)).size,ag=hjDia===HOJE;
   const nome=d=>d===HOJE?'Hoje':d===ds[1]?'Amanhã':DSEM[new Date(d+'T12:00Z').getUTCDay()].replace(/^./,c=>c.toUpperCase());
-  sec.innerHTML='<div class="cab"><h2>'+nome(hjDia)+'</h2><span>'+(l.length?l.length+' mostra'+(l.length===1?'':'s')+' para visitar em '+casas+' espaço'+(casas===1?'':'s'):'')+'</span></div>'+
-    '<div class="hj-op"><div role="group" aria-label="Dia">'+ds.map(d=>'<button type="button" data-act="hjdia" data-d="'+d+'" class="'+(d===hjDia?'on':'')+'" aria-pressed="'+(d===hjDia)+'">'+nome(d)+'</button>').join('')+'</div>'+
-    '<div><button type="button" data-act="hjperto" class="'+(F.near?'on':'')+'" aria-pressed="'+F.near+'">Perto de mim</button></div></div>'+
+  sec.innerHTML='<div class="cab"><h2>'+nome(hjDia)+'</h2><span>'+(l.length?l.length+' mostra'+(l.length===1?'':'s')+' para visitar em '+casas+' espaço'+(casas===1?'':'s'):'')+'</span><button type="button" data-act="hjperto" class="bt'+(F.near?' cheio':'')+'" aria-pressed="'+F.near+'">Perto de mim</button></div>'+
     (l.length?'<div class="hj-gr">'+l.slice(0,hjN).map(e=>{
       const falta=e.fim?dias(hjDia,e.fim):999;
       return '<button type="button" class="hj-it" data-act="ficha" data-id="'+e.k+'">'+(e.img?rcHtml(leve(e.img,'p')):'')+
@@ -1440,18 +1435,23 @@ function renderEscolhas(){
 let wkTxt='';
 function renderSemana(){
   const fimISO=new Date(Date.parse(HOJE+'T12:00')+7*864e5).toISOString().slice(0,10);
-  /* só vernissage que ainda vai acontecer (hoje a +7 dias): a que já abriu está em Hoje e na Agenda. Lucas, 23/12/2026: ficava repetitivo */
-  const wk=expos.filter(e=>e.ini>=HOJE&&e.ini<=fimISO).sort((a,c)=>a.ini.localeCompare(c.ini));
+  /* Trilho que trava a tela e rola de lado: o Lucas gosta dele cheio (23/12/2026). Primeiro as vernissages de hoje a +7 dias;
+     depois as que abriram por último, até dar 10 cartões. Nunca mais de 60 dias para trás. */
+  const MIN=10,velha=maisDias(HOJE,-60),porVir=expos.filter(e=>e.ini>=HOJE&&e.ini<=fimISO).sort((a,c)=>a.ini.localeCompare(c.ini));
+  const ja=expos.filter(e=>e.ini<HOJE&&e.ini>=velha&&e.img&&String(e.img).trim()).sort((a,c)=>c.ini.localeCompare(a.ini));
+  const semana=ja.filter(e=>dias(e.ini,HOJE)<=6).length;
+  const wk=porVir.concat(ja.slice(0,Math.max(semana,MIN-porVir.filter(e=>e.img).length)));
+  const tit=porVir.length?'Aberturas da semana':'Acabaram de abrir';
   /* só entra no trilho mostra COM imagem: sem imagem não há cartão de reserva, a mostra simplesmente não aparece aqui */
   const comImg=wk.filter(e=>e.img&&String(e.img).trim());
   const sec=document.getElementById('semana');
   document.querySelectorAll('[data-go="semana"]').forEach(a=>{a.style.display=comImg.length?'':'none';});
   if(!comImg.length){sec.hidden=true;return;}
   sec.hidden=false;
-  wkTxt='Vernissages SP — vernissages da semana:\n'+wk.map(e=>'• '+dm(e.ini)+(e.ini===HOJE?' (hoje)':'')+' — '+e.t+' @ '+e.ven.name+' ('+e.ven.b+')').join('\n')+'\n\nAgenda completa, mapa e roteiros: https://vernissagessp.com.br/';
-  document.getElementById('pino').innerHTML='<div class="cab"><h2>Vernissages da semana</h2><div class="acoes-sem"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(wkTxt)+'">WhatsApp</a><button type="button" class="bt" data-act="copyweek">Copiar agenda</button></div></div>'+
+  wkTxt='Vernissages SP — '+tit.toLowerCase()+':\n'+wk.map(e=>'• '+dm(e.ini)+(e.ini===HOJE?' (hoje)':e.ini<HOJE?' (já abriu)':'')+' — '+e.t+' @ '+e.ven.name+' ('+e.ven.b+')').join('\n')+'\n\nAgenda completa, mapa e roteiros: https://vernissagessp.com.br/';
+  document.getElementById('pino').innerHTML='<div class="cab"><h2>'+tit+'</h2><div class="acoes-sem"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(wkTxt)+'">WhatsApp</a><button type="button" class="bt" data-act="copyweek">Copiar agenda</button></div></div>'+
     '<div class="trilho" id="trilho">'+comImg.map(e=>{
-      const d='<div class="dia"><small>'+(e.ini===HOJE?'HOJE':'ABRE')+'</small>'+dl(e.ini)+'</div>';
+      const d='<div class="dia"><small>'+(e.ini===HOJE?'HOJE':e.ini<HOJE?'ABRIU':'ABRE')+'</small>'+dl(e.ini)+'</div>';
       return '<button type="button" class="cartao" data-act="ficha" data-id="'+e.k+'"><div class="rc im" data-u="'+esc(leve(e.img,'p'))+'"><img src="'+esc(leve(e.img,'p'))+'" alt="" loading="lazy" onerror="semFoto(this,semanaSemImg)">'+d+'</div><h3>'+esc(tituloLimpo(e))+'</h3><p>'+esc(e.ven.name)+' · '+esc(e.ven.b)+'</p></button>';
     }).join('')+'</div>';
   document.querySelectorAll('#pino .rc[data-u]').forEach(aplicaRC);
@@ -1663,7 +1663,6 @@ document.addEventListener('click',ev=>{
   else if(a==='copyweek')navigator.clipboard.writeText(wkTxt).then(()=>toast('Agenda da semana copiada')).catch(()=>toast('Não consegui copiar'));
   else if(a==='limpar')limpar();
   else if(a==='maisgrade'){nGrade+=12;renderAgenda();if(window.ScrollTrigger)ScrollTrigger.refresh();}
-  else if(a==='hjdia'){hjDia=t.dataset.d;hjN=hjTam();renderHoje();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='hjmais'){hjN=999;renderHoje();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='hjperto')document.getElementById('nearBtn').click();
   else if(a==='todosesp'){espTodos=true;renderEspacos();if(window.ScrollTrigger)ScrollTrigger.refresh();}
