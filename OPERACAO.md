@@ -9,6 +9,7 @@ Fonte única da rotina. **A operação virou quase toda GitHub Actions em
 | Regenera acervo, páginas, sitemap | push em `dados.js` + 14:00 UTC | `build.yml` (Action) | — |
 | Espelha imagem externa pra `img/` | push em `dados.js` | `espelhar-imagens.yml` (Action) | — |
 | **Radar** — mostra nova, data divergente, `fim:null`, **e edital/chamada aberta** | sábado 08:12 UTC | `radar.yml` → abre issue `radar` | `radar-fontes.js` + `radar-editais.js` |
+| **Mostras nos sites oficiais** — lê o site de cada casa e a lista do Sesc, inclui mostra e completa encerramento | todo dia 09:17 UTC | `sites-mostras.yml` → commita + issue única `sites-mostras` | `sites-mostras.js` + `radar/fontes-mostras.json` (`auto` libera a casa, `fotos` libera a imagem) |
 | **Garimpo de imagens** | sábado 09:00 UTC | `imagens.yml` → abre issue `garimpo` | `descobrir-imagens.js` |
 | **Caçador de imagens** | sexta 12:00 UTC | `cacar-imagens.yml`: acha, Claude olha as folhas, `check.js` aprova, commita | `cacar-imagens.js` + `.github/prompts/cacar-imagens.md` |
 | **Manutenção do `dados.js`** — lê as issues, confere, edita, publica | domingo 13:17 UTC | rotina de nuvem `vsp-semana` | [Parte 2](#parte-2--rotina-de-domingo) |

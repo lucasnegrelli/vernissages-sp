@@ -1,0 +1,169 @@
+{
+ "_leia": "Páginas de lista que o sites-mostras.js não acha sozinho. v = nome exato da casa; indice = página(s) de lista; link = regex que a URL da mostra precisa ter; exige = regex que precisa aparecer perto do período (casa com sede em mais de uma cidade). auto = pode publicar mostra nova sozinha (só casa conferida: a página lista apenas o que está nela); sem auto, vira dúvida. titulo = regex do título quando o site não usa h1 nem og:title. fotos = o site publica foto de obra e o robô pode pegar a imagem; sem fotos a mostra entra sem imagem.",
+ "fontes": [
+  {
+   "v": "Galeria Vermelho",
+   "indice": "https://galeriavermelho.com.br/exposicoes/",
+   "link": "/exposicoes/[a-z0-9-]+/?$",
+   "max": 4
+  },
+  {
+   "v": "Pinacoteca de São Paulo",
+   "indice": "https://pinacoteca.org.br/programacao/tipo/exposicoes/",
+   "link": "/programacao/exposicoes/[a-z0-9-]+/?$",
+   "exige": "Pina Luz",
+   "max": 20,
+   "auto": true
+  },
+  {
+   "v": "Estação Pinacoteca",
+   "indice": "https://pinacoteca.org.br/programacao/tipo/exposicoes/",
+   "link": "/programacao/exposicoes/[a-z0-9-]+/?$",
+   "exige": "Pina Esta[cç][aã]o",
+   "max": 20,
+   "auto": true
+  },
+  {
+   "v": "Pinacoteca Contemporânea",
+   "indice": "https://pinacoteca.org.br/programacao/tipo/exposicoes/",
+   "link": "/programacao/exposicoes/[a-z0-9-]+/?$",
+   "exige": "Pina Contempor",
+   "max": 20,
+   "auto": true
+  },
+  {
+   "v": "Galeria Nara Roesler",
+   "indice": "https://nararoesler.art/exhibitions/",
+   "link": "/exhibitions/\\d+/?$",
+   "exige": "s[aã]o paulo",
+   "auto": true,
+   "fotos": true
+  },
+  {
+   "v": "MIS — Museu da Imagem e do Som",
+   "indice": "https://mis-sp.org.br/exposicoes/",
+   "link": "/exposicao/[a-z0-9-]+/?$",
+   "auto": true,
+   "fotos": true
+  },
+  {
+   "v": "Galeria Leme",
+   "indice": [
+    "https://galerialeme.com/",
+    "https://galerialeme.com/viewing_room/"
+   ],
+   "link": "/(viewing_room|expo)/[a-z0-9-]+/?$",
+   "auto": true,
+   "fotos": true
+  },
+  {
+   "v": "MAB FAAP",
+   "indice": "https://www.faap.br/mab/exposicoes/",
+   "link": "/mab/exposicao/[a-z0-9-]+/?$",
+   "max": 8,
+   "auto": true
+  },
+  {
+   "v": "Museu Judaico de São Paulo",
+   "indice": "https://museujudaicosp.org.br/exposicoes/",
+   "link": "/(evento|exposicao)/[a-z0-9-]+/?$",
+   "auto": true
+  },
+  {
+   "v": "MASP",
+   "indice": "https://masp.org.br/exposicoes",
+   "link": "/exposicoes/[a-z0-9-]+/?$",
+   "max": 12,
+   "auto": true,
+   "titulo": "<h2 class=\"title\">([^<]+)</h2>"
+  },
+  {
+   "v": "Galeria Marília Razuk",
+   "indice": "https://www.galeriamariliarazuk.com.br/exhibitions/",
+   "link": "/exhibitions/\\d+[^/]*/?$",
+   "auto": true,
+   "fotos": true
+  },
+  {
+   "v": "CCBB São Paulo",
+   "indice": "https://ccbb.com.br/sao-paulo/programacao/",
+   "link": "/sao-paulo/programacao/[a-z0-9-]+/?$"
+  },
+  {
+   "v": "Instituto Tomie Ohtake",
+   "indice": "https://www.institutotomieohtake.org.br/",
+   "link": "/exposicoes/[a-z0-9-]+/?$"
+  },
+  {
+   "v": "Museu da Imigração",
+   "indice": "https://museudaimigracao.org.br/exposicoes",
+   "link": "/exposicoes/temporarias/[a-z0-9-]+/?$",
+   "auto": true
+  },
+  {
+   "v": "Galeria Tato",
+   "indice": "https://www.galeriatato.com/exposi%C3%A7%C3%B5es",
+   "link": "galeriatato\\.com/(?!sobre|artista|programa|casatato|clinica|6x6|conhecer|contato|loja|feiras|100a|casa-tato|exposi)[a-z0-9-]+$",
+   "auto": true
+  },
+  {
+   "v": "Galeria Luis Maluf",
+   "indice": "https://luismaluf.com/exposicoes/",
+   "link": "/(proxima|atual)/[a-z0-9-]+/?$",
+   "auto": true
+  },
+  {
+   "v": "Museu Afro Brasil Emanoel Araujo",
+   "indice": "https://museuafrobrasil.org.br/exposicoes/",
+   "link": "/exposicao/[a-z0-9-]+/?$",
+   "auto": true
+  },
+  {
+   "v": "Paço das Artes",
+   "auto": true
+  }
+ ],
+ "pular": {},
+ "sesc": {
+  "Pompeia": "Sesc Pompeia",
+  "Pinheiros": "Sesc Pinheiros",
+  "Belenzinho": "Sesc Belenzinho",
+  "Bom Retiro": "Sesc Bom Retiro",
+  "Consolação": "Sesc Consolação",
+  "Santana": "Sesc Santana",
+  "Itaquera": "Sesc Itaquera",
+  "24 de Maio": "Sesc 24 de Maio",
+  "Vila Mariana": "Sesc Vila Mariana",
+  "Avenida Paulista": "Sesc Avenida Paulista",
+  "Ipiranga": "Sesc Ipiranga",
+  "Parque Dom Pedro II": "Sesc Parque Dom Pedro II"
+ },
+ "sescFora": [
+  "São Carlos",
+  "Presidente Prudente",
+  "Santos",
+  "Campinas",
+  "Sorocaba",
+  "Bauru",
+  "Ribeirão Preto",
+  "Piracicaba",
+  "Araraquara",
+  "Birigui",
+  "Bertioga",
+  "Catanduva",
+  "Franca",
+  "Jundiaí",
+  "Mogi das Cruzes",
+  "Registro",
+  "Rio Preto",
+  "São José dos Campos",
+  "Taubaté",
+  "Thermas de Presidente Prudente",
+  "Guarulhos",
+  "Osasco",
+  "Santo André",
+  "São Caetano",
+  "Limeira",
+  "Marília"
+ ]
+}

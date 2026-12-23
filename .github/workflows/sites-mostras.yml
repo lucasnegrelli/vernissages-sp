@@ -1,0 +1,94 @@
+name: Mostras nos sites oficiais
+
+# Todo dia abre o site de cada casa (e a lista do Sesc), lê título e período e completa o dados.js.
+# Só regra, sem IA. Mostra nova entra sozinha apenas nas casas com "auto" em radar/fontes-mostras.json;
+# o resto vira dúvida numa issue única, que é reescrita a cada rodada.
+
+on:
+  schedule:
+    - cron: '17 9 * * *'     # 06:17 em São Paulo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: sites-mostras
+  cancel-in-progress: false
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dependências (sharp e Chrome)
+        run: |
+          mkdir -p .render && cd .render
+          echo '{"name":"render","private":true}' > package.json
+          npm i sharp puppeteer-core >/dev/null 2>&1
+
+      - name: Testar a leitura
+        run: node sites-mostras.test.js
+
+      - name: Ler os sites
+        id: ler
+        run: |
+          set +e
+          node sites-mostras.js --relatorio=.render/sites.md
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+
+      # O portão: reprovou, nada vai ao ar.
+      - name: Validar
+        id: validar
+        run: |
+          if node check.js > .render/check.txt 2>&1; then echo "ok=sim" >> "$GITHUB_OUTPUT"
+          else cat .render/check.txt; git checkout -- dados.js; echo "ok=nao" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commitar e empurrar
+        if: steps.validar.outputs.ok == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "vernissages-bot"
+          git config user.email "actions@github.com"
+          git add dados.js img
+          if git diff --staged --quiet; then echo "Nada novo hoje."; exit 0; fi
+          git commit -m "sites oficiais: mostras e datas do dia"
+          for i in 1 2 3 4 5; do
+            if git push; then gh workflow run build.yml; exit 0; fi
+            git fetch origin main
+            git rebase --autostash origin/main || exit 1
+            sleep 3
+          done
+          echo "Falhou ao empurrar apos 5 tentativas."; exit 1
+
+      # Pane não pode parecer dia sem novidade: vai no título da issue.
+      - name: Atualizar a issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          CODIGO: ${{ steps.ler.outputs.codigo }}
+          PORTAO: ${{ steps.validar.outputs.ok }}
+        with:
+          script: |
+            const fs = require('fs');
+            let corpo = ''; try { corpo = fs.readFileSync('.render/sites.md', 'utf8'); } catch (e) { corpo = 'O robô não chegou a escrever relatório.'; }
+            const pane = process.env.CODIGO !== '0' ? 'PANE na leitura' : process.env.PORTAO !== 'sim' ? 'PANE: check.js reprovou' : '';
+            const title = (pane ? pane + ' · ' : '') + 'Mostras nos sites oficiais';
+            const body = corpo.slice(0, 60000);
+            await core.summary.addRaw(body).write();
+            const q = { owner: context.repo.owner, repo: context.repo.repo };
+            const a = await github.rest.issues.listForRepo({ ...q, labels: 'sites-mostras', state: 'open' });
+            if (a.data.length) await github.rest.issues.update({ ...q, issue_number: a.data[0].number, title, body });
+            else await github.rest.issues.create({ ...q, title, body, labels: ['sites-mostras'] });
+
+      - name: Ficar vermelho em pane
+        if: steps.ler.outputs.codigo != '0' || steps.validar.outputs.ok != 'sim'
+        run: exit 1
