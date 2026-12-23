@@ -3,7 +3,7 @@
   var cz = document.querySelector('.cz'); if (!cz) return;
   var raiz = document.documentElement.style;
 
-  /* ---------- nome: a quebra que deixa a letra maior sem passar de metade da tela ---------- */
+  /* ---------- nome: o maior tamanho que cabe numa linha ---------- */
   var h1 = cz.querySelector('h1'), palavras = h1.getAttribute('aria-label').split(' ');
   function quebras(p, n) {                              /* todas as formas de dividir em n linhas, na ordem */
     if (n === 1) return [[p.join(' ')]]; var r = [];
@@ -14,10 +14,11 @@
   function nome() {
     var W = h1.clientWidth, teto = Math.max(150, innerHeight * (innerWidth < 800 ? .34 : .44)), top = null, fam = getComputedStyle(h1).fontFamily;
     regua.font = '800 100px ' + fam; if ('letterSpacing' in regua) regua.letterSpacing = '-6.5px';
-    for (var n = 1; n <= Math.min(4, palavras.length); n++) quebras(palavras, n).forEach(function (l) {
+    /* sempre numa linha só; quebra apenas no celular, se a letra ficasse menor que 27px */
+    for (var n = 1; n <= Math.min(4, palavras.length) && !(top && (innerWidth >= 800 || top.f >= 27)); n++) { top = null; quebras(palavras, n).forEach(function (l) {
       var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x.toUpperCase()).width; })) / 100;
-      var f = Math.min(W * .992 / larg, teto / (n * .8)); if (!top || f > top.f * (innerWidth < 800 ? 1.04 : 1.5)) top = { f: f, l: l };
-    });
+      var f = Math.min(W * .992 / larg, teto / (n * .8)); if (!top || f > top.f) top = { f: f, l: l };
+    }); }
     h1.style.fontSize = top.f + 'px';
     h1.innerHTML = ''; top.l.forEach(function (x) { var s = document.createElement('span'); s.textContent = x; h1.appendChild(s); });
     /* confere pela largura real: a fonte pode medir diferente no canvas */
@@ -30,11 +31,14 @@
   /* obra em pé ou quadrada: o texto encosta nela em vez de ficar do outro lado da tela */
   [].forEach.call(cz.querySelectorAll('.cz-c img'), function (im) { function ve() { if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.15) im.closest('.cz-c').classList.add('v'); } if (im.complete) ve(); else im.addEventListener('load', ve); });
 
+  /* aqui perto: faixa de ponta a ponta, cada obra inteira, todas na mesma altura (a largura segue a proporção) */
+  [].forEach.call(cz.querySelectorAll('.fx a'), function (a) { var im = a.querySelector('img'), r = a.querySelector('.rc'); if (!im || !r) return; function ve() { var ar = parseFloat(getComputedStyle(r).getPropertyValue('--ar')) || im.naturalWidth / im.naturalHeight; if (ar) a.style.flexGrow = ar; } new MutationObserver(ve).observe(r, { attributes: true }); if (im.complete && im.naturalWidth) ve(); else im.addEventListener('load', ve); });
+
   /* ---------- cor da obra ---------- */
   var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
   function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; }
-  /* começa branca; a cor entra quando a obra entra e sai quando as obras acabam */
-  function mede() { marcado = 0; if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
+  /* começa branca; a cor entra quando a obra entra; depois das obras o fundo é preto */
+  function mede() { marcado = 0; if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) { cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) alvo = cenas[cenas.length - 1]; } pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
   addEventListener('scroll', function () { if (!marcado) marcado = requestAnimationFrame(mede); }, { passive: true });
   mede(); requestAnimationFrame(function () { requestAnimationFrame(function () { cz.classList.add('viva'); document.body.classList.add('cz-b'); }); });
 
