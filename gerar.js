@@ -172,7 +172,7 @@ const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" ta
 
 /* título sem o " — Artista", que vai na linha de baixo */
 const titCurto = e => e.t.split(' — ')[0];
-const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
+const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n) && !/^coletiva$/i.test(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
 const trilhoMostras = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(titCurto(e))}</b>${quemMostra(e) ? `<em>${esc(quemMostra(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
 /* em cartaz primeiro, com foto primeiro, depois as que já fecharam */
 const vaiAo = l => [...l].sort((a, b) => (estado(a).k === 'off') - (estado(b).k === 'off') || !a.img - !b.img || (b.ini || '').localeCompare(a.ini || ''));
@@ -758,7 +758,10 @@ function paginaCasa(v, acervo, casas) {
   /* vizinhas com mostra em cartaz, da mais perto para a mais longe */
   const dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
   const perto = casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
-    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 3);
+    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 4);
+  /* rota a pé pelas quatro, só quando a última ainda está a uma caminhada */
+  const ponto = o => encodeURIComponent(`${o.name}, ${String(o.addr).replace(' ~', '')}, São Paulo`);
+  const aPe = perto.length > 1 && perto[perto.length - 1].d < 2.2 ? `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${ponto(v)}&destination=${ponto(perto[perto.length - 1].o)}&waypoints=${perto.slice(0, -1).map(x => ponto(x.o)).join('%7C')}` : '';
   const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
   const url = e => `${SITE}/m/${e.id}.html`;
   const maior = t => Math.max(6, ...t.split(/[\s-]+/).map(p => p.length));
@@ -779,14 +782,15 @@ ${on.length ? '' : '<p class="so">Sem mostra em cartaz na agenda agora.</p>'}
 </div>
 ${on.length ? '' : quemE}
 ${foto.map(cena).join('\n')}
-${foto.length ? '<div data-f="#FFFFFF" data-t="#0A0A0A">' : ''}
+${foto.length ? '<div data-f="#0A0A0A" data-t="#FFFFFF">' : ''}
 ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
 ${on.length ? quemE : ''}
+${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}</section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${acervo.artistas[slug(n)] ? `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>` : esc(n)}</li>`).join('')}</ul></section>` : ''}
-${perto.length ? `<section class="cz-g cz-p"><h2>Aqui perto</h2><div>${perto.map(x => `<a href="${url(x.e)}"><em>${esc(tit(x.e))}</em><span>${esc(x.o.name)}</span><span>${km(x.d)}</span></a>`).join('')}</div></section>` : ''}
+${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
-${foto.length ? '</div>' : ''}
+</div>
 </div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }
