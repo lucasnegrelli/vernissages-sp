@@ -138,7 +138,7 @@ function situacao(e) {
   const n = difDias(HOJE, e.fim);
   return n <= 0 ? 'último dia' : n === 1 ? 'fecha amanhã' : n <= 7 ? `últimos dias · fecha em ${n} dias` : `em cartaz · fecha em ${n} dias`;
 }
-const { horarioTxt } = require('./horarios.js');
+const { horarioTxt, estadoCasa } = require('./horarios.js');
 /* foto leve (miniaturas.js), se já existir; a original segue no og:image */
 const leveUrl = (e, d) => { const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
 const imgUrl = e => e && e.img ? `${SITE}/${String(e.img).replace(/^\//, '')}` : '';
@@ -158,6 +158,15 @@ ${arts.length ? `<div class="l2">${esc(arts.join(', '))}</div>` : ''}
 </div>
 </li>`;
 }
+
+/* ---------- casa: endereço que abre a rota, ícones de site e Instagram ---------- */
+const ICO = {
+  site: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg>`,
+  ig: `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>`
+};
+const rotaUrl = (nome, addr) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(nome + ', ' + String(addr).replace(' ~', '') + ', São Paulo')}`;
+const endLink = (nome, addr) => `<a class="end" href="${rotaUrl(nome, addr)}" target="_blank" rel="noopener" title="Como chegar">${esc(String(addr).replace(' ~', ''))}</a>`;
+const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" target="_blank" rel="noopener" aria-label="Site" title="Site">${ICO.site}</a>` : '') + (x.ig ? `<a class="${cls}" href="https://instagram.com/${esc(x.ig)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '');
 
 /* ---------- páginas de exposição ---------- */
 function paginaExpo(e, acervo) {
@@ -184,14 +193,12 @@ ${e.d ? `<p class="txt">${esc(e.d)}</p>` : ''}
 <dl>
 <dt>Período</dt><dd>${periodo}</dd>
 <dt>Espaço</dt><dd>${esc(e.v)}${e.tipo ? ` <span style="color:var(--mute)">(${esc(e.tipo)})</span>` : ''}</dd>
-<dt>Endereço</dt><dd>${esc(e.addr)}, ${esc(e.bairro)}, São Paulo</dd>
+<dt>Endereço</dt><dd>${endLink(e.v, e.addr)}, ${esc(e.bairro)}</dd>
 ${horarioTxt(e.v) ? `<dt>Horário</dt><dd>${esc(horarioTxt(e.v))}. Em feriado, confirme com a casa.</dd>` : ''}
 </dl>
 </div>
 <div class="btns">
-<a class="btn cheio" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.v + ', ' + String(e.addr).replace(' ~', '') + ', São Paulo')}" target="_blank" rel="noopener">Como chegar</a>
-${e.site ? `<a class="btn" href="${esc(e.site)}" target="_blank" rel="noopener">Site do espaço</a>` : ''}
-${e.ig ? `<a class="btn" href="https://instagram.com/${esc(e.ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}
+${icones(e, 'btn ico')}
 <a class="btn" href="${SITE}/">Ver agenda atual</a>
 </div>
 </div>
@@ -551,11 +558,11 @@ ${citaHtml(x)}
 .e2f .chips{margin-bottom:8px}
 ul.e2{list-style:none}
 ul.e2-br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,52px);row-gap:clamp(36px,4vw,64px)}
-li.bc{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#F8F6F1;padding:22px 22px 18px;scroll-margin-top:90px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s;--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px}
+li.bc{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#ffffff;padding:22px 22px 18px;scroll-margin-top:90px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s;--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px}
 li.bc::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(201,111,74,.20),transparent 62%);opacity:0;transition:opacity .3s}
 li.bc::after{content:'';position:absolute;left:0;top:0;height:4px;width:0;background:var(--terra);transition:width .45s cubic-bezier(.2,.7,.2,1)}
 li.bc.urg{border-color:var(--terra)}
-li.bc:hover,li.bc:focus-within{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);box-shadow:7px 9px 0 var(--ink);background:#FBF9F5}
+li.bc:hover,li.bc:focus-within{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);box-shadow:7px 9px 0 var(--ink);background:#ffffff}
 li.bc.urg:hover,li.bc.urg:focus-within{box-shadow:7px 9px 0 var(--terra)}
 li.bc:hover::before,li.bc:focus-within::before{opacity:1}
 li.bc:hover::after,li.bc:focus-within::after{width:100%}
@@ -710,36 +717,53 @@ function textoIA(lista) {
 }
 
 /* ---------- página da casa (prévia: só gera com CASAS=1) ---------- */
-function paginaCasa(v, acervo) {
+function paginaCasa(v, acervo, casas) {
   const minhas = acervo.expos.filter(e => e.v === v.name);
   const atuais = new Set(acervo.atuais || []);   // saiu da agenda sem data de fim: não se sabe, não aparece
   const on = minhas.filter(e => atuais.has(e.id) && estado(e).k !== 'off').sort((a, b) => (a.fim || '9999').localeCompare(b.fim || '9999'));
   const foi = minhas.filter(e => estado(e).k === 'off').sort((a, b) => (b.fim || '').localeCompare(a.fim || ''));
-  const capa = on.find(e => e.img), end = String(v.addr).replace(' ~', '');
   const arts = [...new Set(minhas.flatMap(artistasDe))].sort((a, b) => a.localeCompare(b, 'pt'));
-  const corpo = `<style>ul.lista li .l3{display:none}</style>
-<article class="expo${capa ? ' com' : ''}">
-<div class="ex-tx">
-<p class="kick">${esc({ galeria: 'Galeria', institucional: 'Museu ou centro cultural', hibrido: 'Espaço' }[v.tipo] || 'Espaço')} <span>· ${esc(v.b)}</span></p>
-<h1>${esc(v.name)}</h1>
-${v.info ? `<p class="txt">${esc(v.info)}</p>` : ''}
-<div class="box"><dl>
-<dt>Endereço</dt><dd>${esc(end)}, ${esc(v.b)}, São Paulo</dd>
-${horarioTxt(v.name) ? `<dt>Horário</dt><dd>${esc(horarioTxt(v.name))}. Em feriado, confirme com a casa.</dd>` : ''}
-${v.ing && v.ing.g ? `<dt>Entrada</dt><dd>Gratuita</dd>` : ''}
-</dl></div>
-<div class="btns">
-<a class="btn cheio" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.name + ', ' + end + ', São Paulo')}" target="_blank" rel="noopener">Como chegar</a>
-${v.site ? `<a class="btn" href="${esc(v.site)}" target="_blank" rel="noopener">Site</a>` : ''}
-${v.ig ? `<a class="btn" href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}
+  const linha = v.name.length <= 20 ? v.name.length * .6 : Math.max(...v.name.split(/\s+/).map(p => p.length)) * .62 + 1;
+  const quando = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Encerramento não divulgado';
+  const tit = e => e.t.split(' — ')[0];
+  const quem = e => { const a = artistasDe(e).filter(n => !tit(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
+  const cartao = (e, d, sub) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, d)) : ''}<b>${esc(tit(e))}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${sub}</span></a>`;
+  /* foto em grade, sem foto em texto: assim não sobra buraco */
+  const bloco = (l, grade, d, sub, txt) => {
+    const f = l.filter(e => e.img), t = l.filter(e => !e.img);
+    return (f.length ? `<div class="${grade}">${f.map(e => cartao(e, d, sub(e))).join('\n')}</div>` : '') + (t.length ? `<div class="cs-t${f.length ? '' : ' ' + txt}">${t.map(e => cartao(e, d, sub(e))).join('\n')}</div>` : '');
+  };
+  /* serviço: o horário sai da tabela conferida; sem ela, da frase de horário da ficha */
+  const frases = String(v.info || '').split(/(?<=[\p{L}\d)]{3})\.\s+/u).map(x => x.replace(/\.$/, '').trim()).filter(Boolean);
+  const ehHora = x => /\d\s?h/.test(x) && /segunda|terça|quarta|quinta|sexta|sábado|domingo|diariamente|todos os dias/i.test(x);
+  const horas = (horarioTxt(v.name) || frases.filter(ehHora).join('; ')).split(/;\s*/).filter(Boolean)
+    .map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
+  const sobre = frases.filter(x => !ehHora(x)).join('. ');
+  const ing = v.ing || {}, preco = ing.g ? 'Entrada gratuita' : ing.i ? `R$ ${ing.i}${ing.m ? `, meia R$ ${ing.m}` : ''}${ing.free ? `. Grátis: ${ing.free}` : ''}` : '';
+  const est = estadoCasa(v.name, HOJE, 720), recesso = est && est.s === 'recesso' && est.volta ? `Em recesso, volta em ${dataLonga(est.volta)}` : '';
+  /* vizinhas com mostra em cartaz, da mais perto para a mais longe */
+  const dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
+  const perto = casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
+    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 3);
+  const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
+  const faixa = (h, c) => `<section class="cs-l"><h2>${h}</h2><div>${c}</div></section>`;
+  const corpo = `<div class="cs">
+<h1${v.name.length > 26 ? ' class="lg"' : ''} style="--n:${linha.toFixed(2)}">${esc(v.name)}</h1>
+<section class="cs-l">
+<div class="cs-s">
+<div class="cs-e"><span>${endLink(v.name, v.addr)}, ${esc(v.b)}</span><span class="cs-i">${icones(v, '')}</span></div>
+${recesso ? `<p><b>${esc(recesso)}</b></p>` : ''}
+${horas.length ? `<dl class="cs-h">${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(h)}</dd>` : `<dt style="grid-column:1/-1">${esc(d)}</dt>`).join('')}</dl>` : ''}
+${preco ? `<p>${esc(preco)}</p>` : ''}
+${sobre ? `<p class="m">${esc(sobre)}.</p>` : ''}
 </div>
-</div>
-${capa ? `<figure class="ex-fig">${rc(leveUrl(capa, 'g'))}<figcaption>${esc(capa.t)}${capa.cred ? ' · ' + esc(capa.cred) : ''}</figcaption></figure>` : ''}
-</article>
-${on.length ? `<h2>Agora na casa<small>${on.length}</small></h2>\n<ul class="lista">${on.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
-${foi.length ? `<h2>Já passaram por aqui<small>${foi.length}</small></h2>\n<ul class="lista">${foi.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
-${arts.length ? `<h2>Artistas<small>${arts.length}</small></h2>\n<p class="sub">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
-<p class="nota">É da casa? <a href="${SITE}/#divulgue">Corrija ou envie a próxima mostra</a>.</p>`;
+<div>${on.length ? bloco(on, 'cs-on', 'g', quando, 'so') : '<p class="cs-v">Nenhuma mostra em cartaz na agenda agora.</p>'}</div>
+</section>
+${foi.length ? faixa('Já passou<br>por aqui', bloco(foi.slice(0, 9), 'cs-g', 'p', e => (e.ini || '').slice(0, 4), 'pq')) : ''}
+${arts.length > 1 ? faixa('Artistas', `<p class="cs-ar">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>`) : ''}
+${perto.length ? faixa('Em cartaz<br>aqui perto', `<div class="cs-g">${perto.map(x => cartao(x.e, 'p', `${esc(x.o.name)}, a ${km(x.d)}`)).join('\n')}</div>`) : ''}
+<p class="cs-fim">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
+</div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true });
 }
 
@@ -750,27 +774,23 @@ const UA_ROBO = 'Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissag
 function paginaRobo(DATA) {
   const email = (DATA.contato || {}).email || '';
   const assunto = encodeURIComponent('Robô do Vernissages SP');
-  const corpo = `<div class="kick">Para museus, galerias e espaços</div>
-<h1>Sobre o nosso robô</h1>
-<p class="lede">O Vernissages SP é um guia gratuito das exposições em cartaz em São Paulo. Para as datas saírem certas, um robô lê a página de exposições de cada casa. Se ele passou pelo seu site, foi por isso.</p>
-<h2>O que ele faz</h2>
-<p class="txt">Passa uma vez por dia, de manhã cedo, e lê só as páginas públicas de exposição: título, artista, datas e foto de divulgação.</p>
-<p class="txt">No guia, a mostra aparece com o nome e o endereço da casa, e a foto leva o crédito divulgado.</p>
-<h2>O que ele não faz</h2>
-<p class="txt">Não entra em área com senha, não preenche formulário e não coleta dado de visitante.</p>
-<p class="txt">Segue as regras do robots.txt. Se o site bloqueia o acesso, ele não tenta contornar.</p>
-<h2>Como liberar</h2>
-<p class="txt">Muitos sites barram qualquer robô automaticamente. Para liberar o nosso, basta passar isto a quem cuida do site:</p>
-<div class="box"><dl><dt>Nome</dt><dd>vernissages-sp</dd><dt>Identificação</dt><dd style="overflow-wrap:anywhere">${esc(UA_ROBO)}</dd><dt>Frequência</dt><dd>Uma vez por dia</dd></dl></div>
-<p class="txt">Se for mais simples, mande a programação por e-mail e a gente cadastra.</p>
-<h2>Corrigir ou sair</h2>
-<p class="txt">Data errada, foto que não pode ser usada ou prefere que o robô não passe mais? Escreva e a gente resolve.</p>
-<div class="btns"><a class="btn cheio" href="mailto:${esc(email)}?subject=${assunto}">Escrever para o Vernissages SP</a></div>
-<p class="nota">${esc(email)}</p>`;
+  const l = (n, u) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
+  const agenda = [['SP-Arte', 'https://www.sp-arte.com/exposicoes'], ['Mapa das Artes', 'https://www.mapadasartes.com.br/#!/saloes'], ['Dasartes', 'https://dasartes.com.br'], ['Arte Que Acontece', 'https://artequeacontece.com.br/eventos/categoria/sao-paulo/'], ['Ocula', 'https://ocula.com/cities/brazil/sao-paulo-art-galleries/exhibitions/'], ['ArteRef', 'https://arteref.com/galerias/o-mapa-de-galerias-em-sao-paulo/'], ['São Paulo Secreto', 'https://saopaulosecreto.com/galerias-de-arte-em-sao-paulo/'], ['Guia das Artes', 'https://www.guiadasartes.com.br/sao-paulo/sao-paulo/galerias-de-arte'], ['ABACT', 'https://abact.com.br'], ['AGAB', 'https://www.agab.com.br'], ['Latitude', 'https://latitudebrasil.org'], ['CNN Viagem &amp; Gastronomia', 'https://www.cnnbrasil.com.br/viagemegastronomia/']];
+  const corpo = `<div class="rb">
+<h1>Nosso robô</h1>
+<p class="ab">Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.</p>
+<div class="rb-c">
+<div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas e foto de divulgação. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
+<div><h3>O que ele não faz</h3><p>Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.</p></div>
+<div><h3>Como liberar</h3><p>Se o seu site barra robôs, peça a quem cuida dele para liberar <code>vernissages-sp</code>. Ele passa uma vez por dia. Ou mande a programação por e-mail.</p></div>
+<div><h3>Corrigir ou sair</h3><p>Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para <a href="mailto:${esc(email)}?subject=${assunto}">${esc(email)}</a>.</p></div>
+</div>
+<div class="rb-f"><p>Além dos sites das casas, a agenda consulta ${agenda.map(x => l(...x)).join(', ')}.</p>${FONTES_RODAPE}<p>Identificação técnica: ${esc(UA_ROBO)}</p></div>
+</div>`;
   return pagina({
     titulo: 'Sobre o nosso robô | Vernissages SP',
     desc: 'O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.',
-    canonical: `${SITE}/robo.html`, corpo, ogTipo: 'website'
+    canonical: `${SITE}/robo.html`, corpo, wide: true, ogTipo: 'website'
   });
 }
 
@@ -803,7 +823,7 @@ function main() {
   acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
-  if (process.env.CASAS) { fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true }); DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo))); }
+  if (process.env.CASAS) { fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true }); DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo, DATA.venues))); }
   delete acervo.atuais;
   fs.writeFileSync(path.join(RAIZ, 'fim-de-semana.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
