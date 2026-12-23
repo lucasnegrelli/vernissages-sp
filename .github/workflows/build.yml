@@ -77,7 +77,8 @@ jobs:
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
-          git add -A acervo.json arquivo.html artistas.html editais.html robo.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/resumo.json
+          juntar() { git add -A acervo.json arquivo.html artistas.html editais.html robo.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/resumo.json; }
+          juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."
             exit 0
@@ -91,7 +92,9 @@ jobs:
             fi
             echo "push rejeitado, tentativa $i - rebaseando e tentando de novo"
             git fetch origin main
-            git rebase --autostash origin/main || { git rebase --abort || true; echo "::warning::conflito com outra rotina, a próxima rodada regenera"; exit 0; }
+            # tudo aqui e gerado: no conflito fica a versao desta rodada, e o gerador refaz por cima do que chegou
+            git rebase -X theirs --autostash origin/main || { git rebase --abort || true; echo "::warning::conflito com outra rotina, a próxima rodada regenera"; exit 1; }
+            node gerar.js && juntar && { git diff --staged --quiet || git commit --amend --no-edit; }
             sleep 3
           done
           echo "Falhou ao empurrar apos 5 tentativas."
