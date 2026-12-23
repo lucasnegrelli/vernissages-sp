@@ -198,41 +198,52 @@ footer .ig,footer .ig svg{display:block}footer .ig{align-self:center}
 footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .peq a{color:inherit}
 @media(max-width:700px){.topo .logo.vivo{font-size:19px}}
 
-/* ---------- página da casa ----------
-   Uma régua só: coluna estreita com o que é serviço ou título, coluna larga com o que se vê. */
+/* ---------- régua de título e conteúdo (página do robô) ---------- */
 :root{--col:minmax(0,3.4fr) minmax(0,8.6fr)}
-.cs h1{font-size:clamp(40px,min(calc((100vw - 2*var(--gut))/var(--n)),11vw),168px);line-height:.86;letter-spacing:-.055em;margin:0 0 clamp(20px,2.6vw,40px)}
-.cs h1.lg{font-size:clamp(36px,min(calc((100vw - 2*var(--gut))/var(--n)),7vw),108px);line-height:.88}
 .cs-l{display:grid;grid-template-columns:var(--col);gap:0 clamp(24px,3.4vw,56px);align-items:start}
 .cs-l+.cs-l{margin-top:clamp(56px,7vw,112px)}
-.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block;text-wrap:pretty}
-.cs-s{font-size:16px;line-height:1.45;position:sticky;top:88px}
-.cs-s>*+*{margin-top:18px}
-.cs-e{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:700;font-size:clamp(17px,1.3vw,22px);line-height:1.25;letter-spacing:-.02em}
-.cs-i{display:inline-flex;gap:12px;font-size:1.15em}.cs-i svg{display:block}.cs-i a:hover{opacity:.5}
-.cs-h{display:grid;grid-template-columns:max-content 1fr;gap:2px 18px}.cs-h dd{margin:0;font-variant-numeric:tabular-nums}
-.cs-s p{text-wrap:pretty}.cs-s .m{color:var(--mute)}
-.cs-on{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,64px) clamp(20px,2.4vw,40px);align-items:start}
-.cs-on a{display:block;min-width:0}.cs-on a:first-child:nth-last-child(odd){grid-column:1/-1}
-.cs-on:has(>a:nth-child(2):last-child){grid-template-columns:1.55fr 1fr}
-.cs-on a:first-child .rc{width:min(100%,calc(76vh*var(--ar,1.3)))}
-.cs-on b{display:block;font-weight:800;font-size:clamp(22px,2vw,32px);line-height:.96;letter-spacing:-.04em;text-transform:uppercase;margin-top:14px;text-wrap:pretty}
-.cs-on a:first-child b{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em}
-.cs em{display:block;font-family:var(--serif);font-size:clamp(19px,1.5vw,24px);line-height:1.12;margin-top:5px}
-.cs-on span,.cs-g span,.cs-t span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
-.cs-on+.cs-t{margin-top:clamp(34px,4vw,64px)}
-.cs-t{display:grid;grid-template-columns:1fr 1fr;gap:26px clamp(20px,2.4vw,40px)}
-.cs-t b{display:block;font-weight:800;font-size:clamp(20px,1.8vw,28px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;text-wrap:pretty}
-.cs-t.so{grid-template-columns:1fr}.cs-t.so b{font-size:clamp(28px,3.6vw,58px);line-height:.92;letter-spacing:-.05em}
-.cs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,3vw,44px) clamp(16px,2vw,32px);align-items:start}
-.cs-g+.cs-t{margin-top:36px}
-.cs-g b,.cs-g+.cs-t b,.cs-t.pq b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.025em;margin-top:10px;text-transform:none;text-wrap:pretty}
-.cs-g em,.cs-t.pq em{font-size:17px;margin-top:3px}
-.cs a b{transition:opacity .15s}.cs a:hover b{opacity:.5}
-.cs-v{font-weight:800;font-size:clamp(24px,2.7vw,44px);line-height:1;letter-spacing:-.045em;text-wrap:pretty}
-.cs-ar{font-weight:800;font-size:clamp(19px,1.9vw,30px);line-height:1.18;letter-spacing:-.035em}.cs-ar a:hover{opacity:.4}
-.cs-fim{margin-top:clamp(50px,6vw,96px);font-size:16px}.cs-fim a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:800px){.cs-l{display:block}.cs-l h2{margin-bottom:20px}.cs-s{position:static;margin-bottom:34px}.cs-s>*+*{margin-top:14px}.cs-on{display:block}.cs-on a+a{margin-top:34px}.cs-g{grid-template-columns:1fr 1fr}.cs-g a:first-child:nth-last-child(odd){grid-column:1/-1}.cs-t{grid-template-columns:1fr}}
+.cs-l h2{font-size:clamp(24px,2.3vw,36px);letter-spacing:-.045em;line-height:.95;margin:0;display:block}
+@media(max-width:800px){.cs-l{display:block}.cs-l h2{margin-bottom:20px}}
+
+/* ---------- página da casa: cor cheia, uma cena por mostra (casa.js) ---------- */
+.cz-b,.cz-b .topo,.cz-b .topo nav a.cta{transition:background-color .7s cubic-bezier(.2,.7,.2,1),color .7s cubic-bezier(.2,.7,.2,1)}
+.wrap:has(.cz){padding-top:clamp(10px,1.2vw,20px);overflow-x:clip}
+.cz h1{font-size:12vw;line-height:.8;letter-spacing:-.065em;margin:0 0 0 -.035em;text-wrap:nowrap;padding-top:.04em}
+.cz h1 span{display:block;width:max-content;white-space:nowrap}
+.cz-s{display:grid;grid-template-columns:5fr 3.4fr 3.6fr;gap:6px clamp(20px,2.4vw,40px);align-items:start;font-weight:700;font-size:clamp(16px,1.25vw,20px);line-height:1.36;letter-spacing:-.02em;margin:clamp(22px,2.4vw,40px) 0 clamp(26px,3vw,52px)}
+.cz-s .i{display:inline-flex;gap:12px;margin-left:12px;vertical-align:-.18em;font-size:1.2em}.cz-s .i svg{display:block}.cz-s .i a:hover{opacity:.5}
+.cz-s span.p{display:block}.cz-s .so{grid-column:1/-1;font-weight:400;margin-top:6px}.cz-s dl{display:grid;grid-template-columns:max-content 1fr;gap:0 16px}.cz-s dd{margin:0;font-variant-numeric:tabular-nums}
+.cz-c{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(20px,2.4vw,40px);align-items:end}
+.cz-c .tx{position:sticky;bottom:30px}
+@media(min-width:801px){.cz-c.v{grid-template-columns:max-content minmax(0,1fr)}.cz-c.v.d{grid-template-columns:minmax(0,1fr) max-content}.cz-c.v .f .rc{width:min(56vw,calc(86vh*var(--ar,.8)))}.cz-c.v h2{font-size:min(clamp(40px,6.4vw,124px),calc(38vw/var(--l,8)/.6))}.cz-c.v .x{max-width:34em}}
+.cz-c+.cz-c{margin-top:clamp(90px,14vh,170px)}
+.cz-c .f{margin-left:calc(-1*var(--gut));display:block}.cz-c .f .rc{width:min(100%,calc(86vh*var(--ar,1.4)))}
+.cz-c.d{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.cz-c.d .f{order:2;margin:0 calc(-1*var(--gut)) 0 0}.cz-c.d .f .rc{margin-left:auto}
+.cz-c h2,.cz-n h2{display:block;font-size:min(clamp(34px,4.6vw,88px),calc(27vw/var(--l,8)/.6));line-height:.86;letter-spacing:-.055em;margin:0;text-wrap:pretty}
+.cz em{display:block;font-family:var(--serif);font-size:clamp(23px,2.1vw,38px);line-height:1.05;margin-top:.45em}
+.cz-c .q{display:block;font-weight:700;font-size:clamp(16px,1.25vw,20px);letter-spacing:-.02em;margin-top:1em}
+.cz-c .x{font-size:clamp(16px,1.15vw,18px);line-height:1.42;margin-top:.9em;text-wrap:pretty}
+.cz-c .c{display:block;font-size:13px;margin-top:14px}
+.cz a h2,.cz a b{transition:opacity .15s}.cz a:hover h2,.cz a:hover b{opacity:.55}
+.cz-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(34px,4vw,64px) clamp(20px,2.4vw,40px);margin-top:clamp(90px,14vh,170px)}
+.cz-n.so{margin-top:clamp(20px,4vw,60px);grid-template-columns:1fr}.cz-n h2{font-size:clamp(30px,3.6vw,64px)}.cz-n.so h2{font-size:clamp(28px,3.1vw,58px)}.cz-n.so+.cz-h,.cz-n.so+section .cz-h{margin-top:9vh}.cz-n .q{display:block;font-weight:700;margin-top:.8em}
+.cz-h{display:block;font-size:clamp(34px,4.6vw,88px);line-height:.86;letter-spacing:-.055em;margin:clamp(110px,18vh,210px) 0 clamp(22px,2.4vw,40px)}
+.cz-r{display:flex;gap:clamp(12px,1.4vw,24px);overflow-x:auto;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 12px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:var(--gut)}
+.cz-r::-webkit-scrollbar{display:none}
+.cz-r a{flex:none;scroll-snap-align:start;max-width:86vw}.cz-r .rc{height:clamp(230px,42vh,430px);width:auto;max-width:86vw}
+.cz-r a:not(:has(.rc)){width:clamp(220px,22vw,360px);align-self:flex-end}
+.cz-r b{display:block;font-weight:800;font-size:clamp(18px,1.5vw,25px);line-height:1;letter-spacing:-.035em;margin-top:12px;width:0;min-width:100%;text-wrap:pretty}
+.cz-r:not(:has(.rc)){flex-wrap:wrap;row-gap:34px}.cz-r:not(:has(.rc)) a{align-self:flex-start}
+.cz-r a:not(:has(.rc)) b{font-size:clamp(24px,2.3vw,38px);line-height:.94;letter-spacing:-.045em}
+.cz-r em{font-size:clamp(17px,1.3vw,21px);margin-top:4px;width:0;min-width:100%}.cz-r span{display:block;font-size:14px;margin-top:5px;width:0;min-width:100%}
+.cz-a{font-weight:800;font-size:clamp(24px,3.1vw,58px);line-height:1.02;letter-spacing:-.05em}.cz-a a:hover{opacity:.45}
+.cz-f{margin-top:clamp(70px,9vw,140px);font-size:17px}.cz-f a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+  .cz-s{grid-template-columns:1fr;gap:12px}
+  .cz-c,.cz-c.d{display:flex;flex-direction:column;align-items:stretch;gap:16px}.cz-c .f,.cz-c.d .f{order:0;margin:0 calc(-1*var(--gut))}.cz-c .f .rc{width:100%}
+  .cz-c .tx{position:static}
+  .cz-c h2{font-size:min(13vw,calc(92vw/var(--l,8)/.62))}.cz-c+.cz-c{margin-top:84px}.cz-r .rc{height:300px}
+}
 
 /* ---------- fontes e robô: mesma régua da página da casa ---------- */
 .rb h1{font-size:clamp(50px,11vw,190px);line-height:.82;letter-spacing:-.06em;margin-bottom:clamp(22px,2.6vw,42px)}
@@ -275,7 +286,7 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 <div class="box">
 <dl>
 <dt>Período</dt><dd>24 de setembro de 2026 a 15 de novembro de 2026</dd>
-<dt>Espaço</dt><dd>MITS Galeria <span style="color:var(--mute)">(galeria)</span></dd>
+<dt>Espaço</dt><dd><a href="https://vernissagessp.com.br/casa/mits-galeria.html">MITS Galeria</a> <span style="color:var(--mute)">(galeria)</span></dd>
 <dt>Endereço</dt><dd><a class="end" href="https://www.google.com/maps/dir/?api=1&destination=MITS%20Galeria%2C%20Al.%20Tiet%C3%AA%2C%20618%2C%20Casa%207%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener" title="Como chegar">Al. Tietê, 618, Casa 7</a>, Jardim Paulista</dd>
 <dt>Horário</dt><dd>segunda a sexta, 10h às 19h; sábado, 11h às 18h. Em feriado, confirme com a casa.</dd>
 </dl>
@@ -287,7 +298,7 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 </div>
 <figure class="ex-fig"><div class="rc" data-u="https://vernissagessp.com.br/img/coordenadas-improvaveis-mits-galeria.jpg"><img src="https://vernissagessp.com.br/img/coordenadas-improvaveis-mits-galeria.jpg" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><figcaption>Cortesia MITS Galeria</figcaption></figure>
 </article>
-<h2>Mais em MITS Galeria<small>1</small></h2>
+<h2>Mais em <a href="https://vernissagessp.com.br/casa/mits-galeria.html">MITS Galeria</a><small>1</small></h2>
 <ul class="lista">
 <li class="on" data-s="on" data-y="2026" data-v="mits-galeria" data-b="1:1 fyodor pavlov andreevich, aline setton, beatriz lindenberg mits galeria jardim paulista">
 
