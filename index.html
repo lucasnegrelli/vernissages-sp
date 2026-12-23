@@ -80,7 +80,7 @@ img{max-width:100%}
 .hero h2{grid-area:tit;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.04em;margin:0;overflow-wrap:normal;hyphens:none;text-wrap:balance;--cw:100cqw}
 .hero.pais h2{--cw:56cqw}
 .hero .art,.hero .desc,.item .art{text-wrap:pretty}
-.item h3,.cartao h3,.painel h3,#modal h3,.cta h2,.cab h2{text-wrap:balance}
+.item h3,.cartao h3,.painel h3,#modal h3,.cta h2,.cab h2{text-wrap:pretty}
 .hero h2.t-xl{font-size:min(clamp(54px,8.2vw,150px),calc(var(--cw)/(var(--mw,8)*.66)))}
 .hero h2.t-l{font-size:min(clamp(44px,6vw,110px),calc(var(--cw)/(var(--mw,8)*.66)))}
 .hero h2.t-m{font-size:min(clamp(36px,4.6vw,84px),calc(var(--cw)/(var(--mw,8)*.66)))}
@@ -92,7 +92,7 @@ img{max-width:100%}
 .hero .dt i{font-style:normal;color:var(--terra);margin:0 .08em}
 .hero .sit{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .hero .sit b{color:var(--terra);font-weight:800}
-.hero .desc{font-size:clamp(17px,1.4vw,22px);line-height:1.45;max-width:68ch}
+.hero .desc{font-size:clamp(17px,1.4vw,22px);line-height:1.45;text-wrap:pretty}
 .hero .botoes{grid-area:btn}
 .botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .bt{display:inline-block;border:1.5px solid currentColor;padding:8px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;transition:background .15s,color .15s}
@@ -267,7 +267,7 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 .bg .row .ic{display:flex;gap:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8E8E8E;flex:none}
 .bg .row .ic a:hover,.bg .row .ic button:hover{color:var(--terra)}
 .bg .row .ic .on{color:var(--terra)}
-.note{font-size:12px;color:var(--mute2);max-width:90ch;margin-top:20px;line-height:1.5}
+.note{font-size:12px;color:var(--mute2);margin-top:20px;line-height:1.5}
 
 /* ---------- imersivas ---------- */
 .imers{padding:clamp(30px,4vw,60px) var(--gut);border-top:1px solid var(--ink)}
@@ -278,7 +278,7 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 /* ---------- chamada ---------- */
 .cta{background:var(--terra);color:var(--ink);padding:clamp(40px,7vw,120px) var(--gut)}
 .cta h2{font-weight:800;font-size:clamp(24px,8vw,140px);line-height:.94;letter-spacing:-.05em;word-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.cta p{max-width:66ch;margin-top:18px;font-size:clamp(16px,1.4vw,20px)}
+.cta p{text-wrap:pretty;margin-top:18px;font-size:clamp(16px,1.4vw,20px)}
 .cta .bt{border-color:var(--ink);margin-top:22px;font-size:13px;padding:12px 20px}
 .cta .bt:hover{background:var(--ink);color:var(--terra)}
 
@@ -315,7 +315,7 @@ footer a:hover{color:var(--terra)}
 #modal .exline{border-top:2px solid var(--ink);padding-top:8px;margin-top:14px;font-size:15px}
 #modal .exline b{text-transform:uppercase;font-weight:800;letter-spacing:-.02em}
 #modal .exline .w{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-#modal .corpo{margin-top:12px;max-width:62ch}
+#modal .corpo{margin-top:12px;text-wrap:pretty}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px}
 .fld{display:flex;flex-direction:column;gap:4px}.fld.full{grid-column:1 / -1}
 .fld label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}

@@ -108,17 +108,16 @@ function mesclarAcervo(acervo, DATA) {
 
 /* ---------- template base ---------- */
 /* A casca das páginas (CSS, cabeçalho, rodapé, recorte de margem das imagens) mora no site.js. */
-/* Fontes dos editais, fixas no rodapé: saem das mesmas listas que o radar varre, então não divergem. */
-const FONTES_RODAPE = (() => {
+/* Fontes dos editais, na página do robô: saem das mesmas listas que o radar varre, então não divergem. */
+const FONTES_EDITAIS = (() => {
   const lj = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8')); } catch (_) { return d; } };
   const sites = (lj('radar/fontes-sites.json', { fontes: [] }).fontes || []).map(f => [f.nome, f.url]);
   const noticias = [['Dasartes', 'https://dasartes.com.br'], ['Prêmio PIPA', 'https://www.premiopipa.com'], ['seLecT', 'https://www.select.art.br'], ['ArteBrasileiros', 'https://artebrasileiros.com.br'], ['Arte Que Acontece', 'https://artequeacontece.com.br'], ['Sesc SP', 'https://www.sescsp.org.br']];
   const ig = (lj('radar/perfis-ig.json', { perfis: [] }).perfis || []).map(p => ['@' + p.ig, 'https://instagram.com/' + p.ig]);
   const plataformas = [['apoio.art', 'https://apoio.art/'], ['Res Artis', 'https://www.resartis.org/open-calls/']];
-  const a = l => l.map(([n, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(n) + '</a>').join(' · ');
-  return '<div class="fontes"><b>Editais e chamadas, fontes monitoradas:</b> ' + a(sites) + ' · ' + a(noticias) + ' · ' + a(plataformas) + (ig.length ? '<br>Instagram: ' + a(ig) : '') + '</div>';
+  return { sites: [...new Map([...sites, ...noticias, ...plataformas].map(x => [x[0], x])).values()], ig };
 })();
-const { pagina, rc } = require('./site.js')(SITE, esc, FONTES_RODAPE);
+const { pagina, rc } = require('./site.js')(SITE, esc);
 
 /* ---------- datas e estado ---------- */
 const MESC = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -759,9 +758,9 @@ ${sobre ? `<p class="m">${esc(sobre)}.</p>` : ''}
 </div>
 <div>${on.length ? bloco(on, 'cs-on', 'g', quando, 'so') : '<p class="cs-v">Nenhuma mostra em cartaz na agenda agora.</p>'}</div>
 </section>
-${foi.length ? faixa('Já passou<br>por aqui', bloco(foi.slice(0, 9), 'cs-g', 'p', e => (e.ini || '').slice(0, 4), 'pq')) : ''}
+${foi.length ? faixa('Já passou por aqui', bloco(foi.slice(0, 9), 'cs-g', 'p', e => (e.ini || '').slice(0, 4), 'pq')) : ''}
 ${arts.length > 1 ? faixa('Artistas', `<p class="cs-ar">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>`) : ''}
-${perto.length ? faixa('Em cartaz<br>aqui perto', `<div class="cs-g">${perto.map(x => cartao(x.e, 'p', `${esc(x.o.name)}, a ${km(x.d)}`)).join('\n')}</div>`) : ''}
+${perto.length ? faixa('Em cartaz aqui perto', `<div class="cs-g">${perto.map(x => cartao(x.e, 'p', `${esc(x.o.name)}, a ${km(x.d)}`)).join('\n')}</div>`) : ''}
 <p class="cs-fim">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true });
@@ -776,16 +775,21 @@ function paginaRobo(DATA) {
   const assunto = encodeURIComponent('Robô do Vernissages SP');
   const l = (n, u) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
   const agenda = [['SP-Arte', 'https://www.sp-arte.com/exposicoes'], ['Mapa das Artes', 'https://www.mapadasartes.com.br/#!/saloes'], ['Dasartes', 'https://dasartes.com.br'], ['Arte Que Acontece', 'https://artequeacontece.com.br/eventos/categoria/sao-paulo/'], ['Ocula', 'https://ocula.com/cities/brazil/sao-paulo-art-galleries/exhibitions/'], ['ArteRef', 'https://arteref.com/galerias/o-mapa-de-galerias-em-sao-paulo/'], ['São Paulo Secreto', 'https://saopaulosecreto.com/galerias-de-arte-em-sao-paulo/'], ['Guia das Artes', 'https://www.guiadasartes.com.br/sao-paulo/sao-paulo/galerias-de-arte'], ['ABACT', 'https://abact.com.br'], ['AGAB', 'https://www.agab.com.br'], ['Latitude', 'https://latitudebrasil.org'], ['CNN Viagem &amp; Gastronomia', 'https://www.cnnbrasil.com.br/viagemegastronomia/']];
+  const lista = x => `<ul class="rb-l">${x.map(([n, u]) => `<li>${l(n, esc(u))}</li>`).join('')}</ul>`;
+  const faixa = (h, c) => `<section class="cs-l"><h2>${h}</h2><div>${c}</div></section>`;
   const corpo = `<div class="rb">
 <h1>Nosso robô</h1>
 <p class="ab">Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.</p>
-<div class="rb-c">
+${faixa('Como funciona', `<div class="rb-c">
 <div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas e foto de divulgação. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
 <div><h3>O que ele não faz</h3><p>Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.</p></div>
 <div><h3>Como liberar</h3><p>Se o seu site barra robôs, peça a quem cuida dele para liberar <code>vernissages-sp</code>. Ele passa uma vez por dia. Ou mande a programação por e-mail.</p></div>
 <div><h3>Corrigir ou sair</h3><p>Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para <a href="mailto:${esc(email)}?subject=${assunto}">${esc(email)}</a>.</p></div>
-</div>
-<div class="rb-f"><p>Além dos sites das casas, a agenda consulta ${agenda.map(x => l(...x)).join(', ')}.</p>${FONTES_RODAPE}<p>Identificação técnica: ${esc(UA_ROBO)}</p></div>
+</div>`)}
+${faixa('Fontes da agenda', lista(agenda.map(([n, u]) => [n, u])))}
+${faixa('Fontes de editais', lista(FONTES_EDITAIS.sites.map(([n, u]) => [esc(n), u])))}
+${FONTES_EDITAIS.ig.length ? faixa('Editais no Instagram', lista(FONTES_EDITAIS.ig.map(([n, u]) => [esc(n), u]))) : ''}
+<p class="rb-id">Identificação técnica: ${esc(UA_ROBO)}</p>
 </div>`;
   return pagina({
     titulo: 'Sobre o nosso robô | Vernissages SP',
