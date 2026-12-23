@@ -6,6 +6,13 @@ var fs = require("fs");
 var html = fs.readFileSync(__dirname + "/index.html", "utf8");
 var erros = [];
 function exige(cond, msg) { if (!cond) erros.push(msg); }
+/* 23/12/2026: um "}" perdido num @media desmontou da agenda ate o rodape e foi ao ar */
+(html.match(/<style[^>]*>[\s\S]*?<\/style>/g) || []).forEach(function (css) {
+  var n = 0, l = 1, abre = 0;
+  css = css.replace(/\/\*[\s\S]*?\*\//g, function (m) { return m.replace(/[^\n]/g, ""); });
+  for (var i = 0; i < css.length; i++) { if (css[i] === "\n") { l++; } else if (css[i] === "{") { if (!n) abre = l; n++; } else if (css[i] === "}") n--; }
+  exige(n === 0, "CSS com chave sem fechar (regra aberta na linha " + abre + " do <style>)");
+});
 
 var fn = html.match(/function renderSemana\(\)\{[\s\S]*?\n\}\n/);
 exige(fn, "renderSemana nao encontrada");

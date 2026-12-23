@@ -26,7 +26,6 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="dados.js"></script>
 <script src="horarios.js"></script>
-<script src="escolhas.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vernissages SP","alternateName":"Vernissages São Paulo","url":"https://vernissagessp.com.br/","inLanguage":"pt-BR","description":"Mapa vivo da cena de arte de São Paulo: galerias, museus e centros culturais, com a agenda das aberturas de exposição, roteiros de visita e páginas por artista.","publisher":{"@type":"Organization","name":"Vernissages SP","url":"https://vernissagessp.com.br/","logo":"https://vernissagessp.com.br/icon-512.png","sameAs":["https://instagram.com/vernissagessp"]}}</script>
 <style>
 @font-face{font-family:Switzer;src:url(fontes/Switzer-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -198,18 +197,7 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 .hj-it:hover b{color:var(--terra)}
 .hj-it small{display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
 .hj-nota{font-size:13px;color:var(--mute);margin-top:22px;max-width:70ch;line-height:1.5}
-@media(max-width:800px){.hj-gr{grid-template-columns:1fr 1fr;gap:26px 14px}
-/* ---------- cinco para ver ---------- */
-.esc{background:var(--terra);background:color-mix(in srgb,var(--terra) 74%,#fff);color:var(--ink);padding:clamp(34px,5vw,84px) var(--gut) clamp(40px,5vw,90px)}
-.esc .cab span{color:var(--ink)}
-.esc-l{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gut);align-items:start}
-.esc-it{text-align:left;display:block;min-width:0}
-.esc-it .rc{width:min(100%,calc(46vh*var(--ar,.8)))}
-.esc-it p{font-size:clamp(17px,1.35vw,21px);line-height:1.25;font-weight:500;margin-top:14px;text-wrap:pretty}
-.esc-it b{display:block;font-weight:800;font-size:14px;line-height:1.1;text-transform:uppercase;margin-top:12px;overflow-wrap:anywhere}
-.esc-it:hover b{text-decoration:underline;text-underline-offset:3px}
-.esc-it small{display:block;font-size:13px;margin-top:4px;line-height:1.35}
-@media(max-width:800px){.esc-l{grid-template-columns:1fr;gap:24px}.esc-it{display:grid;grid-template-columns:38% 1fr;gap:0 14px;align-items:start}.esc-it .rc{width:100%}.esc-it p{margin-top:0}}
+@media(max-width:800px){.hj-gr{grid-template-columns:1fr 1fr;gap:26px 14px}.hj-it .rc{width:min(100%,calc(30vh*var(--ar,.8)))}}
 
 /* ---------- agenda ---------- */
 .cartaz{padding:clamp(40px,6vw,110px) var(--gut) clamp(40px,6vw,100px)}
@@ -460,8 +448,6 @@ footer a:hover{color:var(--terra)}
 <section class="noite" id="semana" hidden><div class="pino" id="pino"></div></section>
 
 <section class="hj" id="hoje" aria-label="O que está aberto"></section>
-
-<section class="esc" id="escolhas" aria-label="Seleção da semana" hidden></section>
 
 <section class="mapaSec" id="mapa-sec" aria-label="Mapa e filtros">
   <div class="cab" id="mapa"><h2>No mapa</h2><span id="mapaNum"></span></div>
@@ -1421,16 +1407,6 @@ function renderHoje(){
   sec.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 
-/* ================= CINCO PARA VER (escolhas.js) ================= */
-function renderEscolhas(){
-  const sec=document.getElementById('escolhas'),l=window.escolhasDe?escolhasDe(HOJE,EXPOS).filter(x=>exById[x.k]&&exById[x.k].img):[];
-  if(l.length<3){sec.hidden=true;return;}
-  const nm=['','','','Três','Quatro','Cinco'][l.length];
-  sec.innerHTML='<div class="cab"><h2>'+nm+' para ver</h2><span>Seleção da semana</span></div><div class="esc-l">'+l.map(x=>{const e=exById[x.k];
-    return '<button type="button" class="esc-it" data-act="ficha" data-id="'+x.k+'">'+rcHtml(leve(e.img,'p'))+'<div><p>'+esc(x.por)+'</p><b>'+esc(tituloLimpo(e))+'</b><small>'+esc(e.v)+' · '+esc(e.ven.b||'')+(e.fim?'<br>Até '+dla(e.fim):'')+'</small></div></button>';}).join('')+'</div>';
-  sec.hidden=false;sec.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
-}
-
 /* ================= SEMANA (trilho fixado) ================= */
 let wkTxt='';
 function renderSemana(){
@@ -1464,8 +1440,7 @@ function semanaSemImg(img){
 }
 
 /* ================= AGENDA ================= */
-const nIni=()=>matchMedia('(max-width:800px)').matches?6:12;
-let nGrade=nIni(),nTexto=nIni();
+let nGrade=12,nTexto=12;
 function renderAgenda(){
   const sec=document.getElementById('agenda');
   const com=LISTA.filter(e=>e.img&&String(e.img).trim()), sem=LISTA.filter(e=>!(e.img&&String(e.img).trim()));
@@ -1528,13 +1503,10 @@ function renderTempo(){
 }
 
 /* ================= ESPAÇOS ================= */
-let espTodos=false;
 function renderEspacos(){
   const rows=VENUES.filter(v=>v.tipo!=='feira'&&okV(v)&&matchV(v));
   const g={}; rows.forEach(v=>(g[bairroLabel(v)||'—']=g[bairroLabel(v)||'—']||[]).push(v));
   document.getElementById('espNum').textContent=rows.length+' de '+VENUES.filter(v=>v.tipo!=='feira').length;
-  /* a lista inteira é comprida: fica recolhida até a pessoa pedir ou filtrar */
-  if(!espTodos&&!ativo()){document.getElementById('bairros').innerHTML='<button type="button" class="bt" data-act="todosesp">Ver os '+rows.length+' espaços</button>';return;}
   const rot={galeria:'galeria',institucional:'inst.',hibrido:'híbrido'};
   document.getElementById('bairros').innerHTML=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b,'pt-BR')).map(b=>
     '<div class="bg"><h5 data-act="bairro" data-b="'+esc(b)+'" title="Filtrar por este bairro"><span>'+esc(b)+'</span><span>'+g[b].length+'</span></h5>'+
@@ -1665,7 +1637,6 @@ document.addEventListener('click',ev=>{
   else if(a==='maisgrade'){nGrade+=12;renderAgenda();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='hjmais'){hjN=999;renderHoje();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='hjperto')document.getElementById('nearBtn').click();
-  else if(a==='todosesp'){espTodos=true;renderEspacos();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='maistexto'){nTexto+=24;renderAgenda();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='bairro'){F.bairro=(F.bairro===t.dataset.b)?'all':t.dataset.b;sincUI();aplicar();}
 });
@@ -1724,7 +1695,7 @@ function aplicar(){
   document.getElementById('fRes').innerHTML='<b>'+LISTA.length+'</b> mostra'+(LISTA.length===1?'':'s')+' em <b>'+nm+'</b> espaço'+(nm===1?'':'s')+(ativo()?' com esses filtros':'');
   document.getElementById('mapaNum').textContent=expos.filter(e=>e.st!=='opening').length+' mostras em cartaz · '+expos.filter(e=>e.st==='opening').length+' por abrir';
   document.getElementById('limpaBtn').hidden=!ativo();
-  nGrade=nTexto=nIni();hjN=hjTam();
+  nGrade=12;nTexto=12;hjN=hjTam();
   renderHoje();atualizaMapa();renderPainel();renderAgenda();renderEspacos();
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
@@ -1734,7 +1705,6 @@ renderHero();
 ajustaMarca();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{ajustaMarca();if(window.ScrollTrigger)ScrollTrigger.refresh();});
 let _rm;addEventListener('resize',()=>{clearTimeout(_rm);_rm=setTimeout(ajustaMarca,120);});
-renderEscolhas();
 renderSemana();
 renderTempo();
 renderImersivas();
