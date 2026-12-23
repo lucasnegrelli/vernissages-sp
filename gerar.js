@@ -551,11 +551,11 @@ ${citaHtml(x)}
 .e2f .chips{margin-bottom:8px}
 ul.e2{list-style:none}
 ul.e2-br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,52px);row-gap:clamp(36px,4vw,64px)}
-li.bc{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#F8F6F1;padding:22px 22px 18px;scroll-margin-top:90px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s;--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px}
+li.bc{position:relative;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#ffffff;padding:22px 22px 18px;scroll-margin-top:90px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .25s,background .25s;--mx:50%;--my:0%;--rx:0deg;--ry:0deg;--lift:0px}
 li.bc::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(201,111,74,.20),transparent 62%);opacity:0;transition:opacity .3s}
 li.bc::after{content:'';position:absolute;left:0;top:0;height:4px;width:0;background:var(--terra);transition:width .45s cubic-bezier(.2,.7,.2,1)}
 li.bc.urg{border-color:var(--terra)}
-li.bc:hover,li.bc:focus-within{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);box-shadow:7px 9px 0 var(--ink);background:#FBF9F5}
+li.bc:hover,li.bc:focus-within{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);box-shadow:7px 9px 0 var(--ink);background:#ffffff}
 li.bc.urg:hover,li.bc.urg:focus-within{box-shadow:7px 9px 0 var(--terra)}
 li.bc:hover::before,li.bc:focus-within::before{opacity:1}
 li.bc:hover::after,li.bc:focus-within::after{width:100%}
@@ -717,29 +717,20 @@ function paginaCasa(v, acervo) {
   const foi = minhas.filter(e => estado(e).k === 'off').sort((a, b) => (b.fim || '').localeCompare(a.fim || ''));
   const capa = on.find(e => e.img), end = String(v.addr).replace(' ~', '');
   const arts = [...new Set(minhas.flatMap(artistasDe))].sort((a, b) => a.localeCompare(b, 'pt'));
-  const corpo = `<style>ul.lista li .l3{display:none}</style>
-<article class="expo${capa ? ' com' : ''}">
-<div class="ex-tx">
-<p class="kick">${esc({ galeria: 'Galeria', institucional: 'Museu ou centro cultural', hibrido: 'Espaço' }[v.tipo] || 'Espaço')} <span>· ${esc(v.b)}</span></p>
-<h1>${esc(v.name)}</h1>
-${v.info ? `<p class="txt">${esc(v.info)}</p>` : ''}
-<div class="box"><dl>
-<dt>Endereço</dt><dd>${esc(end)}, ${esc(v.b)}, São Paulo</dd>
-${horarioTxt(v.name) ? `<dt>Horário</dt><dd>${esc(horarioTxt(v.name))}. Em feriado, confirme com a casa.</dd>` : ''}
-${v.ing && v.ing.g ? `<dt>Entrada</dt><dd>Gratuita</dd>` : ''}
-</dl></div>
-<div class="btns">
-<a class="btn cheio" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.name + ', ' + end + ', São Paulo')}" target="_blank" rel="noopener">Como chegar</a>
-${v.site ? `<a class="btn" href="${esc(v.site)}" target="_blank" rel="noopener">Site</a>` : ''}
-${v.ig ? `<a class="btn" href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}
-</div>
-</div>
-${capa ? `<figure class="ex-fig">${rc(leveUrl(capa, 'g'))}<figcaption>${esc(capa.t)}${capa.cred ? ' · ' + esc(capa.cred) : ''}</figcaption></figure>` : ''}
-</article>
-${on.length ? `<h2>Agora na casa<small>${on.length}</small></h2>\n<ul class="lista">${on.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
-${foi.length ? `<h2>Já passaram por aqui<small>${foi.length}</small></h2>\n<ul class="lista">${foi.map(e => itemMostra(e)).join('\n')}</ul>` : ''}
-${arts.length ? `<h2>Artistas<small>${arts.length}</small></h2>\n<p class="sub">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
-<p class="nota">É da casa? <a href="${SITE}/#divulgue">Corrija ou envie a próxima mostra</a>.</p>`;
+  const linha = v.name.length <= 20 ? v.name.length * .6 : Math.max(...v.name.split(/\s+/).map(p => p.length)) * .62 + 1;
+  const quando = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Encerramento não divulgado';
+  const quem = e => { const t = e.t.split(' — ')[0]; return artistasDe(e).filter(n => !t.includes(n)).join(', ') || e.t.split(' — ').slice(1).join(', '); };
+  const cartao = (e, d, sub) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, d)) : ''}<b>${esc(e.t.split(' — ')[0])}</b>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span>${sub}</span></a>`;
+  const comFoto = [...on.filter(e => e.img), ...on.filter(e => !e.img)];
+  const corpo = `<div class="cs">
+<h1 style="--n:${linha.toFixed(2)}">${esc(v.name)}</h1>
+<div class="cs-in"><span>${esc(end)}, ${esc(v.b)}</span>${horarioTxt(v.name) ? `<span>${esc(horarioTxt(v.name))}</span>` : ''}${v.ing && v.ing.g ? '<span>Entrada gratuita</span>' : ''}</div>
+<div class="cs-in"><a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.name + ', ' + end + ', São Paulo')}" target="_blank" rel="noopener">Como chegar</a>${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">Site</a>` : ''}${v.ig ? `<a href="https://instagram.com/${esc(v.ig)}" target="_blank" rel="noopener">Instagram</a>` : ''}</div>
+${on.length ? `<div class="cs-on${on.length === 1 ? ' uma' : ''}">${comFoto.map(e => cartao(e, 'g', quando(e))).join('\n')}</div>` : '<p class="lede">Nenhuma mostra em cartaz no momento.</p>'}
+${foi.length ? `<h2>Já passou por aqui</h2>\n<div class="cs-ja">${foi.slice(0, 12).map(e => cartao(e, 'p', (e.ini || '').slice(0, 4))).join('\n')}</div>` : ''}
+${arts.length ? `<h2>Artistas</h2>\n<p class="cs-ar">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : ''}
+<p class="cs-fim">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
+</div>`;
   return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true });
 }
 
@@ -750,27 +741,23 @@ const UA_ROBO = 'Mozilla/5.0 (compatible; vernissages-sp/1.0; +https://vernissag
 function paginaRobo(DATA) {
   const email = (DATA.contato || {}).email || '';
   const assunto = encodeURIComponent('Robô do Vernissages SP');
-  const corpo = `<div class="kick">Para museus, galerias e espaços</div>
-<h1>Sobre o nosso robô</h1>
-<p class="lede">O Vernissages SP é um guia gratuito das exposições em cartaz em São Paulo. Para as datas saírem certas, um robô lê a página de exposições de cada casa. Se ele passou pelo seu site, foi por isso.</p>
-<h2>O que ele faz</h2>
-<p class="txt">Passa uma vez por dia, de manhã cedo, e lê só as páginas públicas de exposição: título, artista, datas e foto de divulgação.</p>
-<p class="txt">No guia, a mostra aparece com o nome e o endereço da casa, e a foto leva o crédito divulgado.</p>
-<h2>O que ele não faz</h2>
-<p class="txt">Não entra em área com senha, não preenche formulário e não coleta dado de visitante.</p>
-<p class="txt">Segue as regras do robots.txt. Se o site bloqueia o acesso, ele não tenta contornar.</p>
-<h2>Como liberar</h2>
-<p class="txt">Muitos sites barram qualquer robô automaticamente. Para liberar o nosso, basta passar isto a quem cuida do site:</p>
-<div class="box"><dl><dt>Nome</dt><dd>vernissages-sp</dd><dt>Identificação</dt><dd style="overflow-wrap:anywhere">${esc(UA_ROBO)}</dd><dt>Frequência</dt><dd>Uma vez por dia</dd></dl></div>
-<p class="txt">Se for mais simples, mande a programação por e-mail e a gente cadastra.</p>
-<h2>Corrigir ou sair</h2>
-<p class="txt">Data errada, foto que não pode ser usada ou prefere que o robô não passe mais? Escreva e a gente resolve.</p>
-<div class="btns"><a class="btn cheio" href="mailto:${esc(email)}?subject=${assunto}">Escrever para o Vernissages SP</a></div>
-<p class="nota">${esc(email)}</p>`;
+  const l = (n, u) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`;
+  const agenda = [['SP-Arte', 'https://www.sp-arte.com/exposicoes'], ['Mapa das Artes', 'https://www.mapadasartes.com.br/#!/saloes'], ['Dasartes', 'https://dasartes.com.br'], ['Arte Que Acontece', 'https://artequeacontece.com.br/eventos/categoria/sao-paulo/'], ['Ocula', 'https://ocula.com/cities/brazil/sao-paulo-art-galleries/exhibitions/'], ['ArteRef', 'https://arteref.com/galerias/o-mapa-de-galerias-em-sao-paulo/'], ['São Paulo Secreto', 'https://saopaulosecreto.com/galerias-de-arte-em-sao-paulo/'], ['Guia das Artes', 'https://www.guiadasartes.com.br/sao-paulo/sao-paulo/galerias-de-arte'], ['ABACT', 'https://abact.com.br'], ['AGAB', 'https://www.agab.com.br'], ['Latitude', 'https://latitudebrasil.org'], ['CNN Viagem &amp; Gastronomia', 'https://www.cnnbrasil.com.br/viagemegastronomia/']];
+  const corpo = `<div class="rb">
+<h1>Nosso robô</h1>
+<p class="ab">Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.</p>
+<div class="rb-c">
+<div><h3>O que ele lê</h3><p>Só páginas públicas: título, artista, datas e foto de divulgação. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.</p></div>
+<div><h3>O que ele não faz</h3><p>Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.</p></div>
+<div><h3>Como liberar</h3><p>Se o seu site barra robôs, peça a quem cuida dele para liberar <code>vernissages-sp</code>. Ele passa uma vez por dia. Ou mande a programação por e-mail.</p></div>
+<div><h3>Corrigir ou sair</h3><p>Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para <a href="mailto:${esc(email)}?subject=${assunto}">${esc(email)}</a>.</p></div>
+</div>
+<div class="rb-f"><p>Além dos sites das casas, a agenda consulta ${agenda.map(x => l(...x)).join(', ')}.</p>${FONTES_RODAPE}<p>Identificação técnica: ${esc(UA_ROBO)}</p></div>
+</div>`;
   return pagina({
     titulo: 'Sobre o nosso robô | Vernissages SP',
     desc: 'O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.',
-    canonical: `${SITE}/robo.html`, corpo, ogTipo: 'website'
+    canonical: `${SITE}/robo.html`, corpo, wide: true, ogTipo: 'website'
   });
 }
 
