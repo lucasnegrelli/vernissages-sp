@@ -7,11 +7,11 @@
 
    Como: convite tipográfico é cor chapada, sempre o mesmo valor de pixel. Fotografia nunca é, nem
    de parede branca, porque a luz varia. Medido nas 61 mostras em cartaz naquele dia: os dois
-   convites deram 0,93; a obra mais lisa deu 0,56. O corte fica no meio.
+   convites deram 0,93; a obra mais lisa, escultura em fundo branco tratado, deu 0,72.
 
    O que NÃO pega: convite com foto de obra ao fundo e texto por cima. Esse ainda é `cartaz: true`. */
 const path = require('path');
-const CORTE = 0.80;
+const CORTE = 0.85;
 
 function sharp() {
   const dir = process.env.RENDER_DIR || path.join(__dirname, '.render');
