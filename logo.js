@@ -3,6 +3,7 @@
    Página sem imagem usa a última obra vista; sem nenhuma, fica preto. */
 (function () {
   var el = document.getElementById('topoLogo') || document.querySelector('.topo .logo'); if (!el) return;
+  if (document.querySelector('.cz')) return;           /* na página da casa quem tem a cor é a página */
   var txt = el.textContent.trim(); el.textContent = ''; el.setAttribute('aria-label', txt); el.classList.add('vivo');
   var base = document.createElement('i'), A = document.createElement('i'), B = document.createElement('i');
   [base, A, B].forEach(function (x) { x.textContent = txt; x.setAttribute('aria-hidden', 'true'); el.appendChild(x); });

@@ -1348,7 +1348,7 @@ function renderPainel(){
   const L=expos.filter(e=>e.ven===v);
   const it=ingTxt(v);
   el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="k">'+esc(v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button></div>'+
-    '<h3>'+esc(v.name)+'</h3><div class="bairro">'+esc(v.b||'')+'</div>'+endLink(v)+
+    '<h3>'+casaLink(v)+'</h3><div class="bairro">'+esc(v.b||'')+'</div>'+endLink(v)+
     (F.near&&userPos?'<div class="k" style="color:var(--terra)">'+distKm(v).toFixed(1).replace('.',',')+' km de você</div>':'')+
     '<div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(horaTxt(v))+(it?'<br>'+esc(it):'')+'</div>'+
     (L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="ex" style="cursor:default"><small>Sem mostra na agenda agora.</small></div>')+
@@ -1482,6 +1482,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalBg.style.displ
 const ICO_SITE='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>';
 const ICO_IG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>';
 /* o próprio endereço abre a rota */
+/* nome da casa abre a página dela (casa/<nome>.html, gerada pelo gerar.js) */
+const casaLink=(v,cls)=>'<a class="'+(cls||'')+'" style="color:inherit" href="/casa/'+v.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' e ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.html">'+esc(v.name)+'</a>';
 const endLink=(v,cls)=>v.addr?'<a class="end '+(cls||'')+'" href="'+esc(gmaps(v))+'" target="_blank" rel="noopener" title="Como chegar">'+esc(v.addr)+'</a>':'';
 function btnsCasa(v,cls,semRota){
   return (v.site?'<a class="'+cls+' ico" href="'+esc(v.site)+'" target="_blank" rel="noopener" aria-label="Site" title="Site">'+ICO_SITE+'</a>':'')+
@@ -1498,7 +1500,7 @@ function fichaCasa(nome){
   const mostras=L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="sub">Sem mostra na agenda agora.</div>';
   abreModal((comImg?'<div class="foto"><div class="rc" data-u="'+esc(leve(comImg.img,'p'))+'"><img src="'+esc(leve(comImg.img,'p'))+'" alt="'+esc(comImg.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div><div class="cred">'+esc(comImg.cred||'')+(comImg.cred?' · ':'')+'em cartaz: '+esc(tituloLimpo(comImg))+'</div>':'')+
     '<div class="sub" style="margin-top:'+(comImg?'10':'0')+'px">'+esc(rot[v.tipo]||v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div>'+
-    '<h3>'+esc(v.name)+'</h3>'+
+    '<h3>'+casaLink(v)+'</h3>'+
     '<div class="sub">'+endLink(v)+(v.b?' · '+esc(v.b):'')+'</div>'+
     (v.info?'<div class="corpo">'+esc(v.info)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="sub" style="margin-top:14px">Em cartaz e por vir</div>'+mostras+
@@ -1513,7 +1515,7 @@ function fichaMostra(id){
     '<div class="sub" style="margin-top:'+(e.img?'10':'0')+'px">'+(e.st==='closing'?'Últimos dias · ':'')+esc(datasE(e).replace(/^./,c=>c.toUpperCase()))+'</div>'+
     '<h3>'+esc(tituloLimpo(e))+'</h3>'+
     artHtml(e)+
-    '<div class="sub">'+esc(v.name)+' · '+endLink(v)+' · '+esc(v.b)+'</div>'+
+    '<div class="sub">'+casaLink(v,'end')+' · '+endLink(v)+' · '+esc(v.b)+'</div>'+
     (e.d?'<div class="corpo">'+esc(e.d)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="links">'+links+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
