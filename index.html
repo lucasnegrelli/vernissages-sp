@@ -25,6 +25,7 @@
 <link rel="preload" href="fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="dados.js"></script>
+<script src="horarios.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vernissages SP","alternateName":"Vernissages São Paulo","url":"https://vernissagessp.com.br/","inLanguage":"pt-BR","description":"Mapa vivo da cena de arte de São Paulo: galerias, museus e centros culturais, com a agenda das aberturas de exposição, roteiros de visita e páginas por artista.","publisher":{"@type":"Organization","name":"Vernissages SP","url":"https://vernissagessp.com.br/","logo":"https://vernissagessp.com.br/icon-512.png","sameAs":["https://instagram.com/vernissagessp"]}}</script>
 <style>
 @font-face{font-family:Switzer;src:url(fontes/Switzer-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -182,6 +183,24 @@ select option{background:var(--ink);color:var(--paper);text-transform:none}
 .cartao h3{font-weight:700;font-size:clamp(17px,1.5vw,24px);line-height:1.02;letter-spacing:-.02em;text-transform:uppercase;margin-top:12px}
 .cartao p{font-size:13px;color:var(--mute2);margin-top:4px}
 .cartao:hover h3{color:var(--terra)}
+
+/* ---------- hoje ---------- */
+.hj{padding:clamp(34px,5vw,84px) var(--gut) clamp(40px,5vw,90px)}
+.hj .cab{margin-bottom:clamp(12px,1.4vw,20px)}
+.hj .cab span{color:var(--mute)}
+.hj-op{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:clamp(18px,2.4vw,36px)}
+.hj-op div{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;scrollbar-width:none}
+.hj-op button{padding:14px 0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--mute);border-bottom:3px solid transparent}
+.hj-op button.on{color:var(--ink);border-color:var(--terra)}
+.hj-gr{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(24px,3vw,48px) var(--gut);align-items:start}
+.hj-it{text-align:left;display:block;min-width:0}
+.hj-it .rc{width:min(100%,calc(44vh*var(--ar,.8)))}
+.hj-it i{display:block;font-style:normal;font-size:12px;font-weight:700;color:var(--terra);margin-top:10px}
+.hj-it b{display:block;font-weight:800;font-size:clamp(16px,1.5vw,23px);line-height:1;letter-spacing:-.025em;text-transform:uppercase;margin-top:5px;overflow-wrap:anywhere}
+.hj-it:hover b{color:var(--terra)}
+.hj-it small{display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.35}
+.hj-nota{font-size:13px;color:var(--mute);margin-top:22px;max-width:70ch;line-height:1.5}
+@media(max-width:800px){.hj-gr{grid-template-columns:1fr 1fr;gap:26px 14px}.hj-op{gap:0 20px}.hj-it .rc{width:min(100%,calc(30vh*var(--ar,.8)))}}
 
 /* ---------- agenda ---------- */
 .cartaz{padding:clamp(40px,6vw,110px) var(--gut) clamp(40px,6vw,100px)}
@@ -398,8 +417,9 @@ footer a:hover{color:var(--terra)}
 <div class="barra-fixa" id="barraFixa" aria-hidden="true">
   <b id="topoLogo" role="link" tabindex="0" title="Voltar ao topo">Vernissages SP</b>
   <nav>
+    <a href="#hoje" data-go="hoje">Hoje</a>
     <a href="#semana" data-go="semana" class="opc">Semana</a>
-    <a href="#mapa" data-go="mapa">Mapa</a>
+    <a href="#mapa" data-go="mapa" class="opc">Mapa</a>
     <a href="#agenda" data-go="agenda">Agenda</a>
     <a href="#espacos" data-go="espacos" class="opc2">Espaços</a>
     <a href="editais.html">Editais<span class="nbadge" id="navEditalN2" hidden></span></a>
@@ -410,6 +430,7 @@ footer a:hover{color:var(--terra)}
   <h1 class="marca" id="marca" aria-label="Vernissages SP"><span id="marcaTx">Vernissages SP</span></h1>
   <div class="nav">
     <nav class="n-prim" aria-label="Seções">
+      <a href="#hoje" data-go="hoje">Hoje</a>
       <a href="#semana" data-go="semana">Semana</a>
       <a href="#mapa" data-go="mapa">Mapa</a>
       <a href="#agenda" data-go="agenda">Agenda</a>
@@ -426,6 +447,8 @@ footer a:hover{color:var(--terra)}
 </div>
 
 <div class="wrap" id="hero"></div>
+
+<section class="hj" id="hoje" aria-label="O que está aberto"></section>
 
 <section class="noite" id="semana" hidden><div class="pino" id="pino"></div></section>
 
@@ -571,6 +594,25 @@ const dl=s=>{const[y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
 const dla=s=>(dl(s)+(Math.abs(dias(HOJE,s))>200?' '+s.slice(0,4):'')).replace(/ /g,' ');   /* a data não quebra no meio */
 const dm=s=>{const[y,m,d]=s.split('-');return d+'/'+m};
 const dias=(a,b)=>Math.round((Date.parse(b+'T12:00')-Date.parse(a+'T12:00'))/864e5);
+/* fotos leves (miniaturas.js): p = cartão, g = destaque. Se a leve ainda não existe, cai no original. */
+const leve=(u,d)=>/^img\/[^\/]+$/.test(u||'')?'img/'+d+'/'+u.slice(4)+'.webp':u;
+const origDe=u=>{const m=/img\/[pg]\/(.+)\.webp$/.exec(u||'');return m?'img/'+m[1]:'';};
+function semFoto(im,fim){const o=origDe(im.getAttribute('src'));if(o)im.src=o;else fim(im);}
+/* relógio de São Paulo e situação da casa (horarios.js) */
+const minSP=()=>{const d=new Date(Date.now()-3*36e5);return d.getUTCHours()*60+d.getUTCMinutes();};
+const casaEm=(v,iso,min)=>window.estadoCasa?estadoCasa(v.name,iso,min):{s:'semInfo'};
+function horaTxt(v){
+  const c=casaEm(v,HOJE,minSP());
+  if(c.s==='aberto')return 'Aberto agora, até '+c.ate;
+  if(c.s==='abre')return 'Abre hoje às '+c.de;
+  if(c.s==='recesso')return 'Em recesso, volta em '+dl(c.volta);
+  if(c.s==='feriado')return 'Feriado: confirme com a casa';
+  if(c.s==='semInfo')return 'Horário: confirme com a casa';
+  for(let k=1;k<9;k++){const d=maisDias(HOJE,k),x=casaEm(v,d);if(x.s==='aberto')return (c.s==='fechou'?'Já fechou':'Fechado hoje')+', abre '+(k===1?'amanhã':DSEM[new Date(d+'T12:00Z').getUTCDay()])+' às '+x.de;if(x.s!=='fechado')break;}
+  return c.s==='fechou'?'Já fechou hoje':'Fechado hoje';
+}
+const DSEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const maisDias=(d,n)=>new Date(Date.parse(d+'T12:00Z')+n*864e5).toISOString().slice(0,10);
 const vByName={}; VENUES.forEach(v=>vByName[v.name]=v);
 
 function status(e){
@@ -937,7 +979,7 @@ function analisa(url){
       }catch(_){}
       res({im,W,H,box});
     };
-    im.onerror=()=>res(null);
+    im.onerror=()=>{const o=origDe(im.getAttribute('src'));if(o)im.src=o;else res(null);};
     im.src=url;
   });
   ANALISE.set(url,p);return p;
@@ -956,7 +998,7 @@ function aplicaRC(rc){
   });
 }
 function rcHtml(url,extra,attrs){
-  return '<div class="rc'+(extra||'')+'" data-u="'+esc(url)+'"'+(attrs||'')+'><img src="'+esc(url)+'" alt="" loading="lazy" onerror="this.closest(\'.rc\').remove()"></div>';
+  return '<div class="rc'+(extra||'')+'" data-u="'+esc(url)+'"'+(attrs||'')+'><img src="'+esc(url)+'" alt="" loading="lazy" onerror="semFoto(this,i=>i.closest(\'.rc\').remove())"></div>';
 }
 function medeTopo(){const h=document.querySelector('#hero .hero');if(!h)return;document.documentElement.style.setProperty('--topo',Math.round(h.getBoundingClientRect().top+scrollY)+'px');}
 
@@ -995,7 +1037,7 @@ function renderHero(){
   { const h2=el.querySelector('h2'); if(h2){ const mw=Math.max(5,...String(f.t||'').split(/[\s\-—:·\/]+/).map(w=>w.length)); h2.style.setProperty('--mw',mw); } }
   medeTopo();
   const hero=el.querySelector('.hero');
-  if(imgOk){corDaObra(f.img);montaHeroImg(f.img,hero);carregaImgMarca(f.img);}
+  if(imgOk){const g=leve(f.img,'g');corDaObra(g);montaHeroImg(g,hero);carregaImgMarca(g);}
   else{hero.querySelector('figure').classList.add('ok');carregaImgMarca(null);}
 }
 
@@ -1330,9 +1372,44 @@ function renderPainel(){
   el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="k">'+esc(v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button></div>'+
     '<h3>'+esc(v.name)+'</h3><div class="bairro">'+esc(v.b||'')+'</div><div class="k">'+esc(v.addr||'')+'</div>'+
     (F.near&&userPos?'<div class="k" style="color:var(--terra)">'+distKm(v).toFixed(1).replace('.',',')+' km de você</div>':'')+
-    (it?'<div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(it)+'</div>':'')+
+    '<div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(horaTxt(v))+(it?'<br>'+esc(it):'')+'</div>'+
     (L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="ex" style="cursor:default"><small>Sem mostra na agenda agora.</small></div>')+
     '<div class="ac">'+btnsCasa(v,'bt')+'</div>';
+}
+
+/* ================= HOJE: o que dá para ver agora ================= */
+let hjDia=null,hjN=8;
+const hjTam=()=>matchMedia('(max-width:800px)').matches?6:8;
+function hjLista(dia){
+  const min=dia===HOJE?minSP():null;
+  return EXPOS.map((e,k)=>({...e,k,ven:vByName[e.v]})).filter(e=>e.ven&&exById[e.k]&&e.ini<=dia&&(!e.fim||e.fim>=dia)&&okV(e.ven)).map(e=>({...e,c:casaEm(e.ven,dia,min)})).filter(e=>e.c.s==='aberto'||e.c.s==='abre');
+}
+function hjOrdena(l){
+  l.sort((a,b)=>F.near&&userPos?distKm(a.ven)-distKm(b.ven):(a.fim||'9').localeCompare(b.fim||'9'));
+  if(F.near&&userPos)return l;
+  /* uma de cada casa antes de repetir casa, com foto na frente */
+  const vez={};l.forEach(e=>{e.r=vez[e.v]=(vez[e.v]||0)+1;});
+  return l.sort((a,b)=>(a.img?0:1)-(b.img?0:1)||a.r-b.r);
+}
+function renderHoje(){
+  const sec=document.getElementById('hoje');if(!sec)return;
+  const ds=[0,1,2,3,4].map(k=>maisDias(HOJE,k));
+  if(!hjDia)hjDia=ds.find(d=>hjLista(d).length>2)||HOJE;
+  const l=hjOrdena(hjLista(hjDia)),casas=new Set(l.map(e=>e.v)).size,ag=hjDia===HOJE;
+  const nome=d=>d===HOJE?'Hoje':d===ds[1]?'Amanhã':DSEM[new Date(d+'T12:00Z').getUTCDay()].replace(/^./,c=>c.toUpperCase());
+  const tit=ag?'Aberto hoje':hjDia===ds[1]?'Aberto amanhã':'Aberto '+DSEM[new Date(hjDia+'T12:00Z').getUTCDay()];
+  sec.innerHTML='<div class="cab"><h2>'+tit+'</h2><span>'+(l.length?l.length+' mostra'+(l.length===1?'':'s')+' em '+casas+' espaço'+(casas===1?'':'s'):'')+'</span></div>'+
+    '<div class="hj-op"><div role="group" aria-label="Dia">'+ds.map(d=>'<button type="button" data-act="hjdia" data-d="'+d+'" class="'+(d===hjDia?'on':'')+'" aria-pressed="'+(d===hjDia)+'">'+nome(d)+'</button>').join('')+'</div>'+
+    '<div><button type="button" data-act="hjperto" class="'+(F.near?'on':'')+'" aria-pressed="'+F.near+'">Perto de mim</button></div></div>'+
+    (l.length?'<div class="hj-gr">'+l.slice(0,hjN).map(e=>{
+      const falta=e.fim?dias(hjDia,e.fim):999;
+      return '<button type="button" class="hj-it" data-act="ficha" data-id="'+e.k+'">'+(e.img?rcHtml(leve(e.img,'p')):'')+
+        '<i>'+(e.c.s==='abre'?'Abre às '+e.c.de+', fecha às '+e.c.ate:ag?'Aberto até '+e.c.ate:'Das '+e.c.de+' às '+e.c.ate)+'</i><b>'+esc(tituloLimpo(e))+'</b>'+
+        '<small>'+esc(e.ven.name)+' · '+esc(e.ven.b||'')+(F.near&&userPos?' · '+distKm(e.ven).toFixed(1).replace('.',',')+' km':'')+(falta===0?'<br>Último dia':falta<=21?'<br>Termina em '+dl(e.fim):'')+'</small></button>';
+    }).join('')+'</div>'+(l.length>hjN?'<button type="button" class="mais" data-act="hjmais">Ver as '+l.length+'</button>':''):
+    '<div class="vazio">'+(ag?'Nada mais aberto hoje.':'Nenhuma casa confirmada nesse dia.')+'</div>')+
+    '<p class="hj-nota">Só aparecem casas que informam o horário. Em feriado e fim de ano, confirme antes de sair.</p>';
+  sec.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 
 /* ================= SEMANA (trilho fixado) ================= */
@@ -1351,7 +1428,7 @@ function renderSemana(){
   document.getElementById('pino').innerHTML='<div class="cab"><h2>Aberturas da semana</h2><div class="acoes-sem"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(wkTxt)+'">WhatsApp</a><button type="button" class="bt" data-act="copyweek">Copiar agenda</button></div></div>'+
     '<div class="trilho" id="trilho">'+comImg.map(e=>{
       const d='<div class="dia"><small>'+(e.ini===HOJE?'HOJE':e.ini<HOJE?'ABRIU':'ABRE')+'</small>'+dl(e.ini)+'</div>';
-      return '<button type="button" class="cartao" data-act="ficha" data-id="'+e.k+'"><div class="rc im" data-u="'+esc(e.img)+'"><img src="'+esc(e.img)+'" alt="" loading="lazy" onerror="semanaSemImg(this)">'+d+'</div><h3>'+esc(tituloLimpo(e))+'</h3><p>'+esc(e.ven.name)+' · '+esc(e.ven.b)+'</p></button>';
+      return '<button type="button" class="cartao" data-act="ficha" data-id="'+e.k+'"><div class="rc im" data-u="'+esc(leve(e.img,'p'))+'"><img src="'+esc(leve(e.img,'p'))+'" alt="" loading="lazy" onerror="semFoto(this,semanaSemImg)">'+d+'</div><h3>'+esc(tituloLimpo(e))+'</h3><p>'+esc(e.ven.name)+' · '+esc(e.ven.b)+'</p></button>';
     }).join('')+'</div>';
   document.querySelectorAll('#pino .rc[data-u]').forEach(aplicaRC);
 }
@@ -1363,7 +1440,8 @@ function semanaSemImg(img){
 }
 
 /* ================= AGENDA ================= */
-let nGrade=12,nTexto=12;
+const nIni=()=>matchMedia('(max-width:800px)').matches?6:12;
+let nGrade=nIni(),nTexto=nIni();
 function renderAgenda(){
   const sec=document.getElementById('agenda');
   const com=LISTA.filter(e=>e.img&&String(e.img).trim()), sem=LISTA.filter(e=>!(e.img&&String(e.img).trim()));
@@ -1376,7 +1454,7 @@ function renderAgenda(){
   if(com.length){
     h+='<div class="grade" id="grade">'+com.slice(0,nGrade).map(e=>{
       const v=e.ven;
-      return '<article class="item"><div class="rc" data-u="'+esc(e.img)+'" data-act="ficha" data-id="'+e.k+'"><img src="'+esc(e.img)+'" alt="" loading="lazy" onerror="this.closest(\'.item\').remove()"></div>'+
+      return '<article class="item"><div class="rc" data-u="'+esc(leve(e.img,'p'))+'" data-act="ficha" data-id="'+e.k+'"><img src="'+esc(leve(e.img,'p'))+'" alt="" loading="lazy" onerror="semFoto(this,i=>i.closest(\'.item\').remove())"></div>'+
         '<div class="tx"><div class="st"><span>'+esc(v.name)+'</span><b>'+esc(tagE(e))+'</b></div>'+
         '<h3 data-act="ficha" data-id="'+e.k+'">'+esc(tituloLimpo(e))+'</h3>'+
         artHtml(e)+
@@ -1426,10 +1504,13 @@ function renderTempo(){
 }
 
 /* ================= ESPAÇOS ================= */
+let espTodos=false;
 function renderEspacos(){
   const rows=VENUES.filter(v=>v.tipo!=='feira'&&okV(v)&&matchV(v));
   const g={}; rows.forEach(v=>(g[bairroLabel(v)||'—']=g[bairroLabel(v)||'—']||[]).push(v));
   document.getElementById('espNum').textContent=rows.length+' de '+VENUES.filter(v=>v.tipo!=='feira').length;
+  /* a lista inteira é comprida: fica recolhida até a pessoa pedir ou filtrar */
+  if(!espTodos&&!ativo()){document.getElementById('bairros').innerHTML='<button type="button" class="bt" data-act="todosesp">Ver os '+rows.length+' espaços</button>';return;}
   const rot={galeria:'galeria',institucional:'inst.',hibrido:'híbrido'};
   document.getElementById('bairros').innerHTML=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b,'pt-BR')).map(b=>
     '<div class="bg"><h5 data-act="bairro" data-b="'+esc(b)+'" title="Filtrar por este bairro"><span>'+esc(b)+'</span><span>'+g[b].length+'</span></h5>'+
@@ -1470,11 +1551,11 @@ function fichaCasa(nome){
   const it=ingTxt(v);
   const rot={galeria:'Galeria',institucional:'Instituição',hibrido:'Espaço híbrido',feira:'Feira'};
   const mostras=L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="sub">Sem mostra na agenda agora.</div>';
-  abreModal((comImg?'<div class="foto"><div class="rc" data-u="'+esc(comImg.img)+'"><img src="'+esc(comImg.img)+'" alt="'+esc(comImg.t)+'" onerror="this.closest(\'.foto\').remove()"></div></div><div class="cred">'+esc(comImg.cred||'')+(comImg.cred?' · ':'')+'em cartaz: '+esc(tituloLimpo(comImg))+'</div>':'')+
+  abreModal((comImg?'<div class="foto"><div class="rc" data-u="'+esc(leve(comImg.img,'p'))+'"><img src="'+esc(leve(comImg.img,'p'))+'" alt="'+esc(comImg.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div><div class="cred">'+esc(comImg.cred||'')+(comImg.cred?' · ':'')+'em cartaz: '+esc(tituloLimpo(comImg))+'</div>':'')+
     '<div class="sub" style="margin-top:'+(comImg?'10':'0')+'px">'+esc(rot[v.tipo]||v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div>'+
     '<h3>'+esc(v.name)+'</h3>'+
     '<div class="sub">'+esc(v.addr||'')+(v.b?' · '+esc(v.b):'')+'</div>'+
-    (v.info?'<div class="corpo">'+esc(v.info)+'</div>':'')+(it?'<div class="sub">'+esc(it)+'</div>':'')+
+    (v.info?'<div class="corpo">'+esc(v.info)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="sub" style="margin-top:14px">Em cartaz e por vir</div>'+mostras+
     '<div class="links"><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button>'+btnsCasa(v,'bt')+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
@@ -1484,12 +1565,12 @@ function fichaMostra(id){
   const links=[v.site?['Site',v.site]:null,v.ig?['Instagram','https://instagram.com/'+v.ig]:null,['Buscar',gsearch(e.t+' '+v.name)],['Rota',gmaps(v)]].filter(Boolean)
     .map((l,i,a)=>'<a class="bt'+(l[0]==='Rota'?' cheio':'')+'" target="_blank" rel="noopener" href="'+esc(l[1])+'">'+l[0]+'</a>').join('');
   const it=ingTxt(v);
-  abreModal((e.img?'<div class="foto"><div class="rc" data-u="'+esc(e.img)+'"><img src="'+esc(e.img)+'" alt="'+esc(e.t)+'" onerror="this.closest(\'.foto\').remove()"></div></div>'+(e.cred?'<div class="cred">'+esc(e.cred)+'</div>':''):'')+
+  abreModal((e.img?'<div class="foto"><div class="rc" data-u="'+esc(leve(e.img,'p'))+'"><img src="'+esc(leve(e.img,'p'))+'" alt="'+esc(e.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div>'+(e.cred?'<div class="cred">'+esc(e.cred)+'</div>':''):'')+
     '<div class="sub" style="margin-top:'+(e.img?'10':'0')+'px">'+(e.st==='closing'?'Últimos dias · ':'')+esc(datasE(e).replace(/^./,c=>c.toUpperCase()))+'</div>'+
     '<h3>'+esc(tituloLimpo(e))+'</h3>'+
     artHtml(e)+
     '<div class="sub">'+esc(v.name)+' · '+esc(v.addr)+' · '+esc(v.b)+'</div>'+
-    (e.d?'<div class="corpo">'+esc(e.d)+'</div>':'')+(it?'<div class="sub">'+esc(it)+'</div>':'')+
+    (e.d?'<div class="corpo">'+esc(e.d)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
     '<div class="links">'+links+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
@@ -1558,6 +1639,10 @@ document.addEventListener('click',ev=>{
   else if(a==='copyweek')navigator.clipboard.writeText(wkTxt).then(()=>toast('Agenda da semana copiada')).catch(()=>toast('Não consegui copiar'));
   else if(a==='limpar')limpar();
   else if(a==='maisgrade'){nGrade+=12;renderAgenda();if(window.ScrollTrigger)ScrollTrigger.refresh();}
+  else if(a==='hjdia'){hjDia=t.dataset.d;hjN=hjTam();renderHoje();if(window.ScrollTrigger)ScrollTrigger.refresh();}
+  else if(a==='hjmais'){hjN=999;renderHoje();if(window.ScrollTrigger)ScrollTrigger.refresh();}
+  else if(a==='hjperto')document.getElementById('nearBtn').click();
+  else if(a==='todosesp'){espTodos=true;renderEspacos();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='maistexto'){nTexto+=24;renderAgenda();if(window.ScrollTrigger)ScrollTrigger.refresh();}
   else if(a==='bairro'){F.bairro=(F.bairro===t.dataset.b)?'all':t.dataset.b;sincUI();aplicar();}
 });
@@ -1616,8 +1701,8 @@ function aplicar(){
   document.getElementById('fRes').innerHTML='<b>'+LISTA.length+'</b> mostra'+(LISTA.length===1?'':'s')+' em <b>'+nm+'</b> espaço'+(nm===1?'':'s')+(ativo()?' com esses filtros':'');
   document.getElementById('mapaNum').textContent=expos.filter(e=>e.st!=='opening').length+' mostras em cartaz · '+expos.filter(e=>e.st==='opening').length+' por abrir';
   document.getElementById('limpaBtn').hidden=!ativo();
-  nGrade=12;nTexto=12;
-  atualizaMapa();renderPainel();renderAgenda();renderEspacos();
+  nGrade=nTexto=nIni();hjN=hjTam();
+  renderHoje();atualizaMapa();renderPainel();renderAgenda();renderEspacos();
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 

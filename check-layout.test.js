@@ -13,7 +13,7 @@ var corpo = fn ? fn[0] : "";
 exige(/comImg\s*=\s*wk\.filter\(e=>e\.img&&String\(e\.img\)\.trim\(\)\)/.test(corpo), "renderSemana precisa filtrar so mostras COM imagem (comImg)");
 exige(/if\(!comImg\.length\)\{sec\.hidden=true;return;\}/.test(corpo), "sem mostra com imagem a secao tem que sumir (sec.hidden=true)");
 exige(!/class="im sem"|'sem'/.test(corpo), "proibido cartao de reserva (.im.sem) em renderSemana");
-exige(/onerror="semanaSemImg\(this\)"/.test(corpo), "imagem quebrada tem que remover o cartao (semanaSemImg)");
+exige(/onerror="semFoto\(this,semanaSemImg\)"/.test(corpo), "imagem quebrada tem que remover o cartao (semanaSemImg)");
 exige(/function semanaSemImg\(img\)\{/.test(html), "falta a funcao semanaSemImg");
 exige(!/\.cartao \.im\.sem/.test(html), "CSS do cartao de reserva (.cartao .im.sem) nao pode voltar");
 exige(/\.pino\.curto\{/.test(html), "falta .pino.curto (secao curta, sem pin, quando os cartoes cabem na tela)");

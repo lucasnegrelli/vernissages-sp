@@ -128,6 +128,9 @@ function situacao(e) {
   const n = difDias(HOJE, e.fim);
   return n <= 0 ? 'último dia' : n === 1 ? 'fecha amanhã' : n <= 7 ? `últimos dias · fecha em ${n} dias` : `em cartaz · fecha em ${n} dias`;
 }
+const { horarioTxt } = require('./horarios.js');
+/* foto leve (miniaturas.js), se já existir; a original segue no og:image */
+const leveUrl = (e, d) => { const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
 const imgUrl = e => e && e.img ? `${SITE}/${String(e.img).replace(/^\//, '')}` : '';
 
 /* uma linha de mostra (acervo, páginas de artista e de espaço) */
@@ -136,7 +139,7 @@ function itemMostra(m, extra) {
   const arts = artistasDe(m);
   const periodo = m.fim ? `${dCurta(m.ini)} → ${dCurta(m.fim)}` : `desde ${dCurta(m.ini)}`;
   return `<li class="${st.k}" data-s="${st.k}" data-y="${(m.ini || '').slice(0, 4)}" data-v="${esc(slug(m.v))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + (m.bairro || '')).toLowerCase())}">
-${m.img ? `<a class="thl" href="${SITE}/m/${m.id}.html">${rc(imgUrl(m), 'th')}</a>` : ''}
+${m.img ? `<a class="thl" href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'p'), 'th')}</a>` : ''}
 <div class="tx">
 <div class="qdt"><span>${periodo}</span><span class="tag ${st.k}">${st.txt}</span></div>
 <a class="t" href="${SITE}/m/${m.id}.html">${esc(m.t)}</a>
@@ -172,6 +175,7 @@ ${e.d ? `<p class="txt">${esc(e.d)}</p>` : ''}
 <dt>Período</dt><dd>${periodo}</dd>
 <dt>Espaço</dt><dd>${esc(e.v)}${e.tipo ? ` <span style="color:var(--mute)">(${esc(e.tipo)})</span>` : ''}</dd>
 <dt>Endereço</dt><dd>${esc(e.addr)}, ${esc(e.bairro)}, São Paulo</dd>
+${horarioTxt(e.v) ? `<dt>Horário</dt><dd>${esc(horarioTxt(e.v))}. Em feriado, confirme com a casa.</dd>` : ''}
 </dl>
 </div>
 <div class="btns">
@@ -181,7 +185,7 @@ ${e.ig ? `<a class="btn" href="https://instagram.com/${esc(e.ig)}" target="_blan
 <a class="btn" href="${SITE}/">Ver agenda atual</a>
 </div>
 </div>
-${img ? `<figure class="ex-fig">${rc(imgUrl(e))}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
+${img ? `<figure class="ex-fig">${rc(leveUrl(e, 'g'))}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 </article>
 ${outras.length ? `<h2>Mais em ${esc(e.v)}<small>${outras.length}</small></h2>
 <ul class="lista">

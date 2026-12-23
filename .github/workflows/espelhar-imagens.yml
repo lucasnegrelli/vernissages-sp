@@ -11,6 +11,8 @@ on:
   push:
     branches: [main]
     paths: ['dados.js']
+  schedule:
+    - cron: '40 10 * * *'   # 7h40, pega o que os robôs da madrugada trouxeram
   workflow_dispatch:
 
 permissions:
@@ -39,6 +41,9 @@ jobs:
 
       - name: Espelhar
         run: node espelhar.js
+
+      - name: Fotos leves (img/p e img/g)
+        run: node miniaturas.js
 
       - name: Commitar se houve mudança
         run: |
