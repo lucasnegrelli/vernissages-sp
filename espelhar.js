@@ -21,6 +21,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { ehFlyer } = require('./flyer.js');
 
 const RAIZ = __dirname;
 const DADOS = path.join(RAIZ, 'dados.js');
@@ -85,6 +86,7 @@ async function baixar(url){
   if (!DRY && !fs.existsSync(DIR)) fs.mkdirSync(DIR, { recursive: true });
 
   const ok = [], falhou = [];
+  let flyers = 0;
 
   for (const e of pendentes){
     const base = slug(e.t.replace(/ — .*/, '') + '-' + e.v);
@@ -92,6 +94,19 @@ async function baixar(url){
 
     const r = await baixar(e.img);
     if (r.erro){ console.log('FALHOU (' + r.erro + ')'); falhou.push({ t: e.t, url: e.img, erro: r.erro }); continue; }
+
+    /* convite não é obra (flyer.js): a mostra fica sem imagem, que é honesto, e o caçador procura outra */
+    if (await ehFlyer(r.buf)){
+      const linhas = txt.split('\n');
+      const i = linhas.findIndex(l => l.includes('img:"' + e.img + '"'));
+      if (i >= 0){
+        linhas[i] = linhas[i].replace('img:"' + e.img + '"', 'img:""').replace(/cred:"(?:[^"\\]|\\.)*"/, 'cred:""');
+        txt = linhas.join('\n');
+        flyers++;
+      }
+      console.log('FLYER, descartada');
+      continue;
+    }
 
     const nome = 'img/' + base + r.ext;
     if (!DRY) fs.writeFileSync(path.join(RAIZ, nome), r.buf);
@@ -105,7 +120,7 @@ async function baixar(url){
     ok.push({ t: e.t, nome, kb: r.kb });
   }
 
-  if (ok.length && !DRY) fs.writeFileSync(DADOS, txt);
+  if ((ok.length || flyers) && !DRY) fs.writeFileSync(DADOS, txt);
 
   console.log('\n' + ok.length + ' espelhada(s), ' + falhou.length + ' falha(s).');
   falhou.forEach(f => console.log('  ! ' + f.t + ' — ' + f.erro));

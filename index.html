@@ -666,7 +666,7 @@ function escolherFoco(){
   const hist=D.destaques||[];
   const kOf=x=>x.t+'|'+x.v;
   const fixo=hist.find(h=>h.d===HOJE);
-  const temImg=x=>!!(x&&x.img&&String(x.img).trim());
+  const temImg=x=>!!(x&&x.img&&String(x.img).trim()&&!x.cartaz);
   /* TRAVA 1: destaque sem imagem só existe se não houver nenhuma outra */
   const comImg=expos.filter(temImg);
   const pote=comImg.length?comImg:expos;

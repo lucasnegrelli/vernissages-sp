@@ -41,7 +41,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+
+      - name: Dependências (sharp, para o flyer.js barrar convite)
+        run: |
+          mkdir -p .render && cd .render
+          echo '{"name":"render","private":true}' > package.json
+          npm i sharp >/dev/null 2>&1
 
       # Guarda a saida inteira: e ela que vira o resumo da rodada no Actions,
       # e num dia de SEM CANDIDATA e o unico registro do que foi barrado.

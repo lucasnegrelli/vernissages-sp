@@ -28,6 +28,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { ehFlyer } = require('./flyer.js');
 
 const RAIZ = __dirname;
 const argv = process.argv.slice(2);
@@ -152,7 +153,20 @@ function vozRuim(d) {
   return p || null;
 }
 
-function main() {
+/* primeira foto do carrossel, depois da capa, que não seja convite (flyer.js). Até 23/12/2026 era sempre a
+   segunda, e no post da Central a segunda também era convite: foi parar no destaque do dia. */
+async function fotoDaObra(imgs) {
+  for (const url of imgs.slice(1, 7)) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      if (!r.ok) continue;
+      if (await ehFlyer(Buffer.from(await r.arrayBuffer())) !== true) return url;
+    } catch (e) { /* não baixou: tenta a próxima */ }
+  }
+  return '';
+}
+
+async function main() {
   let posts = [];
   try { posts = JSON.parse(fs.readFileSync(ENTRADA, 'utf8')); } catch (e) { console.log('sem ' + path.relative(RAIZ, ENTRADA)); return; }
   const { txt, D } = carregar();
@@ -175,7 +189,7 @@ function main() {
     const fora = (p.legenda || '').match(/Rio de Janeiro|\bno Rio\b|Jo[aã]o Pessoa|Belo Horizonte|Bras[ií]lia|Salvador|Recife|Porto Alegre|Curitiba|Fortaleza|Bel[eé]m|Lisboa|Paris|Nova York|New York|Londres|London|Miami|Basel|Museu da Justi[cç]a|FGV Arte|\brecebe\b|em parceria com/i);
     if (fora) { duvidas.push(`${p.venue} ${p.url}: "${nome}" parece ser fora da casa (${fora[0]})`); continue; }
     const imgs = p.imagens || [];
-    const img = imgs.length >= 2 ? imgs[1] : '';
+    const img = await fotoDaObra(imgs);
 
     const existente = (D.expos || []).find(e => e.v === p.venue && (mesmoTitulo(e.t, nome) || (r.ini && e.ini === r.ini)));
     if (existente) {
@@ -221,4 +235,4 @@ function main() {
   if (novas.length || completadas.length) fs.writeFileSync(DADOS, linhas.join('\n'));
 }
 
-main();
+main().catch(e => { console.error('ABORTADO: ' + e.message); process.exit(1); });

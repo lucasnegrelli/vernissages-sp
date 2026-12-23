@@ -289,7 +289,8 @@ function notaDe(l) {
   return { total, linhas };
 }
 
-function escolher(D, hoje) {
+/* `flyers` = caminhos de imagem que o flyer.js reconheceu como convite. */
+function escolher(D, hoje, flyers) {
   const corte = somaDias(hoje, -JANELA_VARIEDADE);
   const destaques = D.destaques || [];
 
@@ -324,7 +325,7 @@ function escolher(D, hoje) {
        passa em tudo. Quem pega e o olho de quem abriu, e `cartaz: true` e o
        registro disso — irmao do `vista: true`, mesmo motivo. Vista de sala so
        perde ponto; flyer esta fora, porque nao mostra obra nenhuma. */
-    if (e.cartaz) barreiras.push("cartaz/flyer, nao reproducao");
+    if (e.cartaz || (flyers && flyers.has(e.img))) barreiras.push("cartaz/flyer, nao reproducao");
 
     /* Imagem local que existe mas e minuscula: placeholder, logo ou o arquivo
        que o espelhar.js nao conseguiu baixar direito.
@@ -518,7 +519,20 @@ function reescrever(D, escolhido, hoje) {
 
 /* ---------- relatorio ---------- */
 
-function main() {
+/* Mede as imagens locais das mostras em cartaz (flyer.js, sem IA). Sem sharp a
+   rotina segue como antes, mas avisa: destaque sem trava e melhor que nenhum. */
+async function acharFlyers(D, hoje) {
+  const { ehFlyer } = require("./flyer.js");
+  const achados = new Set();
+  for (const e of D.expos || []) {
+    if (!e.img || /^https?:/i.test(e.img) || (e.fim && e.fim < hoje)) continue;
+    const arq = path.join(RAIZ, String(e.img).split("?")[0]);
+    if (fs.existsSync(arq) && await ehFlyer(arq)) achados.add(e.img);
+  }
+  return achados;
+}
+
+async function main() {
   const seco = process.argv.indexOf("--seco") > -1;
   const hoje = arg("--dia", hojeSaoPaulo());
 
@@ -550,7 +564,9 @@ function main() {
     return 0;
   }
 
-  const r = escolher(D, hoje);
+  const flyers = await acharFlyers(D, hoje);
+  flyers.forEach(f => console.log("FLYER fora do destaque: " + f));
+  const r = escolher(D, hoje, flyers);
 
   console.log("VERNISSAGES SP — destaque do dia  (" + hoje + ")");
   console.log("");
@@ -616,12 +632,10 @@ function main() {
 }
 
 if (require.main === module) {
-  try {
-    process.exit(main());
-  } catch (err) {
+  main().then(c => process.exit(c), err => {
     console.error("FALHOU: " + (err && err.message ? err.message : String(err)));
     process.exit(1);
-  }
+  });
 }
 
 module.exports = { escolher, galeriaBase, textoDoFoco, hojeSaoPaulo };
