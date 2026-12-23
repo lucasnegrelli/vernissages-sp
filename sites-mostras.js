@@ -242,7 +242,8 @@ async function listaSesc() {
   try {
     const pg = await b.newPage();
     await pg.setUserAgent(UA);                       // identifica o robô; o padrão do Chrome sem janela leva 403
-    await pg.goto(SESC, { waitUntil: 'networkidle2', timeout: 45000 });
+    const resp = await pg.goto(SESC, { waitUntil: 'networkidle2', timeout: 45000 });
+    if (resp && resp.status() >= 400) throw new Error('a lista respondeu HTTP ' + resp.status());
     let antes = -1;
     for (let k = 0; k < 15; k++) {
       const n = await pg.evaluate(() => {
@@ -312,16 +313,20 @@ async function main() {
   const { PROIBIDOS } = require('./check.js');
 
   const sesc = async () => {
-    const cs = (await listaSesc()).map(lerCartaoSesc).filter(Boolean);
-    if (!cs.length) throw new Error('a lista abriu vazia');
+    let cs = [];
+    try { cs = (await listaSesc()).map(lerCartaoSesc).filter(Boolean); if (!cs.length) throw new Error('a lista abriu vazia'); }
+    catch (e) { falhas.push(`Sesc, lista geral: ${e.message}; segui só pelas páginas das unidades`); }
+    let abriram = 0;
     /* a lista geral esquece mostra que está na página da unidade (Pompeia, Belenzinho e Ipiranga em 23/12/2026) */
     const vistos = new Set(cs.map(c => c.u.replace(/\/$/, '')));
     await Promise.all(D.venues.filter(v => /^Sesc /.test(v.name) && v.site).map(async v => {
-      const h = await pegar(v.site); if (h.erro) return;
+      const h = await pegar(v.site); if (h.erro) { falhas.push(`${v.name}: ${h.erro}`); return; }
+      abriram++;
       for (const l of links(h.html, h.url).filter(l => /\/programacao\/[^/?]+\/?$/.test(l.u) && !vistos.has(l.u.replace(/\/$/, '')))) {
         const c = lerAtividadeSesc(await pegar(l.u), l.u); if (c && cfg.sesc[c.unidade]) cs.push(c);
       }
     }));
+    if (!cs.length && !abriram) return;
     ok.push('Sesc (' + cs.length + ' exposições no estado)');
     for (const c of cs) {
       const v = cfg.sesc[c.unidade];
@@ -363,6 +368,7 @@ async function main() {
         } else if (existente.fim !== e.fim) nota(`o site dá outra data; a base diz até ${br(existente.fim)}`);
         continue;
       }
+      if (D.expos.some(x => x.ini === e.ini && x.fim === e.fim && mesmoTitulo(x.t, e.titulo))) continue;   // já está em outra sede da mesma galeria
       if (dias(HOJE, e.ini) > 45) { nota('abre daqui a mais de 45 dias'); continue; }
       if (dias(e.ini, e.fim) > 420) { nota('período longo demais, pode ser erro de digitação do site'); continue; }
       if (dias(e.ini, e.fim) < 5) { nota('período curto demais, parece evento'); continue; }
