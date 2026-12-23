@@ -121,6 +121,62 @@
   {
    "v": "Paço das Artes",
    "auto": true
+  },
+  {
+   "v": "Galatea",
+   "indice": "https://galatea.art/exhibitions/?language=pt",
+   "link": "/exhibitions/\\d+",
+   "max": 12
+  },
+  {
+   "v": "Auroras",
+   "indice": "https://auroras.art.br/exhibitions/",
+   "link": "/exhibitions/[a-z0-9-]+/?$",
+   "max": 12
+  },
+  {
+   "v": "Museu de Arte Sacra de São Paulo",
+   "indice": "https://museuartesacra.org.br/categoria/exposicoes/em-cartaz/",
+   "link": "museuartesacra\\.org\\.br/[a-z0-9-]+/?$",
+   "max": 12
+  },
+  {
+   "v": "Museu da Língua Portuguesa",
+   "indice": "https://www.museudalinguaportuguesa.org.br/mlp/exposicoes-temporarias/",
+   "link": "/memoria/exposicoes-temporarias/[a-z0-9-]+/?$",
+   "max": 12
+  },
+  {
+   "v": "Itaú Cultural",
+   "indice": "https://www.itaucultural.org.br/mostras-e-exposicoes/exposicoes",
+   "link": "/(exposicao|ocupacao)[a-z0-9-]*",
+   "max": 12
+  },
+  {
+   "v": "Galeria Marcelo Guarnieri",
+   "indice": "https://www.galeriamarceloguarnieri.com.br/exposicoes",
+   "link": "guarnieri\\.com\\.br/[a-z0-9-]+",
+   "max": 12
+  },
+  {
+   "v": "Casa da Imagem",
+   "indice": "https://www.museudacidade.prefeitura.sp.gov.br/exposicoes/emcartaz/",
+   "link": "prefeitura\\.sp\\.gov\\.br/[a-z0-9-]+/?$",
+   "max": 12
+  },
+  {
+   "v": "Mendes Wood DM",
+   "indice": "https://mendeswooddm.com/exhibitions/location/3",
+   "link": "/exhibitions/\\d+-",
+   "exige": "Barra Funda",
+   "max": 6
+  },
+  {
+   "v": "Mendes Wood DM — Casa Iramaia",
+   "indice": "https://mendeswooddm.com/exhibitions/location/7",
+   "link": "/exhibitions/\\d+-",
+   "exige": "Casa Iramaia",
+   "max": 6
   }
  ],
  "pular": {},
@@ -136,7 +192,9 @@
   "Vila Mariana": "Sesc Vila Mariana",
   "Avenida Paulista": "Sesc Avenida Paulista",
   "Ipiranga": "Sesc Ipiranga",
-  "Parque Dom Pedro II": "Sesc Parque Dom Pedro II"
+  "Parque Dom Pedro II": "Sesc Parque Dom Pedro II",
+  "Casa Verde": "Sesc Casa Verde",
+  "Santo Amaro": "Sesc Santo Amaro"
  },
  "sescFora": [
   "São Carlos",
@@ -165,5 +223,18 @@
   "São Caetano",
   "Limeira",
   "Marília"
- ]
+ ],
+ "decididas": {
+  "https://fdag.com.br/exposicoes/frank-walter-filosofia-da-cor/": "no MAC Bahia, em Salvador",
+  "https://www.dangaleria.com.br/exposicoes/ordenar-para-desordenar-arte-como-transformacao": "na DAN Galeria Interior, em Votorantim",
+  "https://ccbb.com.br/sao-paulo/programacao/mostra-pitanga/": "mostra de cinema",
+  "https://ccbb.com.br/sao-paulo/programacao/15-anos-lamira/": "teatro",
+  "https://www.agentilcarioca.com.br/exhibitions/150-vivian-caccuri-anatomy-of-presence-schauwerk-sindelfingen-sindelfingen-alemanha/": "em Sindelfingen, Alemanha",
+  "https://mis-sp.org.br/exposicao/tudo-que-paira-nova-fotografia-2026/": "é a Tudo que paira, já na base",
+  "https://galatea.art/exhibitions/258?language=pt": "na Caixa Cultural São Paulo, já na base",
+  "https://galatea.art/exhibitions/269?language=pt": "é o Panorama do MAM, já na base",
+  "https://yehudihollanderpappi.com/exhibitions/a-continuidade-da-materia-nao-elimina-a-separacao-que-a-propriedade-produz": "o site escreveu 2040",
+  "https://www.sescsp.org.br/programacao/descubra-seu-dinossauro-ciencia-arte-e-tecnicas-mistas": "atividade de ciência",
+  "https://www.sescsp.org.br/programacao/nos-arte-ciencia-por-mulheres": "mostra de ciência"
+ }
 }

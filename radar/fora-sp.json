@@ -1,0 +1,93 @@
+{
+ "aviso": "Mostras em outras cidades vistas nos sites das casas de SP. Semente dos outros Vernissages.",
+ "itens": [
+  {
+   "cidade": "Alemanha",
+   "galeria": "Galatea",
+   "t": "Dense Moves/Momente von Verbundenheit",
+   "ini": "2026-11-27",
+   "fim": "2027-04-25",
+   "link": "https://galatea.art/exhibitions/280?language=pt"
+  },
+  {
+   "cidade": "Curitiba",
+   "galeria": "Simões de Assis",
+   "t": "Coreografias do Corpo (Diambe, Tunji Adeniyi-Jones), 2026",
+   "ini": "2026-11-10",
+   "fim": "2027-01-15",
+   "link": "https://www.simoesdeassis.com/exposicoes/coreografias-do-corpo"
+  },
+  {
+   "cidade": "Fortaleza",
+   "galeria": "Pinakotheke São Paulo",
+   "t": "Abstração como linguagem",
+   "ini": "2026-11-17",
+   "fim": "2027-02-06",
+   "link": "https://pinakotheke.com.br/exhibitions/39-abstracao-como-linguagem-pinakotheke-fortaleza/overview/"
+  },
+  {
+   "cidade": "Lisboa",
+   "galeria": "DAN Galeria",
+   "t": "Expo Anunciação | Convento em Lisboa",
+   "ini": "2026-11-04",
+   "fim": "2027-03-28",
+   "link": "https://www.dangaleria.com.br/exposicoes/expo-anunciacao-convento-em-lisboa"
+  },
+  {
+   "cidade": "Mallorca",
+   "galeria": "Baró Galeria",
+   "t": "Latent",
+   "ini": "2026-09-19",
+   "fim": "2027-03-15",
+   "link": "https://barogaleria.com/exhibitions/218-latent-alexandre-farto-aka-vhils/"
+  },
+  {
+   "cidade": "Paris",
+   "galeria": "Baró Galeria",
+   "t": "IMAYMANAM PACHA, Toutes les formes, un seul secret",
+   "ini": "2026-10-29",
+   "fim": "2027-01-06",
+   "link": "https://barogaleria.com/exhibitions/221-imaymanam-pacha-toutes-les-formes-un-seul-secret-violeta-quispe/"
+  },
+  {
+   "cidade": "Paris",
+   "galeria": "Baró Galeria",
+   "t": "Exhibitions in Palma, Paris & Abu Dhabi",
+   "ini": "2026-10-29",
+   "fim": "2027-01-06",
+   "link": "https://barogaleria.com/exhibitions/current/"
+  },
+  {
+   "cidade": "Rio de Janeiro",
+   "galeria": "Fortes D'Aloia & Gabriel — Galeria",
+   "t": "Fernanda Gomes",
+   "ini": "2026-12-05",
+   "fim": "2027-02-20",
+   "link": "https://fdag.com.br/exposicoes/fernanda-gomes-carpintaria/"
+  },
+  {
+   "cidade": "Rio de Janeiro",
+   "galeria": "A Gentil Carioca SP",
+   "t": "Romain Dumesnil: EXORAMA",
+   "ini": "2026-11-14",
+   "fim": "2027-01-16",
+   "link": "https://www.agentilcarioca.com.br/exhibitions/153-romain-dumesnil-exorama/"
+  },
+  {
+   "cidade": "Rio de Janeiro",
+   "galeria": "A Gentil Carioca SP",
+   "t": "AMIGO OCULTO",
+   "ini": "2026-11-14",
+   "fim": "2027-01-16",
+   "link": "https://www.agentilcarioca.com.br/exhibitions/154-amigo-oculto/"
+  },
+  {
+   "cidade": "Salvador",
+   "galeria": "Galatea",
+   "t": "JOSÉ ADÁRIO: Raiz de Ferro",
+   "ini": "2026-09-30",
+   "fim": "2027-01-24",
+   "link": "https://galatea.art/exhibitions/271?language=pt"
+  }
+ ]
+}

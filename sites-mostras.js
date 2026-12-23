@@ -67,6 +67,8 @@ function iso(a, m, d) {
   return isNaN(t) || t.toISOString().slice(0, 10) !== s ? null : s;     // barra 31/02
 }
 function datas(txt) {
+  /* "11 de novembro, 2026" vira "11 de novembro 2026" (a vírgula sai, o tamanho fica) */
+  txt = txt.replace(/([a-zç]{3,}),( \d{4}\b)/gi, '$1 $2');
   const out = [];
   for (const m of txt.matchAll(RE_DATA)) {
     const d = +(m[1] || m[5] || m[7]), mm = m[8] ? +m[8] : MES[norm(m[2] || m[4]).slice(0, 3)];
@@ -165,7 +167,7 @@ async function detalhes(f) {
 }
 
 /* ---------- página da mostra ---------- */
-const FORA = /\b(Rio de Janeiro|Curitiba|Belo Horizonte|Bras[ií]lia|Salvador|Recife|Porto Alegre|Fortaleza|Ribeir[aã]o Preto|Lisboa|Lisbon|Paris|New York|Nova York|Brussels|Bruxelas|Londres|London|Miami|Basel|Bruges|Germantown|Comporta|Mallorca|Mil[aã]o|Beijing|Havana|on-?line)\b/i;
+const FORA = /\b(Rio de Janeiro|Curitiba|Belo Horizonte|Bras[ií]lia|Salvador|Recife|Porto Alegre|Fortaleza|Ribeir[aã]o Preto|Lisboa|Lisbon|Paris|New York|Nova York|Brussels|Bruxelas|Londres|London|Miami|Basel|Bruges|Germantown|Comporta|Mallorca|Mil[aã]o|Beijing|Havana|Votorantim|S[aã]o Lu[ií]s|MAC[_ ]BAHIA|Bahia|Niter[oó]i|Alemanha|Germany|Lisbon|on-?line)\b/i;
 const meta = (h, p) => { const m = h.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]*>`, 'i')); const c = m && m[0].match(/content=("([^"]*)"|'([^']*)')/i); return c ? decodifica(c[2] || c[3] || '').trim() : ''; };
 const LIXO_TITULO = /^(home|exposi[cç][oõ]es|exposi[cç][aã]o|exhibitions?|em cartaz|p[aá]gina|not found|404|saiba mais|programa[cç][aã]o|menu)\b\s*$|p[aá]gina n[aã]o encontrada|page not found|oficina|workshop|visita mediada|palestra|semin[aá]rio|curso\b|edital|convocat/i;
 /* tira do título o nome da casa e a data que o site cola nele */
@@ -223,7 +225,13 @@ function lerPagina(html, url, f, textoDoLink) {
   /* a mesma mostra repetida na página, uma vez com o ano da abertura e outra sem: mesmo fim, vale a de abertura mais antiga */
   if (new Set(ps.map(x => x.fim)).size === 1) { const q = ps.slice().sort((a, b) => a.ini < b.ini ? -1 : 1)[0]; ps.length = 0; ps.push(q); }
   const it = norm(txt).indexOf(norm(titulo).slice(0, 24));
-  const p = (it >= 0 && ps.find(x => x.i >= it && x.i - it < 900)) || (ps[0].i < 900 || ps.length === 1 ? ps[0] : null);
+  let p = (it >= 0 && ps.find(x => x.i >= it && x.i - it < 900)) || (ps[0].i < 900 || ps.length === 1 ? ps[0] : null);
+  /* título só depois da data (Tomie Ohtake): vale o período colado em alguma menção ao título, se for um só */
+  if (!p) {
+    const alvo = norm(titulo).slice(0, 24), t = norm(txt), junto = new Set();
+    for (let i = t.indexOf(alvo); i >= 0; i = t.indexOf(alvo, i + 1)) ps.filter(x => Math.abs(x.i - i) < 420).forEach(x => junto.add(x));
+    if (junto.size && new Set([...junto].map(x => x.ini + x.fim)).size === 1) p = [...junto][0];
+  }
   if (!p) return { duvida: 'mais de um período na página, não dá para saber qual é o dela', titulo };
   const perto = txt.slice(Math.max(0, p.i - 160), p.i + 160);
   return { titulo, ini: p.ini, fim: p.fim, perto, imgs: imagens(html, url), url };
@@ -309,7 +317,8 @@ async function main() {
   const linhas = txt.split('\n');
   const ini0 = linhas.findIndex(l => /^const EXPOS = \[/.test(l));
   let fim0 = ini0; while (fim0 < linhas.length && !/^\];/.test(linhas[fim0])) fim0++;
-  const novas = [], completas = [], duvidas = [], falhas = [], ok = [];
+  const novas = [], completas = [], duvidas = [], falhas = [], ok = [], fora = [];
+  const decididas = new Set(Object.keys(cfg.decididas || {}).map(u => u.replace(/\/$/, '')));   // já olhei e não é para entrar: nunca mais vira dúvida
   const { PROIBIDOS } = require('./check.js');
 
   const sesc = async () => {
@@ -332,7 +341,7 @@ async function main() {
       const v = cfg.sesc[c.unidade];
       if (v === false || (v === undefined && cfg.sescFora.includes(c.unidade))) continue;
       const nota = p => duvidas.push({ v: v || 'Sesc ' + c.unidade, u: c.u, t: c.titulo, p: `${p} (${br(c.ini)} a ${br(c.fim)})` });
-      if (c.fim < HOJE || (so && !norm(v || '').includes(norm(so)))) continue;
+      if (c.fim < HOJE || (so && !norm(v || '').includes(norm(so)))) continue; if (decididas.has(c.u.replace(/\/$/, '')) || /^visita\b|media[cç][aã]o/i.test(c.titulo)) continue;
       if (!v) { nota('unidade que não está no diretório'); continue; }
       const jaTem = [...D.expos.filter(x => x.v === v), ...novas.filter(x => x.v === v)].find(x => mesmoTitulo(x.t, c.titulo));
       if (jaTem) { if (jaTem.fim !== c.fim) nota(`o site dá outra data; a base diz até ${jaTem.fim ? br(jaTem.fim) : 'sem fim'}`); continue; }
@@ -350,6 +359,7 @@ async function main() {
     if (r.erro) { falhas.push(`${f.v}: ${r.erro}`); return; }
     let lidas = 0;
     for (const l of r.links) {
+      if (decididas.has(l.u.replace(/\/$/, ''))) { lidas++; continue; }
       const h = await pegar(l.u); if (h.erro) continue;
       const e = lerPagina(h.html, h.url, f, l.t);
       if (e.duvida) { if (e.titulo) duvidas.push({ v: f.v, u: l.u, t: e.titulo, p: e.duvida, fraca: true }); continue; }
@@ -369,11 +379,12 @@ async function main() {
         continue;
       }
       if (D.expos.some(x => x.ini === e.ini && x.fim === e.fim && mesmoTitulo(x.t, e.titulo))) continue;   // já está em outra sede da mesma galeria
+      /* em outra cidade não é dúvida: não entra em SP e fica guardada para o Vernissages de lá */
+      const cidade = (e.titulo + ' ' + e.perto + ' ' + l.t).match(FORA);
+      if (cidade && !f.exige) { if (!fora.some(x => x.link === l.u)) fora.push({ cidade: cidade[0], galeria: f.v, t: e.titulo, ini: e.ini, fim: e.fim, link: l.u }); continue; }
       if (dias(HOJE, e.ini) > 45) { nota('abre daqui a mais de 45 dias'); continue; }
       if (dias(e.ini, e.fim) > 420) { nota('período longo demais, pode ser erro de digitação do site'); continue; }
       if (dias(e.ini, e.fim) < 5) { nota('período curto demais, parece evento'); continue; }
-      const fora = (e.perto + ' ' + l.t).match(FORA);
-      if (fora && !f.exige) { nota(`parece ser fora de São Paulo ou virtual (${fora[0]})`); continue; }
       if (/[\[\]!?@#]|https?:/.test(e.titulo)) { nota('título duvidoso'); continue; }
       if (PROIBIDOS.some(p => norm(e.titulo).includes(p))) { nota('título fora da voz'); continue; }
       if (daCasa.some(x => x.ini === e.ini && x.fim === e.fim && !r.links.some(k => k.u !== l.u && mesmoTitulo(x.t, k.t || decodeURIComponent(k.u.split('/').filter(Boolean).pop()).replace(/-/g, ' '))))) { nota('mesmo período de outra mostra da casa, pode ser a mesma com outro nome'); continue; }
@@ -395,17 +406,20 @@ async function main() {
   await doSesc;
 
   novas.sort((a, b) => a.v.localeCompare(b.v) || a.t.localeCompare(b.t));
-  const L = [`# Mostras lidas nos sites oficiais — ${HOJE}`, '', `${casas.length} casas · ${ok.length} lidas · ${novas.length} nova(s) · ${completas.length} completada(s) · ${duvidas.length} dúvida(s) · ${falhas.length} sem leitura`, '', '## Entraram'];
+  const L = [`# Mostras lidas nos sites oficiais — ${HOJE}`, '', `${casas.length} casas · ${ok.length} lidas · ${novas.length} nova(s) · ${completas.length} completada(s) · ${duvidas.filter(d => !d.fraca).length} dúvida(s) · ${fora.length} em outra cidade · ${falhas.length} sem leitura`, '', '## Entraram'];
   novas.forEach(n => L.push(`- **${n.v}**: ${n.t} · ${br(n.ini)} a ${br(n.fim)}${n.img ? '' : ' · sem imagem'} · ${n._u}`));
   completas.forEach(c => L.push('- ' + c));
   L.push('', '## Dúvidas (não entraram)');
   duvidas.filter(d => !d.fraca).forEach(d => L.push(`- **${d.v}**: ${d.t}: ${d.p} · ${d.u}`));
+  L.push('', '## Em outra cidade (guardadas, não entram em SP)');
+  fora.forEach(x => L.push(`- ${x.cidade} · **${x.galeria}**: ${x.t} · ${x.link}`));
   L.push('', '## Casas que o robô não conseguiu ler');
   falhas.sort().forEach(x => L.push('- ' + x));
   const semNada = D.venues.filter(v => v.tipo !== 'feira' && ![...D.expos, ...novas].some(e => e.v === v.name && (!e.fim || e.fim >= HOJE)));
   L.push('', `## Casas sem nenhuma mostra na base (${semNada.length})`, '', semNada.map(v => v.name).join(' · '));
   console.log(L.join('\n'));
   if (flag('relatorio', null)) fs.writeFileSync(path.resolve(RAIZ, flag('relatorio')), L.join('\n') + '\n');
+  if (!SECO && !so) fs.writeFileSync(path.join(RAIZ, 'radar/fora-sp.json'), JSON.stringify({ aviso: 'Mostras em outras cidades vistas nos sites das casas de SP. Semente dos outros Vernissages.', itens: fora.sort((a, b) => a.cidade.localeCompare(b.cidade) || a.link.localeCompare(b.link)) }, null, 1) + '\n');
   if (!SECO && (novas.length || completas.length)) {
     linhas.splice(fim0, 0, ...novas.map(e => `{t:"${aspas(e.t)}",a:"${aspas(e.a)}",v:"${aspas(e.v)}",ini:"${e.ini}",fim:"${e.fim}",d:"${aspas(e.d)}",img:"${aspas(e.img)}",cred:"${aspas(e.cred)}"},`));
     fs.writeFileSync(DADOS, linhas.join('\n'));

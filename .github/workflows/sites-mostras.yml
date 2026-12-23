@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
-          git add dados.js img
+          git add dados.js img radar/fora-sp.json
           if git diff --staged --quiet; then echo "Nada novo hoje."; exit 0; fi
           git commit -m "sites oficiais: mostras e datas do dia"
           for i in 1 2 3 4 5; do
