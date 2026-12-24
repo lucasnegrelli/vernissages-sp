@@ -1,6 +1,6 @@
 /* Logo pequeno vivo: as letras vestem um trecho da obra que está mais perto do centro da tela e trocam conforme
    a pessoa rola. Vale para a barra da home (#topoLogo) e para o topo das páginas internas (.topo .logo).
-   Página sem imagem usa a última obra vista; sem nenhuma, fica preto. */
+   Página sem obra fica com o logo preto. */
 (function () {
   var el = document.getElementById('topoLogo') || document.querySelector('.topo .logo'); if (!el) return;
   if (document.querySelector('.cz')) return;           /* na página da casa quem tem a cor é a página */
@@ -61,6 +61,7 @@
     if (!(u in cache)) { try { cache[u] = textura(best.im); } catch (e) { cache[u] = ''; } }
     veste(u, cache[u]);
   }
+  if (!document.querySelector('.rc img,.capa-casa img') && el.id !== 'topoLogo') return;   /* página sem obra: logo preto */
   try { var g = localStorage.getItem('vspLogo'); if (g) veste('guardada', g); } catch (e) {}
   var t = 0; function agenda() { if (!t) t = setTimeout(function () { t = 0; escolhe(); }, 260); }
   addEventListener('scroll', agenda, { passive: true }); document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') agenda(); }, true); addEventListener('load', function () { setTimeout(escolhe, 500); }); setTimeout(escolhe, 1500);

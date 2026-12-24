@@ -308,10 +308,8 @@ function paginaArquivo(expos) {
 
   const corpo = `
 <h1 class="g">Acervo</h1>
-<p class="lede">${expos.length} mostras desde ${COMECO}, ${nAgora} em cartaz ou por abrir.</p>
+<p class="lede">${expos.length - nAgora} exposições que já passaram, desde ${COMECO}. O que está em cartaz fica na <a href="${SITE}/">Agenda</a>.</p>
 <input class="busca" id="q" type="search" placeholder="Buscar título, artista, espaço ou bairro" autocomplete="off">
-<div class="chips" id="fs"><span class="rot">Situação</span>
-<button type="button" class="chip on" data-s="all">Todas</button><button type="button" class="chip" data-s="on">Em cartaz</button><button type="button" class="chip" data-s="soon">Por abrir</button><button type="button" class="chip" data-s="off">Encerradas</button></div>
 <div class="chips" id="fy"${anos.length < 2 ? ' hidden' : ''}><span class="rot">Ano</span>
 <button type="button" class="chip on" data-y="all">Todos</button>${anos.map(y => `<button type="button" class="chip" data-y="${y}">${y}</button>`).join('')}</div>
 <div class="chips"><span class="rot">Espaço</span><select class="sel" id="fv" aria-label="Espaço"><option value="all">Todos os espaços</option>${espacos.map(v => `<option value="${esc(slug(v))}">${esc(v)}</option>`).join('')}</select></div>
@@ -324,12 +322,13 @@ ${porAno[y].map(e => itemMostra(e)).join('\n')}
 
   const scripts = `<script>
 (function(){
-var st={s:'all',y:'all',v:'all',q:''},lis=[].slice.call(document.querySelectorAll('ul.lista li')),secs=[].slice.call(document.querySelectorAll('section.ano'));
+var st={y:'all',v:'all',q:''},lis=[].slice.call(document.querySelectorAll('ul.lista li')),secs=[].slice.call(document.querySelectorAll('section.ano'));
 var lim=48;
 function ap(mais){
   var n=0;lim=mais===true?lim+48:48;
   lis.forEach(function(li){
-    var ok=(st.s==='all'||li.dataset.s===st.s)&&(st.y==='all'||li.dataset.y===st.y)&&(st.v==='all'||li.dataset.v===st.v)&&(!st.q||li.dataset.b.indexOf(st.q)>-1);
+    /* sem busca, só o que já passou; buscando ou escolhendo um espaço, tudo */
+    var ok=(st.q||st.v!=='all'||li.dataset.s==='off')&&(st.y==='all'||li.dataset.y===st.y)&&(st.v==='all'||li.dataset.v===st.v)&&(!st.q||li.dataset.b.indexOf(st.q)>-1);
     if(ok)n++;li.style.display=ok&&n<=lim?'':'none';
   });
   document.getElementById('mais').hidden=n<=lim;
@@ -337,7 +336,7 @@ function ap(mais){
   document.getElementById('cont').innerHTML='<b>'+n+'</b> mostra'+(n===1?'':'s');
 }
 function chips(id,chave){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st[chave]=b.dataset[chave];ap();});}
-chips('fs','s');chips('fy','y');
+chips('fy','y');
 document.getElementById('mais').addEventListener('click',function(){ap(true)});
 document.getElementById('fv').addEventListener('change',function(){st.v=this.value;ap();});
 document.getElementById('q').addEventListener('input',function(){st.q=this.value.toLowerCase().trim();ap();});
@@ -353,43 +352,47 @@ ap();
 }
 
 /* ---------- artistas: busca, índice A-Z e ordem por número de mostras ---------- */
-function paginaArtistas(artistas) {
+function paginaArtistas(artistas, acervo) {
   const ks = Object.keys(artistas).sort((a, b) => artistas[a].nome.localeCompare(artistas[b].nome, 'pt'));
   const letra = k => { const c = artistas[k].nome.normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
   const grupos = {};
   ks.forEach(k => (grupos[letra(k)] = grupos[letra(k)] || []).push(k));
-  const letras = Object.keys(grupos).sort((a, b) => a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b));
-  const link = k => `<a href="${SITE}/a/${k}.html" data-b="${esc(artistas[k].nome.toLowerCase())}">${esc(artistas[k].nome)}</a>`;
-  const porQtd = [...ks].sort((a, b) => artistas[b].mostras.length - artistas[a].mostras.length || artistas[a].nome.localeCompare(artistas[b].nome, 'pt'));
+  const letras = Object.keys(grupos).sort((a, b) => a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)), id = l => 'l-' + (l === '#' ? 'num' : l);
+  const porId = Object.fromEntries(acervo.expos.map(e => [e.id, e])), agora = new Set(emCartaz(acervo).map(e => e.id));
+  const on = k => artistas[k].mostras.some(m => agora.has(m)), nOn = ks.filter(on).length;
+  /* obra que aparece ao passar o mouse: só de individual, para não mostrar trabalho de outra pessoa */
+  const obra = k => { const m = artistas[k].mostras.map(x => porId[x]).filter(x => x && x.img && artistasDe(x).length === 1).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0]; return m ? leveUrl(m, 'p') : ''; };
+  const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc(artistas[k].nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
 
-  const corpo = `
+  const corpo = `<div class="at" id="at">
 <h1 class="g">Artistas</h1>
-<p class="lede">${ks.length} artistas que expuseram em São Paulo.</p>
-<input class="busca" id="q" type="search" placeholder="Buscar artista" autocomplete="off">
-<div class="chips" id="ord"><span class="rot">Ordem</span><button type="button" class="chip on" data-o="az">A–Z</button><button type="button" class="chip" data-o="qtd">Mais mostras</button></div>
-<div class="chips" id="az"><span class="rot">Ir para</span>${letras.map(l => `<a class="chip" href="#l-${l === '#' ? 'num' : l}">${l}</a>`).join('')}</div>
-<div class="cont" id="cont" aria-live="polite"></div>
-<div id="porletra">
-${letras.map(l => `<section class="let" id="l-${l === '#' ? 'num' : l}"><h2>${l}</h2><div class="grid2">
+<div class="at-f"><div class="at-m" id="ord"><button type="button" data-o="todos" aria-pressed="true">Todos <span>${ks.length}</span></button><button type="button" data-o="on" aria-pressed="false">Em cartaz agora <span>${nOn}</span></button></div>
+<input class="busca" id="q" type="search" placeholder="Buscar artista" aria-label="Buscar artista" autocomplete="off"></div>
+<nav class="at-z" id="az" aria-label="Ir para a letra">${letras.map(l => `<a href="#${id(l)}">${l}</a>`).join('')}</nav>
+<p class="vh" id="cont" aria-live="polite"></p>
+${letras.map(l => `<section id="${id(l)}"><h2>${l}</h2><ul>
 ${grupos[l].map(link).join('\n')}
-</div></section>`).join('\n')}
-</div>
-<div id="porqtd" style="display:none"><div class="grid2">
-${porQtd.map(link).join('\n')}
-</div></div>`;
+</ul></section>`).join('\n')}
+<p class="at-n" id="nada" hidden>Ninguém com esse nome por aqui ainda.</p>
+</div>`;
 
   const scripts = `<script>
 (function(){
-var q='',modo='az';
+var q='',so=false,raiz=document.getElementById('at'),lis=[].slice.call(raiz.querySelectorAll('li')),secs=[].slice.call(raiz.querySelectorAll('section')),zs=[].slice.call(document.querySelectorAll('#az a'));
 function ap(){
-  var alvo=document.getElementById(modo==='az'?'porletra':'porqtd'),n=0;
-  [].forEach.call(alvo.querySelectorAll('.grid2 a'),function(a){var ok=!q||a.dataset.b.indexOf(q)>-1;a.style.display=ok?'':'none';if(ok)n++;});
-  [].forEach.call(alvo.querySelectorAll('section.let'),function(s){var v=[].some.call(s.querySelectorAll('a'),function(a){return a.style.display!=='none'});s.style.display=v?'':'none';});
-  document.getElementById('cont').innerHTML='<b>'+n+'</b> artista'+(n===1?'':'s');
+  var n=0; lis.forEach(function(l){var ok=(!q||l.dataset.b.indexOf(q)>-1)&&(!so||l.className==='on');l.hidden=!ok;if(ok)n++;});
+  secs.forEach(function(s,i){var v=!!s.querySelector('li:not([hidden])');s.hidden=!v;zs[i].classList.toggle('no',!v);});
+  document.getElementById('nada').hidden=n>0; document.getElementById('cont').textContent=n+(n===1?' artista':' artistas');
 }
-document.getElementById('q').addEventListener('input',function(){q=this.value.toLowerCase().trim();ap();});
-document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});modo=b.dataset.o;
-  document.getElementById('porletra').style.display=modo==='az'?'':'none';document.getElementById('porqtd').style.display=modo==='qtd'?'':'none';document.getElementById('az').style.display=modo==='az'?'':'none';ap();});
+document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();ap();});
+document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
+/* a obra acompanha o mouse, sempre do lado que tem espaço */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var im=new Image(),cx=document.createElement('div'),alvo=null; cx.className='at-o'; cx.appendChild(im); im.alt=''; document.body.appendChild(cx);
+  function poe(e){var w=cx.offsetWidth,h=cx.offsetHeight,g=document.createRange(),y=e.clientY-h/2; g.selectNodeContents(alvo); var r=g.getBoundingClientRect(),x=r.right+24; if(x+w>innerWidth-16)x=r.left-w-24; cx.style.transform='translate('+Math.max(16,x)+'px,'+Math.max(76,Math.min(innerHeight-h-16,y))+'px)';}
+  raiz.addEventListener('pointerover',function(e){var a=e.target.closest('a[data-o]'); if(a===alvo)return; alvo=a; cx.classList.remove('on'); if(!a)return; im.onload=function(){if(alvo===a){poe(e);cx.classList.add('on');}}; im.src=a.dataset.o;});
+  raiz.addEventListener('pointermove',function(e){if(alvo)poe(e);}); raiz.addEventListener('pointerleave',function(){alvo=null;cx.classList.remove('on');}); addEventListener('scroll',function(){alvo=null;cx.classList.remove('on');},{passive:true});
+}
 ap();
 })();
 </script>`;
@@ -850,6 +853,7 @@ ${faixa('Como funciona', `<div class="rb-c">
 ${faixa('Fontes da agenda', lista(agenda.map(([n, u]) => [n, u])))}
 ${faixa('Fontes de editais', lista(FONTES_EDITAIS.sites.map(([n, u]) => [esc(n), u])))}
 ${FONTES_EDITAIS.ig.length ? faixa('Editais no Instagram', lista(FONTES_EDITAIS.ig.map(([n, u]) => [esc(n), u]))) : ''}
+<p class="rb-id">Para ler sem abrir a agenda: <a href="${SITE}/exposicoes-em-cartaz.html">lista de tudo o que está em cartaz</a></p>
 <p class="rb-id">Identificação técnica: ${esc(UA_ROBO)}</p>
 </div>`;
   return pagina({
@@ -898,7 +902,7 @@ function main() {
   Object.keys(acervo.artistas).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, acervo.artistas[k], porId)));
 
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
-  fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas));
+  fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas, acervo));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
   fs.writeFileSync(path.join(RAIZ, '404.html'), pagina404(acervo));

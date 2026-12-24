@@ -3,6 +3,49 @@
   var cz = document.querySelector('.cz'); if (!cz) return;
   var raiz = document.documentElement.style;
 
+  /* ---------- o nome vira o logo ----------
+     1) encolhe parado embaixo da barra, na mesma velocidade em que a página sobe; 2) sobe para o lugar do logo, empurrando-o.
+     Onde o navegador liga animação à rolagem (ScrollTimeline) ela roda fora do script; nos outros, quadro a quadro. */
+  (function () {
+    var h1 = cz.querySelector('h1'), barra = document.querySelector('.topo'), logo = barra && barra.querySelector('.logo'), nav = barra && barra.querySelector('nav'); if (!h1 || !logo || !h1._cap) return;
+    var nm = document.createElement('div'), dentro = document.createElement('i'), lg = document.createElement('a'), corpo = document.body, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    nm.className = 'cz-nm'; nm.setAttribute('aria-hidden', 'true'); nm.appendChild(dentro); corpo.appendChild(nm);
+    lg.className = 'cz-lg'; lg.href = logo.href; lg.tabIndex = -1; lg.setAttribute('aria-hidden', 'true'); lg.innerHTML = '<i></i>'; lg.firstChild.textContent = logo.textContent; corpo.appendChild(lg);
+    var g = null, anim = [], pediu = 0;
+    function monta() {
+      anim.forEach(function (a) { a.cancel(); }); anim = []; logo.style.transform = '';
+      var f = parseFloat(getComputedStyle(h1).fontSize), r = h1.getBoundingClientRect(), hb = barra.offsetHeight, n = h1.children.length, w = 0;
+      dentro.innerHTML = h1.innerHTML; nm.style.fontSize = f + 'px';
+      [].forEach.call(h1.children, function (s) { w = Math.max(w, s.getBoundingClientRect().width); });
+      var X = r.left, T = r.top + scrollY, cap = h1._cap, alto = (n - 1) * .8 * f + (cap[1] - cap[0]) * f;
+      var cabe = nav.getBoundingClientRect().left - X - 16, k = Math.min(cabe / w, (n === 1 ? parseFloat(getComputedStyle(logo).fontSize) * .73 : hb * .62) / alto, .9);
+      /* conta pela tinta: o alto da letra fica parado sob a barra enquanto encolhe */
+      var Y = T + cap[0] * f, D1 = Math.max(1, alto * (1 - k)), D2 = Math.max(1, Y - (hb - alto * k) / 2);
+      g = { X: X, Y: Y, c: cap[0] * f, k: k, D1: D1, D: D1 + D2, sobe: D2 };
+      nm.style.setProperty('--sai', (hb / k) + 'px'); lg.style.cssText = 'padding-left:' + X + 'px;height:' + hb + 'px;width:' + (X + Math.max(w * k, logo.offsetWidth) + 6) + 'px';
+      lg.firstChild.style.fontSize = getComputedStyle(logo).fontSize; h1.style.opacity = 0;
+      if (window.ScrollTimeline && !calmo) try {
+        var op = { timeline: new ScrollTimeline({ source: document.documentElement, axis: 'block' }), rangeStart: '0px', rangeEnd: g.D + 'px', fill: 'both', easing: 'linear' }, m = D1 / g.D;
+        anim = [nm.animate([{ transform: pose(0) }, { transform: pose(D1), offset: m }, { transform: pose(g.D) }], op), logo.animate([{ transform: 'translateY(0px)' }, { transform: 'translateY(0px)', offset: m }, { transform: 'translateY(' + -hb + 'px)' }], op)];
+      } catch (e) { anim.forEach(function (a) { a.cancel(); }); anim = []; }
+      g.hb = hb; anda();
+    }
+    function pose(y) { var a = Math.min(1, Math.max(0, y / g.D1)), b = Math.min(1, Math.max(0, (y - g.D1) / g.sobe)); var z = 1 - (1 - g.k) * a; return 'translate(' + g.X + 'px,' + (g.Y - g.sobe * b - g.c * z) + 'px) scale(' + z + ')'; }
+    function anda() {
+      pediu = 0; var y = Math.max(0, scrollY), fim = y >= g.D - 1;
+      corpo.classList.toggle('cz-fx', fim); if (!fim) corpo.classList.remove('cz-vs');
+      if (calmo) { h1.style.opacity = ''; nm.style.opacity = fim ? 1 : 0; nm.style.transform = pose(g.D); logo.style.transform = fim ? 'translateY(' + -g.hb + 'px)' : ''; }
+      else if (!anim.length) { nm.style.transform = pose(y); logo.style.transform = 'translateY(' + -g.hb * Math.min(1, Math.max(0, (y - g.D1) / g.sobe)) + 'px)'; }
+    }
+    monta(); addEventListener('scroll', function () { if (!pediu) pediu = requestAnimationFrame(anda); }, { passive: true });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { monta(); }); ro.observe(h1); ro.observe(nav); }
+    /* mouse: aparece o Vernissages SP; toque: o primeiro mostra, o segundo leva à agenda; teclado: aparece com o foco */
+    var volta = 0, mostra = function (s) { corpo.classList.toggle('cz-vs', s && corpo.classList.contains('cz-fx')); };
+    lg.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') mostra(true); }); lg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') mostra(false); });
+    lg.addEventListener('click', function (e) { if (corpo.classList.contains('cz-vs')) return; e.preventDefault(); mostra(true); clearTimeout(volta); volta = setTimeout(function () { mostra(false); }, 2600); });
+    logo.addEventListener('focus', function () { mostra(true); }); logo.addEventListener('blur', function () { mostra(false); });
+  })();
+
   /* obra em pé ou quadrada: o texto encosta nela em vez de ficar do outro lado da tela */
   [].forEach.call(cz.querySelectorAll('.cz-c img'), function (im) { function ve() { if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.15) im.closest('.cz-c').classList.add('v'); } if (im.complete) ve(); else im.addEventListener('load', ve); });
 
