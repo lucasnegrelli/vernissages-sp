@@ -165,14 +165,14 @@ const VENUES = [
 {name:"MITS Galeria",ig:"mits.galeria",site:"https://www.mitsgaleria.art",addr:"Al. Tietê, 618, Casa 7",b:"Jardim Paulista",z:"Oeste",tipo:"galeria",lat:-23.5638,lng:-46.6644,info:"Galeria contemporânea criada em 2023."},
 /* site tirado em 23/09/2026: certificado SSL de mube.art.br esta
    expirado — navegador bloqueia. Reconferir quando renovarem. */
-{name:"MuBE",ig:"mube_sp",site:"",addr:"R. Alemanha, 221",b:"Jardim Europa",z:"Oeste",tipo:"institucional",lat:-23.5763,lng:-46.6764,info:"Museu Brasileiro de Escultura e Ecologia. Acervo arqueológico da FUMDHAM (Piauí) ao lado de escultura, desenho, pintura, gravura, fotografia e vídeo contemporâneos."},
+{name:"MuBE",ig:"mube_sp",site:"https://www.mube.space",addr:"R. Alemanha, 221",b:"Jardim Europa",z:"Oeste",tipo:"institucional",lat:-23.5763,lng:-46.6764,info:"Museu Brasileiro de Escultura e Ecologia. Acervo arqueológico da FUMDHAM (Piauí) ao lado de escultura, desenho, pintura, gravura, fotografia e vídeo contemporâneos."},
 {name:"Museu de Arte Sacra de São Paulo",site:"https://museuartesacra.org.br",addr:"Av. Tiradentes, 676",b:"Luz",z:"Centro",tipo:"institucional",lat:-23.5304,lng:-46.6314,info:"Na ala esquerda do Mosteiro da Luz. Via-Sacra de Victor Brecheret em terracota (1942–1946); obras de Anita Malfatti e Aldo Bonadei."},
 {name:"Museu Lasar Segall",site:"https://museulasarsegall.org.br",addr:"R. Berta, 111",b:"Vila Mariana",z:"Sul",tipo:"institucional",lat:-23.5947,lng:-46.6353,info:"Museu federal (Ibram) dedicado ao pintor e gravador Lasar Segall."},
 /* site tirado em 23/09/2026: oficinasculturais.org.br nao resolve (DNS
    morto, confirmado no navegador e por fetch direto — ENOTFOUND). */
 {name:"Paço das Artes",site:"https://pacodasartes.org.br",addr:"R. Dr. Albuquerque Lins, 1345",b:"Higienópolis",z:"Centro",tipo:"institucional",lat:-23.5420,lng:-46.6589,info:"Instituição da Secretaria de Cultura do Estado de SP."},
 {name:"Pinacoteca Contemporânea",site:"https://pinacoteca.org.br",addr:"Av. Tiradentes, 273",b:"Luz",z:"Centro",tipo:"institucional",lat:-23.5332,lng:-46.6333,info:"Terceiro prédio da Pinacoteca de São Paulo, inaugurado em 2023, integrado aos prédios Pina Luz e Pina Estação — ingresso único."},
-{name:"Quadra Galeria",ig:"quadragaleria",soIG:true,addr:"R. Barão de Tatuí, 521",b:"Vila Buarque",z:"Centro",tipo:"galeria",lat:-23.5405,lng:-46.6547,info:"Unidades em São Paulo e Rio de Janeiro."},
+{name:"Quadra Galeria",ig:"quadragaleria",site:"https://quadra.me",addr:"R. Barão de Tatuí, 521",b:"Vila Buarque",z:"Centro",tipo:"galeria",lat:-23.5405,lng:-46.6547,info:"Unidades em São Paulo e Rio de Janeiro."},
 /* site tirado em 23/09/2026: redbullstation.com.br nao resolve (DNS
    morto, confirmado por fetch direto — ENOTFOUND). */
 /* site tirado em 23/09/2026: galeriasancovsky.com nao resolve (DNS

@@ -12,7 +12,7 @@
    A foto escolhida mora em fotos-acervo.json { id: { img, cred, fonte } }; o gerar.js usa quando a mostra não tem foto.
 
    Uso: node radar-retro.js [--so=texto] [--max=N]   procura e grava candidatas em PENDENTE/retro/
-        node radar-retro.js --auto                   procura e já aplica as certas: nome do arquivo cita a mostra ou o artista
+        node radar-retro.js --auto                   só o que está em cartaz ou por abrir; aplica as certas: nome do arquivo cita a mostra ou o artista
         node radar-retro.js --aplicar=escolhas.json  { "id": 2 } aplica as escolhidas a olho */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -188,8 +188,9 @@ async function main() {
   const F = lerJSON(ARQ, {}), W = {}; new Function('window', fs.readFileSync(path.join(RAIZ, 'dados.js'), 'utf8'))(W);
   const sites = new Map(W.DATA.venues.map(v => [v.name, v.site]));
   let alvo = lerJSON(path.join(RAIZ, 'acervo.json'), { expos: [] }).expos.filter(e => !e.img && !F[e.id] && (!SO || norm(e.t + ' ' + e.v).includes(SO)));
-  if (MAX) alvo = alvo.slice(0, MAX);
   const hj = new Date().toISOString().slice(0, 10), aberta = e => !e.fim || e.fim >= hj;
+  if (AUTO) alvo = alvo.filter(aberta);                                      // a rotina só procura o que está em cartaz: encerrada que não achou, não acha mais (pedido de 23/12/2026)
+  if (MAX) alvo = alvo.slice(0, MAX);
   alvo.sort((a, b) => aberta(b) - aberta(a));                                 // em cartaz primeiro
   const ate = Date.now() + 15 * 60000;                                       // teto: o que sobrar fica para a próxima rodada
   const g = new Map(); alvo.forEach(e => g.has(e.v) ? g.get(e.v).push(e) : g.set(e.v, [e]));

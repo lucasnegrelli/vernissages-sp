@@ -1,12 +1,12 @@
 name: Radar retroativo de fotos
 
-# Procura foto para as mostras do acervo que ficaram sem imagem, inclusive as que já encerraram: site da casa
+# Procura foto para as mostras em cartaz que estão sem imagem (as encerradas já foram procuradas em 23/12/2026): site da casa
 # (arquivo, sitemap, busca) e imprensa de arte que aceita robô. Sem IA e sem custo. Só aplica quando o nome do
 # arquivo cita a mostra ou o artista; o resto aparece no resumo da rodada para alguém olhar.
 
 on:
   schedule:
-    - cron: '40 9 * * 1,4'      # segunda e quinta, 06:40 em SP
+    - cron: '40 9 * * 1'      # segunda, 06:40 em SP
   workflow_dispatch:
 
 permissions:
