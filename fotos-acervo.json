@@ -4,6 +4,11 @@
   "cred": "Cortesia MIS — Museu da Imagem e do Som",
   "fonte": "https://mis-sp.org.br/exposicao/50-anos-sem-jk/"
  },
+ "a-mae-contempla-o-mar-cristina-salgado--pinacoteca-de-sao-paulo": {
+  "img": "img/a-mae-contempla-o-mar-cristina-salgado-pinacoteca-de-sao-paulo.jpg",
+  "cred": "Divulgação Pinacoteca de São Paulo",
+  "fonte": "https://saopauloparacriancas.com.br/exposicao-pinacoteca-cristina-salgado/"
+ },
  "a-palavra-errada-rebecca-watson-horn--fortes-d-aloia-e-gabriel-galeria": {
   "img": "img/a-palavra-errada-rebecca-watson-horn-fortes-d-aloia-e-gabriel-galeria.jpg",
   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria",
@@ -98,6 +103,11 @@
   "img": "img/ecos-ricardo-ribeiro-galeria-marcelo-guarnieri.jpg",
   "cred": "Cortesia Galeria Marcelo Guarnieri",
   "fonte": "https://www.galeriamarceloguarnieri.com.br/ricardo-ribeiro-ecos"
+ },
+ "entrecodigos-imaginacao-e-realidade-na-era-da-ia--itau-cultural": {
+  "img": "img/entrecodigos-imaginacao-e-realidade-na-era-da-ia-itau-cultural.jpg",
+  "cred": "Divulgação Itaú Cultural",
+  "fonte": "https://ncnews.com.br/2026/12/03/itau-cultural-abre-exposicao-gratuita-sobre-inteligencia-artificial-com-27-obras-de-artistas-brasileiros-e-estrangeiros/"
  },
  "esgarcar--am-galeria": {
   "img": "img/esgarcar-am-galeria-acervo.jpg",
@@ -209,6 +219,11 @@
   "cred": "Cortesia MIS — Museu da Imagem e do Som",
   "fonte": "https://mis-sp.org.br/exposicao/mulheres-da-boca/"
  },
+ "natureza-tecida-somos-um-unico-fio--mata-lab-mata-sao-paulo": {
+  "img": "img/natureza-tecida-somos-um-unico-fio-mata-lab-mata-sao-paulo.jpg",
+  "cred": "Divulgação Mata Lab — Mata São Paulo",
+  "fonte": "https://dasartes.com.br/de-arte-a-z/sandra-anselmi-transforma-cogumelos-gigantes-em-metafora-da-interdependencia-na-primeira-mostra-da-mata-lab/"
+ },
  "nem-mais-nem-menos-carlos-zilio--galeria-raquel-arnaud": {
   "img": "img/nem-mais-nem-menos-carlos-zilio-galeria-raquel-arnaud.jpg",
   "cred": "Cortesia Galeria Raquel Arnaud",
@@ -309,6 +324,11 @@
   "cred": "Cortesia Casa de Cultura do Parque",
   "fonte": "https://ccparque.com.br/gabinete-politica-da-superficie/"
  },
+ "pop-andino-la-chola-poblete--masp": {
+  "img": "img/pop-andino-la-chola-poblete-masp.jpg",
+  "cred": "Divulgação MASP",
+  "fonte": "https://artebrasileiros.com.br/arte/exposicoes/la-chola-poblete-desafia-o-sistema/"
+ },
  "presenca-anna-maria-maiolino--galeria-luisa-strina": {
   "img": "img/presenca-anna-maria-maiolino-galeria-luisa-strina.jpg",
   "cred": "Cortesia Galeria Luisa Strina",
@@ -384,6 +404,11 @@
   "cred": "Cortesia Instituto Tomie Ohtake",
   "fonte": "https://www.institutotomieohtake.org.br/exposicoes/tatiana-blass-contrarregra/"
  },
+ "tecituras--farol-santander": {
+  "img": "img/tecituras-farol-santander.jpg",
+  "cred": "Divulgação Farol Santander",
+  "fonte": "https://arteref.com/exposicoes-e-eventos/mostra-tecituras-no-farol-santander-a-arte-textil-numa-dimensao-ampla/"
+ },
  "territorio-de-passagem-ruchita--mis-museu-da-imagem-e-do-som": {
   "img": "img/territorio-de-passagem-ruchita-mis-museu-da-imagem-e-do-som.jpg",
   "cred": "Cortesia MIS — Museu da Imagem e do Som",
@@ -418,6 +443,11 @@
   "img": "img/verso-na-encruzilhada-da-revolta-ravioli-e-ussami-galeria-vermelho.jpg",
   "cred": "Cortesia Galeria Vermelho",
   "fonte": "https://galeriavermelho.com.br/exposicoes/verso-na-encruzilhada-da-revolta/"
+ },
+ "vonta-de-vi-dada-dada-ernesto-neto-barra-funda--fortes-d-aloia-e-gabriel-galpao": {
+  "img": "img/vonta-de-vi-dada-dada-ernesto-neto-barra-funda-fortes-d-aloia-e-gabriel-galpao.jpg",
+  "cred": "Cortesia Fortes D'Aloia & Gabriel — Galpão",
+  "fonte": "https://fdag.com.br/exposicoes/vonta-de-vi-dada-dada/"
  },
  "vonta-de-vi-dada-dada-ernesto-neto-jardins--fortes-d-aloia-e-gabriel-galeria": {
   "img": "img/vonta-de-vi-dada-dada-ernesto-neto-jardins-fortes-d-aloia-e-gabriel-galeria.jpg",
