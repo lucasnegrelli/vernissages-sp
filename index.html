@@ -418,16 +418,18 @@ footer a:hover{color:var(--terra)}
 .barra.i em{background:#A8A8A8}
 .cta{background:var(--ink);color:var(--paper)}.cta .bt{border-color:var(--paper);color:var(--paper)}.cta .bt:hover{background:var(--paper);color:var(--ink)}
 .hero figure .capa{background:var(--ink);color:var(--paper)}
-footer{border-top:0;padding:clamp(90px,14vh,170px) var(--gut) 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:26px clamp(20px,2.4vw,40px);color:var(--ink);font-size:17px;line-height:1.45;letter-spacing:-.01em;align-items:start}
-footer p{margin:0;max-width:12em;text-wrap:balance}footer .fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px)}footer .fd{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-footer nav{margin:0;grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:0 clamp(20px,2.4vw,40px);font-size:inherit;font-weight:500;color:inherit}
-footer .peq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 26px;font-size:14px}
+/* rodapé: tudo numa linha até a margem direita e a marca de ponta a ponta */
+footer{border-top:0;padding:clamp(90px,14vh,170px) var(--gut) 24px;color:var(--ink);font-size:17px;line-height:1.45;letter-spacing:-.01em}
+footer a:hover{opacity:.5;color:inherit}footer p{margin:0}footer .fl,footer .fp{display:flex;justify-content:space-between;align-items:baseline;gap:14px 40px;flex-wrap:wrap}
+footer nav{display:flex;flex-wrap:wrap;gap:6px clamp(18px,2.2vw,36px);margin:0;font-size:inherit;font-weight:500;letter-spacing:inherit;text-transform:none;line-height:inherit}
+footer .fg{display:block;margin:clamp(40px,5vw,76px) 0 clamp(20px,2vw,30px);font-weight:800;text-transform:uppercase;font-size:11vw;line-height:.8;letter-spacing:-.065em;white-space:nowrap}
+footer .fp{font-size:14px;align-items:center}footer .fp div{display:flex;align-items:center;gap:20px}footer .ig{align-self:auto;font-size:21px}
 footer .ig svg,footer .ig{display:block}footer .ig{align-self:flex-start;font-size:22px}
 .end{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.end:hover{opacity:.55}
 .painel .end{display:block;font-size:14px;margin:4px 0 6px}
 .botoes .bt.ico{padding:0 13px}.item .lk .ico svg{display:block}
 footer .peq a{color:inherit}.visits{margin:0}
-@media(max-width:700px){.barra-fixa{height:50px}.barra-fixa b.vivo{font-size:20px}footer{grid-template-columns:minmax(0,1fr)}footer p{max-width:none}footer .fc{grid-template-columns:1fr 1fr;gap:22px 20px}footer .fd{grid-column:1/-1;flex-direction:row;gap:20px;align-items:center}}
+@media(max-width:700px){.barra-fixa{height:50px}.barra-fixa b.vivo{font-size:20px}footer .fl{display:block}footer .fl p{margin-bottom:20px}footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}footer .fg{margin:44px 0 20px}}
 </style>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="medir.js"></script>
@@ -536,16 +538,12 @@ footer .peq a{color:inherit}.visits{margin:0}
 </section>
 
 <footer>
-  <p>Exposições em São Paulo, todo dia.</p>
-  <div class="fc"><nav aria-label="Rodapé">
+<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé">
     <a href="#agenda">Agenda</a><a href="arquivo.html">Acervo</a>
-    <a href="artistas.html">Artistas</a><a href="editais.html">Editais</a><a href="#divulgue" data-act="form">Divulgue</a>
-  </nav>
-  <div class="fd"><a href="https://instagram.com/vernissagessp" target="_blank" rel="me noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="robo.html">Fontes e robô</a></div></div>
-  <div class="peq">
-    <span class="updft">Agenda revista em <span id="upd"></span>. Confirme com a casa antes de sair.</span>
-    <div class="visits" id="visits"><b id="vc">–</b> visitas</div>
-  </div>
+    <a href="artistas.html">Artistas</a><a href="editais.html">Editais</a><a href="#divulgue" data-act="form">Divulgue</a><a href="robo.html">Fontes e robô</a>
+  </nav></div>
+<div class="fg"><a href="#" aria-label="Vernissages SP, início">Vernissages SP</a></div>
+<div class="fp"><span class="updft">Agenda revista em <span id="upd"></span>. Confirme com a casa antes de sair.</span><div><div class="visits" id="visits"><b id="vc">–</b> visitas</div><a href="https://instagram.com/vernissagessp" target="_blank" rel="me noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>
 
 <div id="modalBg"><div id="modal" role="dialog" aria-modal="true" data-lenis-prevent></div></div>
@@ -1680,6 +1678,27 @@ iniciaMovimento();
 /* PWA REMOVIDO: desinstala qualquer service worker antigo e apaga os caches, sem recarregar a página. */
 if('serviceWorker' in navigator){try{navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister().catch(()=>{}))).catch(()=>{});}catch(_){}}
 if(window.caches){try{caches.keys().then(ks=>ks.forEach(k=>caches.delete(k).catch(()=>{}))).catch(()=>{});}catch(_){}}
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.cz h1,.mc h2,footer .fg')); if(!els.length)return;
+  var c=document.createElement('canvas').getContext('2d');
+  function quebras(p,n){ if(n===1)return [[p.join(' ')]]; var r=[]; for(var i=1;i<=p.length-n+1;i++)quebras(p.slice(i),n-1).forEach(function(q){r.push([p.slice(0,i).join(' ')].concat(q));}); return r; }
+  function tinta(t){ var m=c.measureText(t.toUpperCase()); return {a:m.width/100,e:m.actualBoundingBoxLeft/100,w:(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/100}; }
+  function ajusta(h){
+    var alvo=h.querySelector('a')||h, nome=h._nome||(h._nome=h.textContent.trim()), p=nome.split(' '), pai=h.parentNode, st=getComputedStyle(pai);
+    var W=pai.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight), top=null;
+    c.font='800 100px '+getComputedStyle(h).fontFamily; if('letterSpacing' in c)c.letterSpacing='-6.5px';
+    for(var n=1;n<=Math.min(4,p.length)&&!(top&&(innerWidth>=800||top.f>=27));n++){ top=null; quebras(p,n).forEach(function(l){ var f=W/Math.max.apply(null,l.map(function(x){return tinta(x).w;})); if(!top||f>top.f)top={f:f,l:l}; }); }
+    h.style.marginLeft='0'; h.style.fontSize=top.f+'px'; h.setAttribute('aria-label',nome); alvo.textContent='';
+    top.l.forEach(function(x){ var s=document.createElement('span'); s.style.cssText='display:block;width:max-content;white-space:nowrap;margin-left:'+tinta(x).e+'em'; s.textContent=x; alvo.appendChild(s); s._t=tinta(x); });
+    /* a página pode espaçar as letras um pouco diferente da régua: acerta pela largura real */
+    for(var k=0;k<2;k++){ var f=parseFloat(h.style.fontSize), m=0; [].forEach.call(alvo.children,function(s){ m=Math.max(m,s.getBoundingClientRect().width+(s._t.w-s._t.a)*f); }); if(m)h.style.fontSize=f*W/m+'px'; }
+  }
+  function todos(){ els.forEach(ajusta); }
+  todos(); if(document.fonts&&document.fonts.load)document.fonts.load('800 100px Switzer').then(todos,function(){});
+  var lw=innerWidth; addEventListener('resize',function(){ if(innerWidth!==lw){lw=innerWidth;todos();} });
+})();
 </script>
 </body>
 </html>
