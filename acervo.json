@@ -5015,7 +5015,7 @@
    "zona": "Oeste",
    "addr": "R. Alemanha, 221",
    "tipo": "institucional",
-   "site": "",
+   "site": "https://www.mube.space",
    "ig": "mube_sp",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-23"
@@ -5566,7 +5566,7 @@
    "zona": "Centro",
    "addr": "R. Barão de Tatuí, 521",
    "tipo": "galeria",
-   "site": "",
+   "site": "https://quadra.me",
    "ig": "quadragaleria",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-23"
@@ -9663,7 +9663,7 @@
    "b": "Jardim Europa",
    "z": "Oeste",
    "tipo": "institucional",
-   "site": "",
+   "site": "https://www.mube.space",
    "ig": "mube_sp",
    "info": "Museu Brasileiro de Escultura e Ecologia. Acervo arqueológico da FUMDHAM (Piauí) ao lado de escultura, desenho, pintura, gravura, fotografia e vídeo contemporâneos."
   },
@@ -9733,7 +9733,7 @@
    "b": "Vila Buarque",
    "z": "Centro",
    "tipo": "galeria",
-   "site": "",
+   "site": "https://quadra.me",
    "ig": "quadragaleria",
    "info": "Unidades em São Paulo e Rio de Janeiro."
   },

@@ -283,6 +283,10 @@
   "f": "#1a1a1a",
   "t": "#ffffff"
  },
+ "sala-de-video-edgar-calel--masp": {
+  "f": "#95dea3",
+  "t": "#5c5103"
+ },
  "uma-obra-pintura-sem-fim--pinacoteca-de-sao-paulo": {
   "f": "#628a0e",
   "t": "#0a0a0a"
@@ -702,9 +706,5 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
- },
- "sala-de-video-edgar-calel--masp": {
-  "f": "#95dea3",
-  "t": "#5c5103"
  }
 }
