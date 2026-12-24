@@ -1,0 +1,64 @@
+name: Radar retroativo de fotos
+
+# Procura foto para as mostras do acervo que ficaram sem imagem, inclusive as que já encerraram: site da casa
+# (arquivo, sitemap, busca) e imprensa de arte que aceita robô. Sem IA e sem custo. Só aplica quando o nome do
+# arquivo cita a mostra ou o artista; o resto aparece no resumo da rodada para alguém olhar.
+
+on:
+  schedule:
+    - cron: '40 9 * * 1,4'      # segunda e quinta, 06:40 em SP
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: radar-retro
+  cancel-in-progress: false
+
+jobs:
+  procurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RENDER_DIR: ${{ github.workspace }}/.render
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependências
+        run: |
+          mkdir -p .render && cd .render
+          echo '{"name":"render","private":true}' > package.json
+          npm i sharp >/dev/null 2>&1
+      - name: Procurar e aplicar
+        run: |
+          set -o pipefail
+          node radar-retro.js --auto | tee /tmp/retro.log
+          node miniaturas.js
+          node check.js
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "vernissages-bot"
+          git config user.email "actions@github.com"
+          git add dados.js img
+          [ -f fotos-acervo.json ] && git add fotos-acervo.json
+          if git diff --staged --quiet; then echo "Nenhuma foto nova."; exit 0; fi
+          git commit -m "Radar retroativo: fotos de mostras do acervo"
+          for i in 1 2 3 4 5; do
+            if git push; then gh workflow run build.yml; exit 0; fi
+            git fetch origin main && git rebase --autostash origin/main || exit 1
+            sleep 3
+          done
+          exit 1
+      - name: Resumo
+        if: always()
+        run: |
+          {
+            echo '## Radar retroativo'; echo '```'; tail -5 /tmp/retro.log 2>/dev/null || true; echo '```'
+            node -e "const R=require('./PENDENTE/retro/candidatas.json'),F=require('./fotos-acervo.json');const o=R.filter(r=>r.cands.length&&!F[r.id]);console.log('Para olhar: '+o.length);o.forEach(r=>console.log('- '+r.t+' ('+r.v+'): '+r.cands[0].url))" || true
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -429,4 +429,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error('ABORTADO: ' + e.message); process.exit(1); });
-module.exports = { lerAtividadeSesc, lerCartaoSesc, listaSesc, semTags, periodos, limpaTitulo, lerPagina, mesmoTitulo, links };
+module.exports = { lerAtividadeSesc, lerCartaoSesc, listaSesc, semTags, periodos, limpaTitulo, lerPagina, mesmoTitulo, links, permitido, pegar, decodifica, norm, meta };

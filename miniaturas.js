@@ -5,10 +5,10 @@
    O original não muda (o social e o recorte fechado precisam dele). Só faz o que falta ou o que mudou de data.
    Medido em 23/12/2026: a home baixava quase 12 MB no celular. Uso: node miniaturas.js */
 const fs = require('fs'), path = require('path');
-let sharp; for (const p of [path.join(__dirname, '.render', 'node_modules', 'sharp'), 'sharp']) { try { sharp = require(p); break; } catch (e) { /* próximo */ } }
+let sharp; for (const p of [path.join(process.env.RENDER_DIR || path.join(__dirname, '.render'), 'node_modules', 'sharp'), path.join(__dirname, '.render', 'node_modules', 'sharp'), 'sharp']) { try { sharp = require(p); break; } catch (e) { /* próximo */ } }
 if (!sharp) { console.error('sharp não instalado'); process.exit(1); }
 const usadas = new Set();
-for (const arq of ['dados.js', 'acervo.json']) {
+for (const arq of ['dados.js', 'acervo.json', 'fotos-acervo.json']) {
   const t = fs.existsSync(path.join(__dirname, arq)) ? fs.readFileSync(path.join(__dirname, arq), 'utf8') : '';
   for (const m of t.matchAll(/"(img\/(?![pg]\/)[^"\\]+\.(?:jpe?g|png|webp|avif))"/gi)) usadas.add(m[1]);
 }

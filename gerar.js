@@ -53,6 +53,10 @@ function carregarAcervo() {
   catch (e) { console.error('acervo.json ilegivel, recomecando:', e.message); return { expos: [], artistas: {}, venues: {} }; }
 }
 
+/* a mesma mostra registrada duas vezes (outro título, outra língua ou casa errada). Fica a outra. Conferido em 23/12/2026 */
+const DUPLICADAS = new Set(['fascination-and-affection-coletiva--galeria-nara-roesler', 'mensageiro-da-manha--almeida-e-dale', 'abstencoes-uma-miragem-mas-permanente--almeida-e-dale',
+  'para-criancas-experiencias-com-a-arte-desde-1968--pinacoteca-de-sao-paulo', 'a-fibra-que-conduz-ao-significado--espaco-republica', 'longitudes--galeria-marilia-razuk',
+  'tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo']);
 function mesclarAcervo(acervo, DATA) {
   const idx = new Map(acervo.expos.map(e => [e.id, e]));
   let novas = 0, atualizadas = 0;
@@ -79,8 +83,8 @@ function mesclarAcervo(acervo, DATA) {
   });
 
   /* mostra que trocou de casa no dados.js (endereço corrigido): o registro antigo sai, senão aparece duas vezes */
-  const novo = new Map(DATA.expos.map(e => [e.t + '|' + e.ini, slug(e.t) + '--' + slug(e.v)])), atuais = new Set(novo.values());
-  const velhas = new Set(acervo.expos.filter(e => { const n = novo.get(e.t + '|' + e.ini); return n && n !== e.id && !atuais.has(e.id); }).map(e => e.id));
+  const novo = new Map(DATA.expos.map(e => [e.t + '|' + e.ini, slug(e.t) + '--' + slug(e.v)])), atuais = new Set(DATA.expos.map(e => slug(e.t) + '--' + slug(e.v)));   // a mesma mostra pode estar em duas casas
+  const velhas = new Set(acervo.expos.filter(e => { const n = novo.get(e.t + '|' + e.ini); return DUPLICADAS.has(e.id) && !atuais.has(e.id) || n && n !== e.id && !atuais.has(e.id); }).map(e => e.id));
   if (velhas.size) {
     acervo.expos = acervo.expos.filter(e => !velhas.has(e.id));
     Object.values(acervo.artistas || {}).forEach(a => { a.mostras = a.mostras.filter(m => !velhas.has(m)); });
@@ -121,6 +125,9 @@ const { pagina, rc } = require('./site.js')(SITE, esc);
 
 /* ---------- datas e estado ---------- */
 const MESC = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+/* o guia começou em 2026: mostra que abriu antes e ainda estava em cartaz conta no ano em que entrou (23/12/2026) */
+const COMECO = '2026';
+const anoGuia = e => { const y = (e.ini || '').slice(0, 4); return y > COMECO ? y : COMECO; };
 const dCurta = d => d ? `${+d.slice(8, 10)} ${MESC[+d.slice(5, 7) - 1]}${d.slice(0, 4) !== HOJE.slice(0, 4) ? ' ' + d.slice(0, 4) : ''}` : '';
 const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 'T12:00:00Z')) / 864e5);
 
@@ -147,7 +154,7 @@ function itemMostra(m, extra) {
   const st = estado(m);
   const arts = artistasDe(m);
   const periodo = m.fim ? `${dCurta(m.ini)} → ${dCurta(m.fim)}` : `desde ${dCurta(m.ini)}`;
-  return `<li class="${st.k}" data-s="${st.k}" data-y="${(m.ini || '').slice(0, 4)}" data-v="${esc(slug(m.v))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + (m.bairro || '')).toLowerCase())}">
+  return `<li class="${st.k}" data-s="${st.k}" data-y="${anoGuia(m)}" data-v="${esc(slug(m.v))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + (m.bairro || '')).toLowerCase())}">
 ${m.img ? `<a class="thl" href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'p'), 'th')}</a>` : ''}
 <div class="tx">
 <a class="t" href="${SITE}/m/${m.id}.html">${esc(titCurto(m))}</a>
@@ -172,11 +179,11 @@ const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" ta
 
 /* título sem o " — Artista", que vai na linha de baixo */
 const titCurto = e => e.t.split(' — ')[0];
-const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n) && !/^coletiva$/i.test(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
+const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n) && !/^coletiva$/i.test(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).filter(x => !/^(coletiva|individual)$/i.test(x)).join(', '); };
 const trilhoMostras = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(titCurto(e))}</b>${quemMostra(e) ? `<em>${esc(quemMostra(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
 /* em cartaz primeiro, com foto primeiro, depois as que já fecharam */
 const vaiAo = l => [...l].sort((a, b) => (estado(a).k === 'off') - (estado(b).k === 'off') || !a.img - !b.img || (b.ini || '').localeCompare(a.ini || ''));
-const quandoCurto = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : estado(e).k === 'off' ? (e.ini || '').slice(0, 4) : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
+const quandoCurto = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : estado(e).k === 'off' ? anoGuia(e) : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
 const secao = (t, c) => `<section class="cz-g"><h2>${t}</h2>${c}</section>`;
 const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Boolean).map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   return h.length ? `<dl>${h.map(([d, x]) => `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''; };
@@ -192,14 +199,14 @@ function paginaExpo(e, acervo) {
   const img = imgUrl(e);
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
-  const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && e.t.split(' — ').slice(1).join(', ');
+  const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && arts[0] === t;   // mostra com o nome do artista: não repete embaixo
   const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? `Encerrada em ${dataLonga(e.fim)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
   const nota = e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
   const corpo = `
 <article class="mx${img ? '' : ' so'}">
-<h1${t.length > 34 ? ' class="l"' : ''}>${esc(t)}</h1>
-${arts.length ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
+<h1${t.length > 34 ? ' class="l"' : ''}>${xara ? `<a href="${SITE}/a/${slug(t)}.html">${esc(t)}</a>` : esc(t)}</h1>
+${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
 <div class="mx-g">
 ${img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 <div class="mx-t">
@@ -210,7 +217,7 @@ ${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
 ${st.k === 'off' ? '' : horasDl(e.v)}</div>
 </div>
 </div>
-${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${(x.ini || '').slice(0, 4)}`]))) : ''}
+${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${anoGuia(x)}`]))) : ''}
 ${outras.length ? secao(`Na mesma casa`, trilhoMostras(outras.map(x => [x, quandoCurto(x)]))) : ''}
 </article>`;
 
@@ -260,7 +267,7 @@ function paginaArtista(k, at, porId) {
 ${gal.length ? `<p class="ar-g">Na lista de artistas de ${gal.map(linkCasa).join(', ')}</p>` : ''}
 ${agoraF.map(m => `<div class="mx-g"><figure><a href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'g'))}</a>${m.cred ? `<figcaption>${esc(m.cred)}</figcaption>` : ''}</figure><div class="mx-t">${txt(m)}</div></div>`).join('\n')}
 ${agoraT.length ? secao('Em cartaz', `<div class="ar-t">${agoraT.map(m => `<div>${txt(m)}</div>`).join('')}</div>`) : ''}
-${foi.length ? secao('Já mostrou', trilhoMostras(vaiAo(foi).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${(m.ini || '').slice(0, 4)}`]))) : ''}
+${foi.length ? secao('Já mostrou', trilhoMostras(vaiAo(foi).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${anoGuia(m)}`]))) : ''}
 ${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a></li>`).join('')}</ul>`) : ''}
 </article>`;
 
@@ -277,40 +284,44 @@ ${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a 
 function paginaArquivo(expos) {
   const ord = [...expos].sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
   const porAno = {};
-  ord.forEach(e => { const y = (e.ini || '').slice(0, 4) || 's/data'; (porAno[y] = porAno[y] || []).push(e); });
+  ord.forEach(e => { const y = anoGuia(e); (porAno[y] = porAno[y] || []).push(e); });
   const anos = Object.keys(porAno).sort().reverse();
   const espacos = [...new Set(ord.map(e => e.v))].sort((a, b) => a.localeCompare(b, 'pt'));
   const nAgora = ord.filter(e => estado(e).k !== 'off').length;
 
   const corpo = `
 <h1 class="g">Acervo</h1>
-<p class="lede">${expos.length} mostras desde ${anos.length ? anos[anos.length - 1] : ''}, ${nAgora} em cartaz ou por abrir.</p>
+<p class="lede">${expos.length} mostras desde ${COMECO}, ${nAgora} em cartaz ou por abrir.</p>
 <input class="busca" id="q" type="search" placeholder="Buscar título, artista, espaço ou bairro" autocomplete="off">
 <div class="chips" id="fs"><span class="rot">Situação</span>
 <button type="button" class="chip on" data-s="all">Todas</button><button type="button" class="chip" data-s="on">Em cartaz</button><button type="button" class="chip" data-s="soon">Por abrir</button><button type="button" class="chip" data-s="off">Encerradas</button></div>
-<div class="chips" id="fy"><span class="rot">Ano</span>
+<div class="chips" id="fy"${anos.length < 2 ? ' hidden' : ''}><span class="rot">Ano</span>
 <button type="button" class="chip on" data-y="all">Todos</button>${anos.map(y => `<button type="button" class="chip" data-y="${y}">${y}</button>`).join('')}</div>
 <div class="chips"><span class="rot">Espaço</span><select class="sel" id="fv" aria-label="Espaço"><option value="all">Todos os espaços</option>${espacos.map(v => `<option value="${esc(slug(v))}">${esc(v)}</option>`).join('')}</select></div>
 <div class="cont" id="cont" aria-live="polite"></div>
-${anos.map(y => `<section class="ano" data-y="${y}"><h2>${y}</h2>
+${anos.map(y => `<section class="ano" data-y="${y}">${anos.length > 1 ? `<h2>${y}</h2>` : ''}
 <ul class="lista">
 ${porAno[y].map(e => itemMostra(e)).join('\n')}
-</ul></section>`).join('\n')}`;
+</ul></section>`).join('\n')}
+<button type="button" class="mais" id="mais" hidden>Ver mais</button>`;
 
   const scripts = `<script>
 (function(){
 var st={s:'all',y:'all',v:'all',q:''},lis=[].slice.call(document.querySelectorAll('ul.lista li')),secs=[].slice.call(document.querySelectorAll('section.ano'));
-function ap(){
-  var n=0;
+var lim=48;
+function ap(mais){
+  var n=0;lim=mais===true?lim+48:48;
   lis.forEach(function(li){
     var ok=(st.s==='all'||li.dataset.s===st.s)&&(st.y==='all'||li.dataset.y===st.y)&&(st.v==='all'||li.dataset.v===st.v)&&(!st.q||li.dataset.b.indexOf(st.q)>-1);
-    li.style.display=ok?'':'none';if(ok)n++;
+    if(ok)n++;li.style.display=ok&&n<=lim?'':'none';
   });
+  document.getElementById('mais').hidden=n<=lim;
   secs.forEach(function(s){var v=[].some.call(s.querySelectorAll('li'),function(li){return li.style.display!=='none'});s.style.display=v?'':'none';});
   document.getElementById('cont').innerHTML='<b>'+n+'</b> mostra'+(n===1?'':'s');
 }
 function chips(id,chave){document.getElementById(id).addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st[chave]=b.dataset[chave];ap();});}
 chips('fs','s');chips('fy','y');
+document.getElementById('mais').addEventListener('click',function(){ap(true)});
 document.getElementById('fv').addEventListener('change',function(){st.v=this.value;ap();});
 document.getElementById('q').addEventListener('input',function(){st.q=this.value.toLowerCase().trim();ap();});
 ap();
@@ -786,7 +797,7 @@ ${foto.length ? '<div data-f="#0A0A0A" data-t="#FFFFFF">' : ''}
 ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
 ${on.length ? quemE : ''}
 ${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
-${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, (e.ini || '').slice(0, 4)]))}</section>` : ''}
+${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, anoGuia(e)]))}</section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${acervo.artistas[slug(n)] ? `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>` : esc(n)}</li>`).join('')}</ul></section>` : ''}
 ${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f">Trabalha aqui? <a href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
@@ -841,6 +852,9 @@ function main() {
   temPagina = new Set(DATA.venues.map(v => v.name));
   const res = mesclarAcervo(acervo, DATA);
   /* foto que foi apagada do repositório (convite, régua de patrocínio) não fica pendurada no acervo */
+  /* foto achada depois pelo radar retroativo (radar-retro.js): entra quando a mostra não tem a própria */
+  const RETRO = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'fotos-acervo.json'), 'utf8')); } catch (e) { return {}; } })();
+  acervo.expos.forEach(e => { const f = RETRO[e.id]; if (f && f.img && !e.img) { e.img = f.img; e.cred = f.cred; } });
   acervo.expos.forEach(e => { if (/^\/?img\//.test(e.img || '') && !fs.existsSync(path.join(RAIZ, e.img))) { e.img = ''; e.cred = ''; } });
 
   fs.mkdirSync(path.join(RAIZ, 'm'), { recursive: true });
