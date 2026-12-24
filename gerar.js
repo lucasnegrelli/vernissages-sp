@@ -861,7 +861,10 @@ function paginaCasa(v, acervo, casas) {
   const nomesCasa = (ARTISTAS_CASA[v.name] || {}).n || arts;
   const quando = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Encerramento não divulgado';
   const tit = e => e.t.split(' — ')[0];
-  const quem = e => { const a = artistasDe(e).filter(n => !tit(e).includes(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).join(', '); };
+  /* nome do artista leva à página dele; se o nome já está no título da mostra, o link vira "Quem é" */
+  const OUTRO = { 'jesus-rafael-soto': 'jesus-soto', 'jamac': 'jamac-jardim-miriam-arte-clube' };
+  const lkArt = n => { const k = OUTRO[slug(n)] || slug(n); return acervo.artistas[k] ? `<a href="${SITE}/a/${k}.html">${esc(n)}</a>` : esc(n); };
+  const quem = e => { const t = artistasDe(e), a = t.filter(n => !tit(e).includes(n)); if (a.length > 5) return a.slice(0, 5).map(lkArt).join(', ') + ` e mais ${a.length - 5}`; if (a.length) return a.map(lkArt).join(', '); if (t.length === 1 && acervo.artistas[slug(t[0])]) return `<a href="${SITE}/a/${slug(t[0])}.html">Quem é ${esc(t[0])}</a>`; return esc(e.t.split(' — ').slice(1).join(', ')); };
   /* serviço: o horário sai da tabela conferida; sem ela, da frase de horário da ficha */
   const frases = String(v.info || '').split(/(?<=[\p{L}\d)]{3})\.\s+/u).map(x => x.replace(/\.$/, '').trim()).filter(Boolean);
   const ehHora = x => /\d\s?h/.test(x) && /segunda|terça|quarta|quinta|sexta|sábado|domingo|diariamente|todos os dias/i.test(x);
@@ -887,7 +890,7 @@ function paginaCasa(v, acervo, casas) {
   /* mostra que abre a página, quando a ordem por encerramento não serve (a Vermelho abria azul) */
   const ABRE = { 'Galeria Vermelho': 'Sequência ritmada' }, abre = e => ABRE[v.name] && e.t.startsWith(ABRE[v.name]) ? 0 : 1;
   const foto = on.filter(e => e.img).sort((a, b) => abre(a) - abre(b)), semFoto = on.filter(e => !e.img);
-  const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${esc(quem(e))}</em>` : ''}<span class="q">${quando(e)}</span>`;
+  const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${quem(e)}</em>` : ''}<span class="q">${quando(e)}</span>`;
   const dc = id => CORES[id] ? ` data-f="${CORES[id].f}" data-t="${CORES[id].t}"` : '';
   const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}"${dc(e.id)}><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
   const trilho = trilhoMostras;
@@ -906,7 +909,7 @@ ${semFoto.length ? `<div class="cz-n${foto.length ? '' : ' so'}">${semFoto.map(e
 ${on.length ? quemE : ''}
 ${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2>${trilho([...foi.filter(e => e.img), ...foi.filter(e => !e.img)].slice(0, 12).map(e => [e, anoGuia(e)]))}</section>` : ''}
-${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${acervo.artistas[slug(n)] ? `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>` : esc(n)}</li>`).join('')}</ul></section>` : ''}
+${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><ul class="cz-a${nomesCasa.length > 45 ? ' m' : ''}">${nomesCasa.map(n => `<li>${lkArt(n)}</li>`).join('')}</ul></section>` : ''}
 ${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f">Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>
