@@ -83,7 +83,7 @@ jobs:
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
-          juntar() { git add -A acervo.json arquivo.html artistas.html editais.html robo.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/resumo.json; }
+          juntar() { git add -A acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html portfolio-exemplo.html portfolio-exemplo-gratis.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/resumo.json; }
           juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."

@@ -1,0 +1,164 @@
+{
+ "_leia": "Portfólios enviados pelos artistas. Chave = endereço da página em /a/. plano: gratis (bio curta e até 3 obras) ou completo (até 30 obras, séries, currículo e contato). Só entra com autorização do artista. _exemplo é a vitrine em portfolio-exemplo.html, com obra em domínio público (Wikimedia Commons).",
+ "_exemplo": {
+  "nome": "Almeida Júnior",
+  "plano": "completo",
+  "cidade": "Itu, 1850. Piracicaba, 1899",
+  "bio": "Pintou o interior de São Paulo de perto: o caipira no degrau de casa, a viola na janela, a cozinha de chão batido.",
+  "texto": [
+   "Formado na Academia Imperial de Belas Artes, no Rio, viveu em Paris de 1876 a 1882 e expôs quatro vezes no Salon.",
+   "De volta ao Brasil, trocou aos poucos os temas da academia pela gente e pela luz da região onde nasceu."
+  ],
+  "obras": [
+   {
+    "img": "img/pf/almeida-junior/leitura.webp",
+    "w": 1280,
+    "h": 868,
+    "t": "Leitura",
+    "ano": "1892",
+    "tec": "óleo sobre tela",
+    "dim": "95 × 141 cm",
+    "onde": "Pinacoteca de São Paulo"
+   },
+   {
+    "img": "img/pf/almeida-junior/o-violeiro.webp",
+    "w": 1280,
+    "h": 1052,
+    "t": "O Violeiro",
+    "ano": "1899",
+    "tec": "óleo sobre tela",
+    "dim": "141 × 172 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Gente do interior"
+   },
+   {
+    "img": "img/pf/almeida-junior/caipira-picando-fumo.webp",
+    "w": 1280,
+    "h": 1822,
+    "t": "Caipira Picando Fumo",
+    "ano": "1893",
+    "tec": "óleo sobre tela",
+    "dim": "202 × 141 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Gente do interior"
+   },
+   {
+    "img": "img/pf/almeida-junior/amolacao-interrompida.webp",
+    "w": 1280,
+    "h": 1845,
+    "t": "Amolação Interrompida",
+    "ano": "1894",
+    "tec": "óleo sobre tela",
+    "dim": "200 × 140 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Gente do interior"
+   },
+   {
+    "img": "img/pf/almeida-junior/cozinha-caipira.webp",
+    "w": 1280,
+    "h": 940,
+    "t": "Cozinha Caipira",
+    "ano": "1895",
+    "tec": "óleo sobre tela",
+    "dim": "63 × 87 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Gente do interior"
+   },
+   {
+    "img": "img/pf/almeida-junior/apertando-o-lombilho.webp",
+    "w": 1280,
+    "h": 922,
+    "t": "Apertando o Lombilho",
+    "ano": "1895",
+    "tec": "óleo sobre tela",
+    "dim": "64 × 88 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Gente do interior"
+   },
+   {
+    "img": "img/pf/almeida-junior/marinha-guaruja.webp",
+    "w": 1280,
+    "h": 738,
+    "t": "Marinha, Guarujá",
+    "ano": "1895",
+    "tec": "óleo sobre tela",
+    "dim": "",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Paisagem"
+   },
+   {
+    "img": "img/pf/almeida-junior/cascata-de-votorantim.webp",
+    "w": 1280,
+    "h": 1709,
+    "t": "Cascata de Votorantim",
+    "ano": "1893",
+    "tec": "óleo sobre tela",
+    "dim": "116 × 87 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Paisagem"
+   },
+   {
+    "img": "img/pf/almeida-junior/ponte-da-tabatinguera.webp",
+    "w": 1280,
+    "h": 974,
+    "t": "Ponte da Tabatinguera",
+    "ano": "1895",
+    "tec": "óleo sobre tela",
+    "dim": "",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Paisagem"
+   },
+   {
+    "img": "img/pf/almeida-junior/cena-de-familia.webp",
+    "w": 1280,
+    "h": 986,
+    "t": "Cena de Família de Adolfo Augusto Pinto",
+    "ano": "1891",
+    "tec": "óleo sobre tela",
+    "dim": "106 × 137 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Dentro de casa"
+   },
+   {
+    "img": "img/pf/almeida-junior/o-importuno.webp",
+    "w": 1280,
+    "h": 1910,
+    "t": "O Importuno",
+    "ano": "1898",
+    "tec": "óleo sobre tela",
+    "dim": "145 × 97 cm",
+    "onde": "Pinacoteca de São Paulo",
+    "serie": "Dentro de casa"
+   },
+   {
+    "img": "img/pf/almeida-junior/moca-com-livro.webp",
+    "w": 1280,
+    "h": 1043,
+    "t": "Moça com Livro",
+    "ano": "",
+    "tec": "óleo sobre tela",
+    "dim": "50 × 61 cm",
+    "onde": "MASP",
+    "serie": "Dentro de casa"
+   }
+  ],
+  "cv": [
+   [
+    "1884",
+    "26ª Exposição Geral de Belas Artes, Academia Imperial, Rio de Janeiro"
+   ],
+   [
+    "1882",
+    "Primeira individual, Academia Imperial de Belas Artes, Rio de Janeiro"
+   ],
+   [
+    "1879 a 1882",
+    "Salon de Paris, quatro edições"
+   ],
+   [
+    "1874",
+    "Medalha de ouro, Academia Imperial de Belas Artes"
+   ]
+  ]
+ }
+}

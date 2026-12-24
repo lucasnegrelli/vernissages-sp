@@ -52,7 +52,7 @@
   function escolhe() {
     if (!el.clientWidth) return;
     var meio = innerHeight / 2, cx = innerWidth / 2, best = null;
-    [].forEach.call(document.querySelectorAll('.rc img,.capa-casa img'), function (im) {
+    [].forEach.call(document.querySelectorAll('.rc img,.capa-casa img,.pf-z img,.pa-i img'), function (im) {
       if (!im.complete || im.naturalWidth < 60) return; var r = im.getBoundingClientRect();
       if (r.bottom < 40 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || !r.width) return;
       var d = Math.abs((r.top + r.bottom) / 2 - meio) + .6 * Math.abs((r.left + r.right) / 2 - cx); if (!best || d < best.d) best = { d: d, im: im };
@@ -61,7 +61,7 @@
     if (!(u in cache)) { try { cache[u] = textura(best.im); } catch (e) { cache[u] = ''; } }
     veste(u, cache[u]);
   }
-  if (!document.querySelector('.rc img,.capa-casa img') && el.id !== 'topoLogo') return;   /* página sem obra: logo preto */
+  if (!document.querySelector('.rc img,.capa-casa img,.pf-z img,.pa-i img') && el.id !== 'topoLogo') return;   /* página sem obra: logo preto */
   try { var g = localStorage.getItem('vspLogo'); if (g) veste('guardada', g); } catch (e) {}
   var t = 0; function agenda() { if (!t) t = setTimeout(function () { t = 0; escolhe(); }, 260); }
   addEventListener('scroll', agenda, { passive: true }); document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') agenda(); }, true); addEventListener('load', function () { setTimeout(escolhe, 500); }); setTimeout(escolhe, 1500);

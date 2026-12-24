@@ -263,6 +263,84 @@ ${atoDaCasa(e, outras, acervo, casas)}
 }
 
 /* ---------- páginas de artista ---------- */
+/* ---------- portfólio do artista: grátis (bio curta, até 3 obras) e completo (portfolios.json) ---------- */
+const PORTFOLIOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'portfolios.json'), 'utf8')); } catch (e) { return {}; } })();
+const OBRAS_GRATIS = 3, OBRAS_COMPLETO = 30;
+const legObra = o => `<figcaption><b>${esc(o.t)}</b>${[o.ano, o.tec, o.dim, o.onde].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}${o.venda ? '<span>Disponível</span>' : ''}</figcaption>`;
+const figObra = (o, i) => `<figure style="--ar:${(o.w / o.h).toFixed(4)}"><button type="button" class="pf-z" aria-label="Ampliar ${esc(o.t)}"><img src="${SITE}/${esc(o.img)}" width="${o.w}" height="${o.h}" alt="${esc(o.t)}"${i ? ' loading="lazy"' : ''}></button>${legObra(o)}</figure>`;
+/* filas justificadas: cada fila tem a mesma altura e fecha de margem a margem */
+const filasObra = l => {
+  const filas = []; let f = [], soma = 0;
+  l.forEach(o => { f.push(o); soma += o.w / o.h; if (soma >= 1.9) { filas.push(f); f = []; soma = 0; } });
+  if (f.length) { if (filas.length && f.length === 1) filas[filas.length - 1].push(...f); else filas.push(f); }
+  return filas.map(x => `<div class="pf-r">${x.map(o => figObra(o, 1)).join('')}</div>`).join('');
+};
+const ZOOM_JS = `<script>
+(function(){
+/* no portfólio, o nome do artista vai de margem a margem (no celular, quebra em até três linhas) */
+var h=document.querySelector('.pf h1,.mx.tem h1');
+function nome(){ var W=h.parentNode.clientWidth, t=h._t||(h._t=h.textContent.trim()), p=t.split(' '), L=[t], r=document.createRange();
+  if(innerWidth<800&&t.length>9&&p.length>1){ var m=Infinity; for(var i=1;i<p.length;i++){ var c=[p.slice(0,i).join(' '),p.slice(i).join(' ')], k=Math.max(c[0].length,c[1].length); if(k<m){m=k;L=c;} } }
+  h.textContent=''; h.setAttribute('aria-label',t); L.forEach(function(x){ var s=document.createElement('span'); s.style.cssText='display:block;width:max-content;white-space:nowrap'; s.textContent=x; h.appendChild(s); });
+  var c=document.createElement('canvas').getContext('2d'), e=[], w=0; c.font='italic 400 200px '+getComputedStyle(h).fontFamily; if('letterSpacing' in c)c.letterSpacing='-8px';
+  L.forEach(function(x){ var m=c.measureText(x); e.push(m.actualBoundingBoxLeft/200); w=Math.max(w,(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/200); });
+  h.style.marginLeft='0'; h.style.fontSize=Math.min(W/w,innerHeight*.62)+'px'; [].forEach.call(h.children,function(s,i){s.style.marginLeft=e[i]+'em'}); }
+if(h){ nome(); if(document.fonts)document.fonts.load('italic 400 100px "Instrument Serif"').then(nome,function(){}); var lw=innerWidth; addEventListener('resize',function(){ if(innerWidth!==lw){lw=innerWidth;nome();} }); }
+var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
+function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; d.querySelector('p').innerHTML=b[i].parentNode.querySelector('figcaption').innerHTML; }
+function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
+d.innerHTML='<img alt=""><p></p><div><button type="button" data-n="-1" aria-label="Obra anterior">←</button><button type="button" data-n="1" aria-label="Próxima obra">→</button><button type="button" aria-label="Fechar">×</button></div>'; document.body.appendChild(d);
+d.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t&&t.dataset.n)vai(i+Number(t.dataset.n)); else d.close(); });
+d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')vai(i+1); if(e.key==='ArrowLeft')vai(i-1); });
+var x=0; d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true}); d.addEventListener('touchend',function(e){var k=e.changedTouches[0].clientX-x; if(Math.abs(k)>50)vai(i+(k<0?1:-1));}); }
+b.forEach(function(q,n){ q.addEventListener('click',function(){ if(!d)monta(); vai(n); d.showModal(); }); });
+})();
+</script>`;
+const contatoPf = p => { const l = [p.email && `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`, p.site && `<a href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.site.replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</a>`, p.ig && `<a href="https://instagram.com/${esc(p.ig.replace('@', ''))}" target="_blank" rel="noopener">@${esc(p.ig.replace('@', ''))}</a>`].filter(Boolean); return l; };
+const pedeSua = (nome, txt) => `<section class="pf-p"><h2>${txt}</h2><p><a href="${SITE}/para-artistas.html#portfolio"${nome ? ` data-artista="${esc(nome)}"` : ''}>Complete a página</a><a href="${SITE}/para-artistas.html">Como funciona</a></p></section>`;
+
+/* o portfólio completo: a obra vem antes, a exposição vira currículo */
+function corpoCompleto(p, mostras, exemplo) {
+  const obras = (p.obras || []).slice(0, OBRAS_COMPLETO), [um, ...resto] = obras;
+  const series = [...new Set(resto.map(o => o.serie || ''))], ct = contatoPf(p);
+  return `<article class="ar pf">
+<h1${p.nome.length > 18 ? ' class="l"' : ''}>${esc(p.nome)}</h1>
+${um ? `<div class="pf-1">${figObra(um, 0)}</div>` : ''}
+<div class="pf-b"><p class="pf-f">${esc(p.bio || '')}</p><div>${(p.texto || []).map(t => `<p>${esc(t)}</p>`).join('')}${p.cidade ? `<p class="pf-c">${esc(p.cidade)}</p>` : ''}${(p.galerias || []).length ? `<p>Representação: ${p.galerias.map(linkCasa).join(', ')}</p>` : ''}</div></div>
+${series.map(s => `<section class="pf-s">${s ? `<h2>${esc(s)}</h2>` : ''}${filasObra(resto.filter(o => (o.serie || '') === s))}</section>`).join('\n')}
+${mostras || ''}
+${(p.cv || []).length ? `<section class="pf-v"><h2>Currículo</h2><dl>${p.cv.map(([a, t]) => `<dt>${esc(a)}</dt><dd>${esc(t)}</dd>`).join('')}</dl></section>` : ''}
+${ct.length ? `<section class="pf-k"><h2>Contato</h2><p>${ct.join('')}</p></section>` : exemplo ? '<section class="pf-k"><h2>Contato</h2><p><span>seu e-mail</span><span>seu site</span><span>seu Instagram</span></p></section>' : ''}
+</article>`;
+}
+const gratisObras = p => { const o = (p.obras || []).slice(0, OBRAS_GRATIS); return o.length ? `<section class="pf-s"><h2>Obras</h2>${`<div class="pf-r">${o.map(x => figObra(x, 1)).join('')}</div>`}</section>` : ''; };
+
+function paginaExemplo(completo) {
+  const p = PORTFOLIOS._exemplo, outra = completo ? ['portfolio-exemplo-gratis.html', 'Ver a grátis'] : ['portfolio-exemplo.html', 'Ver a completa'];
+  const topo = `<p class="pf-e"><b>Exemplo de página ${completo ? 'completa' : 'grátis'}</b><a href="${SITE}/${outra[0]}">${outra[1]}</a><a href="${SITE}/para-artistas.html">Quero a minha</a></p>`;
+  const corpo = topo + (completo ? corpoCompleto(p, '', true) : `<article class="ar pf"><h1>${esc(p.nome)}</h1><p class="pf-f g">${esc(p.bio)}</p>
+${gratisObras({ obras: [1, 0, 3].map(i => p.obras[i]) })}
+<section class="pf-v"><h2>Exposições</h2><p>Aqui entram sozinhas as mostras que passarem pela agenda, com a foto da exposição e o link da casa.</p></section></article>`);
+  return pagina({ titulo: `Exemplo de portfólio ${completo ? 'completo' : 'grátis'} | Vernissages SP`, desc: 'Como fica a página de um artista no Vernissages SP. Exemplo com obras de Almeida Júnior, em domínio público.', canonical: `${SITE}/portfolio-exemplo${completo ? '' : '-gratis'}.html`, corpo, wide: true, noindex: true, scripts: ZOOM_JS, ogTipo: 'website' });
+}
+
+function paginaParaArtistas(nArt) {
+  const p = PORTFOLIOS._exemplo, ob = i => p.obras[i], mini = i => `<img src="${SITE}/${ob(i).img}" width="${ob(i).w}" height="${ob(i).h}" alt="${esc(ob(i).t)}, de ${esc(p.nome)}"${i ? ' loading="lazy"' : ''}>`;
+  const lin = [['Exposições da agenda, com link', 'Entram sozinhas', 'Entram sozinhas'], ['Obras fora de exposição', 'Até 3', `Até ${OBRAS_COMPLETO}, em séries`], ['Texto', 'Uma frase', 'Bio e texto sobre o trabalho'], ['Currículo', 'Não', 'Sim'], ['E-mail, site e Instagram', 'Não', 'Sim'], ['Comissão sobre venda', 'Nenhuma', 'Nenhuma']];
+  const corpo = `<div class="pa">
+<h1>Sua obra além<br>da exposição</h1>
+<div class="pa-i"><a href="${SITE}/portfolio-exemplo.html">${mini(1)}</a><div><p class="ab">A mostra acaba. A página fica. Um portfólio seu dentro do guia de exposições de São Paulo, junto de quem está em cartaz.</p><p class="pa-a"><a class="ok" href="${SITE}/para-artistas.html#portfolio">Pedir minha página</a><a href="${SITE}/portfolio-exemplo.html">Ver um exemplo</a></p></div></div>
+<section class="pa-t"><table><thead><tr><td></td><th scope="col">Grátis</th><th scope="col">Completa</th></tr></thead><tbody>
+${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}
+<tr class="pa-x"><th scope="row">Veja como fica</th><td><a href="${SITE}/portfolio-exemplo-gratis.html">Exemplo grátis</a></td><td><a href="${SITE}/portfolio-exemplo.html">Exemplo completo</a></td></tr></tbody></table>
+<p>A página completa está abrindo aos poucos. Peça a sua e a gente responde com as condições antes de qualquer cobrança.</p></section>
+<section class="pa-c"><h2>Como funciona</h2><ol><li><b>Você pede</b>Manda nome, uma frase sobre o trabalho e o link das imagens.</li><li><b>A gente confere</b>Confirma com você pelo Instagram ou e-mail que é você mesmo e monta a página.</li><li><b>Vai para o ar</b>Você vê antes. Quer trocar uma obra ou sair? É só pedir.</li></ol></section>
+<section class="pa-c"><h2>Antes de pedir</h2><dl><dt>Quem pode ter</dt><dd>Quem já expôs, em qualquer espaço: museu, galeria, ateliê aberto ou mostra independente. Quem cuida da obra de um artista também pode pedir.</dd><dt>Já estou no guia</dt><dd>Talvez: são ${nArt} artistas. <a href="${SITE}/artistas.html">Procure seu nome</a> e complete a página que já existe.</dd><dt>De quem são as imagens</dt><dd>Suas. A autorização vale só para o Vernissages, e a foto sai com o crédito que você mandar.</dd><dt>Pagar dá destaque na agenda?</dt><dd>Não. A agenda não se compra.</dd></dl></section>
+<section class="pf-p"><h2>Seu nome já pode estar aqui</h2><p><a href="${SITE}/para-artistas.html#portfolio">Pedir minha página</a></p></section>
+</div>`;
+  return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.', canonical: `${SITE}/para-artistas.html`, corpo, wide: true, ogTipo: 'website' });
+}
+
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
@@ -278,15 +356,18 @@ function paginaArtista(k, at, porId) {
   const so = m => m.img && artistasDe(m).length === 1, agoraF = agora.filter(so), agoraT = agora.filter(m => !so(m));
   const txt = m => `<a href="${SITE}/m/${m.id}.html"><h2>${esc(titCurto(m))}</h2></a><p class="n">${linkCasa(m.v)}</p><p>${quandoCurto(m)}</p>`;
 
-  const corpo = `
-<article class="mx ar">
+  const pf = PORTFOLIOS[k], completo = pf && pf.plano === 'completo';
+  const corpo = completo ? corpoCompleto({ ...pf, nome: at.nome }, ms.length ? secao('Exposições no guia', trilhoMostras(vaiAo(ms).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${quandoCurto(m)}`]))) : '') : `
+<article class="mx ar${pf ? ' tem' : ''}">
 <h1${at.nome.length > 18 ? ' class="l"' : ''}>${esc(at.nome)}</h1>
+${pf && pf.bio ? `<p class="pf-f g">${esc(corta(pf.bio, 180))}</p>` : ''}
 ${gal.length ? `<p class="ar-g">Na lista de artistas de ${gal.map(linkCasa).join(', ')}</p>` : ''}
 ${agoraF.map(m => `<div class="mx-g"><figure><a href="${SITE}/m/${m.id}.html">${rc(leveUrl(m, 'g'))}</a>${m.cred ? `<figcaption>${esc(m.cred)}</figcaption>` : ''}</figure><div class="mx-t">${txt(m)}</div></div>`).join('\n')}
 ${agoraT.length ? secao('Em cartaz', `<div class="ar-t">${agoraT.map(m => `<div>${txt(m)}</div>`).join('')}</div>`) : ''}
 ${foi.length ? secao('Já mostrou', trilhoMostras(vaiAo(foi).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${anoGuia(m)}`]))) : ''}
 ${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a></li>`).join('')}</ul>`) : ''}
-</article>`;
+</article>
+${pf ? `<div class="pf">${gratisObras(pf)}</div>` : pedeSua(at.nome, 'Esta página é sua?')}`;
 
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Person', name: at.nome,
@@ -294,7 +375,7 @@ ${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a 
     ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, startDate: m.ini, url: `${SITE}/m/${m.id}.html` })) } : {})
   };
 
-  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: fotoOg(...ms.filter(so)) });
+  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: fotoOg(...ms.filter(so)), scripts: pf ? ZOOM_JS : '' });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */
@@ -374,7 +455,8 @@ ${letras.map(l => `<section id="${id(l)}"><h2>${l}</h2><ul>
 ${grupos[l].map(link).join('\n')}
 </ul></section>`).join('\n')}
 <p class="at-n" id="nada" hidden>Ninguém com esse nome por aqui ainda.</p>
-</div>`;
+</div>
+${pedeSua('', 'É artista? Tenha a sua página')}`;
 
   const scripts = `<script>
 (function(){
@@ -904,6 +986,9 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas, acervo));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
+  fs.writeFileSync(path.join(RAIZ, 'para-artistas.html'), paginaParaArtistas(Object.keys(acervo.artistas).length));
+  fs.writeFileSync(path.join(RAIZ, 'portfolio-exemplo.html'), paginaExemplo(true));
+  fs.writeFileSync(path.join(RAIZ, 'portfolio-exemplo-gratis.html'), paginaExemplo(false));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
   fs.writeFileSync(path.join(RAIZ, '404.html'), pagina404(acervo));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
@@ -915,7 +1000,7 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
-  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/robo.html`]
+  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/para-artistas.html`, `${SITE}/robo.html`]
     .concat(DATA.venues.filter(v => casaCheia(v, acervo)).map(v => `${SITE}/casa/${slug(v.name)}.html`))
     .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
     .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));
