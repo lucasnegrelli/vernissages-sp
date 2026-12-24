@@ -189,8 +189,22 @@ const secao = (t, c) => `<section class="cz-g"><h2>${t}</h2>${c}</section>`;
 const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Boolean).map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   return h.length ? `<dl>${h.map(([d, x]) => `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''; };
 
+/* segundo ato da página da mostra: a casa, em preto de ponta a ponta. O nome é o título e leva à página dela;
+   embaixo, as outras mostras de lá ou, se não houver, quem é a casa. */
+const atoDaCasa = (e, outras, acervo, casas) => {
+  const f = INFO[e.v] || {}, v = casas.find(x => x.name === e.v), perto = outras.length < 2 && v ? vizinhas(v, acervo, casas) : [], abertas = outras.filter(x => estado(x).k !== 'off').length;
+  const rot = !outras.length ? '' : abertas ? 'Outras exposições na casa' : 'Já passou por aqui';
+  const nome = temPagina.has(e.v) ? `<a href="${SITE}/casa/${slug(e.v)}.html">${esc(e.v)}</a>` : esc(e.v);
+  return `<section class="mc">
+<h2 style="--l:${Math.max(4, e.v.length)}">${nome}</h2>
+<div class="mc-i"><p>${rot || esc(f.txt || '')}</p>${temPagina.has(e.v) ? `<a class="mc-v" href="${SITE}/casa/${slug(e.v)}.html">Ver a casa</a>` : ''}</div>
+${outras.length ? trilhoMostras(outras.map(x => [x, quandoCurto(x)])) : ''}
+${perto.length ? `<h3>Aqui perto</h3>${trilhoMostras(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}` : ''}
+</section>`;
+};
+
 /* ---------- páginas de exposição ---------- */
-function paginaExpo(e, acervo) {
+function paginaExpo(e, acervo, casas) {
   const st = estado(e);
   const arts = artistasDe(e);
   const periodo = e.fim
@@ -200,13 +214,13 @@ function paginaExpo(e, acervo) {
   const img = imgUrl(e);
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
-  const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && arts[0] === t;   // mostra com o nome do artista: não repete embaixo
+  const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && t.includes(arts[0]);   // mostra com o nome do artista: não repete embaixo
   const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? `Encerrada em ${dataLonga(e.fim)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
   const nota = e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
   const corpo = `
 <article class="mx${img ? '' : ' so'}">
-<h1${t.length > 34 ? ' class="l"' : ''}>${xara ? `<a href="${SITE}/a/${slug(t)}.html">${esc(t)}</a>` : esc(t)}</h1>
+<h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => `<a href="${SITE}/a/${slug(arts[0])}.html">${m}</a>`) : esc(t)}</h1>
 ${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
 <div class="mx-g">
 ${img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
@@ -219,7 +233,7 @@ ${st.k === 'off' ? '' : horasDl(e.v)}</div>
 </div>
 </div>
 ${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${anoGuia(x)}`]))) : ''}
-${outras.length ? secao(`Na mesma casa`, trilhoMostras(outras.map(x => [x, quandoCurto(x)]))) : ''}
+${atoDaCasa(e, outras, acervo, casas)}
 </article>`;
 
   const jsonld = {
@@ -741,6 +755,13 @@ const INFO = require('./casas-info.js');
 const ARTISTAS_CASA = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'artistas-casas.json'), 'utf8')).casas || {}; } catch (e) { return {}; } })();
 const casaCheia = (v, acervo) => acervo.expos.some(e => e.v === v.name) || !!(INFO[v.name] || {}).txt;
 const CORES = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'cores-casas.json'), 'utf8')); } catch (e) { return {}; } })();
+const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
+/* vizinhas com mostra em cartaz e foto, da mais perto para a mais longe */
+function vizinhas(v, acervo, casas) {
+  const atuais = new Set(acervo.atuais || []), dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
+  return casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
+    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 4);
+}
 function paginaCasa(v, acervo, casas) {
   const minhas = acervo.expos.filter(e => e.v === v.name);
   const atuais = new Set(acervo.atuais || []);   // saiu da agenda sem data de fim: não se sabe, não aparece
@@ -768,13 +789,10 @@ function paginaCasa(v, acervo, casas) {
   const ing = v.ing || {}, preco = ing.g ? 'Entrada gratuita' : ing.i ? `R$ ${reais(ing.i)}${ing.m ? `, meia R$ ${reais(ing.m)}` : ''}${ing.free ? `. Grátis: ${ing.free}` : ''}` : '';
   const est = estadoCasa(v.name, HOJE, 720), recesso = est && est.s === 'recesso' && est.volta ? `Em recesso, volta em ${dataLonga(est.volta)}` : '';
   /* vizinhas com mostra em cartaz, da mais perto para a mais longe */
-  const dist = o => Math.hypot(o.lat - v.lat, (o.lng - v.lng) * .917) * 111;
-  const perto = casas.filter(o => o.name !== v.name && o.lat && v.lat).map(o => ({ o, d: dist(o), e: acervo.expos.find(e => e.v === o.name && e.img && atuais.has(e.id) && estado(e).k !== 'off') }))
-    .filter(x => x.e).sort((a, b) => a.d - b.d).slice(0, 4);
+  const perto = vizinhas(v, acervo, casas);
   /* rota a pé pelas quatro, só quando a última ainda está a uma caminhada */
   const ponto = o => encodeURIComponent(`${o.name}, ${String(o.addr).replace(' ~', '')}, São Paulo`);
   const aPe = perto.length > 1 && perto[perto.length - 1].d < 2.2 ? `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${ponto(v)}&destination=${ponto(perto[perto.length - 1].o)}&waypoints=${perto.slice(0, -1).map(x => ponto(x.o)).join('%7C')}` : '';
-  const km = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)}\u00a0m` : `${d.toFixed(1).replace('.', ',')}\u00a0km`;
   const url = e => `${SITE}/m/${e.id}.html`;
   const maior = t => Math.max(6, ...t.split(/[\s-]+/).map(p => p.length));
   /* mostra que abre a página, quando a ordem por encerramento não serve (a Vermelho abria azul) */
@@ -864,14 +882,14 @@ function main() {
   const porId = {};
   acervo.expos.forEach(e => porId[e.id] = e);
 
-  acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo)));
+  acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
+  acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo, DATA.venues)));
   Object.keys(acervo.artistas).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, acervo.artistas[k], porId)));
 
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
-  acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
   fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true });
