@@ -3,31 +3,6 @@
   var cz = document.querySelector('.cz'); if (!cz) return;
   var raiz = document.documentElement.style;
 
-  /* ---------- nome: o maior tamanho que cabe numa linha ---------- */
-  var h1 = cz.querySelector('h1'), palavras = h1.getAttribute('aria-label').split(' ');
-  function quebras(p, n) {                              /* todas as formas de dividir em n linhas, na ordem */
-    if (n === 1) return [[p.join(' ')]]; var r = [];
-    for (var i = 1; i <= p.length - n + 1; i++) quebras(p.slice(i), n - 1).forEach(function (q) { r.push([p.slice(0, i).join(' ')].concat(q)); });
-    return r;
-  }
-  var regua = document.createElement('canvas').getContext('2d');
-  function nome() {
-    var W = h1.clientWidth, teto = Math.max(150, innerHeight * (innerWidth < 800 ? .34 : .44)), top = null, fam = getComputedStyle(h1).fontFamily;
-    regua.font = '800 100px ' + fam; if ('letterSpacing' in regua) regua.letterSpacing = '-6.5px';
-    /* sempre numa linha só; quebra apenas no celular, se a letra ficasse menor que 27px */
-    for (var n = 1; n <= Math.min(4, palavras.length) && !(top && (innerWidth >= 800 || top.f >= 27)); n++) { top = null; quebras(palavras, n).forEach(function (l) {
-      var larg = Math.max.apply(null, l.map(function (x) { return regua.measureText(x.toUpperCase()).width; })) / 100;
-      var f = Math.min(W * .992 / larg, teto / (n * .8)); if (!top || f > top.f) top = { f: f, l: l };
-    }); }
-    h1.style.fontSize = top.f + 'px';
-    h1.innerHTML = ''; top.l.forEach(function (x) { var s = document.createElement('span'); s.textContent = x; h1.appendChild(s); });
-    /* confere pela largura real: a fonte pode medir diferente no canvas */
-    var m = 0; [].forEach.call(h1.children, function (s) { m = Math.max(m, s.getBoundingClientRect().width); });
-    if (m > W) h1.style.fontSize = top.f * W / m * .995 + 'px';
-  }
-  nome(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(nome);
-  var lw = innerWidth; addEventListener('resize', function () { if (innerWidth !== lw) { lw = innerWidth; nome(); } });
-
   /* obra em pé ou quadrada: o texto encosta nela em vez de ficar do outro lado da tela */
   [].forEach.call(cz.querySelectorAll('.cz-c img'), function (im) { function ve() { if (im.naturalWidth && im.naturalWidth / im.naturalHeight < 1.15) im.closest('.cz-c').classList.add('v'); } if (im.complete) ve(); else im.addEventListener('load', ve); });
 
