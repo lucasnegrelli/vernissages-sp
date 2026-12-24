@@ -52,24 +52,6 @@
   /* aqui perto: faixa de ponta a ponta, cada obra inteira, todas na mesma altura (a largura segue a proporção) */
   [].forEach.call(cz.querySelectorAll('.fx a'), function (a) { var im = a.querySelector('img'), r = a.querySelector('.rc'); if (!im || !r) return; function ve() { var ar = parseFloat(getComputedStyle(r).getPropertyValue('--ar')) || im.naturalWidth / im.naturalHeight; if (ar) a.style.flexGrow = ar; } new MutationObserver(ve).observe(r, { attributes: true }); if (im.complete && im.naturalWidth) ve(); else im.addEventListener('load', ve); });
 
-  /* ---------- a sala do artista: a obra parada, entrando nos detalhes a cada parágrafo ---------- */
-  (function () {
-    var sala = cz.querySelector('.az-i'); if (!sala) return;
-    var pal = sala.querySelector('.pal'), im = pal.querySelector('img'), passos = [].slice.call(sala.querySelectorAll('.pas>div')), ativo = -1, fila = 0;
-    function poe(n) {
-      var W = pal.clientWidth, H = pal.clientHeight, nw = im.naturalWidth, nh = im.naturalHeight; if (!nw) return;
-      var q = (passos[n].getAttribute('data-z') || '').split(',').map(Number); if (q.length < 3) { im.style.transform = 'none'; return; }
-      var e = Math.min(W / nw, H / nh), w = nw * e, h = nh * e, ox = innerWidth > 800 ? 0 : (W - w) / 2, oy = (H - h) / 2;
-      /* não amplia além do que a foto aguenta */
-      var z = Math.max(1, Math.min(W / (q[2] * w), 1.35 / e));
-      function eixo(o, t, f, T) { var d = T / 2 - (o + f * t) * z; return t * z >= T ? Math.min(-o * z, Math.max(T - (o + t) * z, d)) : T / 2 - (o + t / 2) * z; }
-      im.style.transform = 'translate(' + eixo(ox, w, q[0], W) + 'px,' + eixo(oy, h, q[1], H) + 'px) scale(' + z + ')';
-    }
-    function ve() { fila = 0; var L = innerHeight * (innerWidth > 800 ? .6 : .8), n = 0; passos.forEach(function (p, i) { if (p.getBoundingClientRect().top < L) n = i; }); if (n !== ativo) { ativo = n; poe(n); } }
-    addEventListener('scroll', function () { if (!fila) fila = requestAnimationFrame(ve); }, { passive: true });
-    addEventListener('resize', function () { poe(Math.max(0, ativo)); }); if (im.complete) ve(); else im.addEventListener('load', function () { ativo = -1; ve(); });
-  })();
-
   /* ---------- cor da obra ---------- */
   var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
   function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; }

@@ -188,7 +188,7 @@ ${marca(T.marca)}
 .navedital-n,.ctabtn{background:var(--accent)!important;color:var(--onaccent)!important}
 .btn:hover,.wk:hover,.pano-go:hover,.navedital:hover{background:var(--accent)!important;color:var(--onaccent)!important;border-color:var(--accent)!important;transform:none!important}
 ul.lista li:hover,.grid2 a:hover,.card:hover{transform:none!important;border-color:var(--ink)!important}
-::selection{background:var(--accent);color:var(--onaccent)}
+::selection{background:var(--ink);color:var(--paper)}
 /* As pílulas de status (verde/azul/vermelho fixos) são exatamente a "cara de
    painel" que o DESIGN.md manda tirar — na temporada, status vira só
    acento e neutro, nunca semáforo. */
