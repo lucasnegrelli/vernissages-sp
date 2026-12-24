@@ -25,7 +25,6 @@ function avisoDominio(d, s) {
     const fase = s.status.find(x => /redemption|pending delete/i.test(x));
     if (fase) return { titulo: `vernissages.com não foi renovado (${fase})`, texto: `Situação: ${resumo(s)}. Pode ficar livre nas próximas semanas.` };
   }
-  if (d === 'vernissages.com.br' && !s.livre) return { titulo: 'vernissages.com.br foi registrado', texto: 'Se foi você, pode fechar este aviso. Se não foi, alguém registrou antes.' };
   return null;
 }
 async function gh(rota, corpo) {
@@ -41,7 +40,7 @@ async function main() {
     if (l.dominio) { try { texto += `\n\nAgora: ${l.dominio} está ${resumo(await dominio(l.dominio))}.`; } catch (e) { texto += '\n\nNão consegui consultar o domínio hoje.'; } }
     avisos.push({ titulo: l.titulo, texto });
   }
-  for (const d of ['vernissages.com', 'vernissages.com.br']) {
+  for (const d of ['vernissages.com']) {
     try { const s = await dominio(d); console.log(d, resumo(s)); const a = avisoDominio(d, s); if (a) avisos.push(a); } catch (e) { erros.push(e.message); }
   }
   if (SECO) { console.log(HOJE, JSON.stringify(avisos, null, 1)); }
