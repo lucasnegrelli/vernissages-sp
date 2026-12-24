@@ -15,7 +15,9 @@
    "site": "https://galeriavermelho.com.br",
    "ig": "galeriavermelho",
    "visto": "2026-08-14",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/verso-na-encruzilhada-da-revolta-ravioli-e-ussami-galeria-vermelho.jpg",
+   "cred": "Cortesia Galeria Vermelho"
   },
   {
    "id": "ome-mahsa-seres-invisiveis-daiara-tukano--almeida-e-dale-millan",
@@ -32,7 +34,9 @@
    "site": "https://millan.art",
    "ig": "galeriamillan",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/ome-mahsa-seres-invisiveis-daiara-tukano-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "inverno-dentro-do-bosque-coletiva--luciana-brito-galeria",
@@ -49,7 +53,9 @@
    "site": "https://lucianabritogaleria.com.br",
    "ig": "lucianabritogaleria",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/inverno-dentro-do-bosque-coletiva-luciana-brito-galeria.jpg",
+   "cred": "Cortesia Luciana Brito Galeria"
   },
   {
    "id": "quarto-coletiva--galeria-marilia-razuk",
@@ -66,7 +72,9 @@
    "site": "https://www.galeriamariliarazuk.com.br",
    "ig": "galeriamariliarazuk",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/quarto-coletiva-galeria-marilia-razuk.jpg",
+   "cred": "Cortesia Galeria Marília Razuk"
   },
   {
    "id": "rajada-encarnada-coletiva--casa-de-cultura-do-parque",
@@ -83,7 +91,9 @@
    "site": "https://ccparque.com.br",
    "ig": "casadeculturadoparque",
    "visto": "2026-10-30",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/rajada-encarnada-coletiva-casa-de-cultura-do-parque.jpg",
+   "cred": "Cortesia Casa de Cultura do Parque"
   },
   {
    "id": "politica-da-superficie-coletiva--casa-de-cultura-do-parque",
@@ -100,7 +110,9 @@
    "site": "https://ccparque.com.br",
    "ig": "casadeculturadoparque",
    "visto": "2026-10-30",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/politica-da-superficie-coletiva-casa-de-cultura-do-parque.jpg",
+   "cred": "Cortesia Casa de Cultura do Parque"
   },
   {
    "id": "masao-yamamoto-individual--galeria-marcelo-guarnieri",
@@ -117,7 +129,9 @@
    "site": "https://www.galeriamarceloguarnieri.com.br",
    "ig": "galeriamarceloguarnieri",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/masao-yamamoto-individual-galeria-marcelo-guarnieri.jpg",
+   "cred": "Cortesia Galeria Marcelo Guarnieri"
   },
   {
    "id": "igneo-piaga-thiago-martins-de-melo--almeida-e-dale-millan",
@@ -134,7 +148,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-09-22",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/igneo-piaga-thiago-martins-de-melo-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "habitar-a-paisagem-flavia-fabbriziani--galeria-dezoito",
@@ -168,7 +184,9 @@
    "site": "https://www.faap.br/museu",
    "ig": "",
    "visto": "2026-10-19",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/joan-miro-mestre-das-formas-mab-faap-acervo.jpg",
+   "cred": "Cortesia MAB FAAP"
   },
   {
    "id": "o-lado-escuro-da-lua-alfredo-jaar--galeria-luisa-strina",
@@ -185,7 +203,9 @@
    "site": "https://www.luisastrina.com.br",
    "ig": "galerialuisastrina",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/o-lado-escuro-da-lua-alfredo-jaar-galeria-luisa-strina.jpg",
+   "cred": "Cortesia Galeria Luisa Strina"
   },
   {
    "id": "sp-arte-rotas-2026-5-edicao--arca",
@@ -253,7 +273,9 @@
    "site": "https://masp.org.br",
    "ig": "masp",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/o-principio-do-conhecimento-santiago-yahuarcani-masp.jpg",
+   "cred": "Cortesia MASP"
   },
   {
    "id": "democracia-radical-colectivo-acciones-de-arte--masp",
@@ -287,7 +309,9 @@
    "site": "https://masp.org.br",
    "ig": "masp",
    "visto": "2026-09-22",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/materia-e-energia-damian-ortega-masp.jpg",
+   "cred": "Cortesia MASP"
   },
   {
    "id": "acervo-em-transformacao-doacoes-recentes--masp",
@@ -321,7 +345,9 @@
    "site": "https://masp.org.br",
    "ig": "masp",
    "visto": "2026-10-11",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/confluencias-carolina-caycedo-masp.jpg",
+   "cred": "Cortesia MASP"
   },
   {
    "id": "casa-maria-lionza-sol-calero--masp",
@@ -391,7 +417,9 @@
    "site": "https://ims.com.br",
    "ig": "imoreirasalles",
    "visto": "2026-08-10",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/o-que-elas-viram-coletiva-ims-paulista.jpg",
+   "cred": "Cortesia IMS Paulista"
   },
   {
    "id": "pele-azul-vivian-caccuri--ccbb-sao-paulo",
@@ -408,7 +436,9 @@
    "site": "https://ccbb.com.br",
    "ig": "ccbbsp",
    "visto": "2026-08-10",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/pele-azul-vivian-caccuri-ccbb-sao-paulo.jpg",
+   "cred": "Cortesia CCBB São Paulo"
   },
   {
    "id": "plantas-em-movimento-burle-marx--museu-judaico-de-sao-paulo",
@@ -425,7 +455,9 @@
    "site": "https://museujudaico.org.br",
    "ig": "museujudaicosp",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/plantas-em-movimento-burle-marx-museu-judaico-de-sao-paulo.jpg",
+   "cred": "Cortesia Museu Judaico de São Paulo"
   },
   {
    "id": "estrelas-escolhidas-luiz-zerbini--instituto-tomie-ohtake",
@@ -442,7 +474,9 @@
    "site": "https://www.institutotomieohtake.org.br",
    "ig": "institutotomieohtake",
    "visto": "2026-08-23",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/estrelas-escolhidas-luiz-zerbini-instituto-tomie-ohtake.jpg",
+   "cred": "Cortesia Instituto Tomie Ohtake"
   },
   {
    "id": "antes-da-forma-o-encanto-monica-ventura--galeria-nara-roesler",
@@ -459,24 +493,9 @@
    "site": "https://nararoesler.art",
    "ig": "galerianararoesler",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
-  },
-  {
-   "id": "fascination-and-affection-coletiva--galeria-nara-roesler",
-   "t": "Fascination and Affection — coletiva",
-   "a": "",
-   "v": "Galeria Nara Roesler",
-   "ini": "2026-05-26",
-   "fim": "2026-08-08",
-   "d": "Recorte do programa da galeria.",
-   "bairro": "Jardim Europa",
-   "zona": "Oeste",
-   "addr": "Av. Europa, 655",
-   "tipo": "galeria",
-   "site": "https://nararoesler.art",
-   "ig": "galerianararoesler",
-   "visto": "2026-08-03",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/antes-da-forma-o-encanto-monica-ventura-galeria-nara-roesler.jpg",
+   "cred": "Cortesia Galeria Nara Roesler"
   },
   {
    "id": "alfabeto-solare-edival-ramosa--galatea",
@@ -493,7 +512,9 @@
    "site": "https://galatea.art",
    "ig": "galatea.art_",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/alfabeto-solare-edival-ramosa-galatea.jpg",
+   "cred": "Cortesia Galatea"
   },
   {
    "id": "terra-cores-naturais-tito-terapia--galatea",
@@ -527,7 +548,9 @@
    "site": "",
    "ig": "",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/fluxos-janet-vollebregt-galeria-luis-maluf.jpg",
+   "cred": "Cortesia Galeria Luis Maluf"
   },
   {
    "id": "almir-mavignier-acaso-determinado--dan-galeria",
@@ -544,7 +567,9 @@
    "site": "https://www.dangaleria.com.br",
    "ig": "dangaleria",
    "visto": "2026-08-23",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/almir-mavignier-acaso-determinado-dan-galeria-acervo.jpg",
+   "cred": "Cortesia DAN Galeria"
   },
   {
    "id": "surrealismos-arte-para-alem-da-razao--pinakotheke-sao-paulo",
@@ -561,7 +586,9 @@
    "site": "https://www.pinakotheke.com.br",
    "ig": "",
    "visto": "2026-08-23",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/surrealismos-arte-para-alem-da-razao-pinakotheke-sao-paulo.jpg",
+   "cred": "Cortesia Pinakotheke São Paulo"
   },
   {
    "id": "oposicoes-geometricas-coletiva--paulo-kuczynski-escritorio-de-arte",
@@ -578,7 +605,9 @@
    "site": "https://www.pkgaleria.com",
    "ig": "pkgaleria",
    "visto": "2026-08-30",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/oposicoes-geometricas-coletiva-paulo-kuczynski-escritorio-de-arte.jpg",
+   "cred": "Cortesia Paulo Kuczynski Escritório de Arte"
   },
   {
    "id": "agua-da-mata-miguel-penha-gunga-guerra--zipper-galeria",
@@ -612,7 +641,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/a-palavra-errada-rebecca-watson-horn-fortes-d-aloia-e-gabriel-galeria.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria"
   },
   {
    "id": "fugido-anderson-borba--fortes-d-aloia-e-gabriel-galeria",
@@ -629,7 +660,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/fugido-anderson-borba-fortes-d-aloia-e-gabriel-galeria.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria"
   },
   {
    "id": "geologia-da-forma-germana-monte-mor--galeria-leme",
@@ -646,7 +679,9 @@
    "site": "https://galerialeme.com",
    "ig": "galerialeme",
    "visto": "2026-08-28",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/geologia-da-forma-germana-monte-mor-galeria-leme.jpg",
+   "cred": "Cortesia Galeria Leme"
   },
   {
    "id": "nem-mais-nem-menos-carlos-zilio--galeria-raquel-arnaud",
@@ -663,7 +698,9 @@
    "site": "https://www.raquelarnaud.com",
    "ig": "galeriaraquelarnaud",
    "visto": "2026-08-30",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/nem-mais-nem-menos-carlos-zilio-galeria-raquel-arnaud.jpg",
+   "cred": "Cortesia Galeria Raquel Arnaud"
   },
   {
    "id": "etereas-chaim-weffort-giacomini-belem--galeria-raquel-arnaud",
@@ -680,7 +717,9 @@
    "site": "https://www.raquelarnaud.com",
    "ig": "galeriaraquelarnaud",
    "visto": "2026-08-30",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/etereas-chaim-weffort-giacomini-belem-galeria-raquel-arnaud.jpg",
+   "cred": "Cortesia Galeria Raquel Arnaud"
   },
   {
    "id": "mao-amiga-jose-bento--a-gentil-carioca-sp",
@@ -697,7 +736,9 @@
    "site": "https://agentilcarioca.com.br",
    "ig": "agentilcarioca",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/mao-amiga-jose-bento-a-gentil-carioca-sp.jpg",
+   "cred": "Cortesia A Gentil Carioca SP"
   },
   {
    "id": "presenca-anna-maria-maiolino--galeria-luisa-strina",
@@ -714,7 +755,9 @@
    "site": "https://www.luisastrina.com.br",
    "ig": "galerialuisastrina",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/presenca-anna-maria-maiolino-galeria-luisa-strina.jpg",
+   "cred": "Cortesia Galeria Luisa Strina"
   },
   {
    "id": "oju-inu-ayrson-heraclito--simoes-de-assis",
@@ -731,7 +774,9 @@
    "site": "https://simoesdeassis.com",
    "ig": "simoesdeassis",
    "visto": "2026-09-22",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/oju-inu-ayrson-heraclito-simoes-de-assis.jpg",
+   "cred": "Cortesia Simões de Assis"
   },
   {
    "id": "flores-e-vasos-coletiva--luciana-brito-galeria",
@@ -748,7 +793,9 @@
    "site": "https://lucianabritogaleria.com.br",
    "ig": "lucianabritogaleria",
    "visto": "2026-10-24",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/flores-e-vasos-coletiva-luciana-brito-galeria.jpg",
+   "cred": "Cortesia Luciana Brito Galeria"
   },
   {
    "id": "imagens-do-interior-fabiana-de-barros--luciana-brito-galeria",
@@ -765,7 +812,9 @@
    "site": "https://lucianabritogaleria.com.br",
    "ig": "lucianabritogaleria",
    "visto": "2026-10-24",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/imagens-do-interior-fabiana-de-barros-luciana-brito-galeria.jpg",
+   "cred": "Cortesia Luciana Brito Galeria"
   },
   {
    "id": "e-tempo-ainda--janaina-torres-galeria",
@@ -801,7 +850,9 @@
    "site": "https://masp.org.br",
    "ig": "masp",
    "visto": "2026-08-30",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/sala-de-video-regina-jose-galindo-masp.jpg",
+   "cred": "Cortesia MASP"
   },
   {
    "id": "uma-obra-pintura-sem-fim--pinacoteca-de-sao-paulo",
@@ -821,42 +872,6 @@
    "primeiroRegistro": "2026-07-31",
    "img": "img/uma-obra-pintura-sem-fim-pinacoteca-de-sao-paulo.jpg",
    "cred": "Cortesia Pinacoteca de São Paulo"
-  },
-  {
-   "id": "para-criancas-experiencias-com-a-arte-desde-1968--pinacoteca-de-sao-paulo",
-   "t": "Para crianças: experiências com a arte desde 1968",
-   "a": "",
-   "v": "Pinacoteca de São Paulo",
-   "ini": "2026-05-30",
-   "fim": "2026-10-18",
-   "d": "Onze artistas e obras que convidam crianças a intervir; a mais antiga é de 1968. Concebida pela Haus der Kunst, de Munique, com a Pinacoteca (Pina Contemporânea).",
-   "bairro": "Luz",
-   "zona": "Centro",
-   "addr": "Praça da Luz, 2",
-   "tipo": "institucional",
-   "site": "https://pinacoteca.org.br",
-   "ig": "pinasp",
-   "visto": "2026-09-23",
-   "primeiroRegistro": "2026-07-31"
-  },
-  {
-   "id": "tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo",
-   "t": "trágico subúrbio — Paulo Pedro Leal",
-   "a": "Paulo Pedro Leal",
-   "v": "Pinacoteca de São Paulo",
-   "ini": "2026-04-11",
-   "fim": "2026-11-08",
-   "d": "Mais de 50 pinturas dos anos 1950 e 1960, entre naufrágios, conflitos urbanos e cenas de rua. Primeira mostra institucional do artista autodidata carioca.",
-   "bairro": "Luz",
-   "zona": "Centro",
-   "addr": "Praça da Luz, 2",
-   "tipo": "institucional",
-   "site": "https://pinacoteca.org.br",
-   "ig": "pinasp",
-   "visto": "2026-11-15",
-   "primeiroRegistro": "2026-07-31",
-   "img": "img/tragico-suburbio-pinacoteca-de-sao-paulo.jpg",
-   "cred": "Vista da exposição. Foto Levi Fanan / Cortesia Pinacoteca de São Paulo"
   },
   {
    "id": "um-ato-fotografico-alice-yura--pinacoteca-de-sao-paulo",
@@ -926,7 +941,9 @@
    "site": "https://millan.art",
    "ig": "galeriamillan",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/miss-ceilingfan-ad-nauseam-joeun-kim-aatchim-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "primeiro-mergulho-beatriz-buendia--gruta-espaco-de-arte-contemporanea",
@@ -977,7 +994,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-08-01"
+   "primeiroRegistro": "2026-08-01",
+   "img": "img/mensageiro-da-manha-andre-ricardo-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "abstencoes-uma-miragem-mas-permanente-nino-kapanadze--almeida-e-dale-millan",
@@ -994,7 +1013,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-08-01"
+   "primeiroRegistro": "2026-08-01",
+   "img": "img/abstencoes-uma-miragem-mas-permanente-nino-kapanadze-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "bauci-a-cidade-e-os-olhos-erica-magalhaes--galeria-aura",
@@ -1011,7 +1032,9 @@
    "site": "https://aura.art.br",
    "ig": "aura.galeria",
    "visto": "2026-09-30",
-   "primeiroRegistro": "2026-08-01"
+   "primeiroRegistro": "2026-08-01",
+   "img": "img/bauci-a-cidade-e-os-olhos-erica-magalhaes-galeria-aura.jpg",
+   "cred": "Cortesia Galeria Aura"
   },
   {
    "id": "perpetuo-samuel-alves-de-jesus--yehudi-hollander-pappi",
@@ -1079,7 +1102,9 @@
    "site": "https://mendeswooddm.com",
    "ig": "mendeswooddm",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/uma-folha-translucida-no-lugar-dos-olhos-d-steegmann-mangrane-mendes-wood-dm-cas.jpg",
+   "cred": "Cortesia Mendes Wood DM — Casa Iramaia"
   },
   {
    "id": "cantaria-daniel-jorge--mendes-wood-dm",
@@ -1134,7 +1159,9 @@
    "site": "https://mendeswooddm.com",
    "ig": "mendeswooddm",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/sendo-lygia-pape-mendes-wood-dm-casa-iramaia.jpg",
+   "cred": "Cortesia Mendes Wood DM — Casa Iramaia"
   },
   {
    "id": "solange-pessoa-outras-escalas--itau-cultural",
@@ -1170,7 +1197,9 @@
    "site": "https://www.sescsp.org.br/unidades/pinheiros",
    "ig": "sescpinheiros",
    "visto": "2026-10-19",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/delirio-tropical-recanto-sesc-pinheiros.jpg",
+   "cred": "Cortesia Sesc Pinheiros"
   },
   {
    "id": "tudo-que-eu-sei-eu-aprendi-a-noite-luisa-matsushita--cultura-artistica",
@@ -1187,7 +1216,9 @@
    "site": "https://culturaartistica.org",
    "ig": "culturaartistica",
    "visto": "2026-10-04",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/tudo-que-eu-sei-eu-aprendi-a-noite-luisa-matsushita-cultura-artistica.jpg",
+   "cred": "Cortesia Cultura Artística"
   },
   {
    "id": "tecituras--farol-santander",
@@ -1221,7 +1252,9 @@
    "site": "https://mendeswooddm.com",
    "ig": "",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/pequeno-mapa-do-tempo-paula-siebra-mendes-wood-dm-casa-iramaia.jpg",
+   "cred": "Cortesia Mendes Wood DM — Casa Iramaia"
   },
   {
    "id": "tudo-que-inventei-aconteceu-flavia-junqueira--zipper-galeria",
@@ -1238,7 +1271,9 @@
    "site": "https://www.zippergaleria.com.br",
    "ig": "zippergaleria",
    "visto": "2026-10-03",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/tudo-que-inventei-aconteceu-flavia-junqueira-zipper-galeria.jpg",
+   "cred": "Cortesia Zipper Galeria"
   },
   {
    "id": "no-corpo-e-na-paisagem-o-que-resta-e-o-po-henrique-detomi--zipper-galeria",
@@ -1255,7 +1290,9 @@
    "site": "https://www.zippergaleria.com.br",
    "ig": "zippergaleria",
    "visto": "2026-10-03",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/no-corpo-e-na-paisagem-o-que-resta-e-o-po-henrique-detomi-zipper-galeria.jpg",
+   "cred": "Cortesia Zipper Galeria"
   },
   {
    "id": "sistema-mundo-marina-camargo--galeria-superficie",
@@ -1272,7 +1309,9 @@
    "site": "https://www.galeriasuperficie.com.br",
    "ig": "galeriasuperficie",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/sistema-mundo-marina-camargo-galeria-superficie.jpg",
+   "cred": "Cortesia Galeria Superfície"
   },
   {
    "id": "natureza-tecida-somos-um-unico-fio--mata-lab-mata-sao-paulo",
@@ -1306,7 +1345,9 @@
    "site": "https://auroras.art.br",
    "ig": "auroras.art.br",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/charline-von-heyl-individual-auroras.jpg",
+   "cred": "Cortesia Auroras"
   },
   {
    "id": "mitologias-do-misterio-gabriel-omep--casa-de-cultura-do-parque",
@@ -1323,7 +1364,9 @@
    "site": "https://ccparque.com.br",
    "ig": "casadeculturadoparque",
    "visto": "2026-11-01",
-   "primeiroRegistro": "2026-08-03"
+   "primeiroRegistro": "2026-08-03",
+   "img": "img/mitologias-do-misterio-gabriel-omep-casa-de-cultura-do-parque.jpg",
+   "cred": "Cortesia Casa de Cultura do Parque"
   },
   {
    "id": "arte-da-nossa-gente-coletiva--mab-faap",
@@ -1356,7 +1399,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-08-03"
+   "primeiroRegistro": "2026-08-03",
+   "img": "img/pecas-frias-o-desenho-iran-do-espirito-santo-fortes-d-aloia-e-gabriel-galeria.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria"
   },
   {
    "id": "sem-palavras-vania-mignone--casa-triangulo",
@@ -1373,7 +1418,9 @@
    "site": "https://www.casatriangulo.com",
    "ig": "casatriangulo",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-08-03"
+   "primeiroRegistro": "2026-08-03",
+   "img": "img/sem-palavras-vania-mignone-casa-triangulo.jpg",
+   "cred": "Cortesia Casa Triângulo"
   },
   {
    "id": "acontecimentos-de-corpos-novas-poeticas--massape-projetos",
@@ -1423,7 +1470,9 @@
    "site": "https://ccbb.com.br",
    "ig": "ccbbsp",
    "visto": "2026-08-10",
-   "primeiroRegistro": "2026-08-04"
+   "primeiroRegistro": "2026-08-04",
+   "img": "img/atlantico-sertao-coletiva-ccbb-sao-paulo.jpg",
+   "cred": "Cortesia CCBB São Paulo"
   },
   {
    "id": "o-fascinio-e-o-afeto-coletiva--galeria-nara-roesler",
@@ -1440,7 +1489,9 @@
    "site": "https://nararoesler.art",
    "ig": "galerianararoesler",
    "visto": "2026-08-15",
-   "primeiroRegistro": "2026-08-04"
+   "primeiroRegistro": "2026-08-04",
+   "img": "img/o-fascinio-e-o-afeto-coletiva-galeria-nara-roesler.jpg",
+   "cred": "Cortesia Galeria Nara Roesler"
   },
   {
    "id": "smoke-lucia-nogueira--gomide-e-co",
@@ -1457,7 +1508,9 @@
    "site": "https://gomideco.com.br",
    "ig": "gomideco",
    "visto": "2026-10-10",
-   "primeiroRegistro": "2026-08-04"
+   "primeiroRegistro": "2026-08-04",
+   "img": "img/smoke-lucia-nogueira-gomide-e-co.jpg",
+   "cred": "Cortesia Gomide&Co"
   },
   {
    "id": "quadros-ubirajara-ribeiro--gomide-e-co",
@@ -1474,7 +1527,9 @@
    "site": "https://gomideco.com.br",
    "ig": "gomideco",
    "visto": "2026-10-10",
-   "primeiroRegistro": "2026-08-04"
+   "primeiroRegistro": "2026-08-04",
+   "img": "img/quadros-ubirajara-ribeiro-gomide-e-co.jpg",
+   "cred": "Cortesia Gomide&Co"
   },
   {
    "id": "eclodir-o-efemero-luisa-bresser--espaco-republica",
@@ -1546,7 +1601,9 @@
    "site": "https://www.centralgaleria.com",
    "ig": "centralgaleria",
    "visto": "2026-09-26",
-   "primeiroRegistro": "2026-08-05"
+   "primeiroRegistro": "2026-08-05",
+   "img": "img/ceu-de-concreto-luiz-carlos-paulino-central-galeria.jpg",
+   "cred": "Cortesia Central Galeria"
   },
   {
    "id": "no-meio-da-pedra-andre-vargas--galeria-vermelho",
@@ -1620,7 +1677,9 @@
    "site": "https://barogaleria.com",
    "ig": "barogaleria",
    "visto": "2026-09-10",
-   "primeiroRegistro": "2026-07-31"
+   "primeiroRegistro": "2026-07-31",
+   "img": "img/playful-stormy-continuing-ayako-rokkaku-baro-galeria.jpg",
+   "cred": "Cortesia Baró Galeria"
   },
   {
    "id": "territorio-de-passagem-ruchita--mis-museu-da-imagem-e-do-som",
@@ -1637,7 +1696,9 @@
    "site": "https://www.mis-sp.org.br",
    "ig": "mis_sp",
    "visto": "2026-08-31",
-   "primeiroRegistro": "2026-08-06"
+   "primeiroRegistro": "2026-08-06",
+   "img": "img/territorio-de-passagem-ruchita-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "assim-bordei-meus-sonhos-margarida-l-kanciukaitis-pandolfo--museu-da-imigracao",
@@ -1654,7 +1715,9 @@
    "site": "https://museudaimigracao.org.br",
    "ig": "museudaimigracao",
    "visto": "2026-10-13",
-   "primeiroRegistro": "2026-08-06"
+   "primeiroRegistro": "2026-08-06",
+   "img": "img/assim-bordei-meus-sonhos-margarida-l-kanciukaitis-pandolfo-museu-da-imigracao.jpg",
+   "cred": "Cortesia Museu da Imigração"
   },
   {
    "id": "beijo-de-lingua-nelson-felix--mac-usp",
@@ -1760,7 +1823,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-08-30",
-   "primeiroRegistro": "2026-08-16"
+   "primeiroRegistro": "2026-08-16",
+   "img": "img/onda-avalanche-vulcao-mauro-restiffe-fortes-d-aloia-e-gabriel-galeria.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria"
   },
   {
    "id": "no-encalco-do-liquen-tania-ximena--galatea",
@@ -1797,23 +1862,6 @@
    "primeiroRegistro": "2026-08-16"
   },
   {
-   "id": "a-fibra-que-conduz-ao-significado--espaco-republica",
-   "t": "A Fibra que conduz ao significado",
-   "a": "",
-   "v": "Espaço República",
-   "ini": "2026-08-22",
-   "fim": "2026-09-09",
-   "d": "Coletiva de arte têxtil com cerca de 60 artistas e coletivos, com curadoria de Liliam Barboza. Visitação de quarta a sábado, das 11h às 17h, na Sala Vera Helena, 5º andar.",
-   "bairro": "República",
-   "zona": "Centro",
-   "addr": "Av. São Luís, 86",
-   "tipo": "hibrido",
-   "site": "",
-   "ig": "espacorepublica",
-   "visto": "2026-09-17",
-   "primeiroRegistro": "2026-08-25"
-  },
-  {
    "id": "vonta-de-vi-dada-dada-ernesto-neto-jardins--fortes-d-aloia-e-gabriel-galeria",
    "t": "Vonta de vi dada dada — Ernesto Neto (Jardins)",
    "a": "Ernesto Neto",
@@ -1828,7 +1876,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-10-24",
-   "primeiroRegistro": "2026-08-30"
+   "primeiroRegistro": "2026-08-30",
+   "img": "img/vonta-de-vi-dada-dada-ernesto-neto-jardins-fortes-d-aloia-e-gabriel-galeria.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galeria"
   },
   {
    "id": "vonta-de-vi-dada-dada-ernesto-neto-barra-funda--fortes-d-aloia-e-gabriel-galpao",
@@ -1862,7 +1912,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-08-30"
+   "primeiroRegistro": "2026-08-30",
+   "img": "img/o-homem-nu-efrain-almeida-fortes-d-aloia-e-gabriel-galpao.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galpão"
   },
   {
    "id": "representacoes-brasileiras-bienal-de-veneza-1978--galatea",
@@ -1934,7 +1986,9 @@
    "site": "https://luismaluf.com",
    "ig": "luis_maluf",
    "visto": "2026-09-23",
-   "primeiroRegistro": "2026-09-14"
+   "primeiroRegistro": "2026-09-14",
+   "img": "img/sempre-acesa-galeria-luis-maluf.jpg",
+   "cred": "Cortesia Galeria Luis Maluf"
   },
   {
    "id": "uma-coisa-leva-a-outra--galeria-luis-maluf",
@@ -1951,41 +2005,9 @@
    "site": "https://luismaluf.com",
    "ig": "luis_maluf",
    "visto": "2026-09-30",
-   "primeiroRegistro": "2026-09-14"
-  },
-  {
-   "id": "mensageiro-da-manha--almeida-e-dale",
-   "t": "Mensageiro da Manhã",
-   "a": "André Ricardo",
-   "v": "Almeida & Dale",
-   "ini": "2026-08-15",
-   "fim": "2026-09-19",
-   "d": "Exposição individual.",
-   "bairro": "Jardim Paulista",
-   "zona": "Oeste",
-   "addr": "R. Caconde, 152",
-   "tipo": "galeria",
-   "site": "https://www.almeidaedale.com.br",
-   "ig": "almeidaedale",
-   "visto": "2026-09-26",
-   "primeiroRegistro": "2026-09-14"
-  },
-  {
-   "id": "abstencoes-uma-miragem-mas-permanente--almeida-e-dale",
-   "t": "Abstenções (uma miragem, mas permanente)",
-   "a": "Nino Kapanadze",
-   "v": "Almeida & Dale",
-   "ini": "2026-08-15",
-   "fim": "2026-09-19",
-   "d": "Exposição individual.",
-   "bairro": "Jardim Paulista",
-   "zona": "Oeste",
-   "addr": "R. Caconde, 152",
-   "tipo": "galeria",
-   "site": "https://www.almeidaedale.com.br",
-   "ig": "almeidaedale",
-   "visto": "2026-09-26",
-   "primeiroRegistro": "2026-09-14"
+   "primeiroRegistro": "2026-09-14",
+   "img": "img/uma-coisa-leva-a-outra-galeria-luis-maluf.jpg",
+   "cred": "Cortesia Galeria Luis Maluf"
   },
   {
    "id": "autobiografia-de-um-fio--galeria-nara-roesler",
@@ -2002,7 +2024,9 @@
    "site": "https://nararoesler.art",
    "ig": "galerianararoesler",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-09-14"
+   "primeiroRegistro": "2026-09-14",
+   "img": "img/autobiografia-de-um-fio-galeria-nara-roesler.jpg",
+   "cred": "Cortesia Galeria Nara Roesler"
   },
   {
    "id": "abismos-urbanos-e-o-plano-celeste--galeria-lume",
@@ -2076,26 +2100,9 @@
    "site": "https://galeriadezoito.com",
    "ig": "",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-09-14"
-  },
-  {
-   "id": "longitudes--galeria-marilia-razuk",
-   "t": "Longitudes",
-   "a": "Johanna Calle",
-   "v": "Galeria Marília Razuk",
-   "ini": "2026-09-12",
-   "fim": "2026-12-12",
-   "d": "Exposição individual.",
-   "bairro": "Itaim Bibi",
-   "zona": "Sul",
-   "addr": "R. Jerônimo da Veiga, 131",
-   "tipo": "galeria",
-   "site": "https://www.galeriamariliarazuk.com.br",
-   "ig": "galeriamariliarazuk",
-   "visto": "2026-12-19",
    "primeiroRegistro": "2026-09-14",
-   "img": "img/longitudes-galeria-marilia-razuk.jpg",
-   "cred": "Cortesia Galeria Marília Razuk"
+   "img": "img/desculpe-rafael-galeria-dezoito.jpg",
+   "cred": "Cortesia Galeria Dezoito"
   },
   {
    "id": "cavalinhas-e-falesias--galeria-marilia-razuk",
@@ -2311,7 +2318,9 @@
    "site": "https://agentilcarioca.com.br",
    "ig": "agentilcarioca",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/espaco-profundo-a-gentil-carioca-sp.jpg",
+   "cred": "Cortesia A Gentil Carioca SP"
   },
   {
    "id": "marlene-barros-tecitura-do-feminino--ccbb-sao-paulo",
@@ -2366,7 +2375,9 @@
    "site": "https://www.institutotomieohtake.org.br",
    "ig": "institutotomieohtake",
    "visto": "2026-11-01",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/sheila-hicks-o-que-que-e-isso-instituto-tomie-ohtake-acervo.jpg",
+   "cred": "Cortesia Instituto Tomie Ohtake"
   },
   {
    "id": "tatiana-blass-contrarregra--instituto-tomie-ohtake",
@@ -2383,7 +2394,9 @@
    "site": "https://www.institutotomieohtake.org.br",
    "ig": "institutotomieohtake",
    "visto": "2026-11-01",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/tatiana-blass-contrarregra-instituto-tomie-ohtake-acervo.jpg",
+   "cred": "Cortesia Instituto Tomie Ohtake"
   },
   {
    "id": "o-barco--sesc-pompeia",
@@ -2400,7 +2413,9 @@
    "site": "https://www.sescsp.org.br/unidades/sesc-pompeia",
    "ig": "sescpompeia",
    "visto": "2026-11-01",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/o-barco-sesc-pompeia.jpg",
+   "cred": "Cortesia Sesc Pompeia"
   },
   {
    "id": "mulheres-da-boca--mis-museu-da-imagem-e-do-som",
@@ -2417,7 +2432,9 @@
    "site": "https://www.mis-sp.org.br",
    "ig": "mis_sp",
    "visto": "2026-10-25",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/mulheres-da-boca-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "50-anos-sem-jk--mis-museu-da-imagem-e-do-som",
@@ -2434,7 +2451,9 @@
    "site": "https://www.mis-sp.org.br",
    "ig": "mis_sp",
    "visto": "2026-10-11",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/50-anos-sem-jk-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "chao-de-historias-nova-fotografia-2026--mis-museu-da-imagem-e-do-som",
@@ -2451,7 +2470,9 @@
    "site": "https://www.mis-sp.org.br",
    "ig": "mis_sp",
    "visto": "2026-10-04",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/chao-de-historias-nova-fotografia-2026-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "invencao-da-paisagem-memoria--casa-seva",
@@ -2468,7 +2489,9 @@
    "site": "https://casaseva.com",
    "ig": "",
    "visto": "2026-10-03",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/invencao-da-paisagem-memoria-casa-seva.jpg",
+   "cred": "Cortesia Casa Seva"
   },
   {
    "id": "frei-agostinho-de-jesus-sec-xvii-pioneiro-da-arte-sacra-no-brasil--fundacao-maria-luisa-e-oscar-americano",
@@ -2502,7 +2525,9 @@
    "site": "https://martinsemontero.com",
    "ig": "martinsemontero",
    "visto": "2026-10-24",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/loopinpindorama-martins-e-montero.jpg",
+   "cred": "Cortesia Martins&Montero"
   },
   {
    "id": "elementares--museu-de-arte-sacra-de-sao-paulo",
@@ -2608,7 +2633,9 @@
    "site": "https://amgaleria.com.br",
    "ig": "amgaleriadearte",
    "visto": "2026-10-17",
-   "primeiroRegistro": "2026-09-23"
+   "primeiroRegistro": "2026-09-23",
+   "img": "img/esgarcar-am-galeria-acervo.jpg",
+   "cred": "Cortesia AM Galeria"
   },
   {
    "id": "roxo-em-tons--vazio-criativo",
@@ -2731,7 +2758,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-09-30"
+   "primeiroRegistro": "2026-09-30",
+   "img": "img/two-big-footers-atsushi-kaga-e-tarsila-do-amaral-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "quarto-de-mascaras-maya-weishof--almeida-e-dale-millan",
@@ -2748,7 +2777,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-09-30"
+   "primeiroRegistro": "2026-09-30",
+   "img": "img/quarto-de-mascaras-maya-weishof-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "horizontes-do-solo--atelie397",
@@ -2955,7 +2986,9 @@
    "site": "https://www.galeriamarceloguarnieri.com.br",
    "ig": "galeriamarceloguarnieri",
    "visto": "2026-10-24",
-   "primeiroRegistro": "2026-09-30"
+   "primeiroRegistro": "2026-09-30",
+   "img": "img/ecos-ricardo-ribeiro-galeria-marcelo-guarnieri.jpg",
+   "cred": "Cortesia Galeria Marcelo Guarnieri"
   },
   {
    "id": "fazendo-a-america-making-america-rosangela-renno--galeria-vermelho",
@@ -3030,8 +3063,8 @@
    "ig": "mis_sp",
    "visto": "2026-11-22",
    "primeiroRegistro": "2026-09-30",
-   "img": "",
-   "cred": ""
+   "img": "img/cirio-de-nazare-do-sagrado-ao-profano-uma-extensao-do-brasil-nova-fotografia-202.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "marilia-mendonca-sentimento-louco--mis-museu-da-imagem-e-do-som",
@@ -3255,7 +3288,9 @@
    "site": "https://almeidaedale.com.br",
    "ig": "galeriamillan",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-10-10"
+   "primeiroRegistro": "2026-10-10",
+   "img": "img/o-parado-das-coisas-felipe-cohen-almeida-e-dale-millan.jpg",
+   "cred": "Cortesia Almeida & Dale | Millan"
   },
   {
    "id": "tudo-aquilo-que-move--galeria-frente",
@@ -3368,8 +3403,8 @@
    "ig": "mis_sp",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-10-14",
-   "img": "",
-   "cred": ""
+   "img": "img/belezas-brasileiras-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "afropindorama-tecnologia-do-afeto-praticas-de-bem-viver--museu-afro-brasil-emanoel-araujo",
@@ -3482,8 +3517,8 @@
    "ig": "mis_sp",
    "visto": "2026-11-15",
    "primeiroRegistro": "2026-10-21",
-   "img": "",
-   "cred": ""
+   "img": "img/steps-abbas-kiarostami-mis-museu-da-imagem-e-do-som.jpg",
+   "cred": "Cortesia MIS — Museu da Imagem e do Som"
   },
   {
    "id": "superficie-dos-dias-coletiva--vazio-criativo",
@@ -4006,8 +4041,8 @@
    "ini": "2026-11-27",
    "fim": "2027-04-04",
    "d": "Curadoria de Glaucea Helena de Britto e Matheus de Andrade. A mostra apresenta o filme TRANS, produção audiovisual latino-americana.",
-   "img": "",
-   "cred": "",
+   "img": "img/mi-nombre-es-venezuela-manuel-herreros-e-mateo-manaure-masp.jpg",
+   "cred": "Cortesia MASP",
    "bairro": "Bela Vista",
    "zona": "Centro",
    "addr": "Av. Paulista, 1578",
@@ -4348,8 +4383,8 @@
    "ini": "2026-11-17",
    "fim": "2026-12-19",
    "d": "Pinturas de vários tamanhos sobre cor e forma, ligadas à memória e à luz do Sertão. Texto de Galciani Neves.",
-   "img": "",
-   "cred": "",
+   "img": "img/do-alto-da-pedra-sergio-lucena-simoes-de-assis.jpg",
+   "cred": "Cortesia Simões de Assis",
    "bairro": "Jardim Paulista",
    "zona": "Oeste",
    "addr": "Al. Lorena, 2050A",
@@ -5165,8 +5200,8 @@
    "ini": "2026-12-22",
    "fim": null,
    "d": "Recorte do acervo da casa em torno das crônicas de Natal. Encerramento não divulgado.",
-   "img": "",
-   "cred": "",
+   "img": "img/objeto-360-cronicas-de-natal-entre-objetos-palavras-e-afetos-casa-guilherme-de-a.jpg",
+   "cred": "Cortesia Casa Guilherme de Almeida",
    "bairro": "Sumaré",
    "zona": "Oeste",
    "addr": "R. Macapá, 187",
@@ -5669,6 +5704,25 @@
    "ig": "",
    "visto": "2026-12-23",
    "primeiroRegistro": "2026-12-23"
+  },
+  {
+   "id": "zona-serigrafica--a7ma-galeria",
+   "t": "Zona Serigráfica",
+   "a": "Cristiano Kana",
+   "v": "A7MA Galeria",
+   "ini": "2026-11-28",
+   "fim": null,
+   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
+   "img": "",
+   "cred": "",
+   "bairro": "Vila Madalena",
+   "zona": "Oeste",
+   "addr": "R. Medeiros de Albuquerque, 250",
+   "tipo": "galeria",
+   "site": "https://a7ma.com.br",
+   "ig": "a7magaleria",
+   "visto": "2026-12-23",
+   "primeiroRegistro": "2026-12-23"
   }
  ],
  "artistas": {
@@ -5951,7 +6005,6 @@
   "paulo-pedro-leal": {
    "nome": "Paulo Pedro Leal",
    "mostras": [
-    "tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo",
     "paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo"
    ]
   },
@@ -5988,15 +6041,13 @@
   "andre-ricardo": {
    "nome": "André Ricardo",
    "mostras": [
-    "mensageiro-da-manha-andre-ricardo--almeida-e-dale-millan",
-    "mensageiro-da-manha--almeida-e-dale"
+    "mensageiro-da-manha-andre-ricardo--almeida-e-dale-millan"
    ]
   },
   "nino-kapanadze": {
    "nome": "Nino Kapanadze",
    "mostras": [
-    "abstencoes-uma-miragem-mas-permanente-nino-kapanadze--almeida-e-dale-millan",
-    "abstencoes-uma-miragem-mas-permanente--almeida-e-dale"
+    "abstencoes-uma-miragem-mas-permanente-nino-kapanadze--almeida-e-dale-millan"
    ]
   },
   "erica-magalhaes": {
@@ -6535,7 +6586,6 @@
   "johanna-calle": {
    "nome": "Johanna Calle",
    "mostras": [
-    "longitudes--galeria-marilia-razuk",
     "longitudes-johanna-calle--galeria-marilia-razuk"
    ]
   },
@@ -8366,7 +8416,8 @@
   "cristiano-kana": {
    "nome": "Cristiano Kana",
    "mostras": [
-    "zona-serigrafica--choque-cultural"
+    "zona-serigrafica--choque-cultural",
+    "zona-serigrafica--a7ma-galeria"
    ]
   },
   "rosa-magalhaes": {

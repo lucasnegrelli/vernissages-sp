@@ -655,10 +655,6 @@
   "f": "#be9467",
   "t": "#0a0a0a"
  },
- "casa:casa-guilherme-de-almeida": {
-  "f": "#a15d2d",
-  "t": "#ffffff"
- },
  "casa:instituto-bardi-casa-de-vidro": {
   "f": "#c59049",
   "t": "#0a0a0a"
@@ -690,5 +686,17 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
+ },
+ "objeto-360-cronicas-de-natal-entre-objetos-palavras-e-afetos--casa-guilherme-de-almeida": {
+  "f": "#efe1c4",
+  "t": "#0a0a0a"
+ },
+ "mi-nombre-es-venezuela-manuel-herreros-e-mateo-manaure--masp": {
+  "f": "#1a1a1a",
+  "t": "#ffffff"
+ },
+ "belezas-brasileiras--mis-museu-da-imagem-e-do-som": {
+  "f": "#96c841",
+  "t": "#6f2e00"
  }
 }

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abstenções (uma miragem, mas permanente) — Almeida &amp; Dale | Vernissages SP</title>
-<meta name="description" content="Abstenções (uma miragem, mas permanente), Nino Kapanadze na Almeida &amp; Dale (Jardim Paulista, São Paulo). 15 de agosto de 2026 a 19 de setembro de 2026. Exposição…">
-<link rel="canonical" href="https://vernissagessp.com.br/m/abstencoes-uma-miragem-mas-permanente--almeida-e-dale.html">
-<meta property="og:title" content="Abstenções (uma miragem, mas permanente) — Almeida &amp; Dale | Vernissages SP">
-<meta property="og:description" content="Abstenções (uma miragem, mas permanente), Nino Kapanadze na Almeida &amp; Dale (Jardim Paulista, São Paulo). 15 de agosto de 2026 a 19 de setembro de 2026. Exposição…">
-<meta property="og:url" content="https://vernissagessp.com.br/m/abstencoes-uma-miragem-mas-permanente--almeida-e-dale.html">
+<title>Zona Serigráfica — A7MA Galeria | Vernissages SP</title>
+<meta name="description" content="Zona Serigráfica, Cristiano Kana na A7MA Galeria (Vila Madalena, São Paulo). a partir de 28 de novembro de 2026. Gravuras da Fullhouse, ateliê de serigrafia de…">
+<link rel="canonical" href="https://vernissagessp.com.br/m/zona-serigrafica--a7ma-galeria.html">
+<meta property="og:title" content="Zona Serigráfica — A7MA Galeria | Vernissages SP">
+<meta property="og:description" content="Zona Serigráfica, Cristiano Kana na A7MA Galeria (Vila Madalena, São Paulo). a partir de 28 de novembro de 2026. Gravuras da Fullhouse, ateliê de serigrafia de…">
+<meta property="og:url" content="https://vernissagessp.com.br/m/zona-serigrafica--a7ma-galeria.html">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://vernissagessp.com.br/og-image.png">
 <meta property="og:locale" content="pt_BR">
@@ -294,7 +294,14 @@ h2.sc,.ano>h2,section.let>h2{font-size:clamp(26px,2.6vw,42px);margin-bottom:clam
 .cz-r em{display:block;font-family:var(--serif)}
 ul.lista li .t{font-weight:700;text-transform:none;letter-spacing:-.035em;line-height:1.02}ul.lista li .l3{font-size:14px;margin-top:8px;letter-spacing:0;color:var(--ink)}
 .lede{font-size:clamp(17px,1.4vw,22px)}
+.mais{display:block;margin:clamp(50px,7vh,90px) 0 0;padding:0 0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:clamp(26px,2.3vw,38px);letter-spacing:-.045em;line-height:1.1;cursor:pointer;border-bottom:2px solid}.mais:hover{opacity:.5}.mais[hidden]{display:none}
+/* lista de mostras (acervo e em cartaz): obra inteira em cima, todas apoiadas na mesma linha; sem foto, o título cresce */
+ul.lista{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(44px,4.6vw,72px) clamp(20px,2.4vw,40px);margin-top:clamp(26px,3vw,46px)}
+ul.lista li{display:block}ul.lista li .thl{display:flex;align-items:flex-end;height:230px;max-width:none;overflow:visible;margin-bottom:14px;transition:opacity .2s}ul.lista li .thl:hover{opacity:.7}
+ul.lista li .thl .rc{height:auto;max-width:none;width:min(100%,calc(230px*var(--ar,1.3)))}
+ul.lista li .t{font-size:clamp(19px,1.45vw,24px)}ul.lista li:not(:has(.thl)) .t{font-size:clamp(28px,2.3vw,38px);line-height:.98;letter-spacing:-.045em}
 .busca{font-weight:500;text-transform:none;letter-spacing:-.035em;border-bottom-width:1px}
+.chips[hidden]{display:none}
 .chips{gap:6px 18px}.chips .rot,.cont{font-size:15px;letter-spacing:0;text-transform:none;font-weight:400}.chips .rot{min-width:74px;margin:0}
 .chip{border:0;padding:4px 0;font-size:15px;letter-spacing:-.01em;text-transform:none;font-weight:500}.chip:hover{background:none;opacity:.5}.chip.on{background:none;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-transform:none;padding-top:4px;padding-bottom:4px}
@@ -314,6 +321,7 @@ footer .fd{display:flex;flex-direction:column;gap:8px;align-items:flex-start}foo
 @media(max-width:800px){
   .mx h1{font-size:clamp(40px,13vw,64px)}.mx h1.l{font-size:clamp(33px,9.6vw,50px)}.ar h1{font-size:20vw}.ar h1.l{font-size:15.5vw}
   .mx-g,.mx.so .mx-t,.ar-t{grid-template-columns:minmax(0,1fr)}.mx figure{margin:0 calc(-1*var(--gut))}.mx figure .rc{width:100%}.mx figcaption{max-width:none;margin-right:var(--gut)}
+  ul.lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}ul.lista li .thl{height:170px;max-width:none}ul.lista li .thl .rc{width:min(100%,calc(170px*var(--ar,1.3)))}ul.lista li .t{font-size:18px}ul.lista li:not(:has(.thl)) .t{font-size:24px}ul.lista li .l2{font-size:17px}
   .topo nav{gap:18px}.topo nav a:first-child,.topo nav a.cta{display:none}.chips .rot{min-width:100%}
   footer{grid-template-columns:minmax(0,1fr)}footer p{max-width:none}footer .fc{grid-template-columns:1fr 1fr;gap:22px 20px}footer .fd{grid-column:1/-1;flex-direction:row;gap:20px;align-items:center}
 }
@@ -321,7 +329,7 @@ footer .fd{display:flex;flex-direction:column;gap:8px;align-items:flex-start}foo
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
 <script defer src="https://vernissagessp.com.br/logo.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Abstenções (uma miragem, mas permanente)","startDate":"2026-08-15","endDate":"2026-09-19","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Exposição individual.","url":"https://vernissagessp.com.br/m/abstencoes-uma-miragem-mas-permanente--almeida-e-dale.html","location":{"@type":"Place","name":"Almeida & Dale","address":{"@type":"PostalAddress","streetAddress":"R. Caconde, 152","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"performer":[{"@type":"Person","name":"Nino Kapanadze"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Zona Serigráfica","startDate":"2026-11-28","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.","url":"https://vernissagessp.com.br/m/zona-serigrafica--a7ma-galeria.html","location":{"@type":"Place","name":"A7MA Galeria","address":{"@type":"PostalAddress","streetAddress":"R. Medeiros de Albuquerque, 250","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"performer":[{"@type":"Person","name":"Cristiano Kana"}]}</script>
 </head>
 <body>
 <header class="topo">
@@ -337,20 +345,20 @@ footer .fd{display:flex;flex-direction:column;gap:8px;align-items:flex-start}foo
 <main class="wrap wide">
 
 <article class="mx so">
-<h1 class="l">Abstenções (uma miragem, mas permanente)</h1>
-<p class="mx-a"><a href="https://vernissagessp.com.br/a/nino-kapanadze.html">Nino Kapanadze</a></p>
+<h1>Zona Serigráfica</h1>
+<p class="mx-a"><a href="https://vernissagessp.com.br/a/cristiano-kana.html">Cristiano Kana</a></p>
 <div class="mx-g">
 
 <div class="mx-t">
-<p class="q">Encerrada em 19 de setembro de 2026<small>Abriu em 15 de agosto de 2026</small></p>
-<p class="d">Exposição individual.</p>
-<div class="mx-c"><p class="n"><a href="https://vernissagessp.com.br/casa/almeida-e-dale.html">Almeida &amp; Dale</a></p>
-<p><a class="end" href="https://www.google.com/maps/dir/?api=1&destination=Almeida%20%26%20Dale%2C%20R.%20Caconde%2C%20152%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener" title="Como chegar">R. Caconde, 152</a>, Jardim Paulista<span class="i"><a class="" href="https://www.almeidaedale.com.br" target="_blank" rel="noopener" aria-label="Site" title="Site"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg></a><a class="" href="https://instagram.com/almeidaedale" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></span></p>
+<p class="q">Em cartaz<small>Abriu em 28 de novembro de 2026, encerramento não divulgado</small></p>
+<p class="d">Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.</p>
+<div class="mx-c"><p class="n"><a href="https://vernissagessp.com.br/casa/a7ma-galeria.html">A7MA Galeria</a></p>
+<p><a class="end" href="https://www.google.com/maps/dir/?api=1&destination=A7MA%20Galeria%2C%20R.%20Medeiros%20de%20Albuquerque%2C%20250%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener" title="Como chegar">R. Medeiros de Albuquerque, 250</a>, Vila Madalena<span class="i"><a class="" href="https://a7ma.com.br" target="_blank" rel="noopener" aria-label="Site" title="Site"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg></a><a class="" href="https://instagram.com/a7magaleria" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></span></p>
 </div>
 </div>
 </div>
-<section class="cz-g"><h2>Do mesmo artista</h2><div class="cz-r"><a href="https://vernissagessp.com.br/m/abstencoes-uma-miragem-mas-permanente-nino-kapanadze--almeida-e-dale-millan.html"><b>Abstenções (uma miragem, mas permanente)</b><em>Nino Kapanadze</em><span>Almeida &amp; Dale | Millan, 2026</span></a></div></section>
-<section class="cz-g"><h2>Na mesma casa</h2><div class="cz-r"><a href="https://vernissagessp.com.br/m/mensageiro-da-manha--almeida-e-dale.html"><b>Mensageiro da Manhã</b><em>André Ricardo</em><span>2026</span></a></div></section>
+<section class="cz-g"><h2>Do mesmo artista</h2><div class="cz-r"><a href="https://vernissagessp.com.br/m/zona-serigrafica--choque-cultural.html"><b>Zona Serigráfica</b><em>Cristiano Kana</em><span>Choque Cultural, 2026</span></a></div></section>
+<section class="cz-g"><h2>Na mesma casa</h2><div class="cz-r"><a href="https://vernissagessp.com.br/m/trickster-sergio-free--a7ma-galeria.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/trickster-a7ma-galeria.webp.webp"><img src="https://vernissagessp.com.br/img/p/trickster-a7ma-galeria.webp.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Trickster</b><em>Sérgio Free</em><span>2026</span></a><a href="https://vernissagessp.com.br/m/passeio-noturno-andre-crespo--a7ma-galeria.html"><b>Passeio Noturno</b><em>André Crespo</em><span>2026</span></a></div></section>
 </article>
 <footer>
 <p>Exposições em São Paulo, todo dia.</p>
