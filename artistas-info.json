@@ -1,5 +1,5 @@
 {
- "_leia": "Quem é o artista: só fato publicado por galeria, museu, bienal ou imprensa, com texto nosso. Chave = slug em /a/. texto (frase de abertura), sobre[] (parágrafos), marcos[[título, ano, o que é]], cv[[ano, título, onde]], colecoes[], fatos[[rótulo, valor]], fontes[[nome, endereço]]. Quando o artista manda o portfólio (portfolios.json), o que ele escreveu vale mais. foco[[x, y, largura]]: detalhe da foto da mostra em cartaz para a frase de abertura e para cada parágrafo, em fração da imagem.",
+ "_leia": "Quem é o artista: só fato publicado por galeria, museu, bienal ou imprensa, com texto nosso. Chave = slug em /a/. texto (frase de abertura), sobre[] (parágrafos), cv[[ano, título, onde]], colecoes[], fatos[[rótulo, valor]], fontes[[nome, endereço]]. Quando o artista manda o portfólio (portfolios.json), o que ele escreveu vale mais. cenas[]: cada obra tem a sua foto (img/a/), título, ano, frase, crédito, ver[nome, endereço da fonte] e o par de cores tirado dela (f fundo, c letra). A frase fala do que se vê na foto.",
  "andre-vargas": {
   "texto": "Faz arte com palavra. Reza, gíria, ponto de terreiro e futebol viram pintura, faixa, camisa e bandeira.",
   "fatos": [
@@ -32,23 +32,6 @@
    "Vem de uma família de músicos e escreve poesia desde os 13 anos. Publicou dois livros antes de se dedicar às artes visuais, em 2018.",
    "Usa o que está à mão: tecido, papel pardo, contas de nylon, chinelo, facão. A frase é curta e quase sempre tem um segundo sentido.",
    "Antes de expor, foi educador no Museu de Arte do Rio. Os jogos de palavras que criou para o público continuaram em uso no museu."
-  ],
-  "marcos": [
-   [
-    "Escr vo",
-    "2018",
-    "Pintura em vermelho sobre algodão cru. Falta uma letra, e quem olha escolhe qual."
-   ],
-   [
-    "Nas onze",
-    "2022",
-    "Camisas de futebol nas cores dos orixás, mostradas na ArtRio."
-   ],
-   [
-    "Diáspora",
-    "2022",
-    "Um chinelo com os mapas do Brasil e da África entalhados, unidos pelas tiras."
-   ]
   ],
   "cv": [
    [
@@ -92,27 +75,82 @@
    "Museu de Arte do Rio",
    "Musée du Nouveau Monde, La Rochelle"
   ],
-  "foco": [
-   [
-    0.5,
-    0.23,
-    0.5
-   ],
-   [
-    0.5,
-    0.4,
-    0.45
-   ],
-   [
-    0.52,
-    0.78,
-    0.45
-   ],
-   [
-    0.5,
-    0.5,
-    0.95
-   ]
+  "cenas": [
+   {
+    "img": "img/a/andre-vargas-1",
+    "w": 1536,
+    "h": 1024,
+    "t": "Todo Café",
+    "ano": "2023",
+    "x": "A tinta é café. A faixa ocupou o vão do CCBB de São Paulo, na mostra Encruzilhadas da arte afro-brasileira, e cobra a conta de quem plantou e colheu.",
+    "cred": "Cortesia Tatu Cult",
+    "ver": [
+     "Galeria Vermelho",
+     "https://galeriavermelho.com.br/copy_of_240131_ccbb_269/"
+    ],
+    "f": "#cf9c6b",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/andre-vargas-2",
+    "w": 1440,
+    "h": 1080,
+    "t": "Craques do Povo",
+    "ano": "2023",
+    "x": "Um time de seis camisas. Cada entidade veste o clube que tem as suas cores, com o nome escrito no lugar do jogador.",
+    "cred": "Cortesia Galeria Vermelho",
+    "ver": [
+     "Galeria Vermelho",
+     "https://galeriavermelho.com.br/20230709_114032/"
+    ],
+    "f": "#ee032d",
+    "c": "#000000"
+   },
+   {
+    "img": "img/a/andre-vargas-3",
+    "w": 1511,
+    "h": 1536,
+    "t": "Pé de caminho",
+    "ano": "2024",
+    "x": "Palavras entalhadas na sola de três pares de chinelo. Vem do provérbio de terreiro: dê o passo, que Exu dá o caminho.",
+    "cred": "Cortesia Galeria Vermelho",
+    "ver": [
+     "Galeria Vermelho",
+     "https://galeriavermelho.com.br/artistas/andre-vargas/imagem-jpg-2-3/"
+    ],
+    "f": "#c63b49",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/andre-vargas-4",
+    "w": 1536,
+    "h": 1037,
+    "t": "Vó Calunga, Pai Café",
+    "ano": "2025",
+    "x": "São 120 canecas de ágata, com café e água do Atlântico. Esteve no Museu de Arte do Rio, na mostra Nossa vida Bantu.",
+    "cred": "Cortesia do artista e Galeria Vermelho",
+    "ver": [
+     "Galeria Vermelho",
+     "https://galeriavermelho.com.br/artistas/andre-vargas/"
+    ],
+    "f": "#521d08",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/andre-vargas-5",
+    "w": 1536,
+    "h": 1024,
+    "t": "Gurufim da arte",
+    "ano": "2025",
+    "x": "A primeira individual no Rio, no MUHCAB, na Pequena África. A instalação do centro refaz, frase por frase, a lista de nomes da história da arte.",
+    "cred": "Foto: Tayná Uraz",
+    "ver": [
+     "Galeria Vermelho",
+     "https://galeriavermelho.com.br/artistas/andre-vargas/andrevargas-1/"
+    ],
+    "f": "#fe635f",
+    "c": "#4c1019"
+   }
   ]
  },
  "sara-ramo": {
@@ -148,23 +186,6 @@
    "Faz vídeo, fotografia, escultura e salas inteiras, mas pensa tudo como colagem. O conhecido fica estranho, e o estranho parece de casa.",
    "A mostra da Pinacoteca junta trabalhos de toda a carreira e outros feitos para a ocasião, terminados dentro do museu."
   ],
-  "marcos": [
-   [
-    "O Jardim das Coisas do Sótão",
-    "2004",
-    "Individual no Museu da Pampulha, em Belo Horizonte, pela Bolsa Pampulha."
-   ],
-   [
-    "lindaviejalocabruja",
-    "2019",
-    "Individual no Reina Sofía, em Madri, cidade onde nasceu."
-   ],
-   [
-    "A fúria dos restos vivos",
-    "2026",
-    "Cerca de 90 trabalhos na Pinacoteca, a maior exposição dela no Brasil."
-   ]
-  ],
   "cv": [
    [
     "2026",
@@ -197,6 +218,11 @@
     ""
    ],
    [
+    "2017",
+    "Para Marcela e as outras",
+    "Capela do Morumbi, São Paulo"
+   ],
+   [
     "2013",
     "11ª Bienal de Sharjah",
     "Emirados Árabes Unidos"
@@ -210,6 +236,11 @@
     "2009",
     "53ª Bienal de Veneza",
     ""
+   ],
+   [
+    "2004",
+    "O Jardim das Coisas do Sótão",
+    "Museu da Pampulha, Belo Horizonte"
    ]
   ],
   "colecoes": [
@@ -218,27 +249,82 @@
    "Pinacoteca de São Paulo",
    "Pérez Art Museum, Miami"
   ],
-  "foco": [
-   [
-    0.65,
-    0.25,
-    0.5
-   ],
-   [
-    0.4,
-    0.45,
-    0.45
-   ],
-   [
-    0.5,
-    0.8,
-    0.45
-   ],
-   [
-    0.15,
-    0.75,
-    0.45
-   ]
+  "cenas": [
+   {
+    "img": "img/a/sara-ramo-1",
+    "w": 1800,
+    "h": 1350,
+    "t": "O Jardim das Coisas do Sótão",
+    "ano": "2004",
+    "x": "No Museu da Pampulha, em Belo Horizonte, pratos, máquinas de escrever e garrafas viram canteiro. Vista de cima, a sala é um jardim.",
+    "cred": "Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+    ],
+    "f": "#98632b",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/sara-ramo-2",
+    "w": 1800,
+    "h": 1200,
+    "t": "Para Marcela e as outras",
+    "ano": "2017",
+    "x": "Na Capela do Morumbi, em São Paulo, a parede de terra já vinha cheia de buracos. Ela pôs coisas pequenas lá dentro, e quem entra precisa procurar.",
+    "cred": "Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+    ],
+    "f": "#7f4205",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/sara-ramo-3",
+    "w": 1800,
+    "h": 1200,
+    "t": "lindaviejalocabruja",
+    "ano": "2019",
+    "x": "Individual no Reina Sofía, em Madri, cidade onde nasceu. A curadoria foi de Manuel Borja-Villel.",
+    "cred": "Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+    ],
+    "f": "#e4be98",
+    "c": "#6f3d06"
+   },
+   {
+    "img": "img/a/sara-ramo-4",
+    "w": 1800,
+    "h": 881,
+    "t": "Destino amoroso",
+    "ano": "2024",
+    "x": "Retalho com retalho, até virar um mapa sem borda reta.",
+    "cred": "Foto: Ding Musa. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+    ],
+    "f": "#c56a29",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/sara-ramo-5",
+    "w": 1504,
+    "h": 1800,
+    "t": "Continente 12",
+    "ano": "2025",
+    "x": "Um pote coberto de botão, pedra e miudeza. Tudo o que caberia dentro está do lado de fora.",
+    "cred": "Foto: Eduardo Ortega. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+    ],
+    "f": "#ea8b62",
+    "c": "#0a0a0a"
+   }
   ]
  },
  "barrao": {
@@ -268,23 +354,6 @@
    "Vem do Rio dos anos 1980, do tempo do Circo Voador. Na mostra Como Vai Você, Geração 80?, no Parque Lage, pôs duas televisões frente a frente, com parte das telas pintada.",
    "Nas duas primeiras décadas usou televisão, rádio, geladeira e fogão. Nos anos 2000 passou para a louça: bichos, frutas e conchas de feira de usados, separados por cor e tema.",
    "A graça está na emenda. De longe é um corpo só, cheio de galhos. De perto aparecem o rabo de um bicho, a alça de um bule, o avesso da peça."
-  ],
-  "marcos": [
-   [
-    "Chelpa Ferro",
-    "Desde 1995",
-    "Grupo de som, performance e escultura, com Luiz Zerbini e Sérgio Mekler."
-   ],
-   [
-    "Árvore do viajante",
-    "2017",
-    "Um tronco fino segura recipientes em cada galho. Em um deles, uma penca de gorilas."
-   ],
-   [
-    "Capas de disco",
-    "",
-    "Desenhou para os Paralamas do Sucesso, Herbert Vianna e Lenine."
-   ]
   ],
   "cv": [
    [
@@ -337,27 +406,68 @@
    "Pinacoteca de São Paulo",
    "MAM São Paulo"
   ],
-  "foco": [
-   [
-    0.7,
-    0.6,
-    0.42
-   ],
-   [
-    0.25,
-    0.5,
-    0.42
-   ],
-   [
-    0.45,
-    0.2,
-    0.5
-   ],
-   [
-    0.42,
-    0.44,
-    0.36
-   ]
+  "cenas": [
+   {
+    "img": "img/a/barrao-1",
+    "w": 1200,
+    "h": 900,
+    "t": "Multi Elephas",
+    "ano": "",
+    "x": "Elefantes de louça, desses de estante, colados até virar uma manada só. O tema junta as peças, a emenda faz a escultura.",
+    "cred": "Cortesia Fortes D’Aloia & Gabriel",
+    "ver": [
+     "Fortes D’Aloia & Gabriel",
+     "https://fdag.com.br/en/artists/barrao/"
+    ],
+    "f": "#317555",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/barrao-2",
+    "w": 1200,
+    "h": 1725,
+    "t": "Nós somos assim",
+    "ano": "",
+    "x": "Bichos, jarras e bibelôs crescem como galhos. De longe é uma planta, de perto cada ponta é um objeto diferente.",
+    "cred": "Cortesia Fortes D’Aloia & Gabriel",
+    "ver": [
+     "Fortes D’Aloia & Gabriel",
+     "https://fdag.com.br/en/artists/barrao/"
+    ],
+    "f": "#e5b25c",
+    "c": "#752a1b"
+   },
+   {
+    "img": "img/a/barrao-3",
+    "w": 1200,
+    "h": 1601,
+    "t": "Rádio território",
+    "ano": "2016",
+    "x": "Aqui a cor sai de cena. Um rádio, uma garrafa e um galho viram uma peça toda branca, da mostra Paleotoca.",
+    "cred": "Cortesia Fortes D’Aloia & Gabriel",
+    "ver": [
+     "Fortes D’Aloia & Gabriel",
+     "https://fdag.com.br/en/artists/barrao/"
+    ],
+    "f": "#898989",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/barrao-4",
+    "w": 1200,
+    "h": 1600,
+    "t": "Já fui jarro",
+    "ano": "2015",
+    "x": "Jarros moldados em resina, um em cima do outro, com um cachorro segurando tudo. Tem dois metros e meio de altura.",
+    "cred": "Cortesia Fortes D’Aloia & Gabriel",
+    "ver": [
+     "Fortes D’Aloia & Gabriel",
+     "https://fdag.com.br/en/artists/barrao/"
+    ],
+    "f": "#a8a8a8",
+    "c": "#0a0a0a",
+    "em": "Paleotoca"
+   }
   ]
  },
  "carmezia-emiliano": {
@@ -397,28 +507,36 @@
    "As telas contam a vida na comunidade: festa, colheita, beiju, banho de rio, rede sendo tecida. São cheias de gente e de bicho, e quase sempre quem conduz a cena é uma mulher.",
    "O monte Roraima volta muitas vezes. No mito macuxi, ele é o que ficou da Wazaká, a Árvore da Vida, cortada por Makunaima."
   ],
-  "marcos": [
-   [
-    "A árvore da vida",
-    "2023",
-    "Individual no MASP com 34 pinturas, oito delas inéditas."
-   ],
-   [
-    "35ª Bienal de São Paulo",
-    "2023",
-    "Levou cenas como Fazendo rede, Muquiando peixe e Mulheres colhendo buriti."
-   ],
-   [
-    "eu não vim sozinha",
-    "2026",
-    "A individual em cartaz na Central, sobre memória e cotidiano macuxi."
-   ]
-  ],
   "cv": [
    [
     "2026",
     "eu não vim sozinha",
     "Central Galeria, São Paulo"
+   ],
+   [
+    "2026",
+    "I Follow Rivers",
+    "Denver Art Museum, Estados Unidos"
+   ],
+   [
+    "2026",
+    "Histórias Latino-Americanas",
+    "MASP, São Paulo"
+   ],
+   [
+    "2026",
+    "Ecomusica: sons da natureza",
+    "Sesc Vila Mariana, São Paulo"
+   ],
+   [
+    "2026",
+    "Insurgências Indígenas",
+    "Cais das Artes, Vitória"
+   ],
+   [
+    "2026",
+    "Um desastre, três (ou quatro) versões",
+    "Museu da Justiça, Rio de Janeiro"
    ],
    [
     "2023",
@@ -439,27 +557,87 @@
   "colecoes": [
    "MASP"
   ],
-  "foco": [
-   [
-    0.4,
-    0.86,
-    0.6
-   ],
-   [
-    0.45,
-    0.63,
-    0.5
-   ],
-   [
-    0.88,
-    0.56,
-    0.36
-   ],
-   [
-    0.5,
-    0.2,
-    0.55
-   ]
+  "cenas": [
+   {
+    "img": "img/a/carmezia-emiliano-1",
+    "w": 1500,
+    "h": 1774,
+    "t": "Eu",
+    "ano": "2022",
+    "x": "Ela pinta a si mesma pintando, com as malocas em volta. Está na coletiva Histórias Latino-Americanas, no MASP.",
+    "cred": "Foto: Ana Pigosso. Cortesia Central Galeria",
+    "ver": [
+     "Central Galeria",
+     "https://centralgaleria.com/noticias/carmeziaemiliano-historias-latino-americanas"
+    ],
+    "f": "#6f8e07",
+    "c": "#00004a",
+    "em": "Histórias Latino-Americanas"
+   },
+   {
+    "img": "img/a/carmezia-emiliano-2",
+    "w": 1500,
+    "h": 1500,
+    "t": "Maloca Maracanã",
+    "ano": "2022",
+    "x": "Os buritis têm rosto. A tela está em Ecomusica, no Sesc Vila Mariana, até 25 de abril de 2027.",
+    "cred": "Detalhe. Foto: Roumen Koynov. Cortesia Central Galeria",
+    "ver": [
+     "Central Galeria",
+     "https://centralgaleria.com/noticias/carmezia-emiliano-ecomusica"
+    ],
+    "f": "#0089d6",
+    "c": "#0a0a0a",
+    "em": "Ecomusica: sons da natureza"
+   },
+   {
+    "img": "img/a/carmezia-emiliano-3",
+    "w": 1279,
+    "h": 1279,
+    "t": "Fazendo rede",
+    "ano": "2023",
+    "x": "As mulheres fiam e tecem, e a trama da rede organiza a pintura inteira. Está no Denver Art Museum, nos Estados Unidos, até julho de 2027.",
+    "cred": "Detalhe. Foto: Abreu Mubarac. Cortesia Central Galeria",
+    "ver": [
+     "Central Galeria",
+     "https://centralgaleria.com/noticias/carmezia-emiliano-i-follow-rivers"
+    ],
+    "f": "#d16657",
+    "c": "#001237",
+    "em": "I Follow Rivers"
+   },
+   {
+    "img": "img/a/carmezia-emiliano-4",
+    "w": 1500,
+    "h": 1500,
+    "t": "Minha gente",
+    "ano": "2018",
+    "x": "Em cima, só borboletas. Embaixo, só gente. Está no Museu da Justiça, no Rio, até 5 de março de 2027.",
+    "cred": "Foto: Roumen Koynov. Cortesia Central Galeria",
+    "ver": [
+     "Central Galeria",
+     "https://centralgaleria.com/noticias/carmezia-emiliano-um-desastre-tres-ou-quatro-versoes"
+    ],
+    "f": "#0054c9",
+    "c": "#bbef8e",
+    "em": "Um desastre, três (ou quatro) versões"
+   },
+   {
+    "img": "img/a/carmezia-emiliano-5",
+    "w": 1500,
+    "h": 1500,
+    "t": "Cobrindo maloca",
+    "ano": "2024",
+    "x": "A comunidade se junta para trocar a palha do telhado. Está no Cais das Artes, em Vitória, até 30 de abril de 2027.",
+    "cred": "Foto: Abreu Mubarac. Cortesia Central Galeria",
+    "ver": [
+     "Central Galeria",
+     "https://centralgaleria.com/noticias/carmezia-emiliano-insurgencias"
+    ],
+    "f": "#b1be00",
+    "c": "#00407d",
+    "em": "Insurgências Indígenas"
+   }
   ]
  },
  "rebeca-carapia": {
@@ -494,23 +672,6 @@
    "Torce, dobra e solda ferro e cobre como quem escreve à mão. Parte da palavra, mas o que fica no espaço é uma escrita sem letra.",
    "Trabalha com escultura, instalação, desenho e gravura. Uma linha do caderno pode acabar em metal, do tamanho de uma sala.",
    "Para a Bienal, estudou a paxiúba, palmeira amazônica de raízes expostas. As que pegam sol crescem, as da sombra apodrecem, e a árvore vai mudando de lugar."
-  ],
-  "marcos": [
-   [
-    "Como colocar ar nas palavras",
-    "2020",
-    "Primeira individual em São Paulo, na Galeria Leme, com curadoria de Diane Lima."
-   ],
-   [
-    "Apenas depois da chuva",
-    "2024",
-    "Obra encomendada pelo Instituto Inhotim, em Brumadinho."
-   ],
-   [
-    "Como criar raízes aéreas",
-    "2025",
-    "Conjunto de esculturas encomendado pela 36ª Bienal de São Paulo."
-   ]
   ],
   "cv": [
    [
@@ -563,27 +724,84 @@
    "Pinacoteca de São Paulo",
    "MAM Bahia"
   ],
-  "foco": [
-   [
-    0.57,
-    0.22,
-    0.4
-   ],
-   [
-    0.4,
-    0.45,
-    0.45
-   ],
-   [
-    0.67,
-    0.75,
-    0.36
-   ],
-   [
-    0.17,
-    0.6,
-    0.36
-   ]
+  "cenas": [
+   {
+    "img": "img/a/rebeca-carapia-1",
+    "w": 1796,
+    "h": 1800,
+    "t": "Dez escritas do caderno 5, tela 10",
+    "ano": "",
+    "x": "O começo de tudo: uma linha que parece letra e não forma palavra. É da série Como colocar ar nas palavras.",
+    "cred": "Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+    ],
+    "f": "#e4e7f7",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/rebeca-carapia-2",
+    "w": 1800,
+    "h": 1200,
+    "t": "Campo elétrico 01",
+    "ano": "2021",
+    "x": "A linha sai do papel e fica de pé. O nome completo é Raiva, sal, saúde e tempo.",
+    "cred": "Foto: Caio Rosa. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+    ],
+    "f": "#3e599a",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/rebeca-carapia-3",
+    "w": 1800,
+    "h": 1200,
+    "t": "Apenas depois da chuva",
+    "ano": "2024",
+    "x": "O desenho de cobre boia num lago do Inhotim, em Brumadinho. A água faz a outra metade.",
+    "cred": "Foto: Icaro Moreno/Inhotim",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+    ],
+    "f": "#303c22",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/rebeca-carapia-4",
+    "w": 1800,
+    "h": 1538,
+    "t": "Flutuantes",
+    "ano": "2024",
+    "x": "Feita para o 38º Panorama da Arte Brasileira. O metal grosso segura e o fino treme, como traço forte e traço leve.",
+    "cred": "Foto: Estúdio em Obra/MAM São Paulo",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+    ],
+    "f": "#cecece",
+    "c": "#0a0a0a",
+    "em": "38º Panorama da Arte Brasileira"
+   },
+   {
+    "img": "img/a/rebeca-carapia-5",
+    "w": 1800,
+    "h": 1201,
+    "t": "Como criar raízes aéreas",
+    "ano": "2025",
+    "x": "Na 36ª Bienal, estudou a paxiúba, palmeira da Amazônia que cresce para o lado do sol e vai mudando de lugar.",
+    "cred": "Foto: Estúdio em Obra. Cortesia Almeida & Dale",
+    "ver": [
+     "Bienal de São Paulo",
+     "https://36.bienal.org.br/artista/rebeca-carapia/"
+    ],
+    "f": "#d8891c",
+    "c": "#0a0a0a",
+    "em": "36ª Bienal de São Paulo"
+   }
   ]
  },
  "juliana-dos-santos": {
@@ -629,23 +847,6 @@
    "O azul apareceu numa meditação, quando ela era adolescente. Em 2016, um amigo serviu um chá da mesma cor, feito com a flor Clitoria ternatea. Desde então a flor é matéria e parceira do trabalho.",
    "Ela não extrai tinta. Torra e mói a flor inteira, sopra o pó sobre papel ou tecido molhado e deixa a água e o vento levarem a cor. Com os meses o azul oxida, e a obra muda.",
    "Até 2021 a flor vinha da China. Hoje vem de São Félix, no Recôncavo Baiano, do cultivo de Nilton Cesar e Edilene dos Santos."
-  ],
-  "marcos": [
-   [
-    "Comer e beber o azul",
-    "2019",
-    "Performance no Sesc Pompeia. O público provava chá e tapioca tingidos com a flor."
-   ],
-   [
-    "Temporã",
-    "2025",
-    "Duzentos metros quadrados de algodão cru, no chão e nas paredes da Pina Contemporânea."
-   ],
-   [
-    "Sopro/aragem/viração",
-    "2025",
-    "Painéis de quatro metros na Bienal, junto dos tecidos costurados pela mãe, Eliana de Oliveira."
-   ]
   ],
   "cv": [
    [
@@ -698,27 +899,68 @@
    "Pinacoteca de São Paulo",
    "Jorge M. Pérez / El Espacio 23, Miami"
   ],
-  "foco": [
-   [
-    0.5,
-    0.6,
-    0.4
-   ],
-   [
-    0.2,
-    0.5,
-    0.42
-   ],
-   [
-    0.45,
-    0.8,
-    0.3
-   ],
-   [
-    0.72,
-    0.35,
-    0.42
-   ]
+  "cenas": [
+   {
+    "img": "img/a/juliana-dos-santos-1",
+    "w": 1800,
+    "h": 1200,
+    "t": "Sopro/aragem/viração",
+    "ano": "2025",
+    "x": "Na 36ª Bienal, os panos vão do chão quase ao teto e o visitante anda ao lado da cor. Eles foram costurados pela mãe dela, Eliana de Oliveira.",
+    "cred": "Cortesia Fundação Bienal de São Paulo",
+    "ver": [
+     "Bienal de São Paulo",
+     "https://36.bienal.org.br/artista/juliana-dos-santos/"
+    ],
+    "f": "#b98b41",
+    "c": "#0a0a0a",
+    "em": "36ª Bienal de São Paulo"
+   },
+   {
+    "img": "img/a/juliana-dos-santos-2",
+    "w": 1200,
+    "h": 800,
+    "t": "Sopro/aragem/viração, em Goiânia",
+    "ano": "2026",
+    "x": "A mesma obra em Goiânia, na itinerância da Bienal. No MAC Goiás, os panos acompanham uma parede curva.",
+    "cred": "Foto: Paulo Rezende/Fundação Bienal de São Paulo",
+    "ver": [
+     "Bienal de São Paulo",
+     "https://36.bienal.org.br/artista/juliana-dos-santos/"
+    ],
+    "f": "#fe9392",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/juliana-dos-santos-3",
+    "w": 1600,
+    "h": 1067,
+    "t": "Sem título",
+    "ano": "2025",
+    "x": "A flor é moída e soprada sobre o algodão molhado. A água decide até onde o azul vai.",
+    "cred": "Cortesia Luisa Strina",
+    "ver": [
+     "Luisa Strina",
+     "https://www.luisastrina.com.br/en/artists/254-juliana-dos-santos/works/"
+    ],
+    "f": "#6d7796",
+    "c": "#000000"
+   },
+   {
+    "img": "img/a/juliana-dos-santos-4",
+    "w": 1500,
+    "h": 1000,
+    "t": "Sem título, da série Temporã",
+    "ano": "2025",
+    "x": "O tecido ganha corpo e sai da parede. A série deu nome à individual na Pina Contemporânea.",
+    "cred": "Cortesia Luisa Strina",
+    "ver": [
+     "Luisa Strina",
+     "https://www.luisastrina.com.br/en/artists/254-juliana-dos-santos/works/"
+    ],
+    "f": "#ffe0bf",
+    "c": "#0a0a0a"
+   }
   ]
  },
  "alice-shintani": {
@@ -749,23 +991,6 @@
    "Estudou e trabalhou com computação. No começo dos anos 2000 mudou para a arte, e a pintura dela logo saiu da tela.",
    "Entre 2013 e 2016 vendeu brigadeiro em tempo integral, nas ruas e feiras do centro financeiro de São Paulo. Dali acompanhou a cidade mudar.",
    "Desse período saíram as séries Mata e Menas, mostradas na 34ª Bienal e depois no Chile e na França."
-  ],
-  "marcos": [
-   [
-    "Tuiuiú",
-    "2017",
-    "Projeto que passou pela Biblioteca Mário de Andrade e pela praça Dom José Gaspar."
-   ],
-   [
-    "Compro ouro",
-    "2019",
-    "Intervenção no Centro Cultural Banco do Brasil, em São Paulo."
-   ],
-   [
-    "Mata",
-    "Desde 2019",
-    "Série de pinturas exibida na 34ª Bienal de São Paulo."
-   ]
   ],
   "cv": [
    [
@@ -814,27 +1039,83 @@
    "Palácio do Itamaraty, Brasília",
    "Pinacoteca de São Paulo"
   ],
-  "foco": [
-   [
-    0.5,
-    0.5,
-    0.74
-   ],
-   [
-    0.4,
-    0.5,
-    0.4
-   ],
-   [
-    0.62,
-    0.67,
-    0.45
-   ],
-   [
-    0.7,
-    0.3,
-    0.45
-   ]
+  "cenas": [
+   {
+    "img": "img/a/alice-shintani-1",
+    "w": 1800,
+    "h": 1200,
+    "t": "Quimera",
+    "ano": "2007",
+    "x": "Piso, parede e teto pintados com resina. A pessoa anda dentro da pintura.",
+    "cred": "Foto: Alice Shintani. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+    ],
+    "f": "#febbc0",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/alice-shintani-2",
+    "w": 1800,
+    "h": 1200,
+    "t": "Éter",
+    "ano": "2009",
+    "x": "Dois anos depois, a sala perde até o desenho. Fica só a cor.",
+    "cred": "Foto: Alice Shintani. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+    ],
+    "f": "#74dcd4",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/alice-shintani-3",
+    "w": 1800,
+    "h": 1013,
+    "t": "Tuiuiú",
+    "ano": "2017",
+    "x": "A pintura vai para a calçada e vira coisa de pegar, dobrar e montar com quem passa.",
+    "cred": "Foto: Cristina Shintani e Coletivo Sem Título",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+    ],
+    "f": "#a4291e",
+    "c": "#8ee5fa"
+   },
+   {
+    "img": "img/a/alice-shintani-4",
+    "w": 1800,
+    "h": 1200,
+    "t": "Menas",
+    "ano": "2015 a 2021",
+    "x": "Caixas de papelão com bandejas de papel dobrado, mostradas na 34ª Bienal. Vem do tempo em que ela vendia brigadeiro na rua.",
+    "cred": "Foto: Filipe Berndt. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+    ],
+    "f": "#75161a",
+    "c": "#d5b144",
+    "em": "34ª Bienal de São Paulo"
+   },
+   {
+    "img": "img/a/alice-shintani-5",
+    "w": 1800,
+    "h": 1200,
+    "t": "Caverna",
+    "ano": "2024",
+    "x": "No Instituto Figueiredo Ferraz, em Ribeirão Preto, os bichos vão para a parede e a luz do dia pinta o chão de rosa.",
+    "cred": "Foto: Mauricio Froldi. Cortesia Almeida & Dale",
+    "ver": [
+     "Almeida & Dale",
+     "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+    ],
+    "f": "#f53b60",
+    "c": "#30000a"
+   }
   ]
  },
  "vik-muniz": {
@@ -865,23 +1146,6 @@
    "Monta a imagem com açúcar, calda de chocolate, algodão ou lixo, e depois fotografa. O que vai para a parede é a foto.",
    "De longe, o olho reconhece um retrato ou um quadro famoso. De perto, percebe do que ele é feito, e a imagem muda de sentido.",
    "Também coordena projetos sociais ligados à arte. O mais conhecido foi com catadores do aterro de Jardim Gramacho, em Duque de Caxias."
-  ],
-  "marcos": [
-   [
-    "Crianças de açúcar",
-    "Anos 1990",
-    "Retratos de filhos de trabalhadores dos canaviais de St. Kitts, desenhados com açúcar."
-   ],
-   [
-    "Lixo extraordinário",
-    "2010",
-    "Documentário sobre o trabalho com os catadores, premiado em Sundance e em Berlim."
-   ],
-   [
-    "Cinzas do Museu Nacional",
-    "",
-    "Série feita com o que sobrou do incêndio de 2018, no Rio."
-   ]
   ],
   "cv": [
    [
@@ -937,27 +1201,82 @@
    "Tate, Londres",
    "Whitney, Nova York"
   ],
-  "foco": [
-   [
-    0.5,
-    0.4,
-    0.5
-   ],
-   [
-    0.1,
-    0.65,
-    0.3
-   ],
-   [
-    0.5,
-    0.85,
-    0.5
-   ],
-   [
-    0.85,
-    0.2,
-    0.4
-   ]
+  "cenas": [
+   {
+    "img": "img/a/vik-muniz-1",
+    "w": 1132,
+    "h": 1400,
+    "t": "Action Photo, de Hans Namuth",
+    "ano": "1997",
+    "x": "Jackson Pollock pintando, desenhado com calda de chocolate. A foto é o que fica, o chocolate some.",
+    "cred": "Cortesia Nara Roesler",
+    "ver": [
+     "Nara Roesler",
+     "https://nararoesler.art/artists/61-vik-muniz/"
+    ],
+    "f": "#b18165",
+    "c": "#3f0300"
+   },
+   {
+    "img": "img/a/vik-muniz-2",
+    "w": 1130,
+    "h": 1400,
+    "t": "Cloud Manhattan",
+    "ano": "2002",
+    "x": "O contorno de uma nuvem de desenho animado, sozinho no céu de verdade. O título diz onde: Manhattan.",
+    "cred": "Cortesia Nara Roesler",
+    "ver": [
+     "Nara Roesler",
+     "https://nararoesler.art/artists/61-vik-muniz/"
+    ],
+    "f": "#fafafa",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/vik-muniz-3",
+    "w": 1400,
+    "h": 1120,
+    "t": "Earthworks: Outlet",
+    "ano": "2005",
+    "x": "Uma tomada desenhada na terra de uma mina de ferro. Só dá para ver inteira do alto.",
+    "cred": "Cortesia Nara Roesler",
+    "ver": [
+     "Nara Roesler",
+     "https://nararoesler.art/artists/61-vik-muniz/"
+    ],
+    "f": "#362113",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/vik-muniz-4",
+    "w": 1400,
+    "h": 671,
+    "t": "WWW, mapa-múndi",
+    "ano": "2008",
+    "x": "O mundo montado com sucata. Faz parte da série Pictures of Junk. Os países aparecem pelo volume da pilha.",
+    "cred": "Cortesia Nara Roesler",
+    "ver": [
+     "Nara Roesler",
+     "https://nararoesler.art/artists/61-vik-muniz/"
+    ],
+    "f": "#584a43",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/vik-muniz-5",
+    "w": 1153,
+    "h": 1378,
+    "t": "O Abaporu, de Tarsila",
+    "ano": "2018",
+    "x": "O quadro mais famoso do modernismo brasileiro, refeito em pigmento puro e com cara de relevo.",
+    "cred": "Cortesia Nara Roesler",
+    "ver": [
+     "Nara Roesler",
+     "https://nararoesler.art/artists/61-vik-muniz/"
+    ],
+    "f": "#2f78ab",
+    "c": "#ffffff"
+   }
   ]
  }
 }
