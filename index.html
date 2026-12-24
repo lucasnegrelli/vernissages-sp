@@ -315,6 +315,17 @@ footer a:hover{color:var(--terra)}
 #modal .exline{border-top:2px solid var(--ink);padding-top:8px;margin-top:14px;font-size:15px}
 #modal .exline b{text-transform:uppercase;font-weight:800;letter-spacing:-.02em}
 #modal .exline .w{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+/* ficha da mostra: obra de um lado, encostada na borda; do outro, título, data e, no pé, a casa */
+#modal:has(.fm){width:min(1240px,100%);padding:0}#modal:has(.fm.so){width:min(700px,100%)}
+.fm{display:grid;grid-template-columns:max-content minmax(300px,1fr)}.fm.so{grid-template-columns:1fr}
+#modal .fm-o{margin:0;display:block}#modal .fm-o .rc{width:min(56vw,740px,calc(76vh*var(--ar,.8)))}#modal .fm-o .cred{margin:9px 0 14px 18px;font-size:12px;max-width:52em}
+.fm-t{display:flex;flex-direction:column;padding:clamp(20px,2.2vw,34px);font-size:15px;line-height:1.45}
+#modal .fm h3{font-weight:700;text-transform:none;font-size:clamp(30px,3vw,50px);line-height:.95;letter-spacing:-.055em;padding-right:30px}#modal .fm .art{font-size:clamp(23px,1.9vw,30px);line-height:1.1;margin-top:8px}
+.fm-q{font-weight:700;font-size:20px;letter-spacing:-.03em;line-height:1.1;margin-top:22px}#modal .fm .corpo{margin-top:12px;font-size:16px}
+.fm-c{margin-top:auto;padding-top:28px}.fm-v{font-weight:800;text-transform:uppercase;font-size:21px;line-height:1;letter-spacing:-.045em;margin-bottom:7px}
+.fm-i{display:inline-flex;gap:12px;margin-left:8px;vertical-align:-.2em}.fm-h{margin-top:12px}.fm-c dl{display:grid;grid-template-columns:max-content 1fr;gap:0 18px;margin:2px 0 8px}.fm-c dd{margin:0;font-variant-numeric:tabular-nums}
+.fm-m{margin-top:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:800px){.fm{grid-template-columns:minmax(0,1fr)}#modal .fm-o .rc{width:100%}#modal .close{background:#fff;width:36px;height:36px;top:0;right:0}}
 #modal .corpo{margin-top:12px;text-wrap:pretty}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px}
 .fld{display:flex;flex-direction:column;gap:4px}.fld.full{grid-column:1 / -1}
@@ -1505,16 +1516,15 @@ function fichaCasa(nome){
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 function fichaMostra(id){
-  const e=exById[id]; if(!e)return; const v=e.ven;
-  const links=btnsCasa(v,'bt',true)+'<a class="bt" target="_blank" rel="noopener" href="'+esc(gsearch(e.t+' '+v.name))+'">Buscar</a>';
-  const it=ingTxt(v);
-  abreModal((e.img?'<div class="foto"><div class="rc" data-u="'+esc(leve(e.img,'p'))+'"><img src="'+esc(leve(e.img,'p'))+'" alt="'+esc(e.t)+'" onerror="semFoto(this,i=>i.closest(\'.foto\').remove())"></div></div>'+(e.cred?'<div class="cred">'+esc(e.cred)+'</div>':''):'')+
-    '<div class="sub" style="margin-top:'+(e.img?'10':'0')+'px">'+(e.st==='closing'?'Últimos dias · ':'')+esc(datasE(e).replace(/^./,c=>c.toUpperCase()))+'</div>'+
-    '<h3>'+esc(tituloLimpo(e))+'</h3>'+
-    artHtml(e)+
-    '<div class="sub">'+casaLink(v,'end')+' · '+endLink(v)+' · '+esc(v.b)+'</div>'+
-    (e.d?'<div class="corpo">'+esc(e.d)+'</div>':'')+'<div class="sub"><b>'+esc(horaTxt(v))+'</b>'+(window.horarioTxt&&horarioTxt(v.name)?'<br>'+esc(horarioTxt(v.name)):'')+(it?'<br>'+esc(it):'')+'</div>'+
-    '<div class="links">'+links+'<button type="button" class="bt" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div>');
+  const e=exById[id]; if(!e)return; const v=e.ven,it=ingTxt(v);
+  const hs=(window.horarioTxt&&horarioTxt(v.name)||'').split(/;\s*/).filter(Boolean).map(x=>{const m=x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/);return '<dt>'+esc((m?m[1]:x).replace(/^./,c=>c.toUpperCase()))+'</dt><dd>'+esc(m?m[2]:'')+'</dd>';}).join('');
+  abreModal('<div class="fm'+(e.img?'':' so')+'">'+(e.img?'<div class="fm-o foto"><div class="rc" data-u="'+esc(leve(e.img,'g'))+'"><img src="'+esc(leve(e.img,'g'))+'" alt="'+esc(e.t)+'" onerror="semFoto(this,i=>{i.closest(\'.fm\').classList.add(\'so\');i.closest(\'.foto\').remove();})"></div>'+(e.cred?'<p class="cred">'+esc(e.cred)+'</p>':'')+'</div>':'')+
+    '<div class="fm-t"><h3>'+esc(tituloLimpo(e))+'</h3>'+artHtml(e)+
+    '<p class="fm-q">'+esc(datasE(e).replace(/^./,c=>c.toUpperCase()))+(e.st==='closing'?', últimos dias':'')+'</p>'+
+    (e.d?'<p class="corpo">'+esc(e.d)+'</p>':'')+
+    '<div class="fm-c"><p class="fm-v">'+casaLink(v)+'</p><p>'+endLink(v)+(v.b?', '+esc(v.b):'')+' <span class="fm-i">'+btnsCasa(v,'',true)+'</span></p>'+
+    '<p class="fm-h"><b>'+esc(horaTxt(v))+'</b></p>'+(hs?'<dl>'+hs+'</dl>':'')+(it?'<p>'+esc(it)+'</p>':'')+
+    '<button type="button" class="fm-m" data-act="veremapa" data-v="'+esc(v.name)+'">Ver no mapa</button></div></div></div>');
   modal.querySelectorAll('.rc[data-u]').forEach(aplicaRC);
 }
 function fichaArtista(name){
