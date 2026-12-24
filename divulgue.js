@@ -61,7 +61,7 @@
     diz('');
     var br = function (d) { return d.split('-').reverse().join('/'); }, l = function (r, v) { return v ? r + ': ' + v : ''; };
     return (c ? ['CORREÇÃO', l('Espaço', f('v')), l('Página', location.href.split('#')[0]), l('Corrigir', f('d')), l('Contato', f('c'))] :
-      ['NOVA EXPOSIÇÃO', l('Espaço', f('v')), l('Exposição', f('t')), l('Artistas', f('a')), l('Abertura', br(f('ini'))), l('Até', f('fim') && br(f('fim'))), l('Endereço', f('end')), l('Instagram', f('ig')), l('Entrada', f('ing')), l('Sobre', f('d')), l('Contato', f('c'))]).filter(Boolean).join('\n');
+      ['NOVA VERNISSAGE', l('Espaço', f('v')), l('Exposição', f('t')), l('Artistas', f('a')), l('Abertura', br(f('ini'))), l('Até', f('fim') && br(f('fim'))), l('Endereço', f('end')), l('Instagram', f('ig')), l('Entrada', f('ing')), l('Sobre', f('d')), l('Contato', f('c'))]).filter(Boolean).join('\n');
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#divulgue"]');

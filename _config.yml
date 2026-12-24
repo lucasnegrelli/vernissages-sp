@@ -1,0 +1,14 @@
+# O site é publicado direto da main. Isto tira do ar os documentos de trabalho, que antes abriam em vernissagessp.com.br/docs/...
+# (continuam visíveis no repositório, que é público).
+exclude:
+  - docs
+  - intel
+  - metricas
+  - PENDENCIAS.md
+  - OPERACAO.md
+  - COMOGERAR.md
+  - ESTILO.md
+  - POSTS.md
+  - README.md
+  - node_modules
+  - vendor

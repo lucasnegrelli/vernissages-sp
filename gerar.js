@@ -146,6 +146,8 @@ function situacao(e) {
   return n <= 0 ? 'último dia' : n === 1 ? 'fecha amanhã' : n <= 7 ? `últimos dias · fecha em ${n} dias` : `em cartaz · fecha em ${n} dias`;
 }
 const { horarioTxt, estadoCasa } = require('./horarios.js');
+/* foto que aparece quando o link é compartilhado: a obra, não o cartaz genérico do site */
+const fotoOg = (...l) => { for (const e of l) { const n = e && e.img && 'img/o/' + path.basename(e.img) + '.jpg'; if (n && fs.existsSync(path.join(__dirname, n))) return `${SITE}/${encodeURI(n)}`; } return ''; };
 /* foto leve (miniaturas.js), se já existir; a original segue no og:image */
 const leveUrl = (e, d) => { const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
 const imgUrl = e => e && e.img ? `${SITE}/${String(e.img).replace(/^\//, '')}` : '';
@@ -210,7 +212,7 @@ function paginaExpo(e, acervo, casas) {
   const periodo = e.fim
     ? `${dataLonga(e.ini)} a ${dataLonga(e.fim)}`
     : `a partir de ${dataLonga(e.ini)}`;
-  const desc = corta(`${e.t}${arts.length ? ', ' + arts.join(', ') : ''} na ${e.v} (${e.bairro}, São Paulo). ${periodo}.${e.d ? ' ' + e.d : ''}`, 165);
+  const desc = corta(`${[e.t, ...arts.filter(n => !e.t.includes(n))].join(', ')}. ${e.v}, ${e.bairro}, São Paulo. ${periodo[0].toUpperCase() + periodo.slice(1)}.${e.d ? ' ' + e.d : ''}`, 165);
   const img = imgUrl(e);
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
@@ -256,7 +258,7 @@ ${atoDaCasa(e, outras, acervo, casas)}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true
+    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true, foto: fotoOg(e)
   });
 }
 
@@ -292,7 +294,7 @@ ${junto.length ? secao('Expôs com', `<ul class="cz-a">${junto.map(n => `<li><a 
     ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, startDate: m.ini, url: `${SITE}/m/${m.id}.html` })) } : {})
   };
 
-  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true });
+  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: fotoOg(...ms.filter(so)) });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */
@@ -822,7 +824,7 @@ ${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe 
 <p class="cz-f">Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a></p>
 </div>
 </div>`;
-  return pagina({ titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
+  return pagina({ foto: fotoOg(...on, ...foi), titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>` });
 }
 
 /* ---------- sobre o nosso robô ----------
@@ -854,6 +856,15 @@ ${FONTES_EDITAIS.ig.length ? faixa('Editais no Instagram', lista(FONTES_EDITAIS.
     titulo: 'Sobre o nosso robô | Vernissages SP',
     desc: 'O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.',
     canonical: `${SITE}/robo.html`, corpo, wide: true, ogTipo: 'website'
+  });
+}
+
+/* endereço que não existe: em vez do erro em inglês do GitHub, o que fecha primeiro */
+function pagina404(acervo) {
+  const l = emCartaz(acervo).filter(e => e.img && e.fim).sort((a, b) => a.fim.localeCompare(b.fim)).slice(0, 10);
+  return pagina({
+    titulo: 'Página não encontrada | Vernissages SP', desc: 'Esta página não existe ou mudou de endereço.', canonical: `${SITE}/404.html`, noindex: true, wide: true, ogTipo: 'website',
+    corpo: `<article class="mx nf"><h1>Esta página saiu de cartaz</h1><p>O endereço mudou ou nunca existiu. <a href="${SITE}/">Veja a agenda</a></p>${secao('Fecham primeiro', trilhoMostras(l.map(e => [e, quandoCurto(e)])))}</article>`
   });
 }
 
@@ -890,6 +901,7 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
+  fs.writeFileSync(path.join(RAIZ, '404.html'), pagina404(acervo));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
   fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true });
