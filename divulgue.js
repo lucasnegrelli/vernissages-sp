@@ -1,0 +1,73 @@
+/* Formulário "Divulgue" nas páginas internas: abre por cima da página, sem mandar a pessoa para a home.
+   Vale para todo link que aponta para #divulgue; sem JavaScript, o link continua levando à home.
+   Na página da casa (data-casa) já vem com nome e endereço, e dá para mandar só uma correção. */
+(function () {
+  var MAIL = 'vernissagessp@gmail.com', dlg;
+  var CSS = '.dv{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 24px));max-width:none;height:max-content;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;padding:clamp(22px,4vw,46px);background:#fff;color:#0A0A0A;font:500 16px/1.4 Switzer,sans-serif}' +
+    '.dv::backdrop{background:rgba(0,0,0,.72)}html:has(.dv[open]){overflow:hidden}' +
+    '.dv h2{display:block;margin:0 44px 0 -.03em;font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:.95;letter-spacing:-.055em;text-transform:none}' +
+    '.dv .x{position:absolute;top:10px;right:10px;width:44px;height:44px;font-size:28px;line-height:1}' +
+    '.dv button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}' +
+    '.dv .tp{display:flex;gap:22px;margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em}.dv .tp button{padding:8px 0;color:#6E6E6E}.dv .tp button[aria-pressed=true]{color:#0A0A0A;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}' +
+    '.dv .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:26px}.dv label{display:block;font-size:14px}.dv .w{grid-column:1/-1}' +
+    '.dv input,.dv select,.dv textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;font:500 16px/1.35 Switzer,sans-serif;color:#0A0A0A;background:#F1F1F1;border:0;border-radius:0}.dv textarea{min-height:96px;resize:vertical}' +
+    '.dv :focus-visible{outline:2px solid #0A0A0A;outline-offset:2px}.dv [aria-invalid=true]{outline:2px solid #C1121F}' +
+    '.dv .m{margin:18px 0 0;min-height:1.4em;font-weight:700}.dv .a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}.dv .a .ok{background:#0A0A0A;color:#fff;padding:14px 22px;font-weight:700}.dv .a .cp{text-decoration:underline;text-underline-offset:4px}' +
+    '.dv .o{margin:20px 0 0;font-size:14px;color:#5A5A5A;text-wrap:pretty}.dv.c .so-n,.dv:not(.c) .so-c{display:none}@media(max-width:560px){.dv .g{grid-template-columns:minmax(0,1fr)}}';
+  function campo(id, rot, extra, cl) { return '<label class="' + (cl || '') + '">' + rot + '<input name="' + id + '" ' + (extra || '') + '></label>'; }
+  function monta() {
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    dlg = document.createElement('dialog'); dlg.className = 'dv'; dlg.setAttribute('aria-labelledby', 'dv-t');
+    dlg.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dv-t"></h2>' +
+      '<div class="tp"><button type="button" data-m="n">Nova exposição</button><button type="button" data-m="c">Corrigir dados</button></div>' +
+      '<form novalidate><div class="g">' + campo('v', 'Espaço ou galeria', 'autocomplete="organization"', 'w') + campo('t', 'Título da exposição', '', 'w so-n') +
+      campo('a', 'Artistas', '', 'w so-n') + campo('ini', 'Abertura', 'type="date"', 'so-n') + campo('fim', 'Encerramento (se souber)', 'type="date"', 'so-n') +
+      campo('end', 'Endereço', '', 'w so-n') + campo('ig', 'Instagram (opcional)', 'placeholder="@perfil"', 'so-n') +
+      '<label class="so-n">Entrada<select name="ing"><option>Gratuita</option><option>Paga</option><option>A confirmar</option></select></label>' +
+      '<label class="w"><span class="so-n">Sobre a exposição (opcional)</span><span class="so-c">O que está errado e como é o certo</span><textarea name="d"></textarea></label>' +
+      campo('c', 'Seu e-mail ou WhatsApp', '', 'w') + '</div><p class="m" role="status"></p>' +
+      '<div class="a"><button type="submit" class="ok">Enviar por e-mail</button><button type="button" class="cp">Copiar o texto</button></div>' +
+      '<p class="o">Abre o seu e-mail com tudo escrito. <span class="so-n">Anexe ali uma foto de obra, com crédito. </span>Nada é publicado sem conferir.</p></form>';
+    document.body.appendChild(dlg);
+    dlg.querySelector('.x').onclick = function () { dlg.close(); };
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { var r = dlg.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dlg.close(); } });
+    dlg.querySelectorAll('.tp button').forEach(function (b) { b.onclick = function () { modo(b.dataset.m === 'c'); }; });
+    dlg.querySelector('form').onsubmit = function (ev) {
+      ev.preventDefault(); var t = texto(); if (!t) return;
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent((dlg.classList.contains('c') ? 'Correção: ' + f('v') : 'Vernissage: ' + f('t'))) + '&body=' + encodeURIComponent(t);
+      diz('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.');
+    };
+    dlg.querySelector('.cp').onclick = function () {
+      var t = texto(); if (!t) return;
+      var nao = function () { diz('Não consegui copiar. Use o botão de e-mail.'); };
+      if (!navigator.clipboard) return nao();
+      navigator.clipboard.writeText(t).then(function () { diz('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao);
+    };
+  }
+  function el(n) { return dlg.querySelector('[name=' + n + ']'); }
+  function f(n) { return el(n).value.trim(); }
+  function diz(t) { dlg.querySelector('.m').textContent = t; }
+  function modo(c) {
+    dlg.classList.toggle('c', c); dlg.querySelector('h2').textContent = c ? 'Corrija os dados' : 'Divulgue sua exposição'; diz('');
+    dlg.querySelectorAll('[aria-invalid]').forEach(function (x) { x.removeAttribute('aria-invalid'); });
+    dlg.querySelectorAll('.tp button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.m === 'c') === c)); });
+  }
+  function texto() {
+    var c = dlg.classList.contains('c'), falta = [];
+    (c ? [['v', 'espaço'], ['d', 'o que corrigir'], ['c', 'seu contato']] : [['v', 'espaço'], ['t', 'título'], ['ini', 'abertura'], ['end', 'endereço'], ['c', 'seu contato']]).forEach(function (r) {
+      var vazio = !f(r[0]); if (vazio) { falta.push(r); el(r[0]).setAttribute('aria-invalid', 'true'); } else el(r[0]).removeAttribute('aria-invalid');
+    });
+    if (falta.length) { diz('Falta preencher: ' + falta.map(function (r) { return r[1]; }).join(', ') + '.'); el(falta[0][0]).focus(); return ''; }
+    diz('');
+    var br = function (d) { return d.split('-').reverse().join('/'); }, l = function (r, v) { return v ? r + ': ' + v : ''; };
+    return (c ? ['CORREÇÃO', l('Espaço', f('v')), l('Página', location.href.split('#')[0]), l('Corrigir', f('d')), l('Contato', f('c'))] :
+      ['NOVA EXPOSIÇÃO', l('Espaço', f('v')), l('Exposição', f('t')), l('Artistas', f('a')), l('Abertura', br(f('ini'))), l('Até', f('fim') && br(f('fim'))), l('Endereço', f('end')), l('Instagram', f('ig')), l('Entrada', f('ing')), l('Sobre', f('d')), l('Contato', f('c'))]).filter(Boolean).join('\n');
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#divulgue"]');
+    if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
+    ev.preventDefault(); if (!dlg) monta();
+    if (a.dataset.casa) { el('v').value = a.dataset.casa; el('end').value = a.dataset.end || ''; }
+    modo(false); dlg.showModal(); dlg.scrollTop = 0;
+  });
+})();
