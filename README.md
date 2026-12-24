@@ -16,16 +16,11 @@ prontas (a publicação é sempre manual).
 |---|---|
 | **README.md** | este índice: o que é, onde está cada coisa |
 | **OPERACAO.md** | o runbook: rotinas diárias e semanais, regras de apuração, imagem, Instagram |
-| **PENDENCIAS.md** | retrato atual do projeto e pauta aberta |
 | **POSTS.md** | sistema visual das peças (grade da semana, tipografia, paletas, acento terracota) |
 | **ESTILO.md** | voz do texto |
-| **docs/COPY.md** | método de copy: autores, vieses e gatilhos adaptados ao nicho, a voz ácida/certeira/cirúrgica |
-| **docs/PERSONAS.md** | para quem escrevemos (artista em SP, residência fora, estudante, frequentador, casa) |
 | **COMOGERAR.md** | passo a passo para gerar a semana do social |
-| **docs/IDEIAS.md** | banco bruto de 240 ideias de post (o que ainda não virou formato) |
-| **docs/REFERENCIAS.md** | concorrência e inspiração: quem copiar e o quê |
-| **docs/DESIGN.md** | referências estéticas e a direção visual única de site + Instagram |
 | **REPERTORIO.json** | as 204 ideias que o planejador já sabe gerar sozinho |
+| `vernissages-sp-interno` | documentos internos (repositório privado, pasta ao lado desta) |
 | `EDITAIS/` · `NEGOCIO/` | captação e serviço de sites — **fora do git** (dado de negócio) |
 
 ---
@@ -52,14 +47,13 @@ sáb **deriva** (roteiro a pé com mapa de ruas reais) · demais dias do repert�
 Legenda de cada post em `SOCIAL/MM/DD/LEGENDA.txt`. Nada é postado sozinho.
 
 **Em revisão (26/09/2026):** número, entrada e aproximação-zoom foram vetados;
-rima e aproximação serão reconstruídas. Formatos novos em estudo no `docs/IDEIAS.md`
+rima e aproximação serão reconstruídas. Formatos novos em estudo no `docs/IDEIAS.md` do repositório interno
 (mercado, história por trás, "Fui", quanto custa?).
 
 ### 4. Negócio
 - **Serviço de sites para galerias** — `leads-sites.js` lista quem não tem site
   ou tem site morto (saída em `NEGOCIO/`, fora do git).
 - **Captação** — dossiê de editais em `EDITAIS/` (fora do git).
-- **Intel** *(não lançado)* — boletim pago em `intel/` (Next.js + Stripe + Supabase).
 
 ---
 

@@ -50,3 +50,8 @@ _to_delete/
 
 # Contatos raspados da bio do Instagram: dado de terceiros, nunca no repo público.
 /contatos-ig.json
+
+# documentos internos: ficam no repositório privado vernissages-sp-interno
+/docs/
+/intel/
+/PENDENCIAS.md

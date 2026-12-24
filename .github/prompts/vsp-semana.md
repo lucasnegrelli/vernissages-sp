@@ -70,8 +70,8 @@ PASSOS:
    O comentário tem 3 blocos curtos: APLICADO (o que entrou no dados.js,
    com o hash do commit), NÃO CONFIRMADO (o que ficou de fora e por quê) e
    PENDENTE PRO LUCAS (casas não mapeadas e qualquer decisão dele). Nada que
-   ficou de fora pode se perder: se não couber no comentário, escreva também
-   em PENDENCIAS.md, seção 2. Sem novidade confirmada e sem nada de novo na
+   ficou de fora pode se perder: se não couber no comentário, abra
+   uma issue com o título "Pendências da semana". Sem novidade confirmada e sem nada de novo na
    issue, deixe aberta. Se o push do passo 6 falhou, NÃO feche nada.
 
 TRAVAS (sempre): nunca poste no Instagram; nunca invente data, endereço,
