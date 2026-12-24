@@ -45,16 +45,19 @@ jobs:
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
-          git add dados.js img
-          [ -f fotos-acervo.json ] && git add fotos-acervo.json
-          if git diff --staged --quiet; then echo "Nenhuma foto nova."; exit 0; fi
-          git commit -m "Radar retroativo: fotos de mostras do acervo"
           for i in 1 2 3 4 5; do
+            git add dados.js img
+            [ -f fotos-acervo.json ] && git add fotos-acervo.json
+            if git diff --staged --quiet; then echo "Nenhuma foto nova."; exit 0; fi
+            git commit -qm "Radar retroativo: fotos de mostras do acervo"
             if git push; then gh workflow run build.yml; exit 0; fi
-            git fetch origin main && git rebase --autostash origin/main || exit 1
-            sleep 3
+            # alguém publicou durante a rodada: parte da versão nova e reaplica as escolhas
+            git fetch -q origin main && git reset -q --hard origin/main
+            node radar-retro.js --aplicar=PENDENTE/retro/auto.json --so-novas
+            node miniaturas.js && node check.js
           done
           exit 1
+
       - name: Resumo
         if: always()
         run: |
