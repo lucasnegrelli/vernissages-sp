@@ -31,6 +31,7 @@
 <style>
 @font-face{font-family:Switzer;src:url(fontes/Switzer-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--paper:#FFFFFF;--ink:#0A0A0A;--terra:var(--ink);--mute:#6E6E6E;--mute2:#B4B4B4;--rule:#0A0A0A;--gut:clamp(14px,2vw,32px);--serif:"Instrument Serif",Georgia,serif}
+/* seleção preta no claro e branca no preto, nunca o azul do navegador */ ::selection{background:#0A0A0A;color:#fff} .mapaSec ::selection,.noite ::selection,.espacos ::selection,footer ::selection{background:#fff;color:#0A0A0A}
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}

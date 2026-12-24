@@ -52,11 +52,18 @@
   /* aqui perto: faixa de ponta a ponta, cada obra inteira, todas na mesma altura (a largura segue a proporção) */
   [].forEach.call(cz.querySelectorAll('.fx a'), function (a) { var im = a.querySelector('img'), r = a.querySelector('.rc'); if (!im || !r) return; function ve() { var ar = parseFloat(getComputedStyle(r).getPropertyValue('--ar')) || im.naturalWidth / im.naturalHeight; if (ar) a.style.flexGrow = ar; } new MutationObserver(ve).observe(r, { attributes: true }); if (im.complete && im.naturalWidth) ve(); else im.addEventListener('load', ve); });
 
+  /* ---------- história do artista: a foto troca no mesmo ponto em que a cor troca ---------- */
+  var fotos = [].slice.call(cz.querySelectorAll('.az-r .pal img')), passos = [].slice.call(cz.querySelectorAll('.az-r .ps')), naTela = 0;
+  function troca() { if (!fotos.length) return; var n = 0; passos.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .55) n = i; }); if (n === naTela) return; naTela = n; [n + 1, n].forEach(function (k) { if (fotos[k]) fotos[k].loading = 'eager'; }); fotos.forEach(function (f, i) { f.classList.toggle('on', i === n); }); passos.forEach(function (s, i) { s.classList.toggle('on', i === n); }); }
+  /* obra em pé: o texto encosta na foto */
+  fotos.forEach(function (f, i) { function p() { if (f.naturalWidth) passos[i].style.setProperty('--ar', f.naturalWidth / f.naturalHeight); } p(); f.addEventListener('load', p); });
+  if (passos[0]) passos[0].classList.add('on');
+
   /* ---------- cor da obra ---------- */
   var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
-  function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; }
+  function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; var v = parseInt(f.slice(1), 16), claro = (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11 > 128; raiz.setProperty('--sb', claro ? '#0A0A0A' : '#FFFFFF'); raiz.setProperty('--sf', claro ? '#FFFFFF' : '#0A0A0A'); }
   /* começa branca; a cor entra quando a obra entra; depois das obras o fundo é preto */
-  function mede() { marcado = 0; if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) { cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) alvo = cenas[cenas.length - 1]; } pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
+  function mede() { marcado = 0; troca(); if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) { cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) alvo = cenas[cenas.length - 1]; } pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
   addEventListener('scroll', function () { if (!marcado) marcado = requestAnimationFrame(mede); }, { passive: true });
   mede(); requestAnimationFrame(function () { requestAnimationFrame(function () { cz.classList.add('viva'); document.body.classList.add('cz-b'); }); });
 

@@ -297,13 +297,13 @@ function paginaParaArtistas(acervo) {
   const lin = [['Exposições da agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Quem é', 'Uma frase sua e dados corrigidos', 'Texto completo, com a sua revisão'], ['Obras fora de exposição', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, separadas por série`], ['Ficha de cada obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Trajetória e coleções', 'O que já é público', 'O currículo que você mandar'], ['Site, Instagram e e-mail', 'Não', 'Sim, no alto da página'], ['Comissão sobre venda', 'Nenhuma', 'Nenhuma']];
   /* páginas de verdade passando sozinhas, uma obra de cada; o botão abre a que está na tela */
   const fila = VITRINE.map(([k, i]) => ({ k, n: (acervo.artistas[k] || {}).nome, o: ((INFO_ART[k] || {}).cenas || [])[i] })).filter(x => x.n && x.o);
-  const slide = (x, i) => `<a class="pa-s${i ? '' : ' on'}" href="${SITE}/a/${x.k}.html" style="background:${x.o.f};color:${x.o.c}"${i ? ' tabindex="-1" aria-hidden="true"' : ''}><img ${i > 1 ? 'data-src' : 'src'}="${SITE}/${x.o.img}.webp" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}"><span class="tx"><b style="--l:${Math.max(...x.n.split(/\s+/).map(w => w.length))}">${esc(x.n)}</b><span>${esc(INFO_ART[x.k].texto)}</span><em>Abrir a página</em></span></a>`;
+  const slide = x => `<a href="${SITE}/a/${x.k}.html" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
   const corpo = `<div class="pa">
-<h1>Sua obra além<br>da exposição</h1>
+<h1 class="pa-t">Sua obra além<br>da exposição</h1>
 <div class="pa-i"><p class="ab">A mostra acaba em dois meses. A página fica. Suas obras, seu texto e sua trajetória no guia que as pessoas abrem para escolher o que ver.</p><p class="pa-a"><a class="ok" href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></div>
-${fila.length ? `<section class="pa-g" id="paG" aria-roledescription="carrossel" aria-label="Páginas de artistas no guia"><div class="pa-w">${fila.map(slide).join('\n')}</div><div class="pa-n"><span id="paC">1 de ${fila.length}</span><button type="button" data-n="-1">Anterior</button><button type="button" data-n="1">Próxima</button><button type="button" id="paP">Pausar</button></div></section>` : ''}
+${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de artistas no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>` : ''}
 <section class="pa-c"><h2>Uma página por dentro</h2><dl class="pa-l"><div><dt>Uma obra por tela</dt><dd>A foto entra inteira, sem corte e sem nada escrito por cima. A página toma a cor da obra e muda quando chega a próxima.</dd></div><div><dt>Onde ver agora</dt><dd>Endereço com rota e data de encerramento. Sai sozinho quando a mostra acaba.</dd></div><div><dt>Quem é você</dt><dd>O trabalho explicado em português claro, para quem nunca ouviu falar de você.</dd></div><div><dt>Trajetória ligada</dt><dd>Individuais, bienais e coleções. Cada linha leva à obra, à casa ou ao museu.</dd></div></dl></section>
-<section class="pa-x" data-escuro><h2>A agenda não<br>se compra</h2><p>Ter página, grátis ou completa, não muda quem entra na agenda nem a ordem das mostras. É por isso que as pessoas confiam no guia, e é por isso que vale estar nele.</p></section>
+<section class="pa-x"><h2>A agenda não se compra</h2><p>Ter página, grátis ou completa, não muda quem entra na agenda nem a ordem das mostras. É por isso que as pessoas confiam no guia.</p></section>
 <section class="pa-c"><h2>Quem chega até ela</h2><ol><li><b>Quem está vendo a agenda</b>São ${nCartaz} mostras em cartaz. Seu nome, em cada mostra sua, leva para a sua página.</li><li><b>Quem procura seu nome</b>A página entra na lista que o guia envia ao Google e ao Bing, com o texto pronto para busca. A posição, ninguém promete.</li><li><b>Quem gostou da obra</b>Curador, colecionador ou visitante encontra onde ver, quem representa você e como falar com você.</li></ol></section>
 <section class="pa-t"><table><thead><tr><td></td><th scope="col">Grátis</th><th scope="col">Completa</th></tr></thead><tbody>
 ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}
@@ -317,15 +317,20 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
   const scripts = `<script>
 (function(){
 var g=document.getElementById('paG'); if(!g)return;
-var s=[].slice.call(g.querySelectorAll('.pa-s')),i=0,t=0,vendo=false,sobre=false,p=document.getElementById('paP'),c=document.getElementById('paC'),anda=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-function carrega(n){var m=s[(n+s.length)%s.length].querySelector('img');if(m.dataset.src){m.src=m.dataset.src;m.removeAttribute('data-src');}}
-function vai(n){i=(n+s.length)%s.length;carrega(i);carrega(i+1);s.forEach(function(x,k){var on=k===i;x.classList.toggle('on',on);if(on){x.removeAttribute('tabindex');x.removeAttribute('aria-hidden');}else{x.tabIndex=-1;x.setAttribute('aria-hidden','true');}});c.textContent=(i+1)+' de '+s.length;}
-function liga(){clearInterval(t);if(anda&&vendo&&!sobre)t=setInterval(function(){vai(i+1)},5000);p.textContent=anda?'Pausar':'Continuar';}
-g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b===p)anda=!anda;else vai(i+Number(b.dataset.n));liga();});
-g.addEventListener('mouseenter',function(){sobre=true;liga()});g.addEventListener('mouseleave',function(){sobre=false;liga()});
-g.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){sobre=true;liga()}});g.addEventListener('focusout',function(){sobre=false;liga()});
-var x=0;g.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});g.addEventListener('touchend',function(e){var k=e.changedTouches[0].clientX-x;if(Math.abs(k)>50){vai(i+(k<0?1:-1));liga();}});
-new IntersectionObserver(function(e){vendo=e[0].isIntersecting;liga()},{threshold:.4}).observe(g);
+/* a fila anda devagar e sem parar; para com o mouse em cima, com o dedo, com o teclado ou fora da tela */
+var w=g.querySelector('.pa-w'),n=w.children.length,vendo=false,para=0,x=0,ult=0,arr=null,moveu=false;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+[].slice.call(w.children).forEach(function(a){var c=a.cloneNode(true);c.tabIndex=-1;c.setAttribute('aria-hidden','true');w.appendChild(c)});
+w.classList.add('anda');
+function volta(){return w.children[n].offsetLeft-w.children[0].offsetLeft}
+function passo(t){if(!vendo){ult=0;return}var d=ult?Math.min(50,t-ult):0;ult=t;if(!para){x=Math.abs(x-w.scrollLeft)>2?w.scrollLeft:x;x+=d*.045;var v=volta();if(x>=v)x-=v;w.scrollLeft=x}requestAnimationFrame(passo)}
+new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vendo){vendo=true;requestAnimationFrame(passo)}vendo=v}).observe(g);
+g.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')para=1});g.addEventListener('pointerleave',function(){para=0;arr=null});
+g.addEventListener('focusin',function(){para=1});g.addEventListener('focusout',function(){para=0});
+var fim;g.addEventListener('touchstart',function(){para=1;clearTimeout(fim)},{passive:true});g.addEventListener('touchend',function(){fim=setTimeout(function(){para=0},1800)});
+w.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){arr=[e.clientX,w.scrollLeft];moveu=false}});
+addEventListener('pointermove',function(e){if(!arr)return;var d=e.clientX-arr[0];if(Math.abs(d)>5)moveu=true;w.scrollLeft=arr[1]-d});addEventListener('pointerup',function(){arr=null});
+w.addEventListener('click',function(e){if(moveu){e.preventDefault();moveu=false}});
 })();
 </script>`;
   return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.', canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
@@ -358,20 +363,31 @@ function paginaArtista(k, at, porId) {
   /* trajetória ligada: o título abre a mostra do guia ou a obra nesta página; o lugar abre a casa no guia ou o site oficial */
   const obrasP = p.cenas || [], iguala = t => slug(t).replace(/^(o|a|os|as)-/, '');
   const noGuia = t => { const m = ms.find(x => slug(titCurto(x)) === slug(t)) || Object.values(porId).find(x => t.length > 14 && slug(titCurto(x)) === slug(t)), i = obrasP.findIndex(o => iguala(t).startsWith(iguala(o.t)) || (o.em && iguala(o.em) === iguala(t))); return m ? `<a href="${M(m)}">${esc(t)}</a>` : i > -1 ? `<a href="#obra-${i + 1}">${esc(t)}</a>` : esc(t); };
-  /* uma obra por tela: foto inteira, a cor dela, uma frase sobre o que se vê e a fonte. A próxima cobre a anterior. */
-  const painel = (o, i) => `<section class="az-o${o.w / o.h > 1.25 ? ' l' : ''}" id="obra-${i + 1}" data-f="${o.f}" data-t="${o.c}" style="--paper:${o.f};--ink:${o.c};--mute:${o.c};--ar:${(o.w / o.h).toFixed(3)}"><img src="${SITE}/${o.img}.webp" srcset="${SITE}/${o.img}-p.webp ${Math.round(o.w * Math.min(1, 900 / Math.max(o.w, o.h)))}w, ${SITE}/${o.img}.webp ${o.w}w" sizes="(max-width:800px) 100vw, 60vw" width="${o.w}" height="${o.h}" alt="${esc(o.t)}, de ${esc(at.nome)}" loading="lazy"><div class="tx"><h3 style="--l:${Math.max(...o.t.split(/\s+/).map(x => x.length))}">${esc(o.t)}</h3>${o.ano ? `<span class="q">${esc(o.ano)}</span>` : ''}<p>${esc(o.x)}</p><small>${esc(o.cred)}. <a href="${esc(o.ver[1])}" rel="noopener">Ver em ${esc(o.ver[0])}</a></small></div></section>`;
+  /* a história: a foto fica parada, inteira, e troca quando o texto muda de assunto. A primeira é a mostra em cartaz com a frase
+     que resume o artista; as outras são obras. Uma página só, contínua: quem muda de cor é o fundo todo, sem bloco nem emenda. */
+  const tambem = obrasP.length ? agora.filter(m => m !== cenas[0]) : agoraT;
+  /* na página do artista a letra é sempre preta ou branca, a que ler melhor sobre a cor da obra */
+  const pb = f => { const l = [1, 3, 5].map(k => parseInt(f.slice(k, k + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), y = .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; return 1.05 / (y + .05) > (y + .05) / .053 ? '#FFFFFF' : '#0A0A0A'; };
+  const passos = obrasP.length ? [
+    ...(cenas[0] ? [{ m: cenas[0], src: leveUrl(cenas[0], 'g'), alt: titCurto(cenas[0]), f: (CORES[cenas[0].id] || {}).f || '#FFFFFF', c: pb((CORES[cenas[0].id] || {}).f || '#FFFFFF') }] : []),
+    ...obrasP.map(o => ({ o, src: `${SITE}/${o.img}.webp`, alt: `${o.t}, de ${at.nome}`, f: o.f, c: pb(o.f), w: o.w, h: o.h }))] : [];
+  const foto = (x, i) => `<img src="${x.src}"${x.w ? ` width="${x.w}" height="${x.h}"` : ''} alt="${esc(x.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
+  const passo = (x, i) => `<div class="ps" data-f="${x.f}" data-t="${x.c}"${x.o ? ` id="obra-${obrasP.indexOf(x.o) + 1}"` : ''}>${foto(x, 1)}<div class="tx">${x.m
+    ? `<p class="ab">${esc(p.texto)}</p><p class="na">Na foto, <a href="${M(x.m)}">${esc(titCurto(x.m))}</a>, ${agoraF.length ? 'em cartaz' : 'que passou'} na agenda. ${x.m.cred ? esc(x.m.cred) + '.' : ''}</p>`
+    : `<h2 style="--l:${Math.max(...x.o.t.split(/\s+/).map(q => q.length))}">${esc(x.o.t)}</h2>${x.o.ano ? `<span class="q">${esc(x.o.ano)}</span>` : ''}<p>${esc(x.o.x)}</p><small>${esc(x.o.cred)}. <a href="${esc(x.o.ver[1])}" rel="noopener">Ver em ${esc(x.o.ver[0])}</a></small>`}</div></div>`;
+  const historia = passos.length ? `<section class="az-r"><div class="pal" aria-hidden="true">${passos.map((x, i) => foto(x, i).replace(/alt="[^"]*"/, `alt=""${i ? '' : ' class="on"'}`)).join('')}</div><div class="pas">${passos.map(passo).join('\n')}</div></section>` : '';
   const obras = (p.obras || []).slice(0, completo ? OBRAS_COMPLETO : OBRAS_GRATIS), series = [...new Set(obras.map(o => o.serie || ''))];
+  const quem = (p.sobre || []).length ? `<div class="az-b">${p.sobre.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '';
   const fatos = (p.fatos || []).length ? `<dl class="az-d">${p.fatos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : '';
   const corpo = `<div class="cz az">
 <h1 class="nc" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
 <div class="cz-s">${!cenas.length && agora.length ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
-${cenas.map(cena).join('\n')}
-${p.texto ? `<section class="az-q" data-f="#FFFFFF" data-t="#0A0A0A"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${(p.sobre || []).length ? `<div class="az-b">${p.sobre.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}${fatos}</section>` : ''}
-${obrasP.length ? `<div class="az-os">${obrasP.map(painel).join('\n')}</div>` : ''}
+${historia || cenas.map(cena).join('\n')}
+${p.texto && !historia ? `<section class="az-q" data-f="#FFFFFF" data-t="#0A0A0A"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
 ${obras.length ? `<div class="pf" data-f="#FFFFFF" data-t="#0A0A0A">${series.map(x => `<section class="pf-s"><h2>${esc(x || 'Obras')}</h2>${filasObra(obras.filter(o => (o.serie || '') === x))}</section>`).join('\n')}</div>` : ''}
 <div class="az-p"${cenas.length || obrasP.length ? ' data-f="#0A0A0A" data-t="#FFFFFF"' : ''}>
-${p.texto ? '' : fatos}
-${agoraT.length ? `<section class="az-t"><h2 class="sc">${agoraF.length ? 'Também em' : 'Em cartaz em'}</h2><div class="cz-n">${agoraT.map(m => `<div>${texto(m)}</div>`).join('')}</div></section>` : ''}
+${historia ? `<section class="az-g"><h2 class="sc">Quem é</h2><div>${quem}${fatos}</div></section>` : p.texto ? '' : fatos}
+${tambem.length ? `<section class="az-t"><h2 class="sc">${agoraF.length ? 'Também em cartaz' : 'Em cartaz em'}</h2><div class="cz-n">${tambem.map(m => `<div>${texto(m)}</div>`).join('')}</div></section>` : ''}
 ${resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(vaiAo(resto).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${anoGuia(m)}`]))) : ''}
 ${(p.cv || []).length ? `<section class="az-v"><h2 class="sc">Trajetória</h2><ol>${p.cv.map(([a, t, o]) => `<li><span>${esc(a)}</span><b>${noGuia(t)}</b><i>${lugar(o || '')}</i></li>`).join('')}</ol></section>` : ''}
 ${(p.colecoes || []).length ? `<section class="az-c"><h2 class="sc">Está nas coleções</h2><p>${p.colecoes.map(x => `<span>${lugar(x)}</span>`).join('')}</p></section>` : ''}
@@ -594,7 +610,7 @@ function paginaEditais(editais) {
       const mini = /^(of|the|in|and|at|for|on|a|an|to|de|da|do|das|dos|e|em|na|no|para|com)$/;
       s = s.toLowerCase().replace(/[a-zà-ÿ0-9][a-zà-ÿ0-9'’]*/g, (w, i) => (i > 0 && mini.test(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1));
     }
-    return s;
+    return s.replace(/R\$ /g, 'R$\u00a0').replace(/ [—–] /g, ', ');
   };
   /* Duas peças, duas hierarquias. O leitor é de São Paulo: o que é do Brasil ganha card grande, com resumo (é onde ele
      age primeiro); o exterior vira um índice compacto, por prazo, que se varre em segundos. Encerrado não entra. */
@@ -615,46 +631,50 @@ function paginaEditais(editais) {
   /* resumo cortado no meio da palavra volta até a última pausa; país vem em inglês nas listas de fora */
   const inteiro = d => { const t = String(d).trim(); if (/[.!?…]$/.test(t)) return t; const c = t.replace(/[^.;!?]*$/, '').replace(/[;\s]+$/, ''); return c.length > 40 ? c.replace(/([^.!?])$/, '$1.') : t.replace(/\s+\S*$/, '') + '…'; };
   const PAIS = { Brazil: 'Brasil', Italy: 'Itália', Portugal: 'Portugal', Spain: 'Espanha', France: 'França', Germany: 'Alemanha', Serbia: 'Sérvia', Nepal: 'Nepal', Greece: 'Grécia', Colombia: 'Colômbia', 'United States': 'Estados Unidos', USA: 'Estados Unidos', 'United Kingdom': 'Reino Unido', Japan: 'Japão', Estonia: 'Estônia', Finland: 'Finlândia', Iceland: 'Islândia', Netherlands: 'Países Baixos', Mexico: 'México', India: 'Índia', Austria: 'Áustria', Switzerland: 'Suíça', Belgium: 'Bélgica', Croatia: 'Croácia', Turkey: 'Turquia', Morocco: 'Marrocos', Poland: 'Polônia', Hungary: 'Hungria', Ireland: 'Irlanda', Canada: 'Canadá', Norway: 'Noruega', Sweden: 'Suécia', Denmark: 'Dinamarca' };
+  const custoTxt = x => x.custo === 'taxa' ? (x.taxaTxt || 'Com taxa').replace(/^a partir/, 'A partir').replace(/, menciona bolsa/, ', cita bolsa') : x.custo === 'parcial' ? 'Financiada em parte' : x.custo === 'apoio' ? 'Com apoio' : x.conf && x.taxa ? 'Inscrição ' + x.taxa : '';
+  const lugarE = x => { const o = PAIS[orgDe(x)] || orgDe(x); return /^Instagram/.test(o) || !o ? (x.onde === 'exterior' ? '' : ONDE_EDITAL[x.onde]) : o; };
+  const lembrete = x => x.prazo ? `<a class="e2ics" href="${ics(x)}" download="prazo-${slug(x)}.ics" aria-label="Lembrete no calendário: ${esc(limpaT(x.t))}">Lembrete</a>` : '';
   const item = g => (x, extra) => `<li ${dados(x, g, extra, 'ei')}>
 <div class="ei-p"><b>${quandoCurto(x)}</b><span>${faltam(x)}</span></div>
-<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${g === 'br' && descOk(x) ? `<p>${esc(inteiro(x.d))}</p>` : ''}</div>
-<div class="ei-i"><p>${[...new Set([CAT_EDITAL[x.cat], PAIS[orgDe(x)] || orgDe(x) || ONDE_EDITAL[x.onde], emIngles(x) ? 'em inglês' : ''])].filter(Boolean).map(esc).join(', ')}</p>${etiqueta(x)}<div class="ei-a">${botoes(x)}</div></div>
+<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${g === 'br' && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
+<div class="ei-l">${esc(CAT_EDITAL[x.cat])}<span>${esc(lugarE(x))}</span></div>
+<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}</div>
 </li>`;
 
-  const ordena = (a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || ((a.custo === 'taxa') - (b.custo === 'taxa')) || (b.conf - a.conf);
-  const vivos = todos.filter(x => x.st.n >= 0 || !x.prazo);
-  const noBrasil = vivos.filter(x => x.onde !== 'exterior').sort(ordena);
-  const noExterior = vivos.filter(x => x.onde === 'exterior').sort(ordena);
-  const secao = (g, titulo, sub, lista, fn, lim) => !lista.length ? '' :
-    `<section class="bloco e2g" data-g="${g}"><h2>${titulo}<small>${sub}</small></h2><ul class="e2 e2-${g}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
-  const corpoLista = secao('br', 'No Brasil', noBrasil.length, noBrasil, item('br'), 12) +
-    secao('ex', 'No exterior', noExterior.length, noExterior, item('ex'), 14);
-
+  /* quem cobra do artista não disputa espaço com edital: vai para o fim, numa lista à parte */
+  const ordena = (a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.conf - a.conf);
+  const vivos = todos.filter(x => x.st.n >= 0 || !x.prazo).sort(ordena);
+  const noBrasil = vivos.filter(x => !pago(x) && x.onde !== 'exterior');
+  const noExterior = vivos.filter(x => !pago(x) && x.onde === 'exterior');
+  const cobram = vivos.filter(pago);
+  const secao = (g, titulo, lista, fn, lim) => !lista.length ? '' :
+    `<section class="e2g" data-g="${g}"><h2>${titulo}</h2><ul class="e2 e2-${g}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
+  const corpoLista = secao('br', 'No Brasil', noBrasil, item('br'), 12) +
+    secao('ex', 'No exterior', noExterior, item('ex'), 20) +
+    secao('tx', 'Residências que cobram do artista', cobram, item('tx'), 8);
 
   const css = `<style>
-.el{margin:clamp(14px,1.6vw,28px) 0 clamp(40px,5vw,84px);max-width:21em;font-weight:700;font-size:clamp(24px,2.6vw,46px);line-height:1.05;letter-spacing:-.045em;text-wrap:pretty}
-.ef .busca{width:min(100%,460px);margin:0 0 22px;border:0;background:#F1F1F1;padding:12px 14px;font-size:18px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none}.ef .busca::placeholder{color:#6A6A6A}
-.ef>div{display:flex;flex-wrap:wrap;gap:2px clamp(18px,1.9vw,32px);margin:0}.ef .chip{border:0;background:none;padding:7px 0;color:#6E6E6E;font-weight:700;font-size:clamp(18px,1.5vw,24px);line-height:1.2;letter-spacing:-.035em;text-transform:none}.ef .chip.on,.ef .chip:hover{color:var(--ink);background:none}.ef #fa .chip{font-weight:500;font-size:16px;letter-spacing:-.01em}.ef #fa .chip.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.e2g{margin-top:clamp(70px,8vw,140px)}.e2g>h2{display:block;margin:0 0 clamp(30px,3.4vw,58px);font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.e2g>h2 small{margin-left:.35em;font-size:.55em;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute);vertical-align:.5em}
-ul.e2{list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,4.2vw,72px)}ul.e2-ex{gap:clamp(28px,2.6vw,44px)}
-li.ei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,3fr);gap:0 clamp(24px,3.2vw,60px);align-items:start;scroll-margin-top:96px}
-.ei-p b{display:block;font-weight:700;font-size:clamp(28px,2.9vw,52px);line-height:.98;letter-spacing:-.055em}.ei-p span{display:block;margin-top:8px;font-size:16px;color:var(--mute)}.urg .ei-p span{color:var(--ink);font-weight:700}
-.ei-t a{display:block;font-weight:700;font-size:clamp(28px,2.9vw,52px);line-height:.98;letter-spacing:-.055em;text-wrap:balance}.ei-t a:hover{opacity:.55}.ei-t p{margin:14px 0 0;max-width:36em;font-size:clamp(17px,1.25vw,20px);line-height:1.42;text-wrap:pretty}
-.e2-ex .ei-t a,.e2-ex .ei-p b{font-size:clamp(21px,1.75vw,31px);line-height:1.08;letter-spacing:-.045em}.e2-ex .ei-p span{margin-top:4px}
-.ei-i{font-size:16px;line-height:1.4}.ei-i p{margin:0}.cd-et i{display:none}.cd-et b{font-weight:700}.ei-a{display:flex;gap:22px;margin-top:10px}.ei-a a{font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;padding:4px 0}.ei-a .e2ics{font-weight:500}
+.eh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,3.2vw,60px);align-items:end}.eh .g{margin-bottom:0}.eh p{margin:0 0 .35em;font-weight:500;font-size:clamp(21px,1.9vw,33px);line-height:1.15;letter-spacing:-.03em;text-wrap:pretty}
+.ef{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;margin-top:clamp(40px,4.6vw,84px)}.ef .busca{order:2;width:min(100%,340px);margin:0;border:0;background:#F1F1F1;padding:12px 14px;font-size:17px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none}.ef .busca::placeholder{color:#6A6A6A}
+.ef>div{display:flex;flex-wrap:wrap;gap:2px 24px;margin:0}.ef .chip{border:0;background:none;padding:8px 0;color:#6E6E6E;font-weight:500;font-size:17px;line-height:1.2;letter-spacing:-.01em;text-transform:none}.ef .chip.on,.ef .chip:hover{color:var(--ink);background:none}.ef .chip.on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}#cont{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.e2g{margin-top:clamp(64px,7vw,120px)}.e2g>h2{display:block;margin:0 0 clamp(24px,2.4vw,40px);font-weight:500;text-transform:none;font-size:clamp(24px,2vw,34px);line-height:1.1;letter-spacing:-.03em}
+ul.e2{list-style:none;margin:0;padding:0;display:grid;gap:clamp(34px,3.2vw,56px)}ul.e2-ex,ul.e2-tx{gap:0}
+li.ei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);gap:0 clamp(20px,2.4vw,44px);align-items:baseline;scroll-margin-top:96px;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.ei-p b{font-weight:500}.ei-p span{color:var(--mute);margin-left:.6em}.urg .ei-p span{color:var(--ink)}.ei-l span,.ei-c a{display:block}.ei-l span{color:var(--mute)}.ei-c a{width:max-content;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ei-t a{display:block;font-weight:700;text-wrap:pretty}.ei-t a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.05em}.e2-br .ei-t a{font-size:clamp(26px,2.5vw,44px);line-height:1;letter-spacing:-.05em}.e2-br .ei-p span{display:block;margin:0}.ei-t p{margin:12px 0 0;max-width:34em;font-size:clamp(17px,1.2vw,20px);line-height:1.4;text-wrap:pretty}
+.e2-ex li.ei,.e2-tx li.ei{padding:9px 0;grid-template-columns:minmax(0,2fr) minmax(0,5.2fr) minmax(0,2.4fr) minmax(0,2.8fr)}.e2-ex .ei-l,.e2-tx .ei-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e2-ex .ei-l span,.e2-tx .ei-l span{display:inline;margin-left:.6em}.e2-ex .ei-c,.e2-tx .ei-c{display:flex;justify-content:space-between;gap:14px}.e2-ex .ei-c a,.e2-tx .ei-c a{flex:none;margin-left:auto}
 ul.e2 li.mais{display:none}.e2g.aberto li.mais,body.filtrando li.mais{display:grid}
 .vmais{display:block;margin:clamp(40px,4vw,70px) 0 0;padding:15px 22px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px}body.filtrando .vmais{display:none}
 .en{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(20px,2.4vw,40px);margin-top:clamp(80px,10vw,170px)}.en h2{display:block;margin:0;font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.en p{margin:0;max-width:38em;font-size:clamp(17px,1.25vw,20px);line-height:1.45;text-wrap:pretty}.en p+p{margin-top:1em}.en a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:800px){li.ei{grid-template-columns:minmax(0,1fr);gap:8px}.ei-p{display:flex;align-items:baseline;gap:12px}.ei-p span,.e2-ex .ei-p span{margin:0}.ei-p b,.e2-ex .ei-p b{font-size:21px;letter-spacing:-.04em}.ei-t a{font-size:30px}.e2-ex .ei-t a{font-size:23px}.en{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.eh{grid-template-columns:minmax(0,1fr)}.ef .busca{order:0;width:100%}.ef>div{gap:2px 20px}li.ei{grid-template-columns:minmax(0,1fr);gap:5px}.e2-br .ei-p span{display:inline;margin-left:.6em}.ei-l span{display:inline;margin-left:.6em}.e2-br .ei-t a{font-size:28px}.e2-ex .ei-t a,.e2-tx .ei-t a{font-size:20px;line-height:1.15;letter-spacing:-.03em}.e2-ex li.ei,.e2-tx li.ei{padding:15px 0;grid-template-columns:minmax(0,1fr)}.ei-c{display:flex;gap:20px}.e2-ex .ei-c,.e2-tx .ei-c{justify-content:flex-start;gap:20px}.e2-ex .ei-c a,.e2-tx .ei-c a{margin:0}.ei-t p{margin-top:8px}.en{grid-template-columns:minmax(0,1fr)}}
 </style>`;
 
   const corpo = `${css}
-<h1 class="g">Editais</h1>
-<p class="el">Editais, residências e prêmios abertos para artista, do prazo mais curto ao mais longo.</p>
+<div class="eh"><h1 class="g">Editais</h1>
+<p>Editais, residências e prêmios abertos para artista, do prazo mais curto ao mais longo.</p></div>
 <div class="ef">
 <input class="busca" id="q" type="search" placeholder="Buscar edital ou organizador" autocomplete="off">
 <div id="fc"><button type="button" class="chip on" data-c="all">Todos</button>${Object.keys(CAT_EDITAL).map(c => `<button type="button" class="chip" data-c="${c}">${PLURAL_EDITAL[c]}</button>`).join('')}</div>
-<div id="fa"><button type="button" class="chip" data-t="sete">Fecha em 7 dias</button><button type="button" class="chip" data-t="br">Só no Brasil</button><button type="button" class="chip" data-t="livre">Sem custo para o artista</button><button type="button" class="chip" data-t="taxa">Com taxa</button><button type="button" class="chip" data-t="conf">Prazo conferido</button></div>
 </div>
 <div class="cont" id="cont" aria-live="polite"></div>
 ${todos.length ? corpoLista : '<p class="txt">Nenhuma oportunidade aberta no momento.</p>'}
@@ -665,22 +685,18 @@ ${todos.length ? corpoLista : '<p class="txt">Nenhuma oportunidade aberta no mom
 
   const scripts = `<script>
 (function(){
-var st={c:'all',q:'',sete:false,br:false,k:'all',conf:false},lis=[].slice.call(document.querySelectorAll('ul.e2 li'));
+var st={c:'all',q:''},lis=[].slice.call(document.querySelectorAll('ul.e2 li'));
 function ap(){
-  var n=0,filtrando=st.c!=='all'||st.q||st.sete||st.br||st.k!=='all'||st.conf;
+  var n=0,filtrando=st.c!=='all'||st.q;
   document.body.classList.toggle('filtrando',!!filtrando);
   lis.forEach(function(li){
-    var d=li.dataset,ok=(st.c==='all'||d.c===st.c)&&(!st.q||d.b.indexOf(st.q)>-1)&&(!st.sete||(d.n!==''&&+d.n<=7))&&(!st.br||d.o!=='exterior')&&(st.k==='all'||d.k===st.k)&&(!st.conf||d.v==='1');
+    var d=li.dataset,ok=(st.c==='all'||d.c===st.c)&&(!st.q||d.b.indexOf(st.q)>-1);
     li.style.display=ok?'':'none';if(ok)n++;
   });
   [].forEach.call(document.querySelectorAll('section.e2g'),function(s){var v=[].some.call(s.querySelectorAll('li'),function(li){return li.style.display!=='none'});s.style.display=v?'':'none';});
   document.getElementById('cont').innerHTML=n+(n===1?' chamada aberta':' chamadas abertas');
 }
 document.getElementById('fc').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st.c=b.dataset.c;ap();});
-document.getElementById('fa').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var k=b.dataset.t,on=!b.classList.contains('on');
-  if(k==='livre'||k==='taxa'){[].forEach.call(this.querySelectorAll('[data-t=livre],[data-t=taxa]'),function(c){c.classList.remove('on')});st.k=on?k:'all';}
-  else st[k]=on;
-  b.classList.toggle('on',on);ap();});
 document.getElementById('q').addEventListener('input',function(){st.q=this.value.toLowerCase().trim();ap();});
 [].forEach.call(document.querySelectorAll('.vmais'),function(b){b.addEventListener('click',function(){var s=b.closest('section');var a=s.classList.toggle('aberto');b.textContent=a?'Ver menos':'Ver todos ('+b.dataset.t+')';});});
 function abreAlvo(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('mais')){t.closest('section').classList.add('aberto');t.scrollIntoView();}}
