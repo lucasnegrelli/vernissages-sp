@@ -89,6 +89,11 @@
   "cred": "Cortesia Sesc Pinheiros",
   "fonte": "https://www.sescsp.org.br/editorial/delirio-tropical-apresenta-mais-de-130-artistas-em-panorama-da-producao-visual/"
  },
+ "democracia-radical-colectivo-acciones-de-arte--masp": {
+  "img": "img/democracia-radical-colectivo-acciones-de-arte-masp.jpg",
+  "cred": "Divulgação MASP",
+  "fonte": "https://artequeacontece.com.br/evento/democracia-radical-do-colectivo-acciones-de-arte-no-masp/"
+ },
  "desculpe-rafael--galeria-dezoito": {
   "img": "img/desculpe-rafael-galeria-dezoito.jpg",
   "cred": "Cortesia Galeria Dezoito",
@@ -234,6 +239,11 @@
   "cred": "Cortesia Zipper Galeria",
   "fonte": "https://www.zippergaleria.com.br/exposicoes/no-corpo-e-na-paisagem-o-que-resta-e-o-po-henrique-detomi/obras/"
  },
+ "no-encalco-do-liquen-tania-ximena--galatea": {
+  "img": "img/no-encalco-do-liquen-tania-ximena-galatea.jpg",
+  "cred": "Divulgação Galatea",
+  "fonte": "https://artequeacontece.com.br/evento/no-encalco-do-liquen-de-tania-ximena-na-galatea/"
+ },
  "o-barco--sesc-pompeia": {
   "img": "img/o-barco-sesc-pompeia.jpg",
   "cred": "Cortesia Sesc Pompeia",
@@ -353,6 +363,16 @@
   "img": "img/rajada-encarnada-coletiva-casa-de-cultura-do-parque.jpg",
   "cred": "Cortesia Casa de Cultura do Parque",
   "fonte": "https://ccparque.com.br/galeria-do-parque-rajada-encarnada/"
+ },
+ "roxo-em-tons--vazio-criativo": {
+  "img": "img/roxo-em-tons-vazio-criativo.jpg",
+  "cred": "Divulgação Vazio Criativo",
+  "fonte": "https://artequeacontece.com.br/evento/roxo-em-tons-no-vazio-criativo/"
+ },
+ "sala-de-video-edgar-calel--masp": {
+  "img": "img/sala-de-video-edgar-calel-masp.jpg",
+  "cred": "Divulgação MASP",
+  "fonte": "https://artebrasileiros.com.br/evento/exposicao-sala-de-video-edgar-calel/"
  },
  "sala-de-video-regina-jose-galindo--masp": {
   "img": "img/sala-de-video-regina-jose-galindo-masp.jpg",
