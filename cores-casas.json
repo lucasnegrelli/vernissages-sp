@@ -279,6 +279,10 @@
   "f": "#a19682",
   "t": "#0a0a0a"
  },
+ "mi-nombre-es-venezuela-manuel-herreros-e-mateo-manaure--masp": {
+  "f": "#1a1a1a",
+  "t": "#ffffff"
+ },
  "uma-obra-pintura-sem-fim--pinacoteca-de-sao-paulo": {
   "f": "#628a0e",
   "t": "#0a0a0a"
@@ -426,6 +430,10 @@
  "marilia-mendonca-sentimento-louco--mis-museu-da-imagem-e-do-som": {
   "f": "#bf7f02",
   "t": "#0a0a0a"
+ },
+ "belezas-brasileiras--mis-museu-da-imagem-e-do-som": {
+  "f": "#96c841",
+  "t": "#6f2e00"
  },
  "caleidoscopio-xapiri-yanomami-leao-serva--mis-museu-da-imagem-e-do-som": {
   "f": "#ffbc9c",
@@ -655,6 +663,10 @@
   "f": "#be9467",
   "t": "#0a0a0a"
  },
+ "objeto-360-cronicas-de-natal-entre-objetos-palavras-e-afetos--casa-guilherme-de-almeida": {
+  "f": "#efe1c4",
+  "t": "#0a0a0a"
+ },
  "casa:instituto-bardi-casa-de-vidro": {
   "f": "#c59049",
   "t": "#0a0a0a"
@@ -687,16 +699,8 @@
   "f": "#b25348",
   "t": "#ffffff"
  },
- "objeto-360-cronicas-de-natal-entre-objetos-palavras-e-afetos--casa-guilherme-de-almeida": {
-  "f": "#efe1c4",
-  "t": "#0a0a0a"
- },
- "mi-nombre-es-venezuela-manuel-herreros-e-mateo-manaure--masp": {
-  "f": "#1a1a1a",
+ "entrecodigos-imaginacao-e-realidade-na-era-da-ia--itau-cultural": {
+  "f": "#5d59bd",
   "t": "#ffffff"
- },
- "belezas-brasileiras--mis-museu-da-imagem-e-do-som": {
-  "f": "#96c841",
-  "t": "#6f2e00"
  }
 }

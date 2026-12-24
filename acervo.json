@@ -256,7 +256,9 @@
    "site": "https://masp.org.br",
    "ig": "masp",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/pop-andino-la-chola-poblete-masp.jpg",
+   "cred": "Divulgação MASP"
   },
   {
    "id": "o-principio-do-conhecimento-santiago-yahuarcani--masp",
@@ -400,7 +402,9 @@
    "site": "https://pinacoteca.org.br",
    "ig": "pinasp",
    "visto": "2026-08-09",
-   "primeiroRegistro": "2026-07-30"
+   "primeiroRegistro": "2026-07-30",
+   "img": "img/a-mae-contempla-o-mar-cristina-salgado-pinacoteca-de-sao-paulo.jpg",
+   "cred": "Divulgação Pinacoteca de São Paulo"
   },
   {
    "id": "o-que-elas-viram-coletiva--ims-paulista",
@@ -1071,23 +1075,6 @@
    "primeiroRegistro": "2026-08-01"
   },
   {
-   "id": "sintese-arte-e-tecnologia--itau-cultural",
-   "t": "Síntese — Arte e Tecnologia",
-   "a": "",
-   "v": "Itaú Cultural",
-   "ini": "2026-07-02",
-   "fim": "2026-08-31",
-   "d": "Coletiva com obras da Coleção Itaú de Arte e Tecnologia; curadoria de Leno Veras.",
-   "bairro": "Bela Vista",
-   "zona": "Centro",
-   "addr": "Av. Paulista, 149",
-   "tipo": "institucional",
-   "site": "https://www.itaucultural.org.br",
-   "ig": "itaucultural",
-   "visto": "2026-09-07",
-   "primeiroRegistro": "2026-08-01"
-  },
-  {
    "id": "uma-folha-translucida-no-lugar-dos-olhos-d-steegmann-mangrane--mendes-wood-dm-casa-iramaia",
    "t": "Uma Folha Translúcida no Lugar dos Olhos — D. Steegmann Mangrané",
    "a": "Daniel Steegmann Mangrané",
@@ -1235,7 +1222,9 @@
    "site": "https://www.farolsantander.com.br/sp",
    "ig": "farolsantander",
    "visto": "2026-10-25",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/tecituras-farol-santander.jpg",
+   "cred": "Divulgação Farol Santander"
   },
   {
    "id": "pequeno-mapa-do-tempo-paula-siebra--mendes-wood-dm-casa-iramaia",
@@ -1328,7 +1317,9 @@
    "site": "",
    "ig": "matalabsp",
    "visto": "2026-09-07",
-   "primeiroRegistro": "2026-08-02"
+   "primeiroRegistro": "2026-08-02",
+   "img": "img/natureza-tecida-somos-um-unico-fio-mata-lab-mata-sao-paulo.jpg",
+   "cred": "Divulgação Mata Lab — Mata São Paulo"
   },
   {
    "id": "charline-von-heyl-individual--auroras",
@@ -1895,7 +1886,9 @@
    "site": "https://fdag.com.br",
    "ig": "fortesdaloiagabriel",
    "visto": "2026-10-31",
-   "primeiroRegistro": "2026-08-30"
+   "primeiroRegistro": "2026-08-30",
+   "img": "img/vonta-de-vi-dada-dada-ernesto-neto-barra-funda-fortes-d-aloia-e-gabriel-galpao.jpg",
+   "cred": "Cortesia Fortes D'Aloia & Gabriel — Galpão"
   },
   {
    "id": "o-homem-nu-efrain-almeida--fortes-d-aloia-e-gabriel-galpao",
@@ -5257,8 +5250,8 @@
    "ini": "2026-12-03",
    "fim": "2027-03-07",
    "d": "Reúne 27 obras de 30 artistas e um coletivo sobre inteligência artificial. Terça a sábado, das 11h às 20h; domingo e feriado, até 19h.",
-   "img": "",
-   "cred": "",
+   "img": "img/entrecodigos-imaginacao-e-realidade-na-era-da-ia-itau-cultural.jpg",
+   "cred": "Cortesia Itaú Cultural",
    "bairro": "Bela Vista",
    "zona": "Centro",
    "addr": "Av. Paulista, 149",
