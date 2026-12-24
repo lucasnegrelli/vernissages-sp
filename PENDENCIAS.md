@@ -1,6 +1,6 @@
 # PENDÊNCIAS — estado do projeto em 13/10/2026
 
-> Estado mais recente: `docs/REGISTRO-2026-12-14.md`.
+> Estado mais recente: `docs/REGISTRO-2026-12-23.md`.
 
 Retrato refeito em 13/10. Substitui o de 10/09 (91 casas, 55 em cartaz), que estava velho.
 
