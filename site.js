@@ -416,6 +416,7 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo,
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="${SITE}/medir.js"></script>
 <script defer src="${SITE}/logo.js"></script>
+<script defer src="${SITE}/divulgue.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` + `ipt>` : ''}
 </head>
 <body>
@@ -423,14 +424,14 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` +
 <a class="logo" href="${SITE}/">Vernissages SP</a>
 <nav aria-label="Principal">
 ${NAV.map(([h, t]) => `<a href="${SITE}${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
-<a class="cta" href="${SITE}/#divulgue">Divulgue</a>
+<a class="cta" data-act="form" href="${SITE}/#divulgue">Divulgue</a>
 </nav>
 </header>
 <main class="wrap${wide ? ' wide' : ''}">
 ${corpo}
 <footer>
 <p>Exposições em São Paulo, todo dia.</p>
-<div class="fc"><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/exposicoes-em-cartaz.html">Em cartaz</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a href="${SITE}/#divulgue">Divulgue</a></nav>
+<div class="fc"><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/exposicoes-em-cartaz.html">Em cartaz</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav>
 <div class="fd"><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="${SITE}/robo.html">Fontes e robô</a></div></div>
 <small>Datas conforme divulgação das casas. Confirme antes de sair.</small>
 </footer>
