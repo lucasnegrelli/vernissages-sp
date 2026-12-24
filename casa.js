@@ -9,7 +9,7 @@
   (function () {
     var h1 = cz.querySelector('h1'), barra = document.querySelector('.topo'), logo = barra && barra.querySelector('.logo'), nav = barra && barra.querySelector('nav'); if (!h1 || !logo || !h1._cap) return;
     var nm = document.createElement('div'), dentro = document.createElement('i'), lg = document.createElement('a'), corpo = document.body, calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    nm.className = 'cz-nm'; nm.setAttribute('aria-hidden', 'true'); nm.appendChild(dentro); corpo.appendChild(nm);
+    nm.className = 'cz-nm' + (h1.classList.contains('nc') ? ' nc' : ''); nm.setAttribute('aria-hidden', 'true'); nm.appendChild(dentro); corpo.appendChild(nm);
     lg.className = 'cz-lg'; lg.href = logo.href; lg.tabIndex = -1; lg.setAttribute('aria-hidden', 'true'); lg.innerHTML = '<i></i>'; lg.firstChild.textContent = logo.textContent; corpo.appendChild(lg);
     var g = null, anim = [], pediu = 0;
     function monta() {

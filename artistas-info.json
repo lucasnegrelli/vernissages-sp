@@ -1,0 +1,196 @@
+{
+ "_leia": "Quem é o artista: só fato publicado por galeria, museu, bienal ou imprensa, com texto nosso. Chave = slug em /a/. fontes não aparece na página. Quando o artista manda o portfólio (portfolios.json), o que ele escreveu vale mais.",
+ "andre-vargas": {
+  "texto": "Artista e poeta. Junta futebol, orixás e fala popular em pinturas, camisas e bandeiras.",
+  "fatos": [
+   [
+    "Também é",
+    "Compositor e educador"
+   ],
+   [
+    "Séries",
+    "Nas onze e Craques do Povo"
+   ],
+   [
+    "Já esteve em",
+    "ArtRio 2022 e Art Basel Miami Beach 2023"
+   ]
+  ],
+  "fontes": [
+   "https://galeriavermelho.com.br",
+   "https://www.artrabbit.com/events/o-tudo-e-o-todo-by-andré-vargas"
+  ]
+ },
+ "sara-ramo": {
+  "nasc": "Madri, 1975",
+  "texto": "Tira as coisas de casa do lugar. Faz vídeo, colagem, objeto e instalação com o que sobra do dia a dia.",
+  "fatos": [
+   [
+    "Formação",
+    "Belas Artes, UFMG, 2002"
+   ],
+   [
+    "Bienais",
+    "Veneza 2009, São Paulo 2010 e Sharjah 2013"
+   ],
+   [
+    "Na Pinacoteca agora",
+    "Cerca de 90 trabalhos, a maior exposição da artista no Brasil"
+   ]
+  ],
+  "fontes": [
+   "https://www.meer.com/pt/115268-sara-ramo-a-furia-dos-restos-vivos",
+   "https://www.sharjahart.org/en/people/details/ramo-sara",
+   "https://www.fundacionbotin.org/89dguuytdfr276ed_uploads/expo_5/artista_37.pdf",
+   "https://coleccion.bde.es/wca/en/secciones/coleccion/artistas/sara-ramo-220.html"
+  ]
+ },
+ "barrao": {
+  "nasc": "Rio de Janeiro, 1959",
+  "texto": "Cola cacos de porcelana de feira até virarem outro bicho. Antes, fazia escultura com eletrodoméstico.",
+  "fatos": [
+   [
+    "Formação",
+    "Autodidata"
+   ],
+   [
+    "Grupo",
+    "Chelpa Ferro, desde 1995, com Luiz Zerbini e Sérgio Mekler"
+   ],
+   [
+    "Bienais, com o grupo",
+    "São Paulo 2002 e 2004, Veneza 2005"
+   ]
+  ],
+  "fontes": [
+   "https://fdag.com.br/en/artists/barrao/",
+   "https://galeriavermelho.com.br/en/?p=6220",
+   "https://counterflows.com/?p=2745",
+   "https://catracalivre.com.br/rede/chelpa-ferro/",
+   "https://fdag.com.br/app/uploads/2017/05/scovino-felipe-barrao-2017.pdf"
+  ]
+ },
+ "carmezia-emiliano": {
+  "nasc": "Maloca do Japó, Roraima, 1960",
+  "vive": "Boa Vista",
+  "texto": "Pinta a vida e as histórias do povo macuxi, de onde vem. Aprendeu sozinha.",
+  "fatos": [
+   [
+    "Pinta desde",
+    "Anos 1990"
+   ],
+   [
+    "Individual no MASP",
+    "A árvore da vida, 2023"
+   ],
+   [
+    "Bienal de São Paulo",
+    "35ª edição, 2023"
+   ]
+  ],
+  "fontes": [
+   "https://masp.org.br/exposicoes/carmezia-emiliano-arvore-vida",
+   "https://35.bienal.org.br/en/participante/carmezia-emiliano/",
+   "https://frestas2021.sescsp.org.br/?p=457"
+  ]
+ },
+ "rebeca-carapia": {
+  "nasc": "Salvador, 1988",
+  "vive": "Salvador e São Paulo",
+  "texto": "Desenha com ferro e cobre. A linha que começa no papel vira escultura, da escala da mão à da árvore.",
+  "fatos": [
+   [
+    "Formação",
+    "Artes visuais, UFBA"
+   ],
+   [
+    "Bienal de São Paulo",
+    "36ª edição, 2025"
+   ],
+   [
+    "Já esteve em",
+    "Inhotim 2024 e 38º Panorama da Arte Brasileira"
+   ]
+  ],
+  "fontes": [
+   "https://36.bienal.org.br/en/artista/rebeca-carapia-en/",
+   "https://mam.org.br/?p=147549",
+   "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+  ]
+ },
+ "juliana-dos-santos": {
+  "nasc": "São Paulo, 1987",
+  "vive": "São Paulo",
+  "texto": "Pinta com o azul de uma flor, a Clitoria ternatea, que muda de cor com a luz e com o tempo.",
+  "fatos": [
+   [
+    "Também é",
+    "Pesquisadora e educadora"
+   ],
+   [
+    "Bienal de São Paulo",
+    "36ª edição, 2025"
+   ],
+   [
+    "Pesquisa",
+    "O azul e a experiência negra no Brasil"
+   ]
+  ],
+  "gal": [
+   "Galeria Luisa Strina"
+  ],
+  "fontes": [
+   "https://www.luisastrina.com.br/en/artists/254-juliana-dos-santos/",
+   "https://36.bienal.org.br/en/artista/juliana-dos-santos-en/",
+   "https://neofeed.com.br/finde/a-parceria-de-juliana-dos-santos-com-a-flor-clitoria-ternatea-nas-suas-obras/"
+  ]
+ },
+ "alice-shintani": {
+  "nasc": "São Paulo, 1971",
+  "texto": "Leva a pintura para fora da tela: para o chão, para o poste da praça, para a página do catálogo.",
+  "fatos": [
+   [
+    "Antes da arte",
+    "Engenharia da computação, Unicamp"
+   ],
+   [
+    "Começou",
+    "No início dos anos 2000"
+   ],
+   [
+    "Bienal de São Paulo",
+    "34ª edição, 2021"
+   ]
+  ],
+  "fontes": [
+   "https://almeidaedale.com.br/en/artistas/alice-shintani/",
+   "https://almeidaedale.com.br/en/viewing-room/alice-shintani/",
+   "https://luma.org/en/arles/artists-thinkers-a-z/alice-shintani"
+  ]
+ },
+ "vik-muniz": {
+  "nasc": "São Paulo, 1961",
+  "vive": "Rio de Janeiro e Nova York",
+  "texto": "Refaz imagens famosas com chocolate, geleia e lixo, e fotografa o resultado.",
+  "fatos": [
+   [
+    "Começou como",
+    "Escultor"
+   ],
+   [
+    "Primeira individual",
+    "1989"
+   ],
+   [
+    "Agora",
+    "Refaz composições de Tomie Ohtake na casa em que ela viveu"
+   ]
+  ],
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Vik_Muniz",
+   "https://artsandculture.google.com/entity/vik-muniz/m07tzv4",
+   "https://collection.societegenerale.com/en/artists/vik-muniz-1951",
+   "https://www.ebiografia.com/vik_muniz/"
+  ]
+ }
+}
