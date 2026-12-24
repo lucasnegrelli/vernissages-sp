@@ -167,6 +167,7 @@ function naAgenda(r, rel) {
 }
 function aplicar(lista) {
   const F = lerJSON(ARQ, {});
+  if (argv.includes('--so-novas')) lista = lista.filter(({ r }) => !F[r.id]);
   for (const { r, c } of lista) {
     let rel = 'img/' + r.id.replace(/--/, '-').slice(0, 80).replace(/-$/, '') + '.jpg';
     if (fs.existsSync(path.join(RAIZ, rel)) && (F[r.id] || {}).img !== rel) rel = rel.replace('.jpg', '-acervo.jpg');   // nunca por cima de foto que já existe: pode estar num post
@@ -188,12 +189,15 @@ async function main() {
   const sites = new Map(W.DATA.venues.map(v => [v.name, v.site]));
   let alvo = lerJSON(path.join(RAIZ, 'acervo.json'), { expos: [] }).expos.filter(e => !e.img && !F[e.id] && (!SO || norm(e.t + ' ' + e.v).includes(SO)));
   if (MAX) alvo = alvo.slice(0, MAX);
+  const hj = new Date().toISOString().slice(0, 10), aberta = e => !e.fim || e.fim >= hj;
+  alvo.sort((a, b) => aberta(b) - aberta(a));                                 // em cartaz primeiro
+  const ate = Date.now() + 15 * 60000;                                       // teto: o que sobrar fica para a próxima rodada
   const g = new Map(); alvo.forEach(e => g.has(e.v) ? g.get(e.v).push(e) : g.set(e.v, [e]));
   console.log(`sem foto: ${alvo.length} mostras em ${g.size} casas`);
   await chapado(await sharp()({ create: { width: 9, height: 9, channels: 3, background: '#fff' } }).png().toBuffer());   // sem a biblioteca de imagem, para aqui em vez de descartar tudo calado
   const R = [], fila = [...g], porSite = new Map();
   await Promise.all(Array.from({ length: 14 }, async () => {
-    while (fila.length) {
+    while (fila.length && Date.now() < ate) {
       const [v, l] = fila.shift(), site = sites.get(v) || l[0].site;
       if (site && !porSite.has(site)) porSite.set(site, mapaDaCasa(site).catch(x => ({ erro: x.message, urls: new Map(), capa: new Set() })));
       const casa = site ? await porSite.get(site) : null;
@@ -205,6 +209,10 @@ async function main() {
   R.sort((a, b) => a.id < b.id ? -1 : 1);
   fs.writeFileSync(path.join(SAIDA, 'candidatas.json'), JSON.stringify(R, null, 1));
   console.log(`com candidata: ${R.filter(r => r.cands.length).length} · sem: ${R.filter(r => !r.cands.length).length}`);
-  if (AUTO) aplicar(R.filter(r => !SO_CARTAZ.test(r.v)).map(r => ({ r, c: r.cands.find(c => c.cita && c.nota >= 2 && c.chapa < 0.6) })).filter(x => x.c));
+  if (AUTO) {
+    const certas = R.filter(r => !SO_CARTAZ.test(r.v)).map(r => ({ r, c: r.cands.find(c => c.cita && c.nota >= 2 && c.chapa < 0.6) })).filter(x => x.c);
+    fs.writeFileSync(path.join(SAIDA, 'auto.json'), JSON.stringify(Object.fromEntries(certas.map(({ r, c }) => [r.id, r.cands.indexOf(c) + 1]))));   // o workflow reaplica por aqui se o site mudar no meio da rodada
+    aplicar(certas);
+  }
 }
 if (require.main === module) main().then(() => process.exit(0), e => { console.error(e); process.exit(1); });
