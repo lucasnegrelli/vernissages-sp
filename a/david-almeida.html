@@ -211,28 +211,29 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 /* o nome da casa encolhe com a rolagem e toma o lugar do logo (casa.js); com o mouse ou o toque em cima, volta Vernissages SP */
 .cz-nm{position:fixed;left:0;top:0;z-index:61;transform-origin:0 0;pointer-events:none;color:var(--ink);font-weight:800;line-height:.8;letter-spacing:-.065em;text-transform:uppercase;will-change:transform}
 .cz-nm>i{display:block;font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-nm>i{transform:translateY(calc(-1*var(--sai)))}
-.cz-lg{position:fixed;left:0;top:0;z-index:62;overflow:hidden;display:flex;align-items:center;visibility:hidden;color:var(--ink)}.cz-fx .cz-lg{visibility:visible}
+.cz-nm.nc,.cz h1.nc{text-transform:none}.cz-lg{position:fixed;left:0;top:0;z-index:62;overflow:hidden;display:flex;align-items:center;visibility:hidden;color:var(--ink)}.cz-fx .cz-lg{visibility:visible}
 .cz-lg i{font-style:normal;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.045em;line-height:1;text-transform:uppercase;white-space:nowrap;transform:translateY(64px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-lg i{transform:none}
 @media(prefers-reduced-motion:reduce){.cz-nm>i,.cz-lg i{transition:none}}
 /* portfólio do artista */
-.pf-e{display:flex;flex-wrap:wrap;gap:4px 26px;margin:0 0 clamp(18px,2vw,30px);font-size:16px}.pf-e a,.pf-p a,.pa-a a:not(.ok),.pa-x a,.pa-c dd a{text-decoration:underline;text-underline-offset:4px}.pf-e a:hover,.pf-p a:hover{opacity:.5}
 .pf-z{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.pf-z img{display:block;width:100%;height:auto}.pf figure{margin:0;min-width:0}
 .pf figcaption{margin-top:12px;font-size:15px;line-height:1.4}.pf figcaption b{display:block;font-weight:700;font-size:clamp(18px,1.4vw,23px);line-height:1.1;letter-spacing:-.035em;margin-bottom:4px;text-wrap:balance}.pf figcaption span{color:var(--mute)}.pf figcaption span+span::before{content:", "}
-.pf-1{margin-top:clamp(36px,4.6vw,84px)}.pf-1 figure{display:grid;grid-template-columns:min(76vw,calc(88vh*var(--ar))) minmax(180px,1fr);gap:0 clamp(18px,2vw,34px);align-items:end;margin-left:calc(-1*var(--gut))}.pf-1 figcaption{margin:0}
-.pf-b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(30px,6vw,110px);margin-top:clamp(70px,8vw,130px);font-size:clamp(17px,1.25vw,20px);line-height:1.5}.pf-b p{margin:0 0 .9em;text-wrap:pretty}.ar .pf-f{font-weight:700;font-size:clamp(28px,3.3vw,60px);line-height:1.02;letter-spacing:-.05em;text-wrap:pretty;margin:0}.ar .pf-f.g{font-size:clamp(22px,2vw,34px);line-height:1.12;max-width:24em;margin-top:clamp(20px,2.2vw,36px)}.pf-c{color:var(--mute)}
 .pf-s{margin-top:clamp(80px,9vw,150px)}.pf-s h2,.pf-v h2{display:block;margin:0 0 clamp(18px,1.8vw,30px);font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}
 .pf-r{display:flex;gap:clamp(14px,1.6vw,28px);align-items:flex-start}.pf-r+.pf-r{margin-top:clamp(40px,4.4vw,76px)}.pf-r figure{flex:var(--ar) 1 0}.pf-r figure:only-child{flex:none;width:min(100%,calc(86vh*var(--ar)))}
 .pf-v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 clamp(20px,2.4vw,40px);margin-top:clamp(80px,9vw,150px);font-size:clamp(17px,1.35vw,22px);line-height:1.35}.pf-v p{margin:0;max-width:34em}.pf-v dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:14px 20px;margin:0}.pf-v dt{color:var(--mute)}.pf-v dd{margin:0;text-wrap:pretty}
-.pf-k{margin:clamp(80px,9vw,150px) calc(-1*var(--gut)) 0;padding:clamp(40px,5vw,80px) var(--gut);background:#0A0A0A;color:#fff}.pf-k h2{display:block;margin:0 0 18px;font-weight:500;font-size:clamp(17px,1.35vw,22px);text-transform:none;letter-spacing:-.015em}.pf-k p{display:flex;flex-wrap:wrap;gap:6px 1em;margin:0;font-weight:700;font-size:clamp(26px,3.6vw,64px);line-height:1.05;letter-spacing:-.05em}.pf-k span{opacity:.6}.pf-k a:hover{opacity:.6}
 .pf-p{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px 40px;margin-top:clamp(80px,9vw,150px)}.pf-p h2{display:block;margin:0;font-weight:700;text-transform:none;font-size:clamp(28px,3vw,54px);line-height:1;letter-spacing:-.05em}.pf-p p{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;font-size:clamp(17px,1.35vw,22px);font-weight:500}
 .pf-d{box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(14px,2vw,30px);border:0;background:#fff;color:#0A0A0A;cursor:zoom-out}.pf-d[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;gap:14px 24px}.pf-d img{grid-column:1/-1;width:100%;height:100%;object-fit:contain}.pf-d p{margin:0;font-size:15px;line-height:1.4;align-self:center}.pf-d p b{margin-right:.6em}.pf-d p span+span::before{content:", "}.pf-d button{width:44px;height:44px;border:0;background:none;color:inherit;font:500 24px/1 Switzer,sans-serif;cursor:pointer}.pf-d div{white-space:nowrap}.pf-d button:last-child{font-size:34px}
+/* artista: a mesma casca da casa, sempre em branco */
+.az .cz-s{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.az .cz-s h2{display:block;margin:0 0 8px;font-weight:500;text-transform:none;font-size:15px;line-height:1.2;letter-spacing:-.01em;color:var(--mute)}.az .cz-s .on p{margin:0 0 10px}.az .cz-s .on b{display:block}.az .cz-s .on span{display:block}.az .cz-s .on a,.az .cz-s dd a{text-decoration:none}.az .cz-s .end{font-weight:500}.az .cz-s .on span{font-weight:500}
+.az .cz-s dl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px clamp(20px,2.4vw,40px)}.az .cz-s dt{font-weight:500;font-size:15px;line-height:1.2;letter-spacing:-.01em;color:var(--mute);margin-bottom:8px}.az .cz-s dl .i{margin:0;align-items:center;flex-wrap:wrap}
+.az .cz-s:empty{display:none}.az-t{margin-top:clamp(90px,14vh,170px)}.az h1:not(:has(~.cz-c))~.az-t{margin-top:clamp(40px,5vw,84px)}.az-t .q{margin-top:.8em}.az-t .cz-n{margin-top:0}.az .cz-n .x{max-width:36em;margin:.8em 0 0;font-size:clamp(16px,1.15vw,18px);line-height:1.42}
+@media(max-width:800px){.az .cz-s{grid-template-columns:minmax(0,1fr);gap:20px}.az .cz-s dl{grid-template-columns:1fr 1fr}}
 /* para artistas */
-.pf h1{text-transform:none}.pa h1{white-space:nowrap;word-spacing:.09em;font-size:13.3vw;line-height:.82;letter-spacing:-.065em;margin:0 0 0 -.05em}
-.pa-i{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px clamp(24px,3vw,52px);align-items:end;margin-top:clamp(34px,4vw,70px)}.pa-i img{display:block;width:calc(100% + var(--gut));height:auto;margin-left:calc(-1*var(--gut))}.pa .ab{margin:0;font-weight:700;font-size:clamp(24px,2.6vw,46px);line-height:1.05;letter-spacing:-.045em;text-wrap:pretty}
+.pa h1{white-space:nowrap;word-spacing:.09em;font-size:13.3vw;line-height:.82;letter-spacing:-.065em;margin:0 0 0 -.05em}
+.pa-i{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:26px clamp(24px,4vw,72px);align-items:end;margin-top:clamp(30px,3.4vw,58px)}.pa-i .pa-a{margin:0;justify-content:flex-end}.pa-v{margin-top:clamp(60px,7vw,120px)}.pa-v h2{display:block;margin:0 0 clamp(18px,1.8vw,30px);font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.pa-v .cz-r .rc{height:clamp(250px,46vh,470px)}.pa .ab{margin:0;font-weight:700;font-size:clamp(24px,2.6vw,46px);line-height:1.05;letter-spacing:-.045em;text-wrap:pretty}
 .pa-a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:clamp(22px,2.4vw,38px) 0 0;font-size:18px;font-weight:500}.pa-a .ok{background:var(--ink);color:var(--paper);padding:15px 22px;font-weight:700}.pa-a a:hover{opacity:.7}
 .pa-t,.pa-c{margin-top:clamp(80px,10vw,170px)}.pa table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(17px,1.35vw,22px);line-height:1.3;letter-spacing:-.015em}.pa th,.pa td{text-align:left;vertical-align:baseline;padding:11px 20px 11px 0;font-weight:500}.pa thead th{font-weight:700;font-size:clamp(28px,4.2vw,76px);line-height:1;letter-spacing:-.055em;padding-bottom:clamp(16px,2vw,34px)}.pa tbody th{color:var(--mute)}.pa td:last-child{font-weight:700}.pa-t>p{margin:clamp(26px,3vw,50px) 0 0;margin-left:33.333%;max-width:32em;font-size:clamp(17px,1.25vw,20px);line-height:1.45;text-wrap:pretty}
 .pa-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(20px,2.4vw,40px)}.pa-c h2{display:block;margin:0;font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.pa-c ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,2.4vw,40px)}.pa-c li,.pa-c dd{margin:0;font-size:clamp(17px,1.25vw,20px);line-height:1.45;text-wrap:pretty}.pa-c li b,.pa-c dt{display:block;margin-bottom:8px;font-weight:700;font-size:clamp(20px,1.7vw,28px);line-height:1.1;letter-spacing:-.04em}.pa-c dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row;margin:0;gap:0 clamp(20px,2.4vw,40px)}.pa-c dl dt{margin:0 0 26px}.pa-c dl dd{margin:0 0 26px}
-@media(max-width:800px){.ar .pf-f.g{margin-top:38px}.pf-1 figure{display:block;margin-right:calc(-1*var(--gut))}.pf-1 figcaption{margin:12px var(--gut) 0}.pf-b,.pf-v,.pa-i,.pa-c,.pa-c ol,.pa-c dl{grid-template-columns:minmax(0,1fr)}.pf-r{display:block}.pf-r figure,.pf-r figure:only-child{width:auto}.pf-r figure+figure{margin-top:36px}.pf-v dl{grid-template-columns:6.4em minmax(0,1fr)}.pa-i img{width:calc(100% + 2*var(--gut));max-width:none}.pa th,.pa td{padding-right:12px;font-size:16px}.pa thead th{font-size:26px}.pa-t>p{margin-left:0}.pa-c dl dt{margin-bottom:6px}.pf-k p{flex-direction:column}}
+@media(max-width:800px){.pf-v,.pa-i,.pa-c,.pa-c ol,.pa-c dl{grid-template-columns:minmax(0,1fr)}.pf-r{display:block}.pf-r figure,.pf-r figure:only-child{width:auto}.pf-r figure+figure{margin-top:36px}.pf-v dl{grid-template-columns:6.4em minmax(0,1fr)}.pa-i .pa-a{justify-content:flex-start}.pa th,.pa td{padding-right:12px;font-size:16px}.pa thead th{font-size:26px}.pa-t>p{margin-left:0}.pa-c dl dt{margin-bottom:6px}}
 /* índice de artistas: letra grande à esquerda, nomes em colunas, quem está em cartaz em preto e os outros apagados */
 .at .g{margin-bottom:clamp(26px,3vw,50px)}.at-f{display:flex;justify-content:space-between;align-items:baseline;gap:20px 40px;flex-wrap:wrap}
 .at-m{display:flex;flex-wrap:wrap;gap:6px 30px}.at-m button{font:700 clamp(20px,1.9vw,30px)/1.1 Switzer,sans-serif;letter-spacing:-.04em;color:#767676;background:none;border:0;padding:8px 0;cursor:pointer}.at-m button[aria-pressed=true]{color:var(--ink)}.at-m span{font-size:.55em;font-weight:500;letter-spacing:0;vertical-align:.62em;margin-left:2px}
@@ -395,17 +396,18 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 </nav>
 </header>
 <main class="wrap wide">
+<div class="cz az">
+<h1 class="nc" aria-label="David Almeida">David Almeida</h1>
+<div class="cz-s"><dl><div><dt>Galeria</dt><dd><a href="https://vernissagessp.com.br/casa/almeida-e-dale.html">Almeida &amp; Dale</a></dd></div></dl></div>
 
-<article class="mx ar">
-<h1>David Almeida</h1>
 
-<p class="ar-g">Na lista de artistas de <a href="https://vernissagessp.com.br/casa/almeida-e-dale.html">Almeida &amp; Dale</a></p>
 
-<section class="cz-g"><h2>Em cartaz</h2><div class="ar-t"><div><a href="https://vernissagessp.com.br/m/dois-de-paus-david-almeida-e-mauricio-parra--casa-de-cultura-do-parque.html"><h2>Dois de paus</h2></a><p class="n"><a href="https://vernissagessp.com.br/casa/casa-de-cultura-do-parque.html">Casa de Cultura do Parque</a></p><p>Até 7 de março de 2027</p></div><div><a href="https://vernissagessp.com.br/m/atlas-de-possiveis-destinos--almeida-e-dale-millan.html"><h2>Atlas de possíveis destinos</h2></a><p class="n"><a href="https://vernissagessp.com.br/casa/almeida-e-dale-millan.html">Almeida &amp; Dale | Millan</a></p><p>Até 9 de janeiro de 2027</p></div></div></section>
+<section class="az-t"><h2 class="sc">Em cartaz em</h2><div class="cz-n"><div><a href="https://vernissagessp.com.br/m/dois-de-paus-david-almeida-e-mauricio-parra--casa-de-cultura-do-parque.html"><h2 style="--l:4">Dois de paus</h2></a><span class="q"><a href="https://vernissagessp.com.br/casa/casa-de-cultura-do-parque.html">Casa de Cultura do Parque</a><br>Até 7 de março de 2027</span><p class="x">Mostra de pintura sobre representação e abstração, no Gabinete.</p></div><div><a href="https://vernissagessp.com.br/m/atlas-de-possiveis-destinos--almeida-e-dale-millan.html"><h2 style="--l:9">Atlas de possíveis destinos</h2></a><span class="q"><a href="https://vernissagessp.com.br/casa/almeida-e-dale-millan.html">Almeida &amp; Dale | Millan</a><br>Até 9 de janeiro de 2027</span><p class="x">Coletiva com curadoria de Amanda Arantes, Cristiano Raimondi e Lucas Goulart. Parte do Livro da Arquitetura II, de Lygia Pape, e junta obras por ritmo, série e geometria.</p></div></div></section>
 
-<section class="cz-g"><h2>Expôs com</h2><ul class="cz-a"><li><a href="https://vernissagessp.com.br/a/mauricio-parra.html">Mauricio Parra</a></li></ul></section>
-</article>
-<section class="pf-p"><h2>Esta página é sua?</h2><p><a href="https://vernissagessp.com.br/para-artistas.html#portfolio" data-artista="David Almeida">Complete a página</a><a href="https://vernissagessp.com.br/para-artistas.html">Como funciona</a></p></section>
+
+
+<p class="cz-f">Esta página é sua? <a href="https://vernissagessp.com.br/para-artistas.html#portfolio" data-artista="David Almeida">Mande obras e corrija os dados</a></p>
+</div>
 <footer>
 <div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a><a href="https://vernissagessp.com.br/robo.html">Fontes e robô</a></nav></div>
 <div class="fg"><a href="https://vernissagessp.com.br/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
@@ -417,16 +419,16 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
   var els=[].slice.call(document.querySelectorAll('.cz h1,.mc h2,footer .fg')); if(!els.length)return;
   var c=document.createElement('canvas').getContext('2d');
   function quebras(p,n){ if(n===1)return [[p.join(' ')]]; var r=[]; for(var i=1;i<=p.length-n+1;i++)quebras(p.slice(i),n-1).forEach(function(q){r.push([p.slice(0,i).join(' ')].concat(q));}); return r; }
-  function tinta(t){ var m=c.measureText(t.toUpperCase()); return {a:m.width/100,e:m.actualBoundingBoxLeft/100,w:(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/100}; }
+  var nc=0; function tinta(t){ var m=c.measureText(nc?t:t.toUpperCase()); return {a:m.width/100,e:m.actualBoundingBoxLeft/100,w:(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/100}; }
   function ajusta(h){
-    var alvo=h.querySelector('a')||h, nome=h._nome||(h._nome=h.textContent.trim()), p=nome.split(' '), pai=h.parentNode, st=getComputedStyle(pai);
+    nc=h.classList.contains('nc'); var alvo=h.querySelector('a')||h, nome=h._nome||(h._nome=h.textContent.trim()), p=nome.split(' '), pai=h.parentNode, st=getComputedStyle(pai);
     var W=pai.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight), top=null;
     c.font='800 100px '+getComputedStyle(h).fontFamily; if('letterSpacing' in c)c.letterSpacing='-6.5px';
     for(var n=1;n<=Math.min(4,p.length)&&!(top&&(innerWidth>=800||top.f>=27));n++){ top=null; quebras(p,n).forEach(function(l){ var f=W/Math.max.apply(null,l.map(function(x){return tinta(x).w;})); if(!top||f>top.f)top={f:f,l:l}; }); }
     h.style.marginLeft='0'; h.style.fontSize=top.f+'px'; h.setAttribute('aria-label',nome); alvo.textContent='';
     top.l.forEach(function(x){ var s=document.createElement('span'); s.style.cssText='display:block;width:max-content;white-space:nowrap;margin-left:'+tinta(x).e+'em'; s.textContent=x; alvo.appendChild(s); s._t=tinta(x); });
     /* a página pode espaçar as letras um pouco diferente da régua: acerta pela largura real */
-    if(h.tagName==='H1'){ var mt=c.measureText(top.l[0].toUpperCase()), H=c.measureText('H'), bl=(80+mt.fontBoundingBoxAscent-mt.fontBoundingBoxDescent)/200; h._cap=[bl-H.actualBoundingBoxAscent/100,bl]; h._top=bl-mt.actualBoundingBoxAscent/100; }
+    if(h.tagName==='H1'){ var mt=c.measureText(nc?top.l[0]:top.l[0].toUpperCase()), H=c.measureText('H'), bl=(80+mt.fontBoundingBoxAscent-mt.fontBoundingBoxDescent)/200; h._cap=[bl-H.actualBoundingBoxAscent/100,bl]; h._top=bl-mt.actualBoundingBoxAscent/100; }
     for(var k=0;k<2;k++){ var f=parseFloat(h.style.fontSize), m=0; [].forEach.call(alvo.children,function(s){ m=Math.max(m,s.getBoundingClientRect().width+(s._t.w-s._t.a)*f); }); if(m)h.style.fontSize=f*W/m+'px'; }
     if(h._cap)h.style.marginTop=Math.max(6,Math.min(12,innerWidth*.007))-h._top*parseFloat(h.style.fontSize)+'px';
   }
@@ -678,6 +680,6 @@ window.VSPrc=function(root){[].forEach.call((root||document).querySelectorAll('.
 VSPrc();
 })();
 </script>
-
+<script src="https://vernissagessp.com.br/casa.js"></script>
 </body>
 </html>
