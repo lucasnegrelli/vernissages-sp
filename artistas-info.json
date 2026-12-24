@@ -1,24 +1,118 @@
 {
- "_leia": "Quem é o artista: só fato publicado por galeria, museu, bienal ou imprensa, com texto nosso. Chave = slug em /a/. fontes não aparece na página. Quando o artista manda o portfólio (portfolios.json), o que ele escreveu vale mais.",
+ "_leia": "Quem é o artista: só fato publicado por galeria, museu, bienal ou imprensa, com texto nosso. Chave = slug em /a/. texto (frase de abertura), sobre[] (parágrafos), marcos[[título, ano, o que é]], cv[[ano, título, onde]], colecoes[], fatos[[rótulo, valor]], fontes[[nome, endereço]]. Quando o artista manda o portfólio (portfolios.json), o que ele escreveu vale mais. foco[[x, y, largura]]: detalhe da foto da mostra em cartaz para a frase de abertura e para cada parágrafo, em fração da imagem.",
  "andre-vargas": {
-  "texto": "Artista e poeta. Junta futebol, orixás e fala popular em pinturas, camisas e bandeiras.",
+  "texto": "Faz arte com palavra. Reza, gíria, ponto de terreiro e futebol viram pintura, faixa, camisa e bandeira.",
   "fatos": [
    [
-    "Também é",
-    "Compositor e educador"
+    "Formação",
+    "Filosofia, UFRJ"
    ],
    [
-    "Séries",
-    "Nas onze e Craques do Povo"
-   ],
-   [
-    "Já esteve em",
-    "ArtRio 2022 e Art Basel Miami Beach 2023"
+    "Livros",
+    "Caraminholas, 2012, e Roupa de camaleão, 2017"
    ]
   ],
   "fontes": [
-   "https://galeriavermelho.com.br",
-   "https://www.artrabbit.com/events/o-tudo-e-o-todo-by-andré-vargas"
+   [
+    "Galeria Vermelho",
+    "https://galeriavermelho.com.br/artistas/andre-vargas/"
+   ],
+   [
+    "O Globo",
+    "https://galeriavermelho.com.br/wp-content/uploads/2021/11/andre-vargas-1.pdf"
+   ],
+   [
+    "Texto de Marcelo Campos",
+    "https://galeriavermelho.com.br/wp-content/uploads/2022/04/texto-marcelo-campos-port.pdf"
+   ]
+  ],
+  "nasc": "Cabo Frio, 1986",
+  "vive": "Rio de Janeiro",
+  "sobre": [
+   "Vem de uma família de músicos e escreve poesia desde os 13 anos. Publicou dois livros antes de se dedicar às artes visuais, em 2018.",
+   "Usa o que está à mão: tecido, papel pardo, contas de nylon, chinelo, facão. A frase é curta e quase sempre tem um segundo sentido.",
+   "Antes de expor, foi educador no Museu de Arte do Rio. Os jogos de palavras que criou para o público continuaram em uso no museu."
+  ],
+  "marcos": [
+   [
+    "Escr vo",
+    "2018",
+    "Pintura em vermelho sobre algodão cru. Falta uma letra, e quem olha escolhe qual."
+   ],
+   [
+    "Nas onze",
+    "2022",
+    "Camisas de futebol nas cores dos orixás, mostradas na ArtRio."
+   ],
+   [
+    "Diáspora",
+    "2022",
+    "Um chinelo com os mapas do Brasil e da África entalhados, unidos pelas tiras."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "No meio da pedra",
+    "Galeria Vermelho, São Paulo"
+   ],
+   [
+    "2025",
+    "Gurufim da arte",
+    "MUHCAB, Rio de Janeiro"
+   ],
+   [
+    "2024",
+    "Entre Livros",
+    "Parque Lage, Rio de Janeiro"
+   ],
+   [
+    "2023",
+    "L’Espérance",
+    "Centre Intermondes, La Rochelle, França"
+   ],
+   [
+    "2023",
+    "Direito à forma",
+    "Instituto Inhotim, Brumadinho"
+   ],
+   [
+    "2022",
+    "Fogo na fuga",
+    "Galeria Vermelho, São Paulo"
+   ],
+   [
+    "2022",
+    "Histórias Brasileiras",
+    "MASP, São Paulo"
+   ]
+  ],
+  "colecoes": [
+   "Instituto Inhotim",
+   "Museu de Arte do Rio",
+   "Musée du Nouveau Monde, La Rochelle"
+  ],
+  "foco": [
+   [
+    0.5,
+    0.23,
+    0.5
+   ],
+   [
+    0.5,
+    0.4,
+    0.45
+   ],
+   [
+    0.52,
+    0.78,
+    0.45
+   ],
+   [
+    0.5,
+    0.5,
+    0.95
+   ]
   ]
  },
  "sara-ramo": {
@@ -30,19 +124,121 @@
     "Belas Artes, UFMG, 2002"
    ],
    [
-    "Bienais",
-    "Veneza 2009, São Paulo 2010 e Sharjah 2013"
-   ],
-   [
-    "Na Pinacoteca agora",
-    "Cerca de 90 trabalhos, a maior exposição da artista no Brasil"
+    "Trabalha com",
+    "Vídeo, fotografia, colagem e instalação"
    ]
   ],
   "fontes": [
-   "https://www.meer.com/pt/115268-sara-ramo-a-furia-dos-restos-vivos",
-   "https://www.sharjahart.org/en/people/details/ramo-sara",
-   "https://www.fundacionbotin.org/89dguuytdfr276ed_uploads/expo_5/artista_37.pdf",
-   "https://coleccion.bde.es/wca/en/secciones/coleccion/artistas/sara-ramo-220.html"
+   [
+    "Almeida & Dale",
+    "https://almeidaedale.com.br/en/artistas/sara-ramo/"
+   ],
+   [
+    "Fortes D’Aloia & Gabriel",
+    "https://fdag.com.br/app/uploads/2016/11/cv-sara-ramo.pdf"
+   ],
+   [
+    "Meer",
+    "https://www.meer.com/pt/115268-sara-ramo-a-furia-dos-restos-vivos"
+   ]
+  ],
+  "vive": "São Paulo",
+  "sobre": [
+   "Trabalha com o que ninguém repara: coisa quebrada, sem par, acumulada, jogada fora. O objeto perde a função e ganha outra vida.",
+   "Faz vídeo, fotografia, escultura e salas inteiras, mas pensa tudo como colagem. O conhecido fica estranho, e o estranho parece de casa.",
+   "A mostra da Pinacoteca junta trabalhos de toda a carreira e outros feitos para a ocasião, terminados dentro do museu."
+  ],
+  "marcos": [
+   [
+    "O Jardim das Coisas do Sótão",
+    "2004",
+    "Individual no Museu da Pampulha, em Belo Horizonte, pela Bolsa Pampulha."
+   ],
+   [
+    "lindaviejalocabruja",
+    "2019",
+    "Individual no Reina Sofía, em Madri, cidade onde nasceu."
+   ],
+   [
+    "A fúria dos restos vivos",
+    "2026",
+    "Cerca de 90 trabalhos na Pinacoteca, a maior exposição dela no Brasil."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "A fúria dos restos vivos",
+    "Pinacoteca de São Paulo"
+   ],
+   [
+    "2025",
+    "O penúltimo dia, com Matheus Rocha Pitta",
+    "Carpintaria, Rio de Janeiro"
+   ],
+   [
+    "2021",
+    "Os Ajudantes",
+    "Palácio das Artes, Belo Horizonte"
+   ],
+   [
+    "2020",
+    "Cartas sobre a mesa",
+    "Museo de Arte de Zapopan, México"
+   ],
+   [
+    "2019",
+    "lindaviejalocabruja",
+    "Museo Reina Sofía, Madri"
+   ],
+   [
+    "2018",
+    "33ª Bienal de São Paulo",
+    ""
+   ],
+   [
+    "2013",
+    "11ª Bienal de Sharjah",
+    "Emirados Árabes Unidos"
+   ],
+   [
+    "2010",
+    "29ª Bienal de São Paulo",
+    ""
+   ],
+   [
+    "2009",
+    "53ª Bienal de Veneza",
+    ""
+   ]
+  ],
+  "colecoes": [
+   "Museo Reina Sofía, Madri",
+   "Instituto Inhotim",
+   "Pinacoteca de São Paulo",
+   "Pérez Art Museum, Miami"
+  ],
+  "foco": [
+   [
+    0.65,
+    0.25,
+    0.5
+   ],
+   [
+    0.4,
+    0.45,
+    0.45
+   ],
+   [
+    0.5,
+    0.8,
+    0.45
+   ],
+   [
+    0.15,
+    0.75,
+    0.45
+   ]
   ]
  },
  "barrao": {
@@ -51,23 +247,117 @@
   "fatos": [
    [
     "Formação",
-    "Autodidata"
+    "Autodidata, com aulas no Parque Lage"
    ],
    [
-    "Grupo",
-    "Chelpa Ferro, desde 1995, com Luiz Zerbini e Sérgio Mekler"
-   ],
-   [
-    "Bienais, com o grupo",
+    "Bienais, com o Chelpa Ferro",
     "São Paulo 2002 e 2004, Veneza 2005"
    ]
   ],
   "fontes": [
-   "https://fdag.com.br/en/artists/barrao/",
-   "https://galeriavermelho.com.br/en/?p=6220",
-   "https://counterflows.com/?p=2745",
-   "https://catracalivre.com.br/rede/chelpa-ferro/",
-   "https://fdag.com.br/app/uploads/2017/05/scovino-felipe-barrao-2017.pdf"
+   [
+    "Fortes D’Aloia & Gabriel",
+    "https://fdag.com.br/en/artists/barrao/"
+   ],
+   [
+    "Texto de Felipe Scovino",
+    "https://fdag.com.br/app/uploads/2017/05/scovino-felipe-barrao-2017.pdf"
+   ]
+  ],
+  "sobre": [
+   "Vem do Rio dos anos 1980, do tempo do Circo Voador. Na mostra Como Vai Você, Geração 80?, no Parque Lage, pôs duas televisões frente a frente, com parte das telas pintada.",
+   "Nas duas primeiras décadas usou televisão, rádio, geladeira e fogão. Nos anos 2000 passou para a louça: bichos, frutas e conchas de feira de usados, separados por cor e tema.",
+   "A graça está na emenda. De longe é um corpo só, cheio de galhos. De perto aparecem o rabo de um bicho, a alça de um bule, o avesso da peça."
+  ],
+  "marcos": [
+   [
+    "Chelpa Ferro",
+    "Desde 1995",
+    "Grupo de som, performance e escultura, com Luiz Zerbini e Sérgio Mekler."
+   ],
+   [
+    "Árvore do viajante",
+    "2017",
+    "Um tronco fino segura recipientes em cada galho. Em um deles, uma penca de gorilas."
+   ],
+   [
+    "Capas de disco",
+    "",
+    "Desenhou para os Paralamas do Sucesso, Herbert Vianna e Lenine."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "Troca de segredos",
+    "Fortes D’Aloia & Gabriel, São Paulo"
+   ],
+   [
+    "2025",
+    "Teia à Toa",
+    "Museu Oscar Niemeyer, Curitiba"
+   ],
+   [
+    "2023",
+    "Stuck Rhyme",
+    "Night Gallery, Los Angeles"
+   ],
+   [
+    "2022",
+    "Fala Coisa, com Josh Callaghan",
+    "Carpintaria, Rio de Janeiro"
+   ],
+   [
+    "2018",
+    "Mufa Caos",
+    "Jacarandá, Rio de Janeiro"
+   ],
+   [
+    "2016",
+    "Paleotoca",
+    "Galpão Fortes Vilaça, São Paulo"
+   ],
+   [
+    "2015",
+    "Fora Daqui",
+    "Casa França-Brasil, Rio de Janeiro"
+   ],
+   [
+    "2012",
+    "Mashups",
+    "Aldrich Contemporary Art Museum, Estados Unidos"
+   ],
+   [
+    "2010",
+    "Natureza Morta",
+    "Fundação Calouste Gulbenkian, Lisboa"
+   ]
+  ],
+  "colecoes": [
+   "Pinacoteca de São Paulo",
+   "MAM São Paulo"
+  ],
+  "foco": [
+   [
+    0.7,
+    0.6,
+    0.42
+   ],
+   [
+    0.25,
+    0.5,
+    0.42
+   ],
+   [
+    0.45,
+    0.2,
+    0.5
+   ],
+   [
+    0.42,
+    0.44,
+    0.36
+   ]
   ]
  },
  "carmezia-emiliano": {
@@ -76,22 +366,100 @@
   "texto": "Pinta a vida e as histórias do povo macuxi, de onde vem. Aprendeu sozinha.",
   "fatos": [
    [
+    "Povo",
+    "Macuxi"
+   ],
+   [
+    "Formação",
+    "Autodidata"
+   ],
+   [
     "Pinta desde",
     "Anos 1990"
-   ],
-   [
-    "Individual no MASP",
-    "A árvore da vida, 2023"
-   ],
-   [
-    "Bienal de São Paulo",
-    "35ª edição, 2023"
    ]
   ],
   "fontes": [
-   "https://masp.org.br/exposicoes/carmezia-emiliano-arvore-vida",
-   "https://35.bienal.org.br/en/participante/carmezia-emiliano/",
-   "https://frestas2021.sescsp.org.br/?p=457"
+   [
+    "MASP",
+    "https://masp.org.br/exposicoes/carmezia-emiliano-arvore-vida"
+   ],
+   [
+    "Bienal de São Paulo",
+    "https://35.bienal.org.br/participante/carmezia-emiliano/"
+   ],
+   [
+    "Frestas",
+    "https://frestas2021.sescsp.org.br/?p=457"
+   ]
+  ],
+  "sobre": [
+   "Cresceu na região da Terra Indígena Raposa Serra do Sol, em Roraima. No fim dos anos 1980 mudou para Boa Vista e começou a pintar, sempre de memória.",
+   "As telas contam a vida na comunidade: festa, colheita, beiju, banho de rio, rede sendo tecida. São cheias de gente e de bicho, e quase sempre quem conduz a cena é uma mulher.",
+   "O monte Roraima volta muitas vezes. No mito macuxi, ele é o que ficou da Wazaká, a Árvore da Vida, cortada por Makunaima."
+  ],
+  "marcos": [
+   [
+    "A árvore da vida",
+    "2023",
+    "Individual no MASP com 34 pinturas, oito delas inéditas."
+   ],
+   [
+    "35ª Bienal de São Paulo",
+    "2023",
+    "Levou cenas como Fazendo rede, Muquiando peixe e Mulheres colhendo buriti."
+   ],
+   [
+    "eu não vim sozinha",
+    "2026",
+    "A individual em cartaz na Central, sobre memória e cotidiano macuxi."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "eu não vim sozinha",
+    "Central Galeria, São Paulo"
+   ],
+   [
+    "2023",
+    "A árvore da vida",
+    "MASP, São Paulo"
+   ],
+   [
+    "2023",
+    "35ª Bienal de São Paulo",
+    ""
+   ],
+   [
+    "2021",
+    "3ª Frestas, Trienal de Artes",
+    "Sorocaba"
+   ]
+  ],
+  "colecoes": [
+   "MASP"
+  ],
+  "foco": [
+   [
+    0.4,
+    0.86,
+    0.6
+   ],
+   [
+    0.45,
+    0.63,
+    0.5
+   ],
+   [
+    0.88,
+    0.56,
+    0.36
+   ],
+   [
+    0.5,
+    0.2,
+    0.55
+   ]
   ]
  },
  "rebeca-carapia": {
@@ -101,21 +469,121 @@
   "fatos": [
    [
     "Formação",
-    "Artes visuais, UFBA"
+    "Artes, UFBA, 2019"
    ],
    [
-    "Bienal de São Paulo",
-    "36ª edição, 2025"
-   ],
-   [
-    "Já esteve em",
-    "Inhotim 2024 e 38º Panorama da Arte Brasileira"
+    "Residências",
+    "Ybytu, São Paulo, e Konstepidemin, Suécia"
    ]
   ],
   "fontes": [
-   "https://36.bienal.org.br/en/artista/rebeca-carapia-en/",
-   "https://mam.org.br/?p=147549",
-   "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+   [
+    "Almeida & Dale",
+    "https://almeidaedale.com.br/en/artistas/rebeca-carapia/"
+   ],
+   [
+    "Bienal de São Paulo",
+    "https://36.bienal.org.br/artista/rebeca-carapia/"
+   ],
+   [
+    "Galeria Leme",
+    "https://galerialeme.com/wp-content/uploads/2020/04/galeria-leme_cv-rebeca-carapia-2024-port.pdf"
+   ]
+  ],
+  "sobre": [
+   "Torce, dobra e solda ferro e cobre como quem escreve à mão. Parte da palavra, mas o que fica no espaço é uma escrita sem letra.",
+   "Trabalha com escultura, instalação, desenho e gravura. Uma linha do caderno pode acabar em metal, do tamanho de uma sala.",
+   "Para a Bienal, estudou a paxiúba, palmeira amazônica de raízes expostas. As que pegam sol crescem, as da sombra apodrecem, e a árvore vai mudando de lugar."
+  ],
+  "marcos": [
+   [
+    "Como colocar ar nas palavras",
+    "2020",
+    "Primeira individual em São Paulo, na Galeria Leme, com curadoria de Diane Lima."
+   ],
+   [
+    "Apenas depois da chuva",
+    "2024",
+    "Obra encomendada pelo Instituto Inhotim, em Brumadinho."
+   ],
+   [
+    "Como criar raízes aéreas",
+    "2025",
+    "Conjunto de esculturas encomendado pela 36ª Bienal de São Paulo."
+   ]
+  ],
+  "cv": [
+   [
+    "2027",
+    "17ª Bienal de Sharjah, anunciada",
+    "Emirados Árabes Unidos"
+   ],
+   [
+    "2026",
+    "Individual em cartaz",
+    "Almeida & Dale, São Paulo"
+   ],
+   [
+    "2025",
+    "36ª Bienal de São Paulo",
+    ""
+   ],
+   [
+    "2024",
+    "Apenas depois da chuva",
+    "Instituto Inhotim, Brumadinho"
+   ],
+   [
+    "2024",
+    "38º Panorama da Arte Brasileira",
+    "MAC USP, São Paulo"
+   ],
+   [
+    "2023",
+    "Entre hoje e ontem para dizer sobre amanhã",
+    "Galeria Leme, São Paulo"
+   ],
+   [
+    "2022",
+    "Behold We Are Here",
+    "Lunds konsthall, Suécia"
+   ],
+   [
+    "2021",
+    "Um barco feito para afundar",
+    "Centro Cultural São Paulo"
+   ],
+   [
+    "2020",
+    "Como colocar ar nas palavras",
+    "Galeria Leme, São Paulo"
+   ]
+  ],
+  "colecoes": [
+   "Pinacoteca de São Paulo",
+   "MAM Bahia"
+  ],
+  "foco": [
+   [
+    0.57,
+    0.22,
+    0.4
+   ],
+   [
+    0.4,
+    0.45,
+    0.45
+   ],
+   [
+    0.67,
+    0.75,
+    0.36
+   ],
+   [
+    0.17,
+    0.6,
+    0.36
+   ]
   ]
  },
  "juliana-dos-santos": {
@@ -124,25 +592,133 @@
   "texto": "Pinta com o azul de uma flor, a Clitoria ternatea, que muda de cor com a luz e com o tempo.",
   "fatos": [
    [
-    "Também é",
-    "Pesquisadora e educadora"
+    "Formação",
+    "Doutorado em artes, Unesp"
    ],
    [
-    "Bienal de São Paulo",
-    "36ª edição, 2025"
+    "Dá aula em",
+    "Artes visuais, FAAP"
    ],
    [
-    "Pesquisa",
-    "O azul e a experiência negra no Brasil"
+    "Cresceu no",
+    "Peruche, zona norte de São Paulo"
    ]
   ],
   "gal": [
    "Galeria Luisa Strina"
   ],
   "fontes": [
-   "https://www.luisastrina.com.br/en/artists/254-juliana-dos-santos/",
-   "https://36.bienal.org.br/en/artista/juliana-dos-santos-en/",
-   "https://neofeed.com.br/finde/a-parceria-de-juliana-dos-santos-com-a-flor-clitoria-ternatea-nas-suas-obras/"
+   [
+    "Luisa Strina",
+    "https://www.luisastrina.com.br/en/artists/254-juliana-dos-santos/"
+   ],
+   [
+    "Bienal de São Paulo",
+    "https://36.bienal.org.br/artista/juliana-dos-santos/"
+   ],
+   [
+    "NeoFeed",
+    "https://neofeed.com.br/finde/a-parceria-de-juliana-dos-santos-com-a-flor-clitoria-ternatea-nas-suas-obras/"
+   ],
+   [
+    "Forbes",
+    "https://forbes.com.br/forbes-mulher/2026/08/quem-e-juliana-dos-santos-destaque-da-arte-contemporanea-brasileira/"
+   ]
+  ],
+  "sobre": [
+   "O azul apareceu numa meditação, quando ela era adolescente. Em 2016, um amigo serviu um chá da mesma cor, feito com a flor Clitoria ternatea. Desde então a flor é matéria e parceira do trabalho.",
+   "Ela não extrai tinta. Torra e mói a flor inteira, sopra o pó sobre papel ou tecido molhado e deixa a água e o vento levarem a cor. Com os meses o azul oxida, e a obra muda.",
+   "Até 2021 a flor vinha da China. Hoje vem de São Félix, no Recôncavo Baiano, do cultivo de Nilton Cesar e Edilene dos Santos."
+  ],
+  "marcos": [
+   [
+    "Comer e beber o azul",
+    "2019",
+    "Performance no Sesc Pompeia. O público provava chá e tapioca tingidos com a flor."
+   ],
+   [
+    "Temporã",
+    "2025",
+    "Duzentos metros quadrados de algodão cru, no chão e nas paredes da Pina Contemporânea."
+   ],
+   [
+    "Sopro/aragem/viração",
+    "2025",
+    "Painéis de quatro metros na Bienal, junto dos tecidos costurados pela mãe, Eliana de Oliveira."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "O que fica depois que o azul se vai",
+    "Luisa Strina, São Paulo"
+   ],
+   [
+    "2025",
+    "Temporã",
+    "Pinacoteca de São Paulo"
+   ],
+   [
+    "2025",
+    "36ª Bienal de São Paulo",
+    ""
+   ],
+   [
+    "2024",
+    "Como terminar uma tese: o tempo da cor",
+    "GDA, São Paulo"
+   ],
+   [
+    "2023",
+    "What is not inherited, com Dan Lie",
+    "Kunstverein Braunschweig, Alemanha"
+   ],
+   [
+    "2021",
+    "Quando a cor chega no azul",
+    "Centro Cultural São Paulo"
+   ],
+   [
+    "2021",
+    "3ª Frestas, Trienal de Artes",
+    "Sorocaba"
+   ],
+   [
+    "2020",
+    "12ª Bienal do Mercosul",
+    "Porto Alegre"
+   ],
+   [
+    "2019",
+    "Entre o azul e o que não me deixo/deixam esquecer",
+    "Paço das Artes, São Paulo"
+   ]
+  ],
+  "colecoes": [
+   "Pinacoteca de São Paulo",
+   "Jorge M. Pérez / El Espacio 23, Miami"
+  ],
+  "foco": [
+   [
+    0.5,
+    0.6,
+    0.4
+   ],
+   [
+    0.2,
+    0.5,
+    0.42
+   ],
+   [
+    0.45,
+    0.8,
+    0.3
+   ],
+   [
+    0.72,
+    0.35,
+    0.42
+   ]
   ]
  },
  "alice-shintani": {
@@ -150,22 +726,115 @@
   "texto": "Leva a pintura para fora da tela: para o chão, para o poste da praça, para a página do catálogo.",
   "fatos": [
    [
-    "Antes da arte",
+    "Formação",
     "Engenharia da computação, Unicamp"
    ],
    [
-    "Começou",
-    "No início dos anos 2000"
-   ],
-   [
-    "Bienal de São Paulo",
-    "34ª edição, 2021"
+    "Residência",
+    "Delfina Foundation, Londres, 2017"
    ]
   ],
   "fontes": [
-   "https://almeidaedale.com.br/en/artistas/alice-shintani/",
-   "https://almeidaedale.com.br/en/viewing-room/alice-shintani/",
-   "https://luma.org/en/arles/artists-thinkers-a-z/alice-shintani"
+   [
+    "Almeida & Dale",
+    "https://almeidaedale.com.br/en/artistas/alice-shintani/"
+   ],
+   [
+    "LUMA Arles",
+    "https://luma.org/en/arles/artists-thinkers-a-z/alice-shintani"
+   ]
+  ],
+  "vive": "São Paulo",
+  "sobre": [
+   "Estudou e trabalhou com computação. No começo dos anos 2000 mudou para a arte, e a pintura dela logo saiu da tela.",
+   "Entre 2013 e 2016 vendeu brigadeiro em tempo integral, nas ruas e feiras do centro financeiro de São Paulo. Dali acompanhou a cidade mudar.",
+   "Desse período saíram as séries Mata e Menas, mostradas na 34ª Bienal e depois no Chile e na França."
+  ],
+  "marcos": [
+   [
+    "Tuiuiú",
+    "2017",
+    "Projeto que passou pela Biblioteca Mário de Andrade e pela praça Dom José Gaspar."
+   ],
+   [
+    "Compro ouro",
+    "2019",
+    "Intervenção no Centro Cultural Banco do Brasil, em São Paulo."
+   ],
+   [
+    "Mata",
+    "Desde 2019",
+    "Série de pinturas exibida na 34ª Bienal de São Paulo."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "Amarelinha",
+    "Almeida & Dale, São Paulo"
+   ],
+   [
+    "2026",
+    "Echo",
+    "SMU Meadows School of the Arts, Dallas"
+   ],
+   [
+    "2026",
+    "Montanha e Vale, com Tomie Ohtake",
+    "Caixa Cultural, Rio de Janeiro"
+   ],
+   [
+    "2024",
+    "Caverna",
+    "Instituto Figueiredo Ferraz, Ribeirão Preto"
+   ],
+   [
+    "2024",
+    "Prayer Birds",
+    "Americas Society, Nova York"
+   ],
+   [
+    "2022",
+    "Obras da 34ª Bienal",
+    "LUMA Arles, França"
+   ],
+   [
+    "2021",
+    "Mata ON SALE",
+    "Galeria Marcelo Guarnieri, São Paulo"
+   ],
+   [
+    "2021",
+    "34ª Bienal de São Paulo",
+    ""
+   ]
+  ],
+  "colecoes": [
+   "LUMA Arles, França",
+   "Palácio do Itamaraty, Brasília",
+   "Pinacoteca de São Paulo"
+  ],
+  "foco": [
+   [
+    0.5,
+    0.5,
+    0.74
+   ],
+   [
+    0.4,
+    0.5,
+    0.4
+   ],
+   [
+    0.62,
+    0.67,
+    0.45
+   ],
+   [
+    0.7,
+    0.3,
+    0.45
+   ]
   ]
  },
  "vik-muniz": {
@@ -180,17 +849,115 @@
    [
     "Primeira individual",
     "1989"
-   ],
-   [
-    "Agora",
-    "Refaz composições de Tomie Ohtake na casa em que ela viveu"
    ]
   ],
   "fontes": [
-   "https://en.wikipedia.org/wiki/Vik_Muniz",
-   "https://artsandculture.google.com/entity/vik-muniz/m07tzv4",
-   "https://collection.societegenerale.com/en/artists/vik-muniz-1951",
-   "https://www.ebiografia.com/vik_muniz/"
+   [
+    "Nara Roesler",
+    "https://nararoesler.art/artists/61-vik-muniz/"
+   ],
+   [
+    "Wikipédia",
+    "https://pt.wikipedia.org/wiki/Vik_Muniz"
+   ]
+  ],
+  "sobre": [
+   "Monta a imagem com açúcar, calda de chocolate, algodão ou lixo, e depois fotografa. O que vai para a parede é a foto.",
+   "De longe, o olho reconhece um retrato ou um quadro famoso. De perto, percebe do que ele é feito, e a imagem muda de sentido.",
+   "Também coordena projetos sociais ligados à arte. O mais conhecido foi com catadores do aterro de Jardim Gramacho, em Duque de Caxias."
+  ],
+  "marcos": [
+   [
+    "Crianças de açúcar",
+    "Anos 1990",
+    "Retratos de filhos de trabalhadores dos canaviais de St. Kitts, desenhados com açúcar."
+   ],
+   [
+    "Lixo extraordinário",
+    "2010",
+    "Documentário sobre o trabalho com os catadores, premiado em Sundance e em Berlim."
+   ],
+   [
+    "Cinzas do Museu Nacional",
+    "",
+    "Série feita com o que sobrou do incêndio de 2018, no Rio."
+   ]
+  ],
+  "cv": [
+   [
+    "2026",
+    "A Olho Nu",
+    "CCBB, Rio de Janeiro"
+   ],
+   [
+    "2025",
+    "A Olho Nu",
+    "Instituto Ricardo Brennand, Recife"
+   ],
+   [
+    "2023",
+    "Dinheiro Vivo",
+    "Nara Roesler, São Paulo"
+   ],
+   [
+    "2021",
+    "Fotocubismo",
+    "Nara Roesler, São Paulo"
+   ],
+   [
+    "2019",
+    "Imaginária",
+    "MAM Bahia, Salvador"
+   ],
+   [
+    "2018",
+    "Verso",
+    "Belvedere, Viena"
+   ],
+   [
+    "2017",
+    "Afterglow: Pictures of Ruins",
+    "Palazzo Cini, Veneza"
+   ],
+   [
+    "2015",
+    "56ª Bienal de Veneza",
+    ""
+   ],
+   [
+    "1998",
+    "24ª Bienal de São Paulo",
+    ""
+   ]
+  ],
+  "colecoes": [
+   "Centre Pompidou, Paris",
+   "Museo Reina Sofía, Madri",
+   "Guggenheim, Nova York",
+   "Tate, Londres",
+   "Whitney, Nova York"
+  ],
+  "foco": [
+   [
+    0.5,
+    0.4,
+    0.5
+   ],
+   [
+    0.1,
+    0.65,
+    0.3
+   ],
+   [
+    0.5,
+    0.85,
+    0.5
+   ],
+   [
+    0.85,
+    0.2,
+    0.4
+   ]
   ]
  }
 }
