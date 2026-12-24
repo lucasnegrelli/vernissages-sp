@@ -207,8 +207,27 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 
 /* ---------- página da casa: cor cheia, uma cena por mostra (casa.js) ---------- */
 .cz-b,.cz-b .topo,.cz-b .topo nav a.cta{transition:background-color .7s cubic-bezier(.2,.7,.2,1),color .7s cubic-bezier(.2,.7,.2,1)}
-.wrap:has(.cz){padding-top:clamp(10px,1.2vw,20px);overflow-x:clip}
-.cz h1{font-size:12vw;line-height:.8;letter-spacing:-.065em;margin:0 0 0 -.035em;text-wrap:nowrap;padding-top:.04em}
+.wrap:has(.cz){padding-top:0;overflow-x:clip}.cz{display:flow-root}
+/* o nome da casa encolhe com a rolagem e toma o lugar do logo (casa.js); com o mouse ou o toque em cima, volta Vernissages SP */
+.cz-nm{position:fixed;left:0;top:0;z-index:61;transform-origin:0 0;pointer-events:none;color:var(--ink);font-weight:800;line-height:.8;letter-spacing:-.065em;text-transform:uppercase;will-change:transform}
+.cz-nm>i{display:block;font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-nm>i{transform:translateY(calc(-1*var(--sai)))}
+.cz-lg{position:fixed;left:0;top:0;z-index:62;overflow:hidden;display:flex;align-items:center;visibility:hidden;color:var(--ink)}.cz-fx .cz-lg{visibility:visible}
+.cz-lg i{font-style:normal;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.045em;line-height:1;text-transform:uppercase;white-space:nowrap;transform:translateY(64px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-lg i{transform:none}
+@media(prefers-reduced-motion:reduce){.cz-nm>i,.cz-lg i{transition:none}}
+/* índice de artistas: letra grande à esquerda, nomes em colunas, quem está em cartaz em preto e os outros apagados */
+.at .g{margin-bottom:clamp(26px,3vw,50px)}.at-f{display:flex;justify-content:space-between;align-items:baseline;gap:20px 40px;flex-wrap:wrap}
+.at-m{display:flex;flex-wrap:wrap;gap:6px 30px}.at-m button{font:700 clamp(20px,1.9vw,30px)/1.1 Switzer,sans-serif;letter-spacing:-.04em;color:#767676;background:none;border:0;padding:8px 0;cursor:pointer}.at-m button[aria-pressed=true]{color:var(--ink)}.at-m span{font-size:.55em;font-weight:500;letter-spacing:0;vertical-align:.62em;margin-left:2px}
+.at .busca{width:min(100%,380px);margin:0;border:0;background:#F1F1F1;padding:12px 14px;font-size:18px;line-height:1.2;letter-spacing:-.01em}.at .busca::placeholder{color:#6A6A6A}
+.at-z{position:sticky;top:64px;z-index:5;display:flex;justify-content:space-between;margin:clamp(18px,2vw,34px) 0 0;padding:12px 0;background:var(--paper);font-size:16px;font-weight:500}.at-z a{padding:4px 2px}.at-z a:hover{opacity:.45}.at-z .no{opacity:.22;pointer-events:none}
+.at section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:0 clamp(20px,2.4vw,40px);padding-top:clamp(34px,4.4vw,70px);scroll-margin-top:96px}.at section[hidden],.at li[hidden]{display:none}
+.at section h2{position:sticky;top:124px;align-self:start;margin:0;font-weight:800;font-size:clamp(64px,9vw,150px);line-height:.74;letter-spacing:-.06em}
+.at ul{list-style:none;margin:0;padding:0;columns:3;column-gap:clamp(20px,2.4vw,40px)}.at li{break-inside:avoid;font-weight:700;font-size:clamp(19px,1.62vw,27px);line-height:1.12;letter-spacing:-.04em;padding:0 0 .34em;color:#767676}.at li.on{color:var(--ink)}.at li a{display:block}.at li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.at-n{margin:60px 0;font-size:22px}.at-o{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .16s}.at-o.on{opacity:1}.at-o img{display:block;max-width:min(30vw,420px);max-height:46vh;width:auto;height:auto}
+@media(max-width:1100px){.at ul{columns:2}}
+@media(max-width:700px){.at-z{top:52px;overflow-x:auto;gap:15px;margin-right:calc(-1*var(--gut));padding-right:var(--gut);scrollbar-width:none}.at-z::-webkit-scrollbar{display:none}.at-z a{padding:6px 1px}.at .busca{width:100%}.at section{grid-template-columns:58px minmax(0,1fr);gap:0 10px}.at section h2{font-size:58px;top:112px}.at ul{columns:1}.at li{font-size:22px}}
+/* trilho que se arrasta com o mouse (no celular o dedo já rola) */
+.cz-r.pega{cursor:grab}.cz-r.pega a{-webkit-user-drag:none}.cz-r.puxa{cursor:grabbing;scroll-snap-type:none;user-select:none}.cz-r.puxa a{pointer-events:none}
+.cz h1{font-size:12vw;line-height:.8;letter-spacing:-.065em;margin:clamp(6px,.7vw,12px) 0 0 -.035em;text-wrap:nowrap}
 .cz h1 span{display:block;width:max-content;white-space:nowrap}
 .cz-s{display:grid;grid-template-columns:5fr 3.4fr 3.6fr;gap:6px clamp(20px,2.4vw,40px);align-items:start;font-weight:700;font-size:clamp(16px,1.25vw,20px);line-height:1.36;letter-spacing:-.02em;margin:clamp(22px,2.4vw,40px) 0 clamp(26px,3vw,52px)}
 .cz-s .i{display:inline-flex;gap:12px;margin-left:12px;vertical-align:-.18em;font-size:1.2em}.cz-s .i svg{display:block}.cz-s .i a:hover{opacity:.5}
@@ -367,7 +386,7 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 <section class="cz-g"><h2>Expôs com</h2><ul class="cz-a"><li><a href="https://vernissagessp.com.br/a/carlos-matuck.html">Carlos Matuck</a></li><li><a href="https://vernissagessp.com.br/a/rubens-matuck.html">Rubens Matuck</a></li></ul></section>
 </article>
 <footer>
-<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/exposicoes-em-cartaz.html">Em cartaz</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a></nav></div>
+<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a></nav></div>
 <div class="fg"><a href="https://vernissagessp.com.br/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
 <div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair.</small><div><a href="https://vernissagessp.com.br/robo.html">Fontes e robô</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>
@@ -386,11 +405,29 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
     h.style.marginLeft='0'; h.style.fontSize=top.f+'px'; h.setAttribute('aria-label',nome); alvo.textContent='';
     top.l.forEach(function(x){ var s=document.createElement('span'); s.style.cssText='display:block;width:max-content;white-space:nowrap;margin-left:'+tinta(x).e+'em'; s.textContent=x; alvo.appendChild(s); s._t=tinta(x); });
     /* a página pode espaçar as letras um pouco diferente da régua: acerta pela largura real */
+    if(h.tagName==='H1'){ var mt=c.measureText(top.l[0].toUpperCase()), H=c.measureText('H'), bl=(80+mt.fontBoundingBoxAscent-mt.fontBoundingBoxDescent)/200; h._cap=[bl-H.actualBoundingBoxAscent/100,bl]; h._top=bl-mt.actualBoundingBoxAscent/100; }
     for(var k=0;k<2;k++){ var f=parseFloat(h.style.fontSize), m=0; [].forEach.call(alvo.children,function(s){ m=Math.max(m,s.getBoundingClientRect().width+(s._t.w-s._t.a)*f); }); if(m)h.style.fontSize=f*W/m+'px'; }
+    if(h._cap)h.style.marginTop=Math.max(6,Math.min(12,innerWidth*.007))-h._top*parseFloat(h.style.fontSize)+'px';
   }
   function todos(){ els.forEach(ajusta); }
   todos(); if(document.fonts&&document.fonts.load)document.fonts.load('800 100px Switzer').then(todos,function(){});
   var lw=innerWidth; addEventListener('resize',function(){ if(innerWidth!==lw){lw=innerWidth;todos();} });
+})();
+
+(function(){
+  [].forEach.call(document.querySelectorAll('.cz-r'),function(t){
+    var x0=0,s0=0,v=0,ux=0,ut=0,on=0,moveu=0,q=0;
+    function ve(){ t.classList.toggle('pega',t.scrollWidth>t.clientWidth+4); }
+    ve(); if(window.ResizeObserver){ var o=new ResizeObserver(ve); o.observe(t); [].forEach.call(t.children,function(a){o.observe(a);}); }
+    t.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    t.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button||!t.classList.contains('pega'))return; cancelAnimationFrame(q); on=1; moveu=0; x0=ux=e.clientX; ut=e.timeStamp; s0=t.scrollLeft; v=0; });
+    addEventListener('pointermove',function(e){ if(!on)return; var d=e.clientX-x0; if(!moveu&&Math.abs(d)<6)return; moveu=1; t.classList.add('puxa'); t.scrollLeft=s0-d; var dt=e.timeStamp-ut; if(dt>0)v=.7*(ux-e.clientX)/dt+.3*v; ux=e.clientX; ut=e.timeStamp; });
+    function solta(e){ if(!on)return; on=0; if(!moveu)return; if(e.timeStamp-ut>80)v=0; var u=performance.now();
+      (function anda(n){ var dt=Math.min(40,Math.max(0,n-u)); u=n; t.scrollLeft+=v*dt; v*=Math.pow(.995,dt); if(Math.abs(v)>.03)q=requestAnimationFrame(anda); else t.classList.remove('puxa'); })(u);
+      setTimeout(function(){moveu=0;},0); }
+    addEventListener('pointerup',solta); addEventListener('pointercancel',solta);
+    t.addEventListener('click',function(e){ if(moveu){e.preventDefault();e.stopPropagation();} },true);
+  });
 })();
 
 (function(){

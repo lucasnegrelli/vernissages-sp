@@ -207,8 +207,27 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 
 /* ---------- página da casa: cor cheia, uma cena por mostra (casa.js) ---------- */
 .cz-b,.cz-b .topo,.cz-b .topo nav a.cta{transition:background-color .7s cubic-bezier(.2,.7,.2,1),color .7s cubic-bezier(.2,.7,.2,1)}
-.wrap:has(.cz){padding-top:clamp(10px,1.2vw,20px);overflow-x:clip}
-.cz h1{font-size:12vw;line-height:.8;letter-spacing:-.065em;margin:0 0 0 -.035em;text-wrap:nowrap;padding-top:.04em}
+.wrap:has(.cz){padding-top:0;overflow-x:clip}.cz{display:flow-root}
+/* o nome da casa encolhe com a rolagem e toma o lugar do logo (casa.js); com o mouse ou o toque em cima, volta Vernissages SP */
+.cz-nm{position:fixed;left:0;top:0;z-index:61;transform-origin:0 0;pointer-events:none;color:var(--ink);font-weight:800;line-height:.8;letter-spacing:-.065em;text-transform:uppercase;will-change:transform}
+.cz-nm>i{display:block;font-style:normal;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-nm>i{transform:translateY(calc(-1*var(--sai)))}
+.cz-lg{position:fixed;left:0;top:0;z-index:62;overflow:hidden;display:flex;align-items:center;visibility:hidden;color:var(--ink)}.cz-fx .cz-lg{visibility:visible}
+.cz-lg i{font-style:normal;font-weight:800;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.045em;line-height:1;text-transform:uppercase;white-space:nowrap;transform:translateY(64px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}.cz-vs .cz-lg i{transform:none}
+@media(prefers-reduced-motion:reduce){.cz-nm>i,.cz-lg i{transition:none}}
+/* índice de artistas: letra grande à esquerda, nomes em colunas, quem está em cartaz em preto e os outros apagados */
+.at .g{margin-bottom:clamp(26px,3vw,50px)}.at-f{display:flex;justify-content:space-between;align-items:baseline;gap:20px 40px;flex-wrap:wrap}
+.at-m{display:flex;flex-wrap:wrap;gap:6px 30px}.at-m button{font:700 clamp(20px,1.9vw,30px)/1.1 Switzer,sans-serif;letter-spacing:-.04em;color:#767676;background:none;border:0;padding:8px 0;cursor:pointer}.at-m button[aria-pressed=true]{color:var(--ink)}.at-m span{font-size:.55em;font-weight:500;letter-spacing:0;vertical-align:.62em;margin-left:2px}
+.at .busca{width:min(100%,380px);margin:0;border:0;background:#F1F1F1;padding:12px 14px;font-size:18px;line-height:1.2;letter-spacing:-.01em}.at .busca::placeholder{color:#6A6A6A}
+.at-z{position:sticky;top:64px;z-index:5;display:flex;justify-content:space-between;margin:clamp(18px,2vw,34px) 0 0;padding:12px 0;background:var(--paper);font-size:16px;font-weight:500}.at-z a{padding:4px 2px}.at-z a:hover{opacity:.45}.at-z .no{opacity:.22;pointer-events:none}
+.at section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:0 clamp(20px,2.4vw,40px);padding-top:clamp(34px,4.4vw,70px);scroll-margin-top:96px}.at section[hidden],.at li[hidden]{display:none}
+.at section h2{position:sticky;top:124px;align-self:start;margin:0;font-weight:800;font-size:clamp(64px,9vw,150px);line-height:.74;letter-spacing:-.06em}
+.at ul{list-style:none;margin:0;padding:0;columns:3;column-gap:clamp(20px,2.4vw,40px)}.at li{break-inside:avoid;font-weight:700;font-size:clamp(19px,1.62vw,27px);line-height:1.12;letter-spacing:-.04em;padding:0 0 .34em;color:#767676}.at li.on{color:var(--ink)}.at li a{display:block}.at li a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.at-n{margin:60px 0;font-size:22px}.at-o{position:fixed;left:0;top:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .16s}.at-o.on{opacity:1}.at-o img{display:block;max-width:min(30vw,420px);max-height:46vh;width:auto;height:auto}
+@media(max-width:1100px){.at ul{columns:2}}
+@media(max-width:700px){.at-z{top:52px;overflow-x:auto;gap:15px;margin-right:calc(-1*var(--gut));padding-right:var(--gut);scrollbar-width:none}.at-z::-webkit-scrollbar{display:none}.at-z a{padding:6px 1px}.at .busca{width:100%}.at section{grid-template-columns:58px minmax(0,1fr);gap:0 10px}.at section h2{font-size:58px;top:112px}.at ul{columns:1}.at li{font-size:22px}}
+/* trilho que se arrasta com o mouse (no celular o dedo já rola) */
+.cz-r.pega{cursor:grab}.cz-r.pega a{-webkit-user-drag:none}.cz-r.puxa{cursor:grabbing;scroll-snap-type:none;user-select:none}.cz-r.puxa a{pointer-events:none}
+.cz h1{font-size:12vw;line-height:.8;letter-spacing:-.065em;margin:clamp(6px,.7vw,12px) 0 0 -.035em;text-wrap:nowrap}
 .cz h1 span{display:block;width:max-content;white-space:nowrap}
 .cz-s{display:grid;grid-template-columns:5fr 3.4fr 3.6fr;gap:6px clamp(20px,2.4vw,40px);align-items:start;font-weight:700;font-size:clamp(16px,1.25vw,20px);line-height:1.36;letter-spacing:-.02em;margin:clamp(22px,2.4vw,40px) 0 clamp(26px,3vw,52px)}
 .cz-s .i{display:inline-flex;gap:12px;margin-left:12px;vertical-align:-.18em;font-size:1.2em}.cz-s .i svg{display:block}.cz-s .i a:hover{opacity:.5}
@@ -357,999 +376,531 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 </nav>
 </header>
 <main class="wrap wide">
-
+<div class="at" id="at">
 <h1 class="g">Artistas</h1>
-<p class="lede">465 artistas que expuseram em São Paulo.</p>
-<input class="busca" id="q" type="search" placeholder="Buscar artista" autocomplete="off">
-<div class="chips" id="ord"><span class="rot">Ordem</span><button type="button" class="chip on" data-o="az">A–Z</button><button type="button" class="chip" data-o="qtd">Mais mostras</button></div>
-<div class="chips" id="az"><span class="rot">Ir para</span><a class="chip" href="#l-A">A</a><a class="chip" href="#l-B">B</a><a class="chip" href="#l-C">C</a><a class="chip" href="#l-D">D</a><a class="chip" href="#l-E">E</a><a class="chip" href="#l-F">F</a><a class="chip" href="#l-G">G</a><a class="chip" href="#l-H">H</a><a class="chip" href="#l-I">I</a><a class="chip" href="#l-J">J</a><a class="chip" href="#l-K">K</a><a class="chip" href="#l-L">L</a><a class="chip" href="#l-M">M</a><a class="chip" href="#l-N">N</a><a class="chip" href="#l-O">O</a><a class="chip" href="#l-P">P</a><a class="chip" href="#l-R">R</a><a class="chip" href="#l-S">S</a><a class="chip" href="#l-T">T</a><a class="chip" href="#l-U">U</a><a class="chip" href="#l-V">V</a><a class="chip" href="#l-W">W</a><a class="chip" href="#l-X">X</a><a class="chip" href="#l-Y">Y</a><a class="chip" href="#l-Z">Z</a></div>
-<div class="cont" id="cont" aria-live="polite"></div>
-<div id="porletra">
-<section class="let" id="l-A"><h2>A</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/abbas-kiarostami.html" data-b="abbas kiarostami">Abbas Kiarostami</a>
-<a href="https://vernissagessp.com.br/a/adam-leef.html" data-b="adam leef">Adam Leef</a>
-<a href="https://vernissagessp.com.br/a/adolfo-estrada.html" data-b="adolfo estrada">Adolfo Estrada</a>
-<a href="https://vernissagessp.com.br/a/adriana-varejao.html" data-b="adriana varejão">Adriana Varejão</a>
-<a href="https://vernissagessp.com.br/a/adriano-gambarini.html" data-b="adriano gambarini">Adriano Gambarini</a>
-<a href="https://vernissagessp.com.br/a/alan-berry.html" data-b="alan berry">Alan Berry</a>
-<a href="https://vernissagessp.com.br/a/alberto-boni.html" data-b="alberto boni">Alberto Boni</a>
-<a href="https://vernissagessp.com.br/a/alberto-pitta.html" data-b="alberto pitta">Alberto Pitta</a>
-<a href="https://vernissagessp.com.br/a/aldir-mendes-de-souza.html" data-b="aldir mendes de souza">Aldir Mendes de Souza</a>
-<a href="https://vernissagessp.com.br/a/alessandro-correa.html" data-b="alessandro corrêa">Alessandro Corrêa</a>
-<a href="https://vernissagessp.com.br/a/alex-oliveira.html" data-b="alex oliveira">Alex Oliveira</a>
-<a href="https://vernissagessp.com.br/a/alexander-apostol.html" data-b="alexander apóstol">Alexander Apóstol</a>
-<a href="https://vernissagessp.com.br/a/alexandre-barros.html" data-b="alexandre barros">Alexandre Barros</a>
-<a href="https://vernissagessp.com.br/a/alexis-lopes.html" data-b="alexis lopes">Alexis Lopes</a>
-<a href="https://vernissagessp.com.br/a/alfredo-jaar.html" data-b="alfredo jaar">Alfredo Jaar</a>
-<a href="https://vernissagessp.com.br/a/alfredo-spampinato.html" data-b="alfredo spampinato">Alfredo Spampinato</a>
-<a href="https://vernissagessp.com.br/a/alice-leite-flores.html" data-b="alice leite flores">Alice Leite Flores</a>
-<a href="https://vernissagessp.com.br/a/alice-shintani.html" data-b="alice shintani">Alice Shintani</a>
-<a href="https://vernissagessp.com.br/a/alice-yura.html" data-b="alice yura">Alice Yura</a>
-<a href="https://vernissagessp.com.br/a/aline-moreno.html" data-b="aline moreno">Aline Moreno</a>
-<a href="https://vernissagessp.com.br/a/aline-setton.html" data-b="aline setton">Aline Setton</a>
-<a href="https://vernissagessp.com.br/a/allisson-opitz.html" data-b="állisson opitz">Állisson Opitz</a>
-<a href="https://vernissagessp.com.br/a/almir-mavignier.html" data-b="almir mavignier">Almir Mavignier</a>
-<a href="https://vernissagessp.com.br/a/amalia-giacomini.html" data-b="amalia giacomini">Amalia Giacomini</a>
-<a href="https://vernissagessp.com.br/a/amanda-fahur.html" data-b="amanda fahur">Amanda Fahur</a>
-<a href="https://vernissagessp.com.br/a/amilcar-de-castro.html" data-b="amilcar de castro">Amilcar de Castro</a>
-<a href="https://vernissagessp.com.br/a/ana-kawajiri.html" data-b="ana kawajiri">Ana Kawajiri</a>
-<a href="https://vernissagessp.com.br/a/ana-leal.html" data-b="ana leal">Ana Leal</a>
-<a href="https://vernissagessp.com.br/a/ana-raylander-martis-dos-anjos.html" data-b="ana raylander mártis dos anjos">Ana Raylander Mártis dos Anjos</a>
-<a href="https://vernissagessp.com.br/a/ana-zala.html" data-b="ana zala">Ana Zala</a>
-<a href="https://vernissagessp.com.br/a/anderson-borba.html" data-b="anderson borba">Anderson Borba</a>
-<a href="https://vernissagessp.com.br/a/andre-barion.html" data-b="andré barion">André Barion</a>
-<a href="https://vernissagessp.com.br/a/andre-crespo.html" data-b="andré crespo">André Crespo</a>
-<a href="https://vernissagessp.com.br/a/andre-felipe.html" data-b="andré felipe">André Felipe</a>
-<a href="https://vernissagessp.com.br/a/andre-felipe-cardoso.html" data-b="andré felipe cardoso">André Felipe Cardoso</a>
-<a href="https://vernissagessp.com.br/a/andre-ricardo.html" data-b="andré ricardo">André Ricardo</a>
-<a href="https://vernissagessp.com.br/a/andre-tietzmann.html" data-b="andré tietzmann">André Tietzmann</a>
-<a href="https://vernissagessp.com.br/a/andre-vargas.html" data-b="andré vargas">André Vargas</a>
-<a href="https://vernissagessp.com.br/a/andrea-natali.html" data-b="andrea natali">Andrea Natali</a>
-<a href="https://vernissagessp.com.br/a/andrea-tavares.html" data-b="andréa tavares">Andréa Tavares</a>
-<a href="https://vernissagessp.com.br/a/andreia-reis.html" data-b="andréia reis">Andréia Reis</a>
-<a href="https://vernissagessp.com.br/a/andrey-rossi.html" data-b="andrey rossi">Andrey Rossi</a>
-<a href="https://vernissagessp.com.br/a/ani-cuenca.html" data-b="ani cuenca">Ani Cuenca</a>
-<a href="https://vernissagessp.com.br/a/anna-bella-geiger.html" data-b="anna bella geiger">Anna Bella Geiger</a>
-<a href="https://vernissagessp.com.br/a/anna-guerra.html" data-b="anna guerra">Anna Guerra</a>
-<a href="https://vernissagessp.com.br/a/anna-maria-maiolino.html" data-b="anna maria maiolino">Anna Maria Maiolino</a>
-<a href="https://vernissagessp.com.br/a/antonio-bokel.html" data-b="antonio bokel">Antonio Bokel</a>
-<a href="https://vernissagessp.com.br/a/antonio-dorta.html" data-b="antonio dorta">Antonio Dorta</a>
-<a href="https://vernissagessp.com.br/a/antonio-peticov.html" data-b="antonio peticov">Antonio Peticov</a>
-<a href="https://vernissagessp.com.br/a/arivanio-kixelo.html" data-b="arivanio kixelô">Arivanio Kixelô</a>
-<a href="https://vernissagessp.com.br/a/arnold-schmidt.html" data-b="arnold schmidt">Arnold Schmidt</a>
-<a href="https://vernissagessp.com.br/a/arthur-bispo-do-rosario.html" data-b="arthur bispo do rosário">Arthur Bispo do Rosário</a>
-<a href="https://vernissagessp.com.br/a/arthur-luiz-piza.html" data-b="arthur luiz piza">Arthur Luiz Piza</a>
-<a href="https://vernissagessp.com.br/a/artur-matuck.html" data-b="artur matuck">Artur Matuck</a>
-<a href="https://vernissagessp.com.br/a/atsushi-kaga.html" data-b="atsushi kaga">Atsushi Kaga</a>
-<a href="https://vernissagessp.com.br/a/aurelino-dos-santos.html" data-b="aurelino dos santos">Aurelino dos Santos</a>
-<a href="https://vernissagessp.com.br/a/ayako-rokkaku.html" data-b="ayako rokkaku">Ayako Rokkaku</a>
-<a href="https://vernissagessp.com.br/a/ayrson-heraclito.html" data-b="ayrson heráclito">Ayrson Heráclito</a>
-</div></section>
-<section class="let" id="l-B"><h2>B</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/barbara-banida.html" data-b="bárbara banida">Bárbara Banida</a>
-<a href="https://vernissagessp.com.br/a/barrao.html" data-b="barrão">Barrão</a>
-<a href="https://vernissagessp.com.br/a/bea-meira.html" data-b="beá meira">Beá Meira</a>
-<a href="https://vernissagessp.com.br/a/beatriz-buendia.html" data-b="beatriz buendia">Beatriz Buendia</a>
-<a href="https://vernissagessp.com.br/a/beatriz-lindenberg.html" data-b="beatriz lindenberg">Beatriz Lindenberg</a>
-<a href="https://vernissagessp.com.br/a/beatriz-milhazes.html" data-b="beatriz milhazes">Beatriz Milhazes</a>
-<a href="https://vernissagessp.com.br/a/beto-shwafaty.html" data-b="beto shwafaty">Beto Shwafaty</a>
-<a href="https://vernissagessp.com.br/a/biarritzzz.html" data-b="biarritzzz">biarritzzz</a>
-<a href="https://vernissagessp.com.br/a/binario-armada.html" data-b="binário armada">Binário Armada</a>
-<a href="https://vernissagessp.com.br/a/blecaute.html" data-b="blecaute">Blecaute</a>
-<a href="https://vernissagessp.com.br/a/bradley-theodore.html" data-b="bradley theodore">Bradley Theodore</a>
-<a href="https://vernissagessp.com.br/a/bruno-baptistelli.html" data-b="bruno baptistelli">Bruno Baptistelli</a>
-<a href="https://vernissagessp.com.br/a/bruno-cancado.html" data-b="bruno cançado">Bruno Cançado</a>
-<a href="https://vernissagessp.com.br/a/bruno-romi.html" data-b="bruno romi">Bruno Romi</a>
-</div></section>
-<section class="let" id="l-C"><h2>C</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/carla-chaim.html" data-b="carla chaim">Carla Chaim</a>
-<a href="https://vernissagessp.com.br/a/carlos-matuck.html" data-b="carlos matuck">Carlos Matuck</a>
-<a href="https://vernissagessp.com.br/a/carlos-zilio.html" data-b="carlos zilio">Carlos Zilio</a>
-<a href="https://vernissagessp.com.br/a/carmezia-emiliano.html" data-b="carmézia emiliano">Carmézia Emiliano</a>
-<a href="https://vernissagessp.com.br/a/carolina-caycedo.html" data-b="carolina caycedo">Carolina Caycedo</a>
-<a href="https://vernissagessp.com.br/a/carolina-colichio.html" data-b="carolina colichio">Carolina Colichio</a>
-<a href="https://vernissagessp.com.br/a/carolina-neves.html" data-b="carolina neves">Carolina Neves</a>
-<a href="https://vernissagessp.com.br/a/cassio-michalany.html" data-b="cassio michalany">Cassio Michalany</a>
-<a href="https://vernissagessp.com.br/a/celia-euvaldo.html" data-b="célia euvaldo">Célia Euvaldo</a>
-<a href="https://vernissagessp.com.br/a/cesar-e-lois.html" data-b="cesar &amp; lois">Cesar &amp; Lois</a>
-<a href="https://vernissagessp.com.br/a/ceu-isatto.html" data-b="céu isatto">Céu Isatto</a>
-<a href="https://vernissagessp.com.br/a/charline-von-heyl.html" data-b="charline von heyl">Charline von Heyl</a>
-<a href="https://vernissagessp.com.br/a/chiko.html" data-b="chiko">Chiko</a>
-<a href="https://vernissagessp.com.br/a/chris-ameln.html" data-b="chris ameln">Chris Ameln</a>
-<a href="https://vernissagessp.com.br/a/christine-sun-kim.html" data-b="christine sun kim">Christine Sun Kim</a>
-<a href="https://vernissagessp.com.br/a/ciccio.html" data-b="ciccio">Ciccio</a>
-<a href="https://vernissagessp.com.br/a/clara-moreira.html" data-b="clara moreira">Clara Moreira</a>
-<a href="https://vernissagessp.com.br/a/claudia-alarcon.html" data-b="claudia alarcón">Claudia Alarcón</a>
-<a href="https://vernissagessp.com.br/a/claudia-andujar.html" data-b="claudia andujar">Claudia Andujar</a>
-<a href="https://vernissagessp.com.br/a/claudia-briza.html" data-b="claudia briza">Claudia Briza</a>
-<a href="https://vernissagessp.com.br/a/claudia-marchetti.html" data-b="claudia marchetti">Claudia Marchetti</a>
-<a href="https://vernissagessp.com.br/a/claudia-vicente.html" data-b="claudia vicente">Claudia Vicente</a>
-<a href="https://vernissagessp.com.br/a/claudio-cretti.html" data-b="cláudio cretti">Cláudio Cretti</a>
-<a href="https://vernissagessp.com.br/a/claudio-pastro.html" data-b="cláudio pastro">Cláudio Pastro</a>
-<a href="https://vernissagessp.com.br/a/clovis-aparecido-dos-santos.html" data-b="clovis aparecido dos santos">Clovis Aparecido dos Santos</a>
-<a href="https://vernissagessp.com.br/a/colectivo-acciones-de-arte-cada.html" data-b="colectivo acciones de arte (cada)">Colectivo Acciones de Arte (CADA)</a>
-<a href="https://vernissagessp.com.br/a/coletivo-orian.html" data-b="coletivo orian">Coletivo ORIAN</a>
-<a href="https://vernissagessp.com.br/a/cristiano-kana.html" data-b="cristiano kana">Cristiano Kana</a>
-<a href="https://vernissagessp.com.br/a/cristina-salgado.html" data-b="cristina salgado">Cristina Salgado</a>
-</div></section>
-<section class="let" id="l-D"><h2>D</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/daiara-tukano.html" data-b="daiara tukano">Daiara Tukano</a>
-<a href="https://vernissagessp.com.br/a/damian-ortega.html" data-b="damián ortega">Damián Ortega</a>
-<a href="https://vernissagessp.com.br/a/dani-cavalier.html" data-b="dani cavalier">Dani Cavalier</a>
-<a href="https://vernissagessp.com.br/a/daniel-acosta.html" data-b="daniel acosta">Daniel Acosta</a>
-<a href="https://vernissagessp.com.br/a/daniel-almeida.html" data-b="daniel almeida">Daniel Almeida</a>
-<a href="https://vernissagessp.com.br/a/daniel-jorge.html" data-b="daniel jorge">Daniel Jorge</a>
-<a href="https://vernissagessp.com.br/a/daniel-lannes.html" data-b="daniel lannes">Daniel Lannes</a>
-<a href="https://vernissagessp.com.br/a/daniel-steegmann-mangrane.html" data-b="daniel steegmann mangrané">Daniel Steegmann Mangrané</a>
-<a href="https://vernissagessp.com.br/a/david-almeida.html" data-b="david almeida">David Almeida</a>
-<a href="https://vernissagessp.com.br/a/denise-milan.html" data-b="denise milan">Denise Milan</a>
-<a href="https://vernissagessp.com.br/a/desali.html" data-b="desali">Desali</a>
-<a href="https://vernissagessp.com.br/a/desiree-hirtenkauf.html" data-b="desirée hirtenkauf">Desirée Hirtenkauf</a>
-<a href="https://vernissagessp.com.br/a/diana-motta.html" data-b="diana motta">Diana Motta</a>
-<a href="https://vernissagessp.com.br/a/diego-bianchi.html" data-b="diego bianchi">Diego Bianchi</a>
-<a href="https://vernissagessp.com.br/a/diego-kohli.html" data-b="diego kohli">Diego Kohli</a>
-<a href="https://vernissagessp.com.br/a/diogo-costa-pinto.html" data-b="diogo costa pinto">Diogo Costa Pinto</a>
-<a href="https://vernissagessp.com.br/a/dora-smek.html" data-b="dora smék">Dora Smék</a>
-<a href="https://vernissagessp.com.br/a/douglas-de-souza.html" data-b="douglas de souza">Douglas de Souza</a>
-<a href="https://vernissagessp.com.br/a/duda-breda.html" data-b="duda breda">Duda Breda</a>
-</div></section>
-<section class="let" id="l-E"><h2>E</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/edgar-calel.html" data-b="edgar calel">Edgar Calel</a>
-<a href="https://vernissagessp.com.br/a/edgard-de-souza.html" data-b="edgard de souza">Edgard de Souza</a>
-<a href="https://vernissagessp.com.br/a/edival-ramosa.html" data-b="edival ramosa">Edival Ramosa</a>
-<a href="https://vernissagessp.com.br/a/edson-pfutzenreuter.html" data-b="edson pfutzenreuter">Edson Pfutzenreuter</a>
-<a href="https://vernissagessp.com.br/a/eduardo-coimbra.html" data-b="eduardo coimbra">Eduardo Coimbra</a>
-<a href="https://vernissagessp.com.br/a/eduardo-mattos.html" data-b="eduardo mattos">Eduardo Mattos</a>
-<a href="https://vernissagessp.com.br/a/efe-godoy.html" data-b="efe godoy">Efe Godoy</a>
-<a href="https://vernissagessp.com.br/a/efrain-almeida.html" data-b="efrain almeida">Efrain Almeida</a>
-<a href="https://vernissagessp.com.br/a/elaine-fontes.html" data-b="elaine fontes">Elaine Fontes</a>
-<a href="https://vernissagessp.com.br/a/elisa-arruda.html" data-b="elisa arruda">Elisa Arruda</a>
-<a href="https://vernissagessp.com.br/a/elisa-sighicelli.html" data-b="elisa sighicelli">Elisa Sighicelli</a>
-<a href="https://vernissagessp.com.br/a/elizabeth-jobim.html" data-b="elizabeth jobim">Elizabeth Jobim</a>
-<a href="https://vernissagessp.com.br/a/elvis-almeida.html" data-b="elvis almeida">Elvis Almeida</a>
-<a href="https://vernissagessp.com.br/a/emanoel-araujo.html" data-b="emanoel araujo">Emanoel Araujo</a>
-<a href="https://vernissagessp.com.br/a/emanuel-nassar.html" data-b="emanuel nassar">Emanuel Nassar</a>
-<a href="https://vernissagessp.com.br/a/emer-freire.html" data-b="emer freire">Emer Freire</a>
-<a href="https://vernissagessp.com.br/a/enio-sergio.html" data-b="enio sérgio">Enio Sérgio</a>
-<a href="https://vernissagessp.com.br/a/erica-magalhaes.html" data-b="érica magalhães">Érica Magalhães</a>
-<a href="https://vernissagessp.com.br/a/ernesto-neto.html" data-b="ernesto neto">Ernesto Neto</a>
-<a href="https://vernissagessp.com.br/a/esther-morgannah.html" data-b="esther morgannah">Esther Morgannah</a>
-<a href="https://vernissagessp.com.br/a/estudio-campana.html" data-b="estúdio campana">Estúdio Campana</a>
-<a href="https://vernissagessp.com.br/a/everson-fonseca.html" data-b="everson fonseca">Everson Fonseca</a>
-</div></section>
-<section class="let" id="l-F"><h2>F</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/fabiana-de-barros.html" data-b="fabiana de barros">Fabiana de Barros</a>
-<a href="https://vernissagessp.com.br/a/fabiana-preti.html" data-b="fabiana preti">Fabiana Preti</a>
-<a href="https://vernissagessp.com.br/a/fabio-caramuru.html" data-b="fabio caramuru">Fabio Caramuru</a>
-<a href="https://vernissagessp.com.br/a/fabio-miguez.html" data-b="fabio miguez">Fabio Miguez</a>
-<a href="https://vernissagessp.com.br/a/fabricio-augusto.html" data-b="fabricio augusto">Fabricio Augusto</a>
-<a href="https://vernissagessp.com.br/a/fause-hauten.html" data-b="fause hauten">Fause Hauten</a>
-<a href="https://vernissagessp.com.br/a/felipe-cohen.html" data-b="felipe cohen">Felipe Cohen</a>
-<a href="https://vernissagessp.com.br/a/felipe-scandelari.html" data-b="felipe scandelari">Felipe Scandelari</a>
-<a href="https://vernissagessp.com.br/a/felipe-visor.html" data-b="felipe visor">Felipe Visor</a>
-<a href="https://vernissagessp.com.br/a/fellipe-lopes.html" data-b="fellipe lopes">Fellipe Lopes</a>
-<a href="https://vernissagessp.com.br/a/fernanda-pacca.html" data-b="fernanda pacca">Fernanda Pacca</a>
-<a href="https://vernissagessp.com.br/a/fernanda-pompermayer.html" data-b="fernanda pompermayer">Fernanda Pompermayer</a>
-<a href="https://vernissagessp.com.br/a/fernanda-valadares.html" data-b="fernanda valadares">Fernanda Valadares</a>
-<a href="https://vernissagessp.com.br/a/fernando-lemos.html" data-b="fernando lemos">Fernando Lemos</a>
-<a href="https://vernissagessp.com.br/a/fernando-moletta.html" data-b="fernando moletta">Fernando Moletta</a>
-<a href="https://vernissagessp.com.br/a/flavia-fabbriziani.html" data-b="flavia fabbriziani">Flavia Fabbriziani</a>
-<a href="https://vernissagessp.com.br/a/flavia-junqueira.html" data-b="flávia junqueira">Flávia Junqueira</a>
-<a href="https://vernissagessp.com.br/a/flavio-rossi.html" data-b="flavio rossi">Flavio Rossi</a>
-<a href="https://vernissagessp.com.br/a/florian-raiss.html" data-b="florian raiss">Florian Raiss</a>
-<a href="https://vernissagessp.com.br/a/francisco-galeno.html" data-b="francisco galeno">Francisco Galeno</a>
-<a href="https://vernissagessp.com.br/a/frederico-filippi.html" data-b="frederico filippi">Frederico Filippi</a>
-<a href="https://vernissagessp.com.br/a/frederico-ravioli.html" data-b="frederico ravioli">Frederico Ravioli</a>
-<a href="https://vernissagessp.com.br/a/frei-agostinho-de-jesus.html" data-b="frei agostinho de jesus">Frei Agostinho de Jesus</a>
-<a href="https://vernissagessp.com.br/a/frida-harari-sitton.html" data-b="frida harari sitton">Frida Harari Sitton</a>
-<a href="https://vernissagessp.com.br/a/fyodor-pavlov-andreevich.html" data-b="fyodor pavlov andreevich">Fyodor Pavlov Andreevich</a>
-</div></section>
-<section class="let" id="l-G"><h2>G</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/gabriel-bonatto.html" data-b="gabriel bonatto">Gabriel Bonatto</a>
-<a href="https://vernissagessp.com.br/a/gabriel-omep.html" data-b="gabriel omep">Gabriel Omep</a>
-<a href="https://vernissagessp.com.br/a/gabriel-pessoto.html" data-b="gabriel pessoto">Gabriel Pessoto</a>
-<a href="https://vernissagessp.com.br/a/gabriel-ussami.html" data-b="gabriel ussami">Gabriel Ussami</a>
-<a href="https://vernissagessp.com.br/a/gabriela-siqueira.html" data-b="gabriela siqueira">Gabriela Siqueira</a>
-<a href="https://vernissagessp.com.br/a/gabriella-arantes.html" data-b="gabriella arantes">Gabriella Arantes</a>
-<a href="https://vernissagessp.com.br/a/gabrilandia.html" data-b="gabrilândia">Gabrilândia</a>
-<a href="https://vernissagessp.com.br/a/gaspar-gasparian.html" data-b="gaspar gasparian">Gaspar Gasparian</a>
-<a href="https://vernissagessp.com.br/a/george-love.html" data-b="george love">George Love</a>
-<a href="https://vernissagessp.com.br/a/germana-monte-mor.html" data-b="germana monte-mór">Germana Monte-Mór</a>
-<a href="https://vernissagessp.com.br/a/gi-monteiro.html" data-b="gi monteiro">Gi Monteiro</a>
-<a href="https://vernissagessp.com.br/a/giba-gomes.html" data-b="giba gomes">Giba Gomes</a>
-<a href="https://vernissagessp.com.br/a/gilberto-alexandre-sobrinho.html" data-b="gilberto alexandre sobrinho">Gilberto Alexandre Sobrinho</a>
-<a href="https://vernissagessp.com.br/a/gio-soifer.html" data-b="gio soifer">Gio Soifer</a>
-<a href="https://vernissagessp.com.br/a/giovani-fantauzzi.html" data-b="giovani fantauzzi">Giovani Fantauzzi</a>
-<a href="https://vernissagessp.com.br/a/giovanna-mitrani.html" data-b="giovanna mitrani">Giovanna Mitrani</a>
-<a href="https://vernissagessp.com.br/a/gisele-hasler.html" data-b="gisele hasler">Gisele Hasler</a>
-<a href="https://vernissagessp.com.br/a/giulia-bianchi.html" data-b="giulia bianchi">Giulia Bianchi</a>
-<a href="https://vernissagessp.com.br/a/glauco-rodrigues.html" data-b="glauco rodrigues">Glauco Rodrigues</a>
-<a href="https://vernissagessp.com.br/a/grada-kilomba.html" data-b="grada kilomba">Grada Kilomba</a>
-<a href="https://vernissagessp.com.br/a/gretta-sarfaty.html" data-b="gretta sarfaty">Gretta Sarfaty</a>
-<a href="https://vernissagessp.com.br/a/gu-da-cei.html" data-b="gu da cei">Gu da Cei</a>
-<a href="https://vernissagessp.com.br/a/gui-teixeira.html" data-b="gui teixeira">Gui Teixeira</a>
-<a href="https://vernissagessp.com.br/a/guilherme-santos-da-silva.html" data-b="guilherme santos da silva">Guilherme Santos da Silva</a>
-<a href="https://vernissagessp.com.br/a/gunga-guerra.html" data-b="gunga guerra">Gunga Guerra</a>
-<a href="https://vernissagessp.com.br/a/gustavo-silvamaral.html" data-b="gustavo silvamaral">Gustavo Silvamaral</a>
-</div></section>
-<section class="let" id="l-H"><h2>H</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/hector-babenco.html" data-b="hector babenco">Hector Babenco</a>
-<a href="https://vernissagessp.com.br/a/heinz-mack.html" data-b="heinz mack">Heinz Mack</a>
-<a href="https://vernissagessp.com.br/a/helio-oiticica.html" data-b="hélio oiticica">Hélio Oiticica</a>
-<a href="https://vernissagessp.com.br/a/henrique-cutait.html" data-b="henrique cutait">Henrique Cutait</a>
-<a href="https://vernissagessp.com.br/a/henrique-detomi.html" data-b="henrique detomi">Henrique Detomi</a>
-<a href="https://vernissagessp.com.br/a/hermelindo-fiaminghi.html" data-b="hermelindo fiaminghi">Hermelindo Fiaminghi</a>
-</div></section>
-<section class="let" id="l-I"><h2>I</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/ieda-iane.html" data-b="ieda iane">Ieda Iane</a>
-<a href="https://vernissagessp.com.br/a/igor-romana.html" data-b="igor romana">Igor Romana</a>
-<a href="https://vernissagessp.com.br/a/inou.html" data-b="inou">Inou</a>
-<a href="https://vernissagessp.com.br/a/iran-do-espirito-santo.html" data-b="iran do espírito santo">Iran do Espírito Santo</a>
-<a href="https://vernissagessp.com.br/a/isabelle-passos.html" data-b="isabelle passos">Isabelle Passos</a>
-<a href="https://vernissagessp.com.br/a/ismael-nery.html" data-b="ismael nery">Ismael Nery</a>
-<a href="https://vernissagessp.com.br/a/ivan-campos.html" data-b="ivan campos">Ivan Campos</a>
-</div></section>
-<section class="let" id="l-J"><h2>J</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/jacque-faus.html" data-b="jacque faus">Jacque Faus</a>
-<a href="https://vernissagessp.com.br/a/jacqueline-humphries.html" data-b="jacqueline humphries">Jacqueline Humphries</a>
-<a href="https://vernissagessp.com.br/a/jacson-trierveiler.html" data-b="jacson trierveiler">Jacson Trierveiler</a>
-<a href="https://vernissagessp.com.br/a/jaider-esbell.html" data-b="jaider esbell">Jaider Esbell</a>
-<a href="https://vernissagessp.com.br/a/jamac-jardim-miriam-arte-clube.html" data-b="jamac — jardim miriam arte clube">JAMAC — Jardim Miriam Arte Clube</a>
-<a href="https://vernissagessp.com.br/a/james-rowland.html" data-b="james rowland">James Rowland</a>
-<a href="https://vernissagessp.com.br/a/jane-jin-kaisen.html" data-b="jane jin kaisen">Jane Jin Kaisen</a>
-<a href="https://vernissagessp.com.br/a/janet-vollebregt.html" data-b="janet vollebregt">Janet Vollebregt</a>
-<a href="https://vernissagessp.com.br/a/jaques-faing.html" data-b="jaques faing">Jaques Faing</a>
-<a href="https://vernissagessp.com.br/a/jarbas-lopes.html" data-b="jarbas lopes">Jarbas Lopes</a>
-<a href="https://vernissagessp.com.br/a/jean-claracq.html" data-b="jean claracq">Jean Claracq</a>
-<a href="https://vernissagessp.com.br/a/jean-manzon.html" data-b="jean manzon">Jean Manzon</a>
-<a href="https://vernissagessp.com.br/a/jeane-terra.html" data-b="jeane terra">Jeane Terra</a>
-<a href="https://vernissagessp.com.br/a/jessica-costa.html" data-b="jessica costa">Jessica Costa</a>
-<a href="https://vernissagessp.com.br/a/jesus-soto.html" data-b="jesús soto">Jesús Soto</a>
-<a href="https://vernissagessp.com.br/a/joan-miro.html" data-b="joan miró">Joan Miró</a>
-<a href="https://vernissagessp.com.br/a/joao-faveret.html" data-b="joão faveret">João Faveret</a>
-<a href="https://vernissagessp.com.br/a/joao-luiz-musa.html" data-b="joão luiz musa">João Luiz Musa</a>
-<a href="https://vernissagessp.com.br/a/joao-maria-gusmao.html" data-b="joão maria gusmão">João Maria Gusmão</a>
-<a href="https://vernissagessp.com.br/a/joao-nascimento.html" data-b="joão nascimento">João Nascimento</a>
-<a href="https://vernissagessp.com.br/a/joao-rietmann.html" data-b="joão rietmann">João Rietmann</a>
-<a href="https://vernissagessp.com.br/a/joao-trevisan.html" data-b="joão trevisan">João Trevisan</a>
-<a href="https://vernissagessp.com.br/a/joeun-kim-aatchim.html" data-b="joeun kim aatchim">Joeun Kim Aatchim</a>
-<a href="https://vernissagessp.com.br/a/johanna-calle.html" data-b="johanna calle">Johanna Calle</a>
-<a href="https://vernissagessp.com.br/a/jose-bento.html" data-b="josé bento">José Bento</a>
-<a href="https://vernissagessp.com.br/a/jose-bernardo-cardoso-junior.html" data-b="josé bernardo cardoso júnior">José Bernardo Cardoso Júnior</a>
-<a href="https://vernissagessp.com.br/a/jose-damasceno.html" data-b="josé damasceno">José Damasceno</a>
-<a href="https://vernissagessp.com.br/a/jose-patricio.html" data-b="josé patrício">José Patrício</a>
-<a href="https://vernissagessp.com.br/a/joseca-yanomami.html" data-b="joseca yanomami">Joseca Yanomami</a>
-<a href="https://vernissagessp.com.br/a/josef-hofer.html" data-b="josef hofer">Josef Hofer</a>
-<a href="https://vernissagessp.com.br/a/josias-teofilo.html" data-b="josias teófilo">Josias Teófilo</a>
-<a href="https://vernissagessp.com.br/a/judy-chicago.html" data-b="judy chicago">Judy Chicago</a>
-<a href="https://vernissagessp.com.br/a/julia-pereira.html" data-b="julia pereira">Julia Pereira</a>
-<a href="https://vernissagessp.com.br/a/juliana-dos-santos.html" data-b="juliana dos santos">Juliana dos Santos</a>
-<a href="https://vernissagessp.com.br/a/julio-le-parc.html" data-b="julio le parc">Julio Le Parc</a>
-</div></section>
-<section class="let" id="l-K"><h2>K</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/kansai-noguchi.html" data-b="kansai noguchi">Kansai Noguchi</a>
-<a href="https://vernissagessp.com.br/a/karen-de-picciotto.html" data-b="karen de picciotto">Karen de Picciotto</a>
-<a href="https://vernissagessp.com.br/a/karla-koehler.html" data-b="karla koehler">Karla Koehler</a>
-<a href="https://vernissagessp.com.br/a/kaya-agari.html" data-b="kaya agari">Kaya Agari</a>
-<a href="https://vernissagessp.com.br/a/kilian-glasner.html" data-b="kilian glasner">Kilian Glasner</a>
-<a href="https://vernissagessp.com.br/a/kim-gordon.html" data-b="kim gordon">Kim Gordon</a>
-<a href="https://vernissagessp.com.br/a/kuenan-mayu.html" data-b="kuenan mayu">Kuenan Mayu</a>
-</div></section>
-<section class="let" id="l-L"><h2>L</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/la-chola-poblete.html" data-b="la chola poblete">La Chola Poblete</a>
-<a href="https://vernissagessp.com.br/a/laura-belem.html" data-b="laura belém">Laura Belém</a>
-<a href="https://vernissagessp.com.br/a/laura-villarosa.html" data-b="laura villarosa">Laura Villarosa</a>
-<a href="https://vernissagessp.com.br/a/leandersson.html" data-b="leandersson">Leandersson</a>
-<a href="https://vernissagessp.com.br/a/leao-serva.html" data-b="leão serva">Leão Serva</a>
-<a href="https://vernissagessp.com.br/a/liane-roditi.html" data-b="liane roditi">Liane Roditi</a>
-<a href="https://vernissagessp.com.br/a/lidia-lisboa.html" data-b="lídia lisboa">Lídia Lisboa</a>
-<a href="https://vernissagessp.com.br/a/lorenzo-muratorio.html" data-b="lorenzo muratorio">Lorenzo Muratorio</a>
-<a href="https://vernissagessp.com.br/a/luana-vitra.html" data-b="luana vitra">Luana Vitra</a>
-<a href="https://vernissagessp.com.br/a/lucas-almeida.html" data-b="lucas almeida">Lucas Almeida</a>
-<a href="https://vernissagessp.com.br/a/lucas-matoso.html" data-b="lucas matoso">Lucas Matoso</a>
-<a href="https://vernissagessp.com.br/a/lucas-quintas.html" data-b="lucas quintas">Lucas Quintas</a>
-<a href="https://vernissagessp.com.br/a/lucas-simoes.html" data-b="lucas simões">Lucas Simões</a>
-<a href="https://vernissagessp.com.br/a/lucia-koch.html" data-b="lucia koch">Lucia Koch</a>
-<a href="https://vernissagessp.com.br/a/lucia-nogueira.html" data-b="lucia nogueira">Lucia Nogueira</a>
-<a href="https://vernissagessp.com.br/a/luciana-arantes.html" data-b="luciana arantes">Luciana Arantes</a>
-<a href="https://vernissagessp.com.br/a/luis-fernando-verissimo.html" data-b="luis fernando verissimo">Luis Fernando Verissimo</a>
-<a href="https://vernissagessp.com.br/a/luisa-bresser.html" data-b="luisa bresser">Luisa Bresser</a>
-<a href="https://vernissagessp.com.br/a/luisa-martins.html" data-b="luísa martins">Luísa Martins</a>
-<a href="https://vernissagessp.com.br/a/luisa-matsushita.html" data-b="luísa matsushita">Luísa Matsushita</a>
-<a href="https://vernissagessp.com.br/a/luise-weiss.html" data-b="luise weiss">Luise Weiss</a>
-<a href="https://vernissagessp.com.br/a/luiz-83.html" data-b="luiz 83">Luiz 83</a>
-<a href="https://vernissagessp.com.br/a/luiz-carlos-paulino.html" data-b="luiz carlos paulino">Luiz Carlos Paulino</a>
-<a href="https://vernissagessp.com.br/a/luiz-fukushiro.html" data-b="luiz fukushiro">Luiz Fukushiro</a>
-<a href="https://vernissagessp.com.br/a/luiz-gonzaga.html" data-b="luiz gonzaga">Luiz Gonzaga</a>
-<a href="https://vernissagessp.com.br/a/luiz-roque.html" data-b="luiz roque">Luiz Roque</a>
-<a href="https://vernissagessp.com.br/a/luiz-sacilotto.html" data-b="luiz sacilotto">Luiz Sacilotto</a>
-<a href="https://vernissagessp.com.br/a/luiz-zerbini.html" data-b="luiz zerbini">Luiz Zerbini</a>
-<a href="https://vernissagessp.com.br/a/luiza-lukah.html" data-b="luiza lukah">Luiza Lukah</a>
-<a href="https://vernissagessp.com.br/a/lydia-okumura.html" data-b="lydia okumura">Lydia Okumura</a>
-<a href="https://vernissagessp.com.br/a/lygia-pape.html" data-b="lygia pape">Lygia Pape</a>
-</div></section>
-<section class="let" id="l-M"><h2>M</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/maazo-heck.html" data-b="maazo heck">Maazo Heck</a>
-<a href="https://vernissagessp.com.br/a/madalena-dos-santos-reinbolt.html" data-b="madalena dos santos reinbolt">Madalena dos Santos Reinbolt</a>
-<a href="https://vernissagessp.com.br/a/madu-peruzzo.html" data-b="madu peruzzo">Madu Peruzzo</a>
-<a href="https://vernissagessp.com.br/a/maltchique.html" data-b="maltchique">Maltchique</a>
-<a href="https://vernissagessp.com.br/a/manoel-veiga.html" data-b="manoel veiga">Manoel Veiga</a>
-<a href="https://vernissagessp.com.br/a/manuel-herreros.html" data-b="manuel herreros">Manuel Herreros</a>
-<a href="https://vernissagessp.com.br/a/manuela-costa-lima.html" data-b="manuela costa lima">Manuela Costa Lima</a>
-<a href="https://vernissagessp.com.br/a/marcelle-nascimento.html" data-b="marcelle nascimento">Marcelle Nascimento</a>
-<a href="https://vernissagessp.com.br/a/marcelo-pacheco.html" data-b="marcelo pacheco">Marcelo Pacheco</a>
-<a href="https://vernissagessp.com.br/a/marcia-grostein.html" data-b="marcia grostein">Marcia Grostein</a>
-<a href="https://vernissagessp.com.br/a/marcus-vinicius.html" data-b="marcus vinícius">Marcus Vinícius</a>
-<a href="https://vernissagessp.com.br/a/margarida-l-kanciukaitis-pandolfo.html" data-b="margarida l. kanciukaitis pandolfo">Margarida L. Kanciukaitis Pandolfo</a>
-<a href="https://vernissagessp.com.br/a/mari-dagli.html" data-b="mari dagli">Mari Dagli</a>
-<a href="https://vernissagessp.com.br/a/maria-do-carmo-verdi.html" data-b="maria do carmo verdi">Maria do Carmo Verdi</a>
-<a href="https://vernissagessp.com.br/a/maria-helena-andres.html" data-b="maria helena andrés">Maria Helena Andrés</a>
-<a href="https://vernissagessp.com.br/a/mariana-guardani.html" data-b="mariana guardani">Mariana Guardani</a>
-<a href="https://vernissagessp.com.br/a/mariana-longo.html" data-b="mariana longo">Mariana Longo</a>
-<a href="https://vernissagessp.com.br/a/mariana-rocha.html" data-b="mariana rocha">Mariana Rocha</a>
-<a href="https://vernissagessp.com.br/a/marina-camargo.html" data-b="marina camargo">Marina Camargo</a>
-<a href="https://vernissagessp.com.br/a/marina-cespe.html" data-b="marina cespe">Marina Cespe</a>
-<a href="https://vernissagessp.com.br/a/marina-hachem.html" data-b="marina hachem">Marina Hachem</a>
-<a href="https://vernissagessp.com.br/a/marina-rodrigues.html" data-b="marina rodrigues">Marina Rodrigues</a>
-<a href="https://vernissagessp.com.br/a/marina-sadala.html" data-b="marina sadala">Marina Sadala</a>
-<a href="https://vernissagessp.com.br/a/marina-sader.html" data-b="marina sader">Marina Sader</a>
-<a href="https://vernissagessp.com.br/a/marina-weffort.html" data-b="marina weffort">Marina Weffort</a>
-<a href="https://vernissagessp.com.br/a/marinalva-rosa.html" data-b="marinalva rosa">Marinalva Rosa</a>
-<a href="https://vernissagessp.com.br/a/marion-de-martino.html" data-b="marion de martino">Marion De Martino</a>
-<a href="https://vernissagessp.com.br/a/marlan-cotrim.html" data-b="marlan cotrim">Marlan Cotrim</a>
-<a href="https://vernissagessp.com.br/a/marlene-barros.html" data-b="marlene barros">Marlene Barros</a>
-<a href="https://vernissagessp.com.br/a/marta-strambi.html" data-b="marta strambi">Marta Strambi</a>
-<a href="https://vernissagessp.com.br/a/martin-parr.html" data-b="martin parr">Martin Parr</a>
-<a href="https://vernissagessp.com.br/a/marysia-portinari.html" data-b="marysia portinari">Marysia Portinari</a>
-<a href="https://vernissagessp.com.br/a/masao-yamamoto.html" data-b="masao yamamoto">Masao Yamamoto</a>
-<a href="https://vernissagessp.com.br/a/mateo-lopez.html" data-b="mateo lópez">Mateo López</a>
-<a href="https://vernissagessp.com.br/a/mateo-manaure.html" data-b="mateo manaure">Mateo Manaure</a>
-<a href="https://vernissagessp.com.br/a/matheus-machado.html" data-b="matheus machado">Matheus Machado</a>
-<a href="https://vernissagessp.com.br/a/mauricio-parra.html" data-b="mauricio parra">Mauricio Parra</a>
-<a href="https://vernissagessp.com.br/a/mauricius-farina.html" data-b="mauricius farina">Mauricius Farina</a>
-<a href="https://vernissagessp.com.br/a/mauro-restiffe.html" data-b="mauro restiffe">Mauro Restiffe</a>
-<a href="https://vernissagessp.com.br/a/maya-weishof.html" data-b="maya weishof">Maya Weishof</a>
-<a href="https://vernissagessp.com.br/a/melissa-de-oliveira.html" data-b="melissa de oliveira">Melissa de Oliveira</a>
-<a href="https://vernissagessp.com.br/a/mexa.html" data-b="mexa">MEXA</a>
-<a href="https://vernissagessp.com.br/a/michael-naify.html" data-b="michael naify">Michael Naify</a>
-<a href="https://vernissagessp.com.br/a/michaela-a-f.html" data-b="michaela a f">Michaela A F</a>
-<a href="https://vernissagessp.com.br/a/michelle-rosset.html" data-b="michelle rosset">Michelle Rosset</a>
-<a href="https://vernissagessp.com.br/a/miguel-penha.html" data-b="miguel penha">Miguel Penha</a>
-<a href="https://vernissagessp.com.br/a/mitsy-queiroz.html" data-b="mitsy queiroz">Mitsy Queiroz</a>
-<a href="https://vernissagessp.com.br/a/moara-tupinamba.html" data-b="moara tupinambá">Moara Tupinambá</a>
-<a href="https://vernissagessp.com.br/a/moffat-takadiwa.html" data-b="moffat takadiwa">Moffat Takadiwa</a>
-<a href="https://vernissagessp.com.br/a/monica-ventura.html" data-b="mônica ventura">Mônica Ventura</a>
-<a href="https://vernissagessp.com.br/a/montez-magno.html" data-b="montez magno">Montez Magno</a>
-<a href="https://vernissagessp.com.br/a/mucki-botkay.html" data-b="mucki botkay">Mucki Botkay</a>
-</div></section>
-<section class="let" id="l-N"><h2>N</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/naia-ceschin.html" data-b="naia ceschin">Naia Ceschin</a>
-<a href="https://vernissagessp.com.br/a/naira-pennacchi.html" data-b="naira pennacchi">Naira Pennacchi</a>
-<a href="https://vernissagessp.com.br/a/natha-calhova.html" data-b="natha calhova">Natha Calhova</a>
-<a href="https://vernissagessp.com.br/a/nazas.html" data-b="nazas">Nazas</a>
-<a href="https://vernissagessp.com.br/a/nelson-felix.html" data-b="nelson felix">Nelson Felix</a>
-<a href="https://vernissagessp.com.br/a/neyde-joppert.html" data-b="neyde joppert">Neyde Joppert</a>
-<a href="https://vernissagessp.com.br/a/nicole-leite.html" data-b="nicole leite">Nicole Leite</a>
-<a href="https://vernissagessp.com.br/a/nilda-neves.html" data-b="nilda neves">Nilda Neves</a>
-<a href="https://vernissagessp.com.br/a/nina-horikawa.html" data-b="nina horikawa">Nina Horikawa</a>
-<a href="https://vernissagessp.com.br/a/nino-kapanadze.html" data-b="nino kapanadze">Nino Kapanadze</a>
-<a href="https://vernissagessp.com.br/a/nuno-ramos.html" data-b="nuno ramos">Nuno Ramos</a>
-</div></section>
-<section class="let" id="l-O"><h2>O</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/olinda-tupinamba.html" data-b="olinda tupinambá">Olinda Tupinambá</a>
-<a href="https://vernissagessp.com.br/a/olivia-lacerda.html" data-b="olívia lacerda">Olívia Lacerda</a>
-<a href="https://vernissagessp.com.br/a/orima.html" data-b="orimà">Orimà</a>
-<a href="https://vernissagessp.com.br/a/oriol-vilanova.html" data-b="oriol vilanova">Oriol Vilanova</a>
-<a href="https://vernissagessp.com.br/a/oto-ferreira.html" data-b="oto ferreira">Oto Ferreira</a>
-</div></section>
-<section class="let" id="l-P"><h2>P</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/pablo-accinelli.html" data-b="pablo accinelli">Pablo Accinelli</a>
-<a href="https://vernissagessp.com.br/a/pablo-delano.html" data-b="pablo delano">Pablo Delano</a>
-<a href="https://vernissagessp.com.br/a/pascale-marthine-tayou.html" data-b="pascale marthine tayou">Pascale Marthine Tayou</a>
-<a href="https://vernissagessp.com.br/a/patricia-guerreiro.html" data-b="patricia guerreiro">Patricia Guerreiro</a>
-<a href="https://vernissagessp.com.br/a/patricia-peixoto.html" data-b="patricia peixoto">Patricia Peixoto</a>
-<a href="https://vernissagessp.com.br/a/paul-kopkau.html" data-b="paul kopkau">Paul Kopkau</a>
-<a href="https://vernissagessp.com.br/a/paula-huven.html" data-b="paula huven">Paula Huven</a>
-<a href="https://vernissagessp.com.br/a/paula-siebra.html" data-b="paula siebra">Paula Siebra</a>
-<a href="https://vernissagessp.com.br/a/paulo-monteiro.html" data-b="paulo monteiro">Paulo Monteiro</a>
-<a href="https://vernissagessp.com.br/a/paulo-pedro-leal.html" data-b="paulo pedro leal">Paulo Pedro Leal</a>
-<a href="https://vernissagessp.com.br/a/pedro-franca.html" data-b="pedro frança">Pedro França</a>
-<a href="https://vernissagessp.com.br/a/pedro-horak.html" data-b="pedro hórak">Pedro Hórak</a>
-<a href="https://vernissagessp.com.br/a/pedro-sodre.html" data-b="pedro sodré">Pedro Sodré</a>
-<a href="https://vernissagessp.com.br/a/pedro-zylbersztajn.html" data-b="pedro zylbersztajn">Pedro Zylbersztajn</a>
-<a href="https://vernissagessp.com.br/a/peter-granados.html" data-b="peter granados">Peter Granados</a>
-<a href="https://vernissagessp.com.br/a/peter-shear.html" data-b="peter shear">Peter Shear</a>
-<a href="https://vernissagessp.com.br/a/phil-haji-touma.html" data-b="phil haji-touma">Phil Haji-Touma</a>
-<a href="https://vernissagessp.com.br/a/pinky-wainer.html" data-b="pinky wainer">Pinky Wainer</a>
-<a href="https://vernissagessp.com.br/a/poli-pieratti.html" data-b="poli pieratti">Poli Pieratti</a>
-</div></section>
-<section class="let" id="l-R"><h2>R</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/rachel-zuanon.html" data-b="rachel zuanon">Rachel Zuanon</a>
-<a href="https://vernissagessp.com.br/a/rafael-beck.html" data-b="rafael beck">Rafael Beck</a>
-<a href="https://vernissagessp.com.br/a/rafael-pagatini.html" data-b="rafael pagatini">Rafael Pagatini</a>
-<a href="https://vernissagessp.com.br/a/ranchinho.html" data-b="ranchinho">Ranchinho</a>
-<a href="https://vernissagessp.com.br/a/raphael-dea-toledo.html" data-b="raphael dea toledo">Raphael Dea Toledo</a>
-<a href="https://vernissagessp.com.br/a/raphael-escobar.html" data-b="raphael escobar">Raphael Escobar</a>
-<a href="https://vernissagessp.com.br/a/raphael-tepedino.html" data-b="raphael tepedino">Raphael Tepedino</a>
-<a href="https://vernissagessp.com.br/a/raphaela-melsohn.html" data-b="raphaela melsohn">Raphaela Melsohn</a>
-<a href="https://vernissagessp.com.br/a/raul-mourao.html" data-b="raul mourão">Raul Mourão</a>
-<a href="https://vernissagessp.com.br/a/rebeca-carapia.html" data-b="rebeca carapiá">Rebeca Carapiá</a>
-<a href="https://vernissagessp.com.br/a/rebecca-watson-horn.html" data-b="rebecca watson horn">Rebecca Watson Horn</a>
-<a href="https://vernissagessp.com.br/a/regina-jose-galindo.html" data-b="regina josé galindo">Regina José Galindo</a>
-<a href="https://vernissagessp.com.br/a/renata-egreja.html" data-b="renata egreja">Renata Egreja</a>
-<a href="https://vernissagessp.com.br/a/renata-tassinari.html" data-b="renata tassinari">Renata Tassinari</a>
-<a href="https://vernissagessp.com.br/a/ricardo-ribeiro.html" data-b="ricardo ribeiro">Ricardo Ribeiro</a>
-<a href="https://vernissagessp.com.br/a/ricardo-rojas.html" data-b="ricardo rojas">Ricardo Rojas</a>
-<a href="https://vernissagessp.com.br/a/ricardo-sanchez.html" data-b="ricardo sanchez">Ricardo Sanchez</a>
-<a href="https://vernissagessp.com.br/a/rita-lessa.html" data-b="rita lessa">Rita Lessa</a>
-<a href="https://vernissagessp.com.br/a/robert-mapplethorpe.html" data-b="robert mapplethorpe">Robert Mapplethorpe</a>
-<a href="https://vernissagessp.com.br/a/roberto-burle-marx.html" data-b="roberto burle marx">Roberto Burle Marx</a>
-<a href="https://vernissagessp.com.br/a/rochelle-costi.html" data-b="rochelle costi">Rochelle Costi</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-andrade.html" data-b="rodrigo andrade">Rodrigo Andrade</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-barrales.html" data-b="rodrigo barrales">Rodrigo Barrales</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-linhares.html" data-b="rodrigo linhares">Rodrigo Linhares</a>
-<a href="https://vernissagessp.com.br/a/roffa.html" data-b="roffa">Roffa</a>
-<a href="https://vernissagessp.com.br/a/rosa-elena-curruchich.html" data-b="rosa elena curruchich">Rosa Elena Curruchich</a>
-<a href="https://vernissagessp.com.br/a/rosa-magalhaes.html" data-b="rosa magalhães">Rosa Magalhães</a>
-<a href="https://vernissagessp.com.br/a/rosangela-renno.html" data-b="rosângela rennó">Rosângela Rennó</a>
-<a href="https://vernissagessp.com.br/a/rubem-valentim.html" data-b="rubem valentim">Rubem Valentim</a>
-<a href="https://vernissagessp.com.br/a/rubens-matuck.html" data-b="rubens matuck">Rubens Matuck</a>
-<a href="https://vernissagessp.com.br/a/ruchita.html" data-b="ruchita">Ruchita</a>
-</div></section>
-<section class="let" id="l-S"><h2>S</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/samuel-alves-de-jesus.html" data-b="samuel alves de jesus">Samuel Alves de Jesus</a>
-<a href="https://vernissagessp.com.br/a/san-bertini.html" data-b="san bertini">San Bertini</a>
-<a href="https://vernissagessp.com.br/a/sandra-anselmi.html" data-b="sandra anselmi">Sandra Anselmi</a>
-<a href="https://vernissagessp.com.br/a/sandra-cinto.html" data-b="sandra cinto">Sandra Cinto</a>
-<a href="https://vernissagessp.com.br/a/santiago-yahuarcani.html" data-b="santiago yahuarcani">Santiago Yahuarcani</a>
-<a href="https://vernissagessp.com.br/a/sara-ramo.html" data-b="sara ramo">Sara Ramo</a>
-<a href="https://vernissagessp.com.br/a/sarah-morris.html" data-b="sarah morris">Sarah Morris</a>
-<a href="https://vernissagessp.com.br/a/sato-do-brasil.html" data-b="sato do brasil">Sato do Brasil</a>
-<a href="https://vernissagessp.com.br/a/selva-de-carvalho.html" data-b="selva de carvalho">Selva de Carvalho</a>
-<a href="https://vernissagessp.com.br/a/sergej-jensen.html" data-b="sergej jensen">Sergej Jensen</a>
-<a href="https://vernissagessp.com.br/a/sergio-free.html" data-b="sérgio free">Sérgio Free</a>
-<a href="https://vernissagessp.com.br/a/sergio-lucena.html" data-b="sergio lucena">Sergio Lucena</a>
-<a href="https://vernissagessp.com.br/a/sergio-niculitcheff.html" data-b="sérgio niculitcheff">Sérgio Niculitcheff</a>
-<a href="https://vernissagessp.com.br/a/sergio-sister.html" data-b="sérgio sister">Sérgio Sister</a>
-<a href="https://vernissagessp.com.br/a/sheila-hicks.html" data-b="sheila hicks">Sheila Hicks</a>
-<a href="https://vernissagessp.com.br/a/sheila-kracochansky.html" data-b="sheila kracochansky">Sheila Kracochansky</a>
-<a href="https://vernissagessp.com.br/a/silvana-boni.html" data-b="silvana boni">Silvana Boni</a>
-<a href="https://vernissagessp.com.br/a/silvio-dworecki.html" data-b="silvio dworecki">Silvio Dworecki</a>
-<a href="https://vernissagessp.com.br/a/sol-calero.html" data-b="sol calero">Sol Calero</a>
-<a href="https://vernissagessp.com.br/a/solange-pessoa.html" data-b="solange pessoa">Solange Pessoa</a>
-<a href="https://vernissagessp.com.br/a/sylvana-lobo.html" data-b="sylvana lobo">Sylvana Lobo</a>
-<a href="https://vernissagessp.com.br/a/sylvia-furegatti.html" data-b="sylvia furegatti">Sylvia Furegatti</a>
-<a href="https://vernissagessp.com.br/a/sylvia-soglia.html" data-b="sylvia sóglia">Sylvia Sóglia</a>
-<a href="https://vernissagessp.com.br/a/syotatsu.html" data-b="syotatsu">Syotatsu</a>
-</div></section>
-<section class="let" id="l-T"><h2>T</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/tais-koshino.html" data-b="tais koshino">Tais Koshino</a>
-<a href="https://vernissagessp.com.br/a/talita-hoffmann.html" data-b="talita hoffmann">Talita Hoffmann</a>
-<a href="https://vernissagessp.com.br/a/tamara-roman.html" data-b="tamara roman">Tamara Roman</a>
-<a href="https://vernissagessp.com.br/a/tania-ximena.html" data-b="tania ximena">Tania Ximena</a>
-<a href="https://vernissagessp.com.br/a/tarsila-do-amaral.html" data-b="tarsila do amaral">Tarsila do Amaral</a>
-<a href="https://vernissagessp.com.br/a/tatiana-blass.html" data-b="tatiana blass">Tatiana Blass</a>
-<a href="https://vernissagessp.com.br/a/thamiris-mandu.html" data-b="thamiris mandú">Thamiris Mandú</a>
-<a href="https://vernissagessp.com.br/a/thany-sanches.html" data-b="thany sanches">Thany Sanches</a>
-<a href="https://vernissagessp.com.br/a/thia-sguoti.html" data-b="thiá sguoti">Thiá Sguoti</a>
-<a href="https://vernissagessp.com.br/a/thiago-martins-de-melo.html" data-b="thiago martins de melo">Thiago Martins de Melo</a>
-<a href="https://vernissagessp.com.br/a/tiago-alencar.html" data-b="tiago alencar">Tiago Alencar</a>
-<a href="https://vernissagessp.com.br/a/tito-terapia.html" data-b="tito terapia">Tito Terapia</a>
-<a href="https://vernissagessp.com.br/a/tomie-ohtake.html" data-b="tomie ohtake">Tomie Ohtake</a>
-<a href="https://vernissagessp.com.br/a/toni-pires.html" data-b="toni pires">Toni Pires</a>
-</div></section>
-<section class="let" id="l-U"><h2>U</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/ubirajara-ribeiro.html" data-b="ubirajara ribeiro">Ubirajara Ribeiro</a>
-<a href="https://vernissagessp.com.br/a/uyra.html" data-b="uýra">Uýra</a>
-</div></section>
-<section class="let" id="l-V"><h2>V</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/valdirlei-dias-nunes.html" data-b="valdirlei dias nunes">Valdirlei Dias Nunes</a>
-<a href="https://vernissagessp.com.br/a/valentina-liernur.html" data-b="valentina liernur">Valentina Liernur</a>
-<a href="https://vernissagessp.com.br/a/valentina-tedeschi.html" data-b="valentina tedeschi">Valentina Tedeschi</a>
-<a href="https://vernissagessp.com.br/a/vania-mignone.html" data-b="vânia mignone">Vânia Mignone</a>
-<a href="https://vernissagessp.com.br/a/verena-smit.html" data-b="verena smit">Verena Smit</a>
-<a href="https://vernissagessp.com.br/a/veridiana-magalhaes.html" data-b="veridiana magalhães">Veridiana Magalhães</a>
-<a href="https://vernissagessp.com.br/a/vhils.html" data-b="vhils">Vhils</a>
-<a href="https://vernissagessp.com.br/a/victor-arruda.html" data-b="victor arruda">Victor Arruda</a>
-<a href="https://vernissagessp.com.br/a/victoria-serednicki.html" data-b="victoria serednicki">Victoria Serednicki</a>
-<a href="https://vernissagessp.com.br/a/vik-muniz.html" data-b="vik muniz">Vik Muniz</a>
-<a href="https://vernissagessp.com.br/a/vivian-caccuri.html" data-b="vivian caccuri">Vivian Caccuri</a>
-</div></section>
-<section class="let" id="l-W"><h2>W</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/wagner-carvalho.html" data-b="wagner carvalho">Wagner Carvalho</a>
-<a href="https://vernissagessp.com.br/a/walter-pimentel.html" data-b="walter pimentel">Walter Pimentel</a>
-<a href="https://vernissagessp.com.br/a/weslley-ferreira.html" data-b="weslley ferreira">Weslley Ferreira</a>
-<a href="https://vernissagessp.com.br/a/william-baglione.html" data-b="william baglione">William Baglione</a>
-<a href="https://vernissagessp.com.br/a/witor-ressutti.html" data-b="witor ressutti">Witor Ressutti</a>
-<a href="https://vernissagessp.com.br/a/wojtek-kostrzewa.html" data-b="wojtek kostrzewa">Wojtek Kostrzewa</a>
-<a href="https://vernissagessp.com.br/a/wolfram-ullrich.html" data-b="wolfram ullrich">Wolfram Ullrich</a>
-</div></section>
-<section class="let" id="l-X"><h2>X</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/xinga-xow.html" data-b="xinga xow">Xinga Xow</a>
-</div></section>
-<section class="let" id="l-Y"><h2>Y</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/yael-bartana.html" data-b="yael bartana">Yael Bartana</a>
-<a href="https://vernissagessp.com.br/a/yanaki-herrera.html" data-b="yanaki herrera">Yanaki Herrera</a>
-<a href="https://vernissagessp.com.br/a/yaraca.html" data-b="yaraçá">Yaraçá</a>
-<a href="https://vernissagessp.com.br/a/yasmin-guimaraes.html" data-b="yasmin guimarães">Yasmin Guimarães</a>
-<a href="https://vernissagessp.com.br/a/yohana-oizumi.html" data-b="yohana oizumi">Yohana Oizumi</a>
-</div></section>
-<section class="let" id="l-Z"><h2>Z</h2><div class="grid2">
-<a href="https://vernissagessp.com.br/a/zanine-caldas.html" data-b="zanine caldas">Zanine Caldas</a>
-<a href="https://vernissagessp.com.br/a/zeh-palito.html" data-b="zéh palito">Zéh Palito</a>
-<a href="https://vernissagessp.com.br/a/zico-farina.html" data-b="zico farina">Zico Farina</a>
-<a href="https://vernissagessp.com.br/a/ziel-karapoto.html" data-b="ziel karapotó">Ziel Karapotó</a>
-</div></section>
+<div class="at-f"><div class="at-m" id="ord"><button type="button" data-o="todos" aria-pressed="true">Todos <span>465</span></button><button type="button" data-o="on" aria-pressed="false">Em cartaz agora <span>185</span></button></div>
+<input class="busca" id="q" type="search" placeholder="Buscar artista" aria-label="Buscar artista" autocomplete="off"></div>
+<nav class="at-z" id="az" aria-label="Ir para a letra"><a href="#l-A">A</a><a href="#l-B">B</a><a href="#l-C">C</a><a href="#l-D">D</a><a href="#l-E">E</a><a href="#l-F">F</a><a href="#l-G">G</a><a href="#l-H">H</a><a href="#l-I">I</a><a href="#l-J">J</a><a href="#l-K">K</a><a href="#l-L">L</a><a href="#l-M">M</a><a href="#l-N">N</a><a href="#l-O">O</a><a href="#l-P">P</a><a href="#l-R">R</a><a href="#l-S">S</a><a href="#l-T">T</a><a href="#l-U">U</a><a href="#l-V">V</a><a href="#l-W">W</a><a href="#l-X">X</a><a href="#l-Y">Y</a><a href="#l-Z">Z</a></nav>
+<p class="vh" id="cont" aria-live="polite"></p>
+<section id="l-A"><h2>A</h2><ul>
+<li data-b="abbas kiarostami"><a href="https://vernissagessp.com.br/a/abbas-kiarostami.html" data-o="https://vernissagessp.com.br/img/p/steps-abbas-kiarostami-mis-museu-da-imagem-e-do-som.jpg.webp">Abbas Kiarostami</a></li>
+<li class="on" data-b="adam leef"><a href="https://vernissagessp.com.br/a/adam-leef.html">Adam Leef</a></li>
+<li class="on" data-b="adolfo estrada"><a href="https://vernissagessp.com.br/a/adolfo-estrada.html" data-o="https://vernissagessp.com.br/img/p/estrada-caminhos-retos-dan-galeria.png.webp">Adolfo Estrada</a></li>
+<li data-b="adriana varejao"><a href="https://vernissagessp.com.br/a/adriana-varejao.html">Adriana Varejão</a></li>
+<li class="on" data-b="adriano gambarini"><a href="https://vernissagessp.com.br/a/adriano-gambarini.html">Adriano Gambarini</a></li>
+<li class="on" data-b="alan berry"><a href="https://vernissagessp.com.br/a/alan-berry.html">Alan Berry</a></li>
+<li data-b="alberto boni"><a href="https://vernissagessp.com.br/a/alberto-boni.html">Alberto Boni</a></li>
+<li data-b="alberto pitta"><a href="https://vernissagessp.com.br/a/alberto-pitta.html">Alberto Pitta</a></li>
+<li data-b="aldir mendes de souza"><a href="https://vernissagessp.com.br/a/aldir-mendes-de-souza.html">Aldir Mendes de Souza</a></li>
+<li data-b="alessandro correa"><a href="https://vernissagessp.com.br/a/alessandro-correa.html">Alessandro Corrêa</a></li>
+<li class="on" data-b="alex oliveira"><a href="https://vernissagessp.com.br/a/alex-oliveira.html">Alex Oliveira</a></li>
+<li class="on" data-b="alexander apostol"><a href="https://vernissagessp.com.br/a/alexander-apostol.html" data-o="https://vernissagessp.com.br/img/p/a-ressaca-da-democracia-galeria-raquel-arnaud.jpg.webp">Alexander Apóstol</a></li>
+<li class="on" data-b="alexandre barros"><a href="https://vernissagessp.com.br/a/alexandre-barros.html">Alexandre Barros</a></li>
+<li data-b="alexis lopes"><a href="https://vernissagessp.com.br/a/alexis-lopes.html">Alexis Lopes</a></li>
+<li data-b="alfredo jaar"><a href="https://vernissagessp.com.br/a/alfredo-jaar.html" data-o="https://vernissagessp.com.br/img/p/o-lado-escuro-da-lua-alfredo-jaar-galeria-luisa-strina.jpg.webp">Alfredo Jaar</a></li>
+<li class="on" data-b="alfredo spampinato"><a href="https://vernissagessp.com.br/a/alfredo-spampinato.html" data-o="https://vernissagessp.com.br/img/p/mezanino-gomide-co.webp.webp">Alfredo Spampinato</a></li>
+<li data-b="alice leite flores"><a href="https://vernissagessp.com.br/a/alice-leite-flores.html">Alice Leite Flores</a></li>
+<li class="on" data-b="alice shintani"><a href="https://vernissagessp.com.br/a/alice-shintani.html" data-o="https://vernissagessp.com.br/img/p/amarelinha-almeida-dale.jpg.webp">Alice Shintani</a></li>
+<li data-b="alice yura"><a href="https://vernissagessp.com.br/a/alice-yura.html">Alice Yura</a></li>
+<li data-b="aline moreno"><a href="https://vernissagessp.com.br/a/aline-moreno.html" data-o="https://vernissagessp.com.br/img/p/artistas-representados-galeria-luis-maluf.jpg.webp">Aline Moreno</a></li>
+<li class="on" data-b="aline setton"><a href="https://vernissagessp.com.br/a/aline-setton.html">Aline Setton</a></li>
+<li class="on" data-b="allisson opitz"><a href="https://vernissagessp.com.br/a/allisson-opitz.html">Állisson Opitz</a></li>
+<li data-b="almir mavignier"><a href="https://vernissagessp.com.br/a/almir-mavignier.html" data-o="https://vernissagessp.com.br/img/p/almir-mavignier-acaso-determinado-dan-galeria-acervo.jpg.webp">Almir Mavignier</a></li>
+<li data-b="amalia giacomini"><a href="https://vernissagessp.com.br/a/amalia-giacomini.html">Amalia Giacomini</a></li>
+<li data-b="amanda fahur"><a href="https://vernissagessp.com.br/a/amanda-fahur.html">Amanda Fahur</a></li>
+<li class="on" data-b="amilcar de castro"><a href="https://vernissagessp.com.br/a/amilcar-de-castro.html">Amilcar de Castro</a></li>
+<li data-b="ana kawajiri"><a href="https://vernissagessp.com.br/a/ana-kawajiri.html">Ana Kawajiri</a></li>
+<li data-b="ana leal"><a href="https://vernissagessp.com.br/a/ana-leal.html" data-o="https://vernissagessp.com.br/img/p/chao-de-historias-nova-fotografia-2026-mis-museu-da-imagem-e-do-som.jpg.webp">Ana Leal</a></li>
+<li data-b="ana raylander martis dos anjos"><a href="https://vernissagessp.com.br/a/ana-raylander-martis-dos-anjos.html" data-o="https://vernissagessp.com.br/img/p/politica-da-superficie-coletiva-casa-de-cultura-do-parque.jpg.webp">Ana Raylander Mártis dos Anjos</a></li>
+<li class="on" data-b="ana zala"><a href="https://vernissagessp.com.br/a/ana-zala.html">Ana Zala</a></li>
+<li data-b="anderson borba"><a href="https://vernissagessp.com.br/a/anderson-borba.html" data-o="https://vernissagessp.com.br/img/p/fugido-anderson-borba-fortes-d-aloia-e-gabriel-galeria.jpg.webp">Anderson Borba</a></li>
+<li data-b="andre barion"><a href="https://vernissagessp.com.br/a/andre-barion.html" data-o="https://vernissagessp.com.br/img/p/toda-minucia-galeria-estacao.jpg.webp">André Barion</a></li>
+<li data-b="andre crespo"><a href="https://vernissagessp.com.br/a/andre-crespo.html">André Crespo</a></li>
+<li class="on" data-b="andre felipe"><a href="https://vernissagessp.com.br/a/andre-felipe.html">André Felipe</a></li>
+<li class="on" data-b="andre felipe cardoso"><a href="https://vernissagessp.com.br/a/andre-felipe-cardoso.html" data-o="https://vernissagessp.com.br/img/p/plano-dos-desejos-central-galeria-obra.jpg.webp">André Felipe Cardoso</a></li>
+<li data-b="andre ricardo"><a href="https://vernissagessp.com.br/a/andre-ricardo.html" data-o="https://vernissagessp.com.br/img/p/mensageiro-da-manha-andre-ricardo-almeida-e-dale-millan.jpg.webp">André Ricardo</a></li>
+<li class="on" data-b="andre tietzmann"><a href="https://vernissagessp.com.br/a/andre-tietzmann.html">André Tietzmann</a></li>
+<li class="on" data-b="andre vargas"><a href="https://vernissagessp.com.br/a/andre-vargas.html" data-o="https://vernissagessp.com.br/img/p/o-tudo-e-o-todo-casa-de-cultura-do-parque.webp.webp">André Vargas</a></li>
+<li data-b="andrea natali"><a href="https://vernissagessp.com.br/a/andrea-natali.html">Andrea Natali</a></li>
+<li class="on" data-b="andrea tavares"><a href="https://vernissagessp.com.br/a/andrea-tavares.html">Andréa Tavares</a></li>
+<li data-b="andreia reis"><a href="https://vernissagessp.com.br/a/andreia-reis.html">Andréia Reis</a></li>
+<li data-b="andrey rossi"><a href="https://vernissagessp.com.br/a/andrey-rossi.html">Andrey Rossi</a></li>
+<li class="on" data-b="ani cuenca"><a href="https://vernissagessp.com.br/a/ani-cuenca.html" data-o="https://vernissagessp.com.br/img/p/aquilo-que-nos-resiste-galeria-lume.jpg.webp">Ani Cuenca</a></li>
+<li data-b="anna bella geiger"><a href="https://vernissagessp.com.br/a/anna-bella-geiger.html">Anna Bella Geiger</a></li>
+<li class="on" data-b="anna guerra"><a href="https://vernissagessp.com.br/a/anna-guerra.html">Anna Guerra</a></li>
+<li class="on" data-b="anna maria maiolino"><a href="https://vernissagessp.com.br/a/anna-maria-maiolino.html" data-o="https://vernissagessp.com.br/img/p/presenca-anna-maria-maiolino-galeria-luisa-strina.jpg.webp">Anna Maria Maiolino</a></li>
+<li data-b="antonio bokel"><a href="https://vernissagessp.com.br/a/antonio-bokel.html" data-o="https://vernissagessp.com.br/img/p/deslocar-desalinhar-interromper-galeria-luis-maluf.jpg.webp">Antonio Bokel</a></li>
+<li data-b="antonio dorta"><a href="https://vernissagessp.com.br/a/antonio-dorta.html">Antonio Dorta</a></li>
+<li data-b="antonio peticov"><a href="https://vernissagessp.com.br/a/antonio-peticov.html">Antonio Peticov</a></li>
+<li class="on" data-b="arivanio kixelo"><a href="https://vernissagessp.com.br/a/arivanio-kixelo.html">Arivanio Kixelô</a></li>
+<li data-b="arnold schmidt"><a href="https://vernissagessp.com.br/a/arnold-schmidt.html">Arnold Schmidt</a></li>
+<li class="on" data-b="arthur bispo do rosario"><a href="https://vernissagessp.com.br/a/arthur-bispo-do-rosario.html">Arthur Bispo do Rosário</a></li>
+<li data-b="arthur luiz piza"><a href="https://vernissagessp.com.br/a/arthur-luiz-piza.html">Arthur Luiz Piza</a></li>
+<li data-b="artur matuck"><a href="https://vernissagessp.com.br/a/artur-matuck.html">Artur Matuck</a></li>
+<li data-b="atsushi kaga"><a href="https://vernissagessp.com.br/a/atsushi-kaga.html">Atsushi Kaga</a></li>
+<li class="on" data-b="aurelino dos santos"><a href="https://vernissagessp.com.br/a/aurelino-dos-santos.html">Aurelino dos Santos</a></li>
+<li data-b="ayako rokkaku"><a href="https://vernissagessp.com.br/a/ayako-rokkaku.html" data-o="https://vernissagessp.com.br/img/p/playful-stormy-continuing-ayako-rokkaku-baro-galeria.jpg.webp">Ayako Rokkaku</a></li>
+<li data-b="ayrson heraclito"><a href="https://vernissagessp.com.br/a/ayrson-heraclito.html" data-o="https://vernissagessp.com.br/img/p/oju-inu-ayrson-heraclito-simoes-de-assis.jpg.webp">Ayrson Heráclito</a></li>
+</ul></section>
+<section id="l-B"><h2>B</h2><ul>
+<li data-b="barbara banida"><a href="https://vernissagessp.com.br/a/barbara-banida.html">Bárbara Banida</a></li>
+<li class="on" data-b="barrao"><a href="https://vernissagessp.com.br/a/barrao.html" data-o="https://vernissagessp.com.br/img/p/troca-de-segredos-fortes-d-aloia-gabriel-galeria.jpg.webp">Barrão</a></li>
+<li class="on" data-b="bea meira"><a href="https://vernissagessp.com.br/a/bea-meira.html">Beá Meira</a></li>
+<li data-b="beatriz buendia"><a href="https://vernissagessp.com.br/a/beatriz-buendia.html">Beatriz Buendia</a></li>
+<li class="on" data-b="beatriz lindenberg"><a href="https://vernissagessp.com.br/a/beatriz-lindenberg.html">Beatriz Lindenberg</a></li>
+<li class="on" data-b="beatriz milhazes"><a href="https://vernissagessp.com.br/a/beatriz-milhazes.html" data-o="https://vernissagessp.com.br/img/p/beatriz-milhazes-gravuras-do-acervo-da-pinacoteca-estacao-pi.webp.webp">Beatriz Milhazes</a></li>
+<li data-b="beto shwafaty"><a href="https://vernissagessp.com.br/a/beto-shwafaty.html" data-o="https://vernissagessp.com.br/img/p/controle-corrosao-dispersao-galeria-leme.jpg.webp">Beto Shwafaty</a></li>
+<li class="on" data-b="biarritzzz"><a href="https://vernissagessp.com.br/a/biarritzzz.html">biarritzzz</a></li>
+<li class="on" data-b="binario armada"><a href="https://vernissagessp.com.br/a/binario-armada.html">Binário Armada</a></li>
+<li class="on" data-b="blecaute"><a href="https://vernissagessp.com.br/a/blecaute.html">Blecaute</a></li>
+<li class="on" data-b="bradley theodore"><a href="https://vernissagessp.com.br/a/bradley-theodore.html">Bradley Theodore</a></li>
+<li data-b="bruno baptistelli"><a href="https://vernissagessp.com.br/a/bruno-baptistelli.html">Bruno Baptistelli</a></li>
+<li data-b="bruno cancado"><a href="https://vernissagessp.com.br/a/bruno-cancado.html">Bruno Cançado</a></li>
+<li data-b="bruno romi"><a href="https://vernissagessp.com.br/a/bruno-romi.html">Bruno Romi</a></li>
+</ul></section>
+<section id="l-C"><h2>C</h2><ul>
+<li data-b="carla chaim"><a href="https://vernissagessp.com.br/a/carla-chaim.html">Carla Chaim</a></li>
+<li data-b="carlos matuck"><a href="https://vernissagessp.com.br/a/carlos-matuck.html">Carlos Matuck</a></li>
+<li data-b="carlos zilio"><a href="https://vernissagessp.com.br/a/carlos-zilio.html" data-o="https://vernissagessp.com.br/img/p/nem-mais-nem-menos-carlos-zilio-galeria-raquel-arnaud.jpg.webp">Carlos Zilio</a></li>
+<li class="on" data-b="carmezia emiliano"><a href="https://vernissagessp.com.br/a/carmezia-emiliano.html" data-o="https://vernissagessp.com.br/img/p/eu-nao-vim-sozinha-central-galeria.jpg.webp">Carmézia Emiliano</a></li>
+<li data-b="carolina caycedo"><a href="https://vernissagessp.com.br/a/carolina-caycedo.html" data-o="https://vernissagessp.com.br/img/p/confluencias-carolina-caycedo-masp.jpg.webp">Carolina Caycedo</a></li>
+<li data-b="carolina colichio"><a href="https://vernissagessp.com.br/a/carolina-colichio.html" data-o="https://vernissagessp.com.br/img/p/cavalinhas-e-falesias-galeria-marilia-razuk.jpg.webp">Carolina Colichio</a></li>
+<li data-b="carolina neves"><a href="https://vernissagessp.com.br/a/carolina-neves.html">Carolina Neves</a></li>
+<li class="on" data-b="cassio michalany"><a href="https://vernissagessp.com.br/a/cassio-michalany.html">Cassio Michalany</a></li>
+<li class="on" data-b="celia euvaldo"><a href="https://vernissagessp.com.br/a/celia-euvaldo.html">Célia Euvaldo</a></li>
+<li data-b="cesar &amp; lois"><a href="https://vernissagessp.com.br/a/cesar-e-lois.html">Cesar &amp; Lois</a></li>
+<li data-b="ceu isatto"><a href="https://vernissagessp.com.br/a/ceu-isatto.html">Céu Isatto</a></li>
+<li data-b="charline von heyl"><a href="https://vernissagessp.com.br/a/charline-von-heyl.html" data-o="https://vernissagessp.com.br/img/p/charline-von-heyl-individual-auroras.jpg.webp">Charline von Heyl</a></li>
+<li data-b="chiko"><a href="https://vernissagessp.com.br/a/chiko.html">Chiko</a></li>
+<li class="on" data-b="chris ameln"><a href="https://vernissagessp.com.br/a/chris-ameln.html">Chris Ameln</a></li>
+<li class="on" data-b="christine sun kim"><a href="https://vernissagessp.com.br/a/christine-sun-kim.html">Christine Sun Kim</a></li>
+<li class="on" data-b="ciccio"><a href="https://vernissagessp.com.br/a/ciccio.html">Ciccio</a></li>
+<li class="on" data-b="clara moreira"><a href="https://vernissagessp.com.br/a/clara-moreira.html" data-o="https://vernissagessp.com.br/img/p/misteriosa-manha-radiosa-galeria-lume.jpg.webp">Clara Moreira</a></li>
+<li data-b="claudia alarcon"><a href="https://vernissagessp.com.br/a/claudia-alarcon.html">Claudia Alarcón</a></li>
+<li data-b="claudia andujar"><a href="https://vernissagessp.com.br/a/claudia-andujar.html">Claudia Andujar</a></li>
+<li data-b="claudia briza"><a href="https://vernissagessp.com.br/a/claudia-briza.html">Claudia Briza</a></li>
+<li data-b="claudia marchetti"><a href="https://vernissagessp.com.br/a/claudia-marchetti.html" data-o="https://vernissagessp.com.br/img/p/o-vaso-de-ojuara-zipper-galeria.jpg.webp">Claudia Marchetti</a></li>
+<li data-b="claudia vicente"><a href="https://vernissagessp.com.br/a/claudia-vicente.html">Claudia Vicente</a></li>
+<li data-b="claudio cretti"><a href="https://vernissagessp.com.br/a/claudio-cretti.html">Cláudio Cretti</a></li>
+<li class="on" data-b="claudio pastro"><a href="https://vernissagessp.com.br/a/claudio-pastro.html">Cláudio Pastro</a></li>
+<li data-b="clovis aparecido dos santos"><a href="https://vernissagessp.com.br/a/clovis-aparecido-dos-santos.html">Clovis Aparecido dos Santos</a></li>
+<li data-b="colectivo acciones de arte (cada)"><a href="https://vernissagessp.com.br/a/colectivo-acciones-de-arte-cada.html" data-o="https://vernissagessp.com.br/img/p/democracia-radical-colectivo-acciones-de-arte-masp.jpg.webp">Colectivo Acciones de Arte (CADA)</a></li>
+<li class="on" data-b="coletivo orian"><a href="https://vernissagessp.com.br/a/coletivo-orian.html" data-o="https://vernissagessp.com.br/img/p/kaabok-nos-existimos-em-todos-os-lugares-sesc-24-de-maio.jpg.webp">Coletivo ORIAN</a></li>
+<li class="on" data-b="cristiano kana"><a href="https://vernissagessp.com.br/a/cristiano-kana.html">Cristiano Kana</a></li>
+<li data-b="cristina salgado"><a href="https://vernissagessp.com.br/a/cristina-salgado.html" data-o="https://vernissagessp.com.br/img/p/a-mae-contempla-o-mar-cristina-salgado-pinacoteca-de-sao-paulo.jpg.webp">Cristina Salgado</a></li>
+</ul></section>
+<section id="l-D"><h2>D</h2><ul>
+<li data-b="daiara tukano"><a href="https://vernissagessp.com.br/a/daiara-tukano.html" data-o="https://vernissagessp.com.br/img/p/ome-mahsa-seres-invisiveis-daiara-tukano-almeida-e-dale-millan.jpg.webp">Daiara Tukano</a></li>
+<li data-b="damian ortega"><a href="https://vernissagessp.com.br/a/damian-ortega.html" data-o="https://vernissagessp.com.br/img/p/materia-e-energia-damian-ortega-masp.jpg.webp">Damián Ortega</a></li>
+<li class="on" data-b="dani cavalier"><a href="https://vernissagessp.com.br/a/dani-cavalier.html">Dani Cavalier</a></li>
+<li data-b="daniel acosta"><a href="https://vernissagessp.com.br/a/daniel-acosta.html" data-o="https://vernissagessp.com.br/img/p/paisagem-tematica-para-um-novo-normal-verve-galeria.jpg.webp">Daniel Acosta</a></li>
+<li data-b="daniel almeida"><a href="https://vernissagessp.com.br/a/daniel-almeida.html">Daniel Almeida</a></li>
+<li data-b="daniel jorge"><a href="https://vernissagessp.com.br/a/daniel-jorge.html" data-o="https://vernissagessp.com.br/img/p/cantaria-mendes-wood-dm.jpg.webp">Daniel Jorge</a></li>
+<li data-b="daniel lannes"><a href="https://vernissagessp.com.br/a/daniel-lannes.html" data-o="https://vernissagessp.com.br/img/p/tedio-galeria-luis-maluf.jpg.webp">Daniel Lannes</a></li>
+<li data-b="daniel steegmann mangrane"><a href="https://vernissagessp.com.br/a/daniel-steegmann-mangrane.html" data-o="https://vernissagessp.com.br/img/p/uma-folha-translucida-no-lugar-dos-olhos-d-steegmann-mangrane-mendes-wood-dm-cas.jpg.webp">Daniel Steegmann Mangrané</a></li>
+<li class="on" data-b="david almeida"><a href="https://vernissagessp.com.br/a/david-almeida.html">David Almeida</a></li>
+<li data-b="denise milan"><a href="https://vernissagessp.com.br/a/denise-milan.html">Denise Milan</a></li>
+<li data-b="desali"><a href="https://vernissagessp.com.br/a/desali.html">Desali</a></li>
+<li class="on" data-b="desiree hirtenkauf"><a href="https://vernissagessp.com.br/a/desiree-hirtenkauf.html">Desirée Hirtenkauf</a></li>
+<li data-b="diana motta"><a href="https://vernissagessp.com.br/a/diana-motta.html">Diana Motta</a></li>
+<li class="on" data-b="diego bianchi"><a href="https://vernissagessp.com.br/a/diego-bianchi.html" data-o="https://vernissagessp.com.br/img/p/fossil-ficcao-diego-bianchi-galeria-vermelho.jpg.webp">Diego Bianchi</a></li>
+<li class="on" data-b="diego kohli"><a href="https://vernissagessp.com.br/a/diego-kohli.html" data-o="https://vernissagessp.com.br/img/p/danca-para-montanhas-a-gentil-carioca-sp.jpg.webp">Diego Kohli</a></li>
+<li data-b="diogo costa pinto"><a href="https://vernissagessp.com.br/a/diogo-costa-pinto.html">Diogo Costa Pinto</a></li>
+<li data-b="dora smek"><a href="https://vernissagessp.com.br/a/dora-smek.html" data-o="https://vernissagessp.com.br/img/p/estado-de-transe-central-galeria.jpg.webp">Dora Smék</a></li>
+<li class="on" data-b="douglas de souza"><a href="https://vernissagessp.com.br/a/douglas-de-souza.html">Douglas de Souza</a></li>
+<li data-b="duda breda"><a href="https://vernissagessp.com.br/a/duda-breda.html">Duda Breda</a></li>
+</ul></section>
+<section id="l-E"><h2>E</h2><ul>
+<li class="on" data-b="edgar calel"><a href="https://vernissagessp.com.br/a/edgar-calel.html" data-o="https://vernissagessp.com.br/img/p/sala-de-video-edgar-calel-masp.jpg.webp">Edgar Calel</a></li>
+<li data-b="edgard de souza"><a href="https://vernissagessp.com.br/a/edgard-de-souza.html" data-o="https://vernissagessp.com.br/img/p/shh-galeria-vermelho.jpg.webp">Edgard de Souza</a></li>
+<li data-b="edival ramosa"><a href="https://vernissagessp.com.br/a/edival-ramosa.html" data-o="https://vernissagessp.com.br/img/p/alfabeto-solare-edival-ramosa-galatea.jpg.webp">Edival Ramosa</a></li>
+<li data-b="edson pfutzenreuter"><a href="https://vernissagessp.com.br/a/edson-pfutzenreuter.html">Edson Pfutzenreuter</a></li>
+<li data-b="eduardo coimbra"><a href="https://vernissagessp.com.br/a/eduardo-coimbra.html" data-o="https://vernissagessp.com.br/img/p/abismos-urbanos-e-o-plano-celeste-galeria-lume.webp.webp">Eduardo Coimbra</a></li>
+<li data-b="eduardo mattos"><a href="https://vernissagessp.com.br/a/eduardo-mattos.html">Eduardo Mattos</a></li>
+<li data-b="efe godoy"><a href="https://vernissagessp.com.br/a/efe-godoy.html">Efe Godoy</a></li>
+<li data-b="efrain almeida"><a href="https://vernissagessp.com.br/a/efrain-almeida.html" data-o="https://vernissagessp.com.br/img/p/o-homem-nu-efrain-almeida-fortes-d-aloia-e-gabriel-galpao.jpg.webp">Efrain Almeida</a></li>
+<li data-b="elaine fontes"><a href="https://vernissagessp.com.br/a/elaine-fontes.html">Elaine Fontes</a></li>
+<li data-b="elisa arruda"><a href="https://vernissagessp.com.br/a/elisa-arruda.html" data-o="https://vernissagessp.com.br/img/p/quarto-de-hora-am-galeria.jpg.webp">Elisa Arruda</a></li>
+<li class="on" data-b="elisa sighicelli"><a href="https://vernissagessp.com.br/a/elisa-sighicelli.html" data-o="https://vernissagessp.com.br/img/p/le-amazzoni-elisa-sighicelli-galeria-leme.jpg.webp">Elisa Sighicelli</a></li>
+<li class="on" data-b="elizabeth jobim"><a href="https://vernissagessp.com.br/a/elizabeth-jobim.html">Elizabeth Jobim</a></li>
+<li data-b="elvis almeida"><a href="https://vernissagessp.com.br/a/elvis-almeida.html" data-o="https://vernissagessp.com.br/img/p/natureza-contraintuitiva-marli-matsumoto-arte-contemporanea.jpg.webp">Elvis Almeida</a></li>
+<li class="on" data-b="emanoel araujo"><a href="https://vernissagessp.com.br/a/emanoel-araujo.html">Emanoel Araujo</a></li>
+<li data-b="emanuel nassar"><a href="https://vernissagessp.com.br/a/emanuel-nassar.html">Emanuel Nassar</a></li>
+<li class="on" data-b="emer freire"><a href="https://vernissagessp.com.br/a/emer-freire.html">Emer Freire</a></li>
+<li data-b="enio sergio"><a href="https://vernissagessp.com.br/a/enio-sergio.html">Enio Sérgio</a></li>
+<li data-b="erica magalhaes"><a href="https://vernissagessp.com.br/a/erica-magalhaes.html" data-o="https://vernissagessp.com.br/img/p/bauci-a-cidade-e-os-olhos-erica-magalhaes-galeria-aura.jpg.webp">Érica Magalhães</a></li>
+<li data-b="ernesto neto"><a href="https://vernissagessp.com.br/a/ernesto-neto.html" data-o="https://vernissagessp.com.br/img/p/vonta-de-vi-dada-dada-ernesto-neto-jardins-fortes-d-aloia-e-gabriel-galeria.jpg.webp">Ernesto Neto</a></li>
+<li data-b="esther morgannah"><a href="https://vernissagessp.com.br/a/esther-morgannah.html">Esther Morgannah</a></li>
+<li class="on" data-b="estudio campana"><a href="https://vernissagessp.com.br/a/estudio-campana.html" data-o="https://vernissagessp.com.br/img/p/historia-natural-a-danca-dos-monstros-estudio-campana-centro.jpg.webp">Estúdio Campana</a></li>
+<li class="on" data-b="everson fonseca"><a href="https://vernissagessp.com.br/a/everson-fonseca.html">Everson Fonseca</a></li>
+</ul></section>
+<section id="l-F"><h2>F</h2><ul>
+<li data-b="fabiana de barros"><a href="https://vernissagessp.com.br/a/fabiana-de-barros.html" data-o="https://vernissagessp.com.br/img/p/imagens-do-interior-fabiana-de-barros-luciana-brito-galeria.jpg.webp">Fabiana de Barros</a></li>
+<li data-b="fabiana preti"><a href="https://vernissagessp.com.br/a/fabiana-preti.html">Fabiana Preti</a></li>
+<li class="on" data-b="fabio caramuru"><a href="https://vernissagessp.com.br/a/fabio-caramuru.html">Fabio Caramuru</a></li>
+<li class="on" data-b="fabio miguez"><a href="https://vernissagessp.com.br/a/fabio-miguez.html">Fabio Miguez</a></li>
+<li data-b="fabricio augusto"><a href="https://vernissagessp.com.br/a/fabricio-augusto.html" data-o="https://vernissagessp.com.br/img/p/cirio-de-nazare-do-sagrado-ao-profano-uma-extensao-do-brasil-nova-fotografia-202.jpg.webp">Fabricio Augusto</a></li>
+<li class="on" data-b="fause hauten"><a href="https://vernissagessp.com.br/a/fause-hauten.html" data-o="https://vernissagessp.com.br/img/p/residencia-fause-hauten-um-artista-em-processo-ccbb-sao-paul.jpg.webp">Fause Hauten</a></li>
+<li data-b="felipe cohen"><a href="https://vernissagessp.com.br/a/felipe-cohen.html" data-o="https://vernissagessp.com.br/img/p/o-parado-das-coisas-felipe-cohen-almeida-e-dale-millan.jpg.webp">Felipe Cohen</a></li>
+<li class="on" data-b="felipe scandelari"><a href="https://vernissagessp.com.br/a/felipe-scandelari.html" data-o="https://vernissagessp.com.br/img/p/desculpe-rafael-galeria-dezoito.jpg.webp">Felipe Scandelari</a></li>
+<li class="on" data-b="felipe visor"><a href="https://vernissagessp.com.br/a/felipe-visor.html">Felipe Visor</a></li>
+<li class="on" data-b="fellipe lopes"><a href="https://vernissagessp.com.br/a/fellipe-lopes.html" data-o="https://vernissagessp.com.br/img/p/resiliencias-museu-da-imigracao.jpg.webp">Fellipe Lopes</a></li>
+<li data-b="fernanda pacca"><a href="https://vernissagessp.com.br/a/fernanda-pacca.html">Fernanda Pacca</a></li>
+<li data-b="fernanda pompermayer"><a href="https://vernissagessp.com.br/a/fernanda-pompermayer.html" data-o="https://vernissagessp.com.br/img/p/uma-coisa-leva-a-outra-galeria-luis-maluf.jpg.webp">Fernanda Pompermayer</a></li>
+<li data-b="fernanda valadares"><a href="https://vernissagessp.com.br/a/fernanda-valadares.html" data-o="https://vernissagessp.com.br/img/p/khamoshi-galeria-aura.jpg.webp">Fernanda Valadares</a></li>
+<li class="on" data-b="fernando lemos"><a href="https://vernissagessp.com.br/a/fernando-lemos.html" data-o="https://vernissagessp.com.br/img/p/fernando-lemos-quanto-mais-desejo-mais-invento-o-que-vejo-im.webp.webp">Fernando Lemos</a></li>
+<li class="on" data-b="fernando moletta"><a href="https://vernissagessp.com.br/a/fernando-moletta.html">Fernando Moletta</a></li>
+<li class="on" data-b="flavia fabbriziani"><a href="https://vernissagessp.com.br/a/flavia-fabbriziani.html">Flavia Fabbriziani</a></li>
+<li data-b="flavia junqueira"><a href="https://vernissagessp.com.br/a/flavia-junqueira.html" data-o="https://vernissagessp.com.br/img/p/tudo-que-inventei-aconteceu-flavia-junqueira-zipper-galeria.jpg.webp">Flávia Junqueira</a></li>
+<li class="on" data-b="flavio rossi"><a href="https://vernissagessp.com.br/a/flavio-rossi.html">Flavio Rossi</a></li>
+<li class="on" data-b="florian raiss"><a href="https://vernissagessp.com.br/a/florian-raiss.html" data-o="https://vernissagessp.com.br/img/p/entre-parenteses-a-arte-de-florian-raiss-paco-das-artes.png.webp">Florian Raiss</a></li>
+<li class="on" data-b="francisco galeno"><a href="https://vernissagessp.com.br/a/francisco-galeno.html" data-o="https://vernissagessp.com.br/img/p/galeno-o-misterio-do-simples-caixa-cultural-sao-paulo.jpg.webp">Francisco Galeno</a></li>
+<li data-b="frederico filippi"><a href="https://vernissagessp.com.br/a/frederico-filippi.html" data-o="https://vernissagessp.com.br/img/p/irracional-marli-matsumoto-arte-contemporanea.jpg.webp">Frederico Filippi</a></li>
+<li class="on" data-b="frederico ravioli"><a href="https://vernissagessp.com.br/a/frederico-ravioli.html">Frederico Ravioli</a></li>
+<li data-b="frei agostinho de jesus"><a href="https://vernissagessp.com.br/a/frei-agostinho-de-jesus.html">Frei Agostinho de Jesus</a></li>
+<li class="on" data-b="frida harari sitton"><a href="https://vernissagessp.com.br/a/frida-harari-sitton.html">Frida Harari Sitton</a></li>
+<li class="on" data-b="fyodor pavlov andreevich"><a href="https://vernissagessp.com.br/a/fyodor-pavlov-andreevich.html">Fyodor Pavlov Andreevich</a></li>
+</ul></section>
+<section id="l-G"><h2>G</h2><ul>
+<li class="on" data-b="gabriel bonatto"><a href="https://vernissagessp.com.br/a/gabriel-bonatto.html">Gabriel Bonatto</a></li>
+<li data-b="gabriel omep"><a href="https://vernissagessp.com.br/a/gabriel-omep.html" data-o="https://vernissagessp.com.br/img/p/mitologias-do-misterio-gabriel-omep-casa-de-cultura-do-parque.jpg.webp">Gabriel Omep</a></li>
+<li class="on" data-b="gabriel pessoto"><a href="https://vernissagessp.com.br/a/gabriel-pessoto.html">Gabriel Pessoto</a></li>
+<li data-b="gabriel ussami"><a href="https://vernissagessp.com.br/a/gabriel-ussami.html">Gabriel Ussami</a></li>
+<li data-b="gabriela siqueira"><a href="https://vernissagessp.com.br/a/gabriela-siqueira.html">Gabriela Siqueira</a></li>
+<li data-b="gabriella arantes"><a href="https://vernissagessp.com.br/a/gabriella-arantes.html">Gabriella Arantes</a></li>
+<li data-b="gabrilandia"><a href="https://vernissagessp.com.br/a/gabrilandia.html">Gabrilândia</a></li>
+<li data-b="gaspar gasparian"><a href="https://vernissagessp.com.br/a/gaspar-gasparian.html">Gaspar Gasparian</a></li>
+<li data-b="george love"><a href="https://vernissagessp.com.br/a/george-love.html">George Love</a></li>
+<li data-b="germana monte-mor"><a href="https://vernissagessp.com.br/a/germana-monte-mor.html" data-o="https://vernissagessp.com.br/img/p/geologia-da-forma-germana-monte-mor-galeria-leme.jpg.webp">Germana Monte-Mór</a></li>
+<li data-b="gi monteiro"><a href="https://vernissagessp.com.br/a/gi-monteiro.html">Gi Monteiro</a></li>
+<li data-b="giba gomes"><a href="https://vernissagessp.com.br/a/giba-gomes.html">Giba Gomes</a></li>
+<li data-b="gilberto alexandre sobrinho"><a href="https://vernissagessp.com.br/a/gilberto-alexandre-sobrinho.html">Gilberto Alexandre Sobrinho</a></li>
+<li data-b="gio soifer"><a href="https://vernissagessp.com.br/a/gio-soifer.html">Gio Soifer</a></li>
+<li data-b="giovani fantauzzi"><a href="https://vernissagessp.com.br/a/giovani-fantauzzi.html">Giovani Fantauzzi</a></li>
+<li data-b="giovanna mitrani"><a href="https://vernissagessp.com.br/a/giovanna-mitrani.html">Giovanna Mitrani</a></li>
+<li data-b="gisele hasler"><a href="https://vernissagessp.com.br/a/gisele-hasler.html">Gisele Hasler</a></li>
+<li data-b="giulia bianchi"><a href="https://vernissagessp.com.br/a/giulia-bianchi.html">Giulia Bianchi</a></li>
+<li data-b="glauco rodrigues"><a href="https://vernissagessp.com.br/a/glauco-rodrigues.html" data-o="https://vernissagessp.com.br/img/p/glauco-rodrigues-devorador-de-imagens-galatea.jpg.webp">Glauco Rodrigues</a></li>
+<li data-b="grada kilomba"><a href="https://vernissagessp.com.br/a/grada-kilomba.html" data-o="https://vernissagessp.com.br/img/p/o-barco-sesc-pompeia.jpg.webp">Grada Kilomba</a></li>
+<li class="on" data-b="gretta sarfaty"><a href="https://vernissagessp.com.br/a/gretta-sarfaty.html" data-o="https://vernissagessp.com.br/img/p/diafana-gretta-sarfaty-museu-judaico-de-sao-paulo.jpg.webp">Gretta Sarfaty</a></li>
+<li class="on" data-b="gu da cei"><a href="https://vernissagessp.com.br/a/gu-da-cei.html">Gu da Cei</a></li>
+<li class="on" data-b="gui teixeira"><a href="https://vernissagessp.com.br/a/gui-teixeira.html" data-o="https://vernissagessp.com.br/img/p/uma-obra-pintura-sem-fim-pinacoteca-de-sao-paulo.jpg.webp">Gui Teixeira</a></li>
+<li data-b="guilherme santos da silva"><a href="https://vernissagessp.com.br/a/guilherme-santos-da-silva.html" data-o="https://vernissagessp.com.br/img/p/sempre-acesa-galeria-luis-maluf.jpg.webp">Guilherme Santos da Silva</a></li>
+<li data-b="gunga guerra"><a href="https://vernissagessp.com.br/a/gunga-guerra.html">Gunga Guerra</a></li>
+<li class="on" data-b="gustavo silvamaral"><a href="https://vernissagessp.com.br/a/gustavo-silvamaral.html">Gustavo Silvamaral</a></li>
+</ul></section>
+<section id="l-H"><h2>H</h2><ul>
+<li class="on" data-b="hector babenco"><a href="https://vernissagessp.com.br/a/hector-babenco.html" data-o="https://vernissagessp.com.br/img/p/ocupacao-hector-babenco-itau-cultural.jpg.webp">Hector Babenco</a></li>
+<li class="on" data-b="heinz mack"><a href="https://vernissagessp.com.br/a/heinz-mack.html">Heinz Mack</a></li>
+<li class="on" data-b="helio oiticica"><a href="https://vernissagessp.com.br/a/helio-oiticica.html">Hélio Oiticica</a></li>
+<li class="on" data-b="henrique cutait"><a href="https://vernissagessp.com.br/a/henrique-cutait.html">Henrique Cutait</a></li>
+<li data-b="henrique detomi"><a href="https://vernissagessp.com.br/a/henrique-detomi.html" data-o="https://vernissagessp.com.br/img/p/no-corpo-e-na-paisagem-o-que-resta-e-o-po-henrique-detomi-zipper-galeria.jpg.webp">Henrique Detomi</a></li>
+<li class="on" data-b="hermelindo fiaminghi"><a href="https://vernissagessp.com.br/a/hermelindo-fiaminghi.html">Hermelindo Fiaminghi</a></li>
+</ul></section>
+<section id="l-I"><h2>I</h2><ul>
+<li data-b="ieda iane"><a href="https://vernissagessp.com.br/a/ieda-iane.html">Ieda Iane</a></li>
+<li data-b="igor romana"><a href="https://vernissagessp.com.br/a/igor-romana.html">Igor Romana</a></li>
+<li data-b="inou"><a href="https://vernissagessp.com.br/a/inou.html">Inou</a></li>
+<li data-b="iran do espirito santo"><a href="https://vernissagessp.com.br/a/iran-do-espirito-santo.html" data-o="https://vernissagessp.com.br/img/p/pecas-frias-o-desenho-iran-do-espirito-santo-fortes-d-aloia-e-gabriel-galeria.jpg.webp">Iran do Espírito Santo</a></li>
+<li data-b="isabelle passos"><a href="https://vernissagessp.com.br/a/isabelle-passos.html" data-o="https://vernissagessp.com.br/img/p/incorporeo-e-o-desejo-danielian-sao-paulo.jpg.webp">Isabelle Passos</a></li>
+<li class="on" data-b="ismael nery"><a href="https://vernissagessp.com.br/a/ismael-nery.html" data-o="https://vernissagessp.com.br/img/p/ismael-nery-armadilha-moderna-pinacoteca-de-sao-paulo.jpg.webp">Ismael Nery</a></li>
+<li class="on" data-b="ivan campos"><a href="https://vernissagessp.com.br/a/ivan-campos.html" data-o="https://vernissagessp.com.br/img/p/hino-as-galaxias-almeida-dale.jpg.webp">Ivan Campos</a></li>
+</ul></section>
+<section id="l-J"><h2>J</h2><ul>
+<li data-b="jacque faus"><a href="https://vernissagessp.com.br/a/jacque-faus.html">Jacque Faus</a></li>
+<li class="on" data-b="jacqueline humphries"><a href="https://vernissagessp.com.br/a/jacqueline-humphries.html">Jacqueline Humphries</a></li>
+<li data-b="jacson trierveiler"><a href="https://vernissagessp.com.br/a/jacson-trierveiler.html">Jacson Trierveiler</a></li>
+<li class="on" data-b="jaider esbell"><a href="https://vernissagessp.com.br/a/jaider-esbell.html">Jaider Esbell</a></li>
+<li data-b="jamac — jardim miriam arte clube"><a href="https://vernissagessp.com.br/a/jamac-jardim-miriam-arte-clube.html" data-o="https://vernissagessp.com.br/img/p/ocupacao-jamac-galeria-vermelho.jpg.webp">JAMAC — Jardim Miriam Arte Clube</a></li>
+<li class="on" data-b="james rowland"><a href="https://vernissagessp.com.br/a/james-rowland.html">James Rowland</a></li>
+<li class="on" data-b="jane jin kaisen"><a href="https://vernissagessp.com.br/a/jane-jin-kaisen.html">Jane Jin Kaisen</a></li>
+<li data-b="janet vollebregt"><a href="https://vernissagessp.com.br/a/janet-vollebregt.html" data-o="https://vernissagessp.com.br/img/p/fluxos-janet-vollebregt-galeria-luis-maluf.jpg.webp">Janet Vollebregt</a></li>
+<li data-b="jaques faing"><a href="https://vernissagessp.com.br/a/jaques-faing.html">Jaques Faing</a></li>
+<li data-b="jarbas lopes"><a href="https://vernissagessp.com.br/a/jarbas-lopes.html" data-o="https://vernissagessp.com.br/img/p/nome-ar-galeria-luisa-strina.jpg.webp">Jarbas Lopes</a></li>
+<li data-b="jean claracq"><a href="https://vernissagessp.com.br/a/jean-claracq.html" data-o="https://vernissagessp.com.br/img/p/deboussole-jean-claracq.jpg.webp">Jean Claracq</a></li>
+<li data-b="jean manzon"><a href="https://vernissagessp.com.br/a/jean-manzon.html" data-o="https://vernissagessp.com.br/img/p/50-anos-sem-jk-mis-museu-da-imagem-e-do-som.jpg.webp">Jean Manzon</a></li>
+<li data-b="jeane terra"><a href="https://vernissagessp.com.br/a/jeane-terra.html" data-o="https://vernissagessp.com.br/img/p/invencao-da-paisagem-memoria-casa-seva.jpg.webp">Jeane Terra</a></li>
+<li data-b="jessica costa"><a href="https://vernissagessp.com.br/a/jessica-costa.html" data-o="https://vernissagessp.com.br/img/p/aquilo-que-nao-cabe-zipper-galeria.jpg.webp">Jessica Costa</a></li>
+<li class="on" data-b="jesus soto"><a href="https://vernissagessp.com.br/a/jesus-soto.html" data-o="https://vernissagessp.com.br/img/p/jesus-soto-masp.jpg.webp">Jesús Soto</a></li>
+<li data-b="joan miro"><a href="https://vernissagessp.com.br/a/joan-miro.html" data-o="https://vernissagessp.com.br/img/p/joan-miro-mestre-das-formas-mab-faap-acervo.jpg.webp">Joan Miró</a></li>
+<li data-b="joao faveret"><a href="https://vernissagessp.com.br/a/joao-faveret.html">João Faveret</a></li>
+<li data-b="joao luiz musa"><a href="https://vernissagessp.com.br/a/joao-luiz-musa.html" data-o="https://vernissagessp.com.br/img/p/ver-o-mundo-luciana-brito-galeria.webp.webp">João Luiz Musa</a></li>
+<li class="on" data-b="joao maria gusmao"><a href="https://vernissagessp.com.br/a/joao-maria-gusmao.html" data-o="https://vernissagessp.com.br/img/p/mare-baixa-fortes-d-aloia-galpao.jpg.webp">João Maria Gusmão</a></li>
+<li class="on" data-b="joao nascimento"><a href="https://vernissagessp.com.br/a/joao-nascimento.html">João Nascimento</a></li>
+<li data-b="joao rietmann"><a href="https://vernissagessp.com.br/a/joao-rietmann.html">João Rietmann</a></li>
+<li class="on" data-b="joao trevisan"><a href="https://vernissagessp.com.br/a/joao-trevisan.html">João Trevisan</a></li>
+<li data-b="joeun kim aatchim"><a href="https://vernissagessp.com.br/a/joeun-kim-aatchim.html" data-o="https://vernissagessp.com.br/img/p/miss-ceilingfan-ad-nauseam-joeun-kim-aatchim-almeida-e-dale-millan.jpg.webp">Joeun Kim Aatchim</a></li>
+<li class="on" data-b="johanna calle"><a href="https://vernissagessp.com.br/a/johanna-calle.html" data-o="https://vernissagessp.com.br/img/p/longitudes-johanna-calle-galeria-marilia-razuk.jpg.webp">Johanna Calle</a></li>
+<li data-b="jose bento"><a href="https://vernissagessp.com.br/a/jose-bento.html" data-o="https://vernissagessp.com.br/img/p/mao-amiga-jose-bento-a-gentil-carioca-sp.jpg.webp">José Bento</a></li>
+<li data-b="jose bernardo cardoso junior"><a href="https://vernissagessp.com.br/a/jose-bernardo-cardoso-junior.html" data-o="https://vernissagessp.com.br/img/p/cardosinho-acervo-especial-galeria-estacao.jpg.webp">José Bernardo Cardoso Júnior</a></li>
+<li class="on" data-b="jose damasceno"><a href="https://vernissagessp.com.br/a/jose-damasceno.html">José Damasceno</a></li>
+<li data-b="jose patricio"><a href="https://vernissagessp.com.br/a/jose-patricio.html">José Patrício</a></li>
+<li class="on" data-b="joseca yanomami"><a href="https://vernissagessp.com.br/a/joseca-yanomami.html">Joseca Yanomami</a></li>
+<li data-b="josef hofer"><a href="https://vernissagessp.com.br/a/josef-hofer.html">Josef Hofer</a></li>
+<li class="on" data-b="josias teofilo"><a href="https://vernissagessp.com.br/a/josias-teofilo.html" data-o="https://vernissagessp.com.br/img/p/tudo-que-paira-josias-teofilo-mis-museu-da-imagem-e-do-som.jpg.webp">Josias Teófilo</a></li>
+<li data-b="judy chicago"><a href="https://vernissagessp.com.br/a/judy-chicago.html">Judy Chicago</a></li>
+<li data-b="julia pereira"><a href="https://vernissagessp.com.br/a/julia-pereira.html">Julia Pereira</a></li>
+<li class="on" data-b="juliana dos santos"><a href="https://vernissagessp.com.br/a/juliana-dos-santos.html" data-o="https://vernissagessp.com.br/img/p/o-que-fica-depois-que-o-azul-se-vai-galeria-luisa-strina.jpg.webp">Juliana dos Santos</a></li>
+<li class="on" data-b="julio le parc"><a href="https://vernissagessp.com.br/a/julio-le-parc.html">Julio Le Parc</a></li>
+</ul></section>
+<section id="l-K"><h2>K</h2><ul>
+<li class="on" data-b="kansai noguchi"><a href="https://vernissagessp.com.br/a/kansai-noguchi.html">Kansai Noguchi</a></li>
+<li class="on" data-b="karen de picciotto"><a href="https://vernissagessp.com.br/a/karen-de-picciotto.html">Karen de Picciotto</a></li>
+<li data-b="karla koehler"><a href="https://vernissagessp.com.br/a/karla-koehler.html">Karla Koehler</a></li>
+<li class="on" data-b="kaya agari"><a href="https://vernissagessp.com.br/a/kaya-agari.html" data-o="https://vernissagessp.com.br/img/p/linhas-de-origem-casa-de-cultura-do-parque.jpg.webp">Kaya Agari</a></li>
+<li data-b="kilian glasner"><a href="https://vernissagessp.com.br/a/kilian-glasner.html" data-o="https://vernissagessp.com.br/img/p/territorio-de-disputa-galeria-lume.jpg.webp">Kilian Glasner</a></li>
+<li class="on" data-b="kim gordon"><a href="https://vernissagessp.com.br/a/kim-gordon.html">Kim Gordon</a></li>
+<li data-b="kuenan mayu"><a href="https://vernissagessp.com.br/a/kuenan-mayu.html">Kuenan Mayu</a></li>
+</ul></section>
+<section id="l-L"><h2>L</h2><ul>
+<li data-b="la chola poblete"><a href="https://vernissagessp.com.br/a/la-chola-poblete.html" data-o="https://vernissagessp.com.br/img/p/pop-andino-la-chola-poblete-masp.jpg.webp">La Chola Poblete</a></li>
+<li data-b="laura belem"><a href="https://vernissagessp.com.br/a/laura-belem.html">Laura Belém</a></li>
+<li data-b="laura villarosa"><a href="https://vernissagessp.com.br/a/laura-villarosa.html">Laura Villarosa</a></li>
+<li class="on" data-b="leandersson"><a href="https://vernissagessp.com.br/a/leandersson.html">Leandersson</a></li>
+<li class="on" data-b="leao serva"><a href="https://vernissagessp.com.br/a/leao-serva.html" data-o="https://vernissagessp.com.br/img/p/caleidoscopio-xapiri-yanomami-mis-museu-da-imagem-e-do-som.jpg.webp">Leão Serva</a></li>
+<li data-b="liane roditi"><a href="https://vernissagessp.com.br/a/liane-roditi.html">Liane Roditi</a></li>
+<li class="on" data-b="lidia lisboa"><a href="https://vernissagessp.com.br/a/lidia-lisboa.html">Lídia Lisboa</a></li>
+<li class="on" data-b="lorenzo muratorio"><a href="https://vernissagessp.com.br/a/lorenzo-muratorio.html">Lorenzo Muratorio</a></li>
+<li class="on" data-b="luana vitra"><a href="https://vernissagessp.com.br/a/luana-vitra.html" data-o="https://vernissagessp.com.br/img/p/luana-vitra-bandeira-branca-pinacoteca-de-sao-paulo.jpg.webp">Luana Vitra</a></li>
+<li class="on" data-b="lucas almeida"><a href="https://vernissagessp.com.br/a/lucas-almeida.html" data-o="https://vernissagessp.com.br/img/p/tecnologias-baixas-galeria-pilar.jpg.webp">Lucas Almeida</a></li>
+<li data-b="lucas matoso"><a href="https://vernissagessp.com.br/a/lucas-matoso.html">Lucas Matoso</a></li>
+<li class="on" data-b="lucas quintas"><a href="https://vernissagessp.com.br/a/lucas-quintas.html">Lucas Quintas</a></li>
+<li data-b="lucas simoes"><a href="https://vernissagessp.com.br/a/lucas-simoes.html" data-o="https://vernissagessp.com.br/img/p/lava-olhos-de-emergencia-casa-triangulo.jpg.webp">Lucas Simões</a></li>
+<li class="on" data-b="lucia koch"><a href="https://vernissagessp.com.br/a/lucia-koch.html">Lucia Koch</a></li>
+<li data-b="lucia nogueira"><a href="https://vernissagessp.com.br/a/lucia-nogueira.html" data-o="https://vernissagessp.com.br/img/p/smoke-lucia-nogueira-gomide-e-co.jpg.webp">Lucia Nogueira</a></li>
+<li data-b="luciana arantes"><a href="https://vernissagessp.com.br/a/luciana-arantes.html">Luciana Arantes</a></li>
+<li class="on" data-b="luis fernando verissimo"><a href="https://vernissagessp.com.br/a/luis-fernando-verissimo.html" data-o="https://vernissagessp.com.br/img/p/tracando-verissimo-fiesp.jpg.webp">Luis Fernando Verissimo</a></li>
+<li data-b="luisa bresser"><a href="https://vernissagessp.com.br/a/luisa-bresser.html">Luisa Bresser</a></li>
+<li class="on" data-b="luisa martins"><a href="https://vernissagessp.com.br/a/luisa-martins.html">Luísa Martins</a></li>
+<li data-b="luisa matsushita"><a href="https://vernissagessp.com.br/a/luisa-matsushita.html" data-o="https://vernissagessp.com.br/img/p/tudo-que-eu-sei-eu-aprendi-a-noite-luisa-matsushita-cultura-artistica.jpg.webp">Luísa Matsushita</a></li>
+<li data-b="luise weiss"><a href="https://vernissagessp.com.br/a/luise-weiss.html">Luise Weiss</a></li>
+<li class="on" data-b="luiz 83"><a href="https://vernissagessp.com.br/a/luiz-83.html">Luiz 83</a></li>
+<li data-b="luiz carlos paulino"><a href="https://vernissagessp.com.br/a/luiz-carlos-paulino.html" data-o="https://vernissagessp.com.br/img/p/ceu-de-concreto-luiz-carlos-paulino-central-galeria.jpg.webp">Luiz Carlos Paulino</a></li>
+<li data-b="luiz fukushiro"><a href="https://vernissagessp.com.br/a/luiz-fukushiro.html" data-o="https://vernissagessp.com.br/img/p/tinta-sobre-memoria-museu-da-imigracao.png.webp">Luiz Fukushiro</a></li>
+<li class="on" data-b="luiz gonzaga"><a href="https://vernissagessp.com.br/a/luiz-gonzaga.html" data-o="https://vernissagessp.com.br/img/p/ocupacao-luiz-gonzaga-itau-cultural.jpg.webp">Luiz Gonzaga</a></li>
+<li class="on" data-b="luiz roque"><a href="https://vernissagessp.com.br/a/luiz-roque.html" data-o="https://vernissagessp.com.br/img/p/luiz-roque-urubu-pinacoteca-de-sao-paulo.jpg.webp">Luiz Roque</a></li>
+<li class="on" data-b="luiz sacilotto"><a href="https://vernissagessp.com.br/a/luiz-sacilotto.html">Luiz Sacilotto</a></li>
+<li data-b="luiz zerbini"><a href="https://vernissagessp.com.br/a/luiz-zerbini.html" data-o="https://vernissagessp.com.br/img/p/estrelas-escolhidas-luiz-zerbini-instituto-tomie-ohtake.jpg.webp">Luiz Zerbini</a></li>
+<li data-b="luiza lukah"><a href="https://vernissagessp.com.br/a/luiza-lukah.html">Luiza Lukah</a></li>
+<li class="on" data-b="lydia okumura"><a href="https://vernissagessp.com.br/a/lydia-okumura.html">Lydia Okumura</a></li>
+<li class="on" data-b="lygia pape"><a href="https://vernissagessp.com.br/a/lygia-pape.html" data-o="https://vernissagessp.com.br/img/p/sendo-lygia-pape-mendes-wood-dm-casa-iramaia.jpg.webp">Lygia Pape</a></li>
+</ul></section>
+<section id="l-M"><h2>M</h2><ul>
+<li data-b="maazo heck"><a href="https://vernissagessp.com.br/a/maazo-heck.html">Maazo Heck</a></li>
+<li class="on" data-b="madalena dos santos reinbolt"><a href="https://vernissagessp.com.br/a/madalena-dos-santos-reinbolt.html">Madalena dos Santos Reinbolt</a></li>
+<li data-b="madu peruzzo"><a href="https://vernissagessp.com.br/a/madu-peruzzo.html">Madu Peruzzo</a></li>
+<li data-b="maltchique"><a href="https://vernissagessp.com.br/a/maltchique.html">Maltchique</a></li>
+<li data-b="manoel veiga"><a href="https://vernissagessp.com.br/a/manoel-veiga.html">Manoel Veiga</a></li>
+<li class="on" data-b="manuel herreros"><a href="https://vernissagessp.com.br/a/manuel-herreros.html">Manuel Herreros</a></li>
+<li data-b="manuela costa lima"><a href="https://vernissagessp.com.br/a/manuela-costa-lima.html">Manuela Costa Lima</a></li>
+<li class="on" data-b="marcelle nascimento"><a href="https://vernissagessp.com.br/a/marcelle-nascimento.html">Marcelle Nascimento</a></li>
+<li class="on" data-b="marcelo pacheco"><a href="https://vernissagessp.com.br/a/marcelo-pacheco.html">Marcelo Pacheco</a></li>
+<li data-b="marcia grostein"><a href="https://vernissagessp.com.br/a/marcia-grostein.html" data-o="https://vernissagessp.com.br/img/p/pull-pulso-luciana-brito-galeria.webp.webp">Marcia Grostein</a></li>
+<li class="on" data-b="marcus vinicius"><a href="https://vernissagessp.com.br/a/marcus-vinicius.html" data-o="https://vernissagessp.com.br/img/p/desenhos-galeria-marcelo-guarnieri.jpg.webp">Marcus Vinícius</a></li>
+<li data-b="margarida l. kanciukaitis pandolfo"><a href="https://vernissagessp.com.br/a/margarida-l-kanciukaitis-pandolfo.html" data-o="https://vernissagessp.com.br/img/p/assim-bordei-meus-sonhos-margarida-l-kanciukaitis-pandolfo-museu-da-imigracao.jpg.webp">Margarida L. Kanciukaitis Pandolfo</a></li>
+<li class="on" data-b="mari dagli"><a href="https://vernissagessp.com.br/a/mari-dagli.html">Mari Dagli</a></li>
+<li data-b="maria do carmo verdi"><a href="https://vernissagessp.com.br/a/maria-do-carmo-verdi.html">Maria do Carmo Verdi</a></li>
+<li data-b="maria helena andres"><a href="https://vernissagessp.com.br/a/maria-helena-andres.html">Maria Helena Andrés</a></li>
+<li data-b="mariana guardani"><a href="https://vernissagessp.com.br/a/mariana-guardani.html">Mariana Guardani</a></li>
+<li data-b="mariana longo"><a href="https://vernissagessp.com.br/a/mariana-longo.html">Mariana Longo</a></li>
+<li data-b="mariana rocha"><a href="https://vernissagessp.com.br/a/mariana-rocha.html" data-o="https://vernissagessp.com.br/img/p/espaco-profundo-a-gentil-carioca-sp.jpg.webp">Mariana Rocha</a></li>
+<li data-b="marina camargo"><a href="https://vernissagessp.com.br/a/marina-camargo.html" data-o="https://vernissagessp.com.br/img/p/sistema-mundo-marina-camargo-galeria-superficie.jpg.webp">Marina Camargo</a></li>
+<li data-b="marina cespe"><a href="https://vernissagessp.com.br/a/marina-cespe.html">Marina Cespe</a></li>
+<li data-b="marina hachem"><a href="https://vernissagessp.com.br/a/marina-hachem.html" data-o="https://vernissagessp.com.br/img/p/the-color-of-time-casa-triangulo.webp.webp">Marina Hachem</a></li>
+<li data-b="marina rodrigues"><a href="https://vernissagessp.com.br/a/marina-rodrigues.html">Marina Rodrigues</a></li>
+<li data-b="marina sadala"><a href="https://vernissagessp.com.br/a/marina-sadala.html">Marina Sadala</a></li>
+<li data-b="marina sader"><a href="https://vernissagessp.com.br/a/marina-sader.html">Marina Sader</a></li>
+<li data-b="marina weffort"><a href="https://vernissagessp.com.br/a/marina-weffort.html">Marina Weffort</a></li>
+<li data-b="marinalva rosa"><a href="https://vernissagessp.com.br/a/marinalva-rosa.html">Marinalva Rosa</a></li>
+<li data-b="marion de martino"><a href="https://vernissagessp.com.br/a/marion-de-martino.html">Marion De Martino</a></li>
+<li class="on" data-b="marlan cotrim"><a href="https://vernissagessp.com.br/a/marlan-cotrim.html">Marlan Cotrim</a></li>
+<li class="on" data-b="marlene barros"><a href="https://vernissagessp.com.br/a/marlene-barros.html" data-o="https://vernissagessp.com.br/img/p/marlene-barros-tecitura-do-feminino-ccbb-sao-paulo.jpg.webp">Marlene Barros</a></li>
+<li data-b="marta strambi"><a href="https://vernissagessp.com.br/a/marta-strambi.html">Marta Strambi</a></li>
+<li class="on" data-b="martin parr"><a href="https://vernissagessp.com.br/a/martin-parr.html" data-o="https://vernissagessp.com.br/img/p/mundo-pequeno-fiesp.jpg.webp">Martin Parr</a></li>
+<li data-b="marysia portinari"><a href="https://vernissagessp.com.br/a/marysia-portinari.html">Marysia Portinari</a></li>
+<li data-b="masao yamamoto"><a href="https://vernissagessp.com.br/a/masao-yamamoto.html" data-o="https://vernissagessp.com.br/img/p/masao-yamamoto-individual-galeria-marcelo-guarnieri.jpg.webp">Masao Yamamoto</a></li>
+<li data-b="mateo lopez"><a href="https://vernissagessp.com.br/a/mateo-lopez.html">Mateo López</a></li>
+<li class="on" data-b="mateo manaure"><a href="https://vernissagessp.com.br/a/mateo-manaure.html">Mateo Manaure</a></li>
+<li class="on" data-b="matheus machado"><a href="https://vernissagessp.com.br/a/matheus-machado.html">Matheus Machado</a></li>
+<li class="on" data-b="mauricio parra"><a href="https://vernissagessp.com.br/a/mauricio-parra.html">Mauricio Parra</a></li>
+<li data-b="mauricius farina"><a href="https://vernissagessp.com.br/a/mauricius-farina.html">Mauricius Farina</a></li>
+<li data-b="mauro restiffe"><a href="https://vernissagessp.com.br/a/mauro-restiffe.html" data-o="https://vernissagessp.com.br/img/p/onda-avalanche-vulcao-mauro-restiffe-fortes-d-aloia-e-gabriel-galeria.jpg.webp">Mauro Restiffe</a></li>
+<li data-b="maya weishof"><a href="https://vernissagessp.com.br/a/maya-weishof.html" data-o="https://vernissagessp.com.br/img/p/quarto-de-mascaras-maya-weishof-almeida-e-dale-millan.jpg.webp">Maya Weishof</a></li>
+<li class="on" data-b="melissa de oliveira"><a href="https://vernissagessp.com.br/a/melissa-de-oliveira.html" data-o="https://vernissagessp.com.br/img/p/sequencia-ritmada-melissa-de-oliveira-galeria-vermelho.jpg.webp">Melissa de Oliveira</a></li>
+<li data-b="mexa"><a href="https://vernissagessp.com.br/a/mexa.html">MEXA</a></li>
+<li class="on" data-b="michael naify"><a href="https://vernissagessp.com.br/a/michael-naify.html" data-o="https://vernissagessp.com.br/img/p/origens-museu-lasar-segall.jpg.webp">Michael Naify</a></li>
+<li data-b="michaela a f"><a href="https://vernissagessp.com.br/a/michaela-a-f.html">Michaela A F</a></li>
+<li data-b="michelle rosset"><a href="https://vernissagessp.com.br/a/michelle-rosset.html">Michelle Rosset</a></li>
+<li data-b="miguel penha"><a href="https://vernissagessp.com.br/a/miguel-penha.html">Miguel Penha</a></li>
+<li class="on" data-b="mitsy queiroz"><a href="https://vernissagessp.com.br/a/mitsy-queiroz.html">Mitsy Queiroz</a></li>
+<li data-b="moara tupinamba"><a href="https://vernissagessp.com.br/a/moara-tupinamba.html">Moara Tupinambá</a></li>
+<li class="on" data-b="moffat takadiwa"><a href="https://vernissagessp.com.br/a/moffat-takadiwa.html">Moffat Takadiwa</a></li>
+<li data-b="monica ventura"><a href="https://vernissagessp.com.br/a/monica-ventura.html" data-o="https://vernissagessp.com.br/img/p/antes-da-forma-o-encanto-monica-ventura-galeria-nara-roesler.jpg.webp">Mônica Ventura</a></li>
+<li class="on" data-b="montez magno"><a href="https://vernissagessp.com.br/a/montez-magno.html">Montez Magno</a></li>
+<li data-b="mucki botkay"><a href="https://vernissagessp.com.br/a/mucki-botkay.html" data-o="https://vernissagessp.com.br/img/p/mucki-botkay-pinturas-bordadas-galatea.jpg.webp">Mucki Botkay</a></li>
+</ul></section>
+<section id="l-N"><h2>N</h2><ul>
+<li data-b="naia ceschin"><a href="https://vernissagessp.com.br/a/naia-ceschin.html">Naia Ceschin</a></li>
+<li data-b="naira pennacchi"><a href="https://vernissagessp.com.br/a/naira-pennacchi.html">Naira Pennacchi</a></li>
+<li data-b="natha calhova"><a href="https://vernissagessp.com.br/a/natha-calhova.html">Natha Calhova</a></li>
+<li data-b="nazas"><a href="https://vernissagessp.com.br/a/nazas.html">Nazas</a></li>
+<li data-b="nelson felix"><a href="https://vernissagessp.com.br/a/nelson-felix.html" data-o="https://vernissagessp.com.br/img/p/beijo-de-lingua-mac-usp.webp.webp">Nelson Felix</a></li>
+<li data-b="neyde joppert"><a href="https://vernissagessp.com.br/a/neyde-joppert.html">Neyde Joppert</a></li>
+<li data-b="nicole leite"><a href="https://vernissagessp.com.br/a/nicole-leite.html">Nicole Leite</a></li>
+<li class="on" data-b="nilda neves"><a href="https://vernissagessp.com.br/a/nilda-neves.html" data-o="https://vernissagessp.com.br/img/p/o-enigma-da-pedra-gomide-co.webp.webp">Nilda Neves</a></li>
+<li data-b="nina horikawa"><a href="https://vernissagessp.com.br/a/nina-horikawa.html">Nina Horikawa</a></li>
+<li data-b="nino kapanadze"><a href="https://vernissagessp.com.br/a/nino-kapanadze.html" data-o="https://vernissagessp.com.br/img/p/abstencoes-uma-miragem-mas-permanente-nino-kapanadze-almeida-e-dale-millan.jpg.webp">Nino Kapanadze</a></li>
+<li class="on" data-b="nuno ramos"><a href="https://vernissagessp.com.br/a/nuno-ramos.html">Nuno Ramos</a></li>
+</ul></section>
+<section id="l-O"><h2>O</h2><ul>
+<li class="on" data-b="olinda tupinamba"><a href="https://vernissagessp.com.br/a/olinda-tupinamba.html">Olinda Tupinambá</a></li>
+<li data-b="olivia lacerda"><a href="https://vernissagessp.com.br/a/olivia-lacerda.html">Olívia Lacerda</a></li>
+<li class="on" data-b="orima"><a href="https://vernissagessp.com.br/a/orima.html">Orimà</a></li>
+<li data-b="oriol vilanova"><a href="https://vernissagessp.com.br/a/oriol-vilanova.html" data-o="https://vernissagessp.com.br/img/p/nao-ha-so-uma-maneira-galeria-luisa-strina.jpg.webp">Oriol Vilanova</a></li>
+<li class="on" data-b="oto ferreira"><a href="https://vernissagessp.com.br/a/oto-ferreira.html" data-o="https://vernissagessp.com.br/img/p/cerne-verve-galeria.jpg.webp">Oto Ferreira</a></li>
+</ul></section>
+<section id="l-P"><h2>P</h2><ul>
+<li class="on" data-b="pablo accinelli"><a href="https://vernissagessp.com.br/a/pablo-accinelli.html">Pablo Accinelli</a></li>
+<li class="on" data-b="pablo delano"><a href="https://vernissagessp.com.br/a/pablo-delano.html" data-o="https://vernissagessp.com.br/img/p/pablo-delano-museu-da-antiga-colonia-masp.webp.webp">Pablo Delano</a></li>
+<li data-b="pascale marthine tayou"><a href="https://vernissagessp.com.br/a/pascale-marthine-tayou.html">Pascale Marthine Tayou</a></li>
+<li class="on" data-b="patricia guerreiro"><a href="https://vernissagessp.com.br/a/patricia-guerreiro.html">Patricia Guerreiro</a></li>
+<li data-b="patricia peixoto"><a href="https://vernissagessp.com.br/a/patricia-peixoto.html">Patricia Peixoto</a></li>
+<li class="on" data-b="paul kopkau"><a href="https://vernissagessp.com.br/a/paul-kopkau.html">Paul Kopkau</a></li>
+<li data-b="paula huven"><a href="https://vernissagessp.com.br/a/paula-huven.html">Paula Huven</a></li>
+<li data-b="paula siebra"><a href="https://vernissagessp.com.br/a/paula-siebra.html" data-o="https://vernissagessp.com.br/img/p/pequeno-mapa-do-tempo-paula-siebra-mendes-wood-dm-casa-iramaia.jpg.webp">Paula Siebra</a></li>
+<li class="on" data-b="paulo monteiro"><a href="https://vernissagessp.com.br/a/paulo-monteiro.html" data-o="https://vernissagessp.com.br/img/p/atras-da-superficie-mendes-wood-dm-casa-iramaia.webp.webp">Paulo Monteiro</a></li>
+<li class="on" data-b="paulo pedro leal"><a href="https://vernissagessp.com.br/a/paulo-pedro-leal.html" data-o="https://vernissagessp.com.br/img/p/paulo-pedro-leal-tragico-suburbio-pinacoteca-de-sao-paulo.jpg.webp">Paulo Pedro Leal</a></li>
+<li data-b="pedro franca"><a href="https://vernissagessp.com.br/a/pedro-franca.html">Pedro França</a></li>
+<li class="on" data-b="pedro horak"><a href="https://vernissagessp.com.br/a/pedro-horak.html">Pedro Hórak</a></li>
+<li data-b="pedro sodre"><a href="https://vernissagessp.com.br/a/pedro-sodre.html">Pedro Sodré</a></li>
+<li class="on" data-b="pedro zylbersztajn"><a href="https://vernissagessp.com.br/a/pedro-zylbersztajn.html" data-o="https://vernissagessp.com.br/img/p/certas-coisas-em-certos-lugares-galeria-luisa-strina.webp.webp">Pedro Zylbersztajn</a></li>
+<li class="on" data-b="peter granados"><a href="https://vernissagessp.com.br/a/peter-granados.html">Peter Granados</a></li>
+<li class="on" data-b="peter shear"><a href="https://vernissagessp.com.br/a/peter-shear.html" data-o="https://vernissagessp.com.br/img/p/voice-leading-mendes-wood-dm-casa-iramaia.jpg.webp">Peter Shear</a></li>
+<li data-b="phil haji-touma"><a href="https://vernissagessp.com.br/a/phil-haji-touma.html">Phil Haji-Touma</a></li>
+<li class="on" data-b="pinky wainer"><a href="https://vernissagessp.com.br/a/pinky-wainer.html">Pinky Wainer</a></li>
+<li data-b="poli pieratti"><a href="https://vernissagessp.com.br/a/poli-pieratti.html">Poli Pieratti</a></li>
+</ul></section>
+<section id="l-R"><h2>R</h2><ul>
+<li data-b="rachel zuanon"><a href="https://vernissagessp.com.br/a/rachel-zuanon.html">Rachel Zuanon</a></li>
+<li data-b="rafael beck"><a href="https://vernissagessp.com.br/a/rafael-beck.html">Rafael Beck</a></li>
+<li class="on" data-b="rafael pagatini"><a href="https://vernissagessp.com.br/a/rafael-pagatini.html">Rafael Pagatini</a></li>
+<li data-b="ranchinho"><a href="https://vernissagessp.com.br/a/ranchinho.html">Ranchinho</a></li>
+<li data-b="raphael dea toledo"><a href="https://vernissagessp.com.br/a/raphael-dea-toledo.html">Raphael Dea Toledo</a></li>
+<li class="on" data-b="raphael escobar"><a href="https://vernissagessp.com.br/a/raphael-escobar.html">Raphael Escobar</a></li>
+<li data-b="raphael tepedino"><a href="https://vernissagessp.com.br/a/raphael-tepedino.html">Raphael Tepedino</a></li>
+<li class="on" data-b="raphaela melsohn"><a href="https://vernissagessp.com.br/a/raphaela-melsohn.html" data-o="https://vernissagessp.com.br/img/p/a-boca-e-um-lugar-central-galeria-obra.jpg.webp">Raphaela Melsohn</a></li>
+<li class="on" data-b="raul mourao"><a href="https://vernissagessp.com.br/a/raul-mourao.html">Raul Mourão</a></li>
+<li class="on" data-b="rebeca carapia"><a href="https://vernissagessp.com.br/a/rebeca-carapia.html" data-o="https://vernissagessp.com.br/img/p/ainda-quero-mergulhar-na-distancia-almeida-dale.jpg.webp">Rebeca Carapiá</a></li>
+<li data-b="rebecca watson horn"><a href="https://vernissagessp.com.br/a/rebecca-watson-horn.html" data-o="https://vernissagessp.com.br/img/p/a-palavra-errada-rebecca-watson-horn-fortes-d-aloia-e-gabriel-galeria.jpg.webp">Rebecca Watson Horn</a></li>
+<li data-b="regina jose galindo"><a href="https://vernissagessp.com.br/a/regina-jose-galindo.html" data-o="https://vernissagessp.com.br/img/p/sala-de-video-regina-jose-galindo-masp.jpg.webp">Regina José Galindo</a></li>
+<li data-b="renata egreja"><a href="https://vernissagessp.com.br/a/renata-egreja.html">Renata Egreja</a></li>
+<li class="on" data-b="renata tassinari"><a href="https://vernissagessp.com.br/a/renata-tassinari.html">Renata Tassinari</a></li>
+<li data-b="ricardo ribeiro"><a href="https://vernissagessp.com.br/a/ricardo-ribeiro.html" data-o="https://vernissagessp.com.br/img/p/ecos-ricardo-ribeiro-galeria-marcelo-guarnieri.jpg.webp">Ricardo Ribeiro</a></li>
+<li class="on" data-b="ricardo rojas"><a href="https://vernissagessp.com.br/a/ricardo-rojas.html">Ricardo Rojas</a></li>
+<li class="on" data-b="ricardo sanchez"><a href="https://vernissagessp.com.br/a/ricardo-sanchez.html">Ricardo Sanchez</a></li>
+<li data-b="rita lessa"><a href="https://vernissagessp.com.br/a/rita-lessa.html">Rita Lessa</a></li>
+<li data-b="robert mapplethorpe"><a href="https://vernissagessp.com.br/a/robert-mapplethorpe.html">Robert Mapplethorpe</a></li>
+<li data-b="roberto burle marx"><a href="https://vernissagessp.com.br/a/roberto-burle-marx.html" data-o="https://vernissagessp.com.br/img/p/plantas-em-movimento-burle-marx-museu-judaico-de-sao-paulo.jpg.webp">Roberto Burle Marx</a></li>
+<li data-b="rochelle costi"><a href="https://vernissagessp.com.br/a/rochelle-costi.html">Rochelle Costi</a></li>
+<li data-b="rodrigo andrade"><a href="https://vernissagessp.com.br/a/rodrigo-andrade.html" data-o="https://vernissagessp.com.br/img/p/rajada-encarnada-coletiva-casa-de-cultura-do-parque.jpg.webp">Rodrigo Andrade</a></li>
+<li class="on" data-b="rodrigo barrales"><a href="https://vernissagessp.com.br/a/rodrigo-barrales.html">Rodrigo Barrales</a></li>
+<li class="on" data-b="rodrigo linhares"><a href="https://vernissagessp.com.br/a/rodrigo-linhares.html">Rodrigo Linhares</a></li>
+<li class="on" data-b="roffa"><a href="https://vernissagessp.com.br/a/roffa.html">Roffa</a></li>
+<li class="on" data-b="rosa elena curruchich"><a href="https://vernissagessp.com.br/a/rosa-elena-curruchich.html" data-o="https://vernissagessp.com.br/img/p/rosa-elena-curruchich-cronicas-de-comalapa-masp.webp.webp">Rosa Elena Curruchich</a></li>
+<li class="on" data-b="rosa magalhaes"><a href="https://vernissagessp.com.br/a/rosa-magalhaes.html" data-o="https://vernissagessp.com.br/img/p/rosa-magalhaes-esplendor-caleidoscopico-sesc-pompeia.jpg.webp">Rosa Magalhães</a></li>
+<li data-b="rosangela renno"><a href="https://vernissagessp.com.br/a/rosangela-renno.html" data-o="https://vernissagessp.com.br/img/p/fazendo-a-america-making-america-galeria-vermelho.jpg.webp">Rosângela Rennó</a></li>
+<li class="on" data-b="rubem valentim"><a href="https://vernissagessp.com.br/a/rubem-valentim.html">Rubem Valentim</a></li>
+<li data-b="rubens matuck"><a href="https://vernissagessp.com.br/a/rubens-matuck.html">Rubens Matuck</a></li>
+<li data-b="ruchita"><a href="https://vernissagessp.com.br/a/ruchita.html" data-o="https://vernissagessp.com.br/img/p/territorio-de-passagem-ruchita-mis-museu-da-imagem-e-do-som.jpg.webp">Ruchita</a></li>
+</ul></section>
+<section id="l-S"><h2>S</h2><ul>
+<li data-b="samuel alves de jesus"><a href="https://vernissagessp.com.br/a/samuel-alves-de-jesus.html">Samuel Alves de Jesus</a></li>
+<li class="on" data-b="san bertini"><a href="https://vernissagessp.com.br/a/san-bertini.html">San Bertini</a></li>
+<li data-b="sandra anselmi"><a href="https://vernissagessp.com.br/a/sandra-anselmi.html" data-o="https://vernissagessp.com.br/img/p/natureza-tecida-somos-um-unico-fio-mata-lab-mata-sao-paulo.jpg.webp">Sandra Anselmi</a></li>
+<li data-b="sandra cinto"><a href="https://vernissagessp.com.br/a/sandra-cinto.html">Sandra Cinto</a></li>
+<li data-b="santiago yahuarcani"><a href="https://vernissagessp.com.br/a/santiago-yahuarcani.html" data-o="https://vernissagessp.com.br/img/p/o-principio-do-conhecimento-santiago-yahuarcani-masp.jpg.webp">Santiago Yahuarcani</a></li>
+<li class="on" data-b="sara ramo"><a href="https://vernissagessp.com.br/a/sara-ramo.html" data-o="https://vernissagessp.com.br/img/p/sara-ramo-estacao-pinacoteca.jpg.webp">Sara Ramo</a></li>
+<li class="on" data-b="sarah morris"><a href="https://vernissagessp.com.br/a/sarah-morris.html" data-o="https://vernissagessp.com.br/img/p/lady-snowblood-fortes-d-aloia-galpao.jpg.webp">Sarah Morris</a></li>
+<li class="on" data-b="sato do brasil"><a href="https://vernissagessp.com.br/a/sato-do-brasil.html" data-o="https://vernissagessp.com.br/img/p/no-olho-da-rua-memorial-da-resistencia.jpg.webp">Sato do Brasil</a></li>
+<li data-b="selva de carvalho"><a href="https://vernissagessp.com.br/a/selva-de-carvalho.html" data-o="https://vernissagessp.com.br/img/p/vem-vira-vai-voo-verve-galeria.jpg.webp">Selva de Carvalho</a></li>
+<li data-b="sergej jensen"><a href="https://vernissagessp.com.br/a/sergej-jensen.html">Sergej Jensen</a></li>
+<li data-b="sergio free"><a href="https://vernissagessp.com.br/a/sergio-free.html" data-o="https://vernissagessp.com.br/img/p/trickster-a7ma-galeria.webp.webp">Sérgio Free</a></li>
+<li data-b="sergio lucena"><a href="https://vernissagessp.com.br/a/sergio-lucena.html" data-o="https://vernissagessp.com.br/img/p/do-alto-da-pedra-sergio-lucena-simoes-de-assis.jpg.webp">Sergio Lucena</a></li>
+<li data-b="sergio niculitcheff"><a href="https://vernissagessp.com.br/a/sergio-niculitcheff.html">Sérgio Niculitcheff</a></li>
+<li data-b="sergio sister"><a href="https://vernissagessp.com.br/a/sergio-sister.html">Sérgio Sister</a></li>
+<li data-b="sheila hicks"><a href="https://vernissagessp.com.br/a/sheila-hicks.html" data-o="https://vernissagessp.com.br/img/p/autobiografia-de-um-fio-galeria-nara-roesler.jpg.webp">Sheila Hicks</a></li>
+<li data-b="sheila kracochansky"><a href="https://vernissagessp.com.br/a/sheila-kracochansky.html">Sheila Kracochansky</a></li>
+<li data-b="silvana boni"><a href="https://vernissagessp.com.br/a/silvana-boni.html">Silvana Boni</a></li>
+<li data-b="silvio dworecki"><a href="https://vernissagessp.com.br/a/silvio-dworecki.html">Silvio Dworecki</a></li>
+<li class="on" data-b="sol calero"><a href="https://vernissagessp.com.br/a/sol-calero.html" data-o="https://vernissagessp.com.br/img/p/casa-maria-lionza-masp-vao-livre.jpg.webp">Sol Calero</a></li>
+<li data-b="solange pessoa"><a href="https://vernissagessp.com.br/a/solange-pessoa.html" data-o="https://vernissagessp.com.br/img/p/solange-pessoa-outras-escalas-itau-cultural.jpg.webp">Solange Pessoa</a></li>
+<li class="on" data-b="sylvana lobo"><a href="https://vernissagessp.com.br/a/sylvana-lobo.html">Sylvana Lobo</a></li>
+<li data-b="sylvia furegatti"><a href="https://vernissagessp.com.br/a/sylvia-furegatti.html">Sylvia Furegatti</a></li>
+<li data-b="sylvia soglia"><a href="https://vernissagessp.com.br/a/sylvia-soglia.html">Sylvia Sóglia</a></li>
+<li class="on" data-b="syotatsu"><a href="https://vernissagessp.com.br/a/syotatsu.html">Syotatsu</a></li>
+</ul></section>
+<section id="l-T"><h2>T</h2><ul>
+<li data-b="tais koshino"><a href="https://vernissagessp.com.br/a/tais-koshino.html">Tais Koshino</a></li>
+<li class="on" data-b="talita hoffmann"><a href="https://vernissagessp.com.br/a/talita-hoffmann.html">Talita Hoffmann</a></li>
+<li data-b="tamara roman"><a href="https://vernissagessp.com.br/a/tamara-roman.html">Tamara Roman</a></li>
+<li data-b="tania ximena"><a href="https://vernissagessp.com.br/a/tania-ximena.html" data-o="https://vernissagessp.com.br/img/p/no-encalco-do-liquen-tania-ximena-galatea.jpg.webp">Tania Ximena</a></li>
+<li data-b="tarsila do amaral"><a href="https://vernissagessp.com.br/a/tarsila-do-amaral.html">Tarsila do Amaral</a></li>
+<li data-b="tatiana blass"><a href="https://vernissagessp.com.br/a/tatiana-blass.html" data-o="https://vernissagessp.com.br/img/p/tatiana-blass-contrarregra-instituto-tomie-ohtake-acervo.jpg.webp">Tatiana Blass</a></li>
+<li data-b="thamiris mandu"><a href="https://vernissagessp.com.br/a/thamiris-mandu.html">Thamiris Mandú</a></li>
+<li data-b="thany sanches"><a href="https://vernissagessp.com.br/a/thany-sanches.html">Thany Sanches</a></li>
+<li data-b="thia sguoti"><a href="https://vernissagessp.com.br/a/thia-sguoti.html">Thiá Sguoti</a></li>
+<li data-b="thiago martins de melo"><a href="https://vernissagessp.com.br/a/thiago-martins-de-melo.html" data-o="https://vernissagessp.com.br/img/p/igneo-piaga-thiago-martins-de-melo-almeida-e-dale-millan.jpg.webp">Thiago Martins de Melo</a></li>
+<li data-b="tiago alencar"><a href="https://vernissagessp.com.br/a/tiago-alencar.html">Tiago Alencar</a></li>
+<li data-b="tito terapia"><a href="https://vernissagessp.com.br/a/tito-terapia.html">Tito Terapia</a></li>
+<li class="on" data-b="tomie ohtake"><a href="https://vernissagessp.com.br/a/tomie-ohtake.html" data-o="https://vernissagessp.com.br/img/p/tomie-ohtake-o-sol-daqui-instituto-tomie-ohtake.jpg.webp">Tomie Ohtake</a></li>
+<li class="on" data-b="toni pires"><a href="https://vernissagessp.com.br/a/toni-pires.html">Toni Pires</a></li>
+</ul></section>
+<section id="l-U"><h2>U</h2><ul>
+<li data-b="ubirajara ribeiro"><a href="https://vernissagessp.com.br/a/ubirajara-ribeiro.html" data-o="https://vernissagessp.com.br/img/p/quadros-ubirajara-ribeiro-gomide-e-co.jpg.webp">Ubirajara Ribeiro</a></li>
+<li data-b="uyra"><a href="https://vernissagessp.com.br/a/uyra.html">Uýra</a></li>
+</ul></section>
+<section id="l-V"><h2>V</h2><ul>
+<li data-b="valdirlei dias nunes"><a href="https://vernissagessp.com.br/a/valdirlei-dias-nunes.html">Valdirlei Dias Nunes</a></li>
+<li class="on" data-b="valentina liernur"><a href="https://vernissagessp.com.br/a/valentina-liernur.html">Valentina Liernur</a></li>
+<li class="on" data-b="valentina tedeschi"><a href="https://vernissagessp.com.br/a/valentina-tedeschi.html">Valentina Tedeschi</a></li>
+<li data-b="vania mignone"><a href="https://vernissagessp.com.br/a/vania-mignone.html" data-o="https://vernissagessp.com.br/img/p/sem-palavras-vania-mignone-casa-triangulo.jpg.webp">Vânia Mignone</a></li>
+<li data-b="verena smit"><a href="https://vernissagessp.com.br/a/verena-smit.html">Verena Smit</a></li>
+<li data-b="veridiana magalhaes"><a href="https://vernissagessp.com.br/a/veridiana-magalhaes.html">Veridiana Magalhães</a></li>
+<li class="on" data-b="vhils"><a href="https://vernissagessp.com.br/a/vhils.html" data-o="https://vernissagessp.com.br/img/p/atrito-galleria-continua-sao-paulo.jpg.webp">Vhils</a></li>
+<li data-b="victor arruda"><a href="https://vernissagessp.com.br/a/victor-arruda.html">Victor Arruda</a></li>
+<li data-b="victoria serednicki"><a href="https://vernissagessp.com.br/a/victoria-serednicki.html">Victoria Serednicki</a></li>
+<li class="on" data-b="vik muniz"><a href="https://vernissagessp.com.br/a/vik-muniz.html" data-o="https://vernissagessp.com.br/img/p/lost-in-translation-casa-atelie-tomie-ohtake.jpg.webp">Vik Muniz</a></li>
+<li class="on" data-b="vivian caccuri"><a href="https://vernissagessp.com.br/a/vivian-caccuri.html" data-o="https://vernissagessp.com.br/img/p/pele-azul-vivian-caccuri-ccbb-sao-paulo.jpg.webp">Vivian Caccuri</a></li>
+</ul></section>
+<section id="l-W"><h2>W</h2><ul>
+<li data-b="wagner carvalho"><a href="https://vernissagessp.com.br/a/wagner-carvalho.html" data-o="https://vernissagessp.com.br/img/p/mulheres-da-boca-mis-museu-da-imagem-e-do-som.jpg.webp">Wagner Carvalho</a></li>
+<li class="on" data-b="walter pimentel"><a href="https://vernissagessp.com.br/a/walter-pimentel.html">Walter Pimentel</a></li>
+<li data-b="weslley ferreira"><a href="https://vernissagessp.com.br/a/weslley-ferreira.html">Weslley Ferreira</a></li>
+<li class="on" data-b="william baglione"><a href="https://vernissagessp.com.br/a/william-baglione.html">William Baglione</a></li>
+<li data-b="witor ressutti"><a href="https://vernissagessp.com.br/a/witor-ressutti.html">Witor Ressutti</a></li>
+<li data-b="wojtek kostrzewa"><a href="https://vernissagessp.com.br/a/wojtek-kostrzewa.html" data-o="https://vernissagessp.com.br/img/p/espaco-tempo-danielian-sao-paulo.jpg.webp">Wojtek Kostrzewa</a></li>
+<li data-b="wolfram ullrich"><a href="https://vernissagessp.com.br/a/wolfram-ullrich.html" data-o="https://vernissagessp.com.br/img/p/ambiguidade-construtiva-e-ativacao-do-espaco-galeria-raquel-.jpg.webp">Wolfram Ullrich</a></li>
+</ul></section>
+<section id="l-X"><h2>X</h2><ul>
+<li data-b="xinga xow"><a href="https://vernissagessp.com.br/a/xinga-xow.html">Xinga Xow</a></li>
+</ul></section>
+<section id="l-Y"><h2>Y</h2><ul>
+<li class="on" data-b="yael bartana"><a href="https://vernissagessp.com.br/a/yael-bartana.html" data-o="https://vernissagessp.com.br/img/p/mir-zaynen-do-casa-do-povo.jpg.webp">Yael Bartana</a></li>
+<li class="on" data-b="yanaki herrera"><a href="https://vernissagessp.com.br/a/yanaki-herrera.html">Yanaki Herrera</a></li>
+<li data-b="yaraca"><a href="https://vernissagessp.com.br/a/yaraca.html">Yaraçá</a></li>
+<li data-b="yasmin guimaraes"><a href="https://vernissagessp.com.br/a/yasmin-guimaraes.html">Yasmin Guimarães</a></li>
+<li data-b="yohana oizumi"><a href="https://vernissagessp.com.br/a/yohana-oizumi.html">Yohana Oizumi</a></li>
+</ul></section>
+<section id="l-Z"><h2>Z</h2><ul>
+<li data-b="zanine caldas"><a href="https://vernissagessp.com.br/a/zanine-caldas.html" data-o="https://vernissagessp.com.br/img/p/zanine-caldas-criacao-de-mundos-instituto-tomie-ohtake.jpg.webp">Zanine Caldas</a></li>
+<li class="on" data-b="zeh palito"><a href="https://vernissagessp.com.br/a/zeh-palito.html" data-o="https://vernissagessp.com.br/img/p/do-pranto-o-oceano-e-nadamos-no-amor-sesc-belenzinho.jpg.webp">Zéh Palito</a></li>
+<li data-b="zico farina"><a href="https://vernissagessp.com.br/a/zico-farina.html">Zico Farina</a></li>
+<li class="on" data-b="ziel karapoto"><a href="https://vernissagessp.com.br/a/ziel-karapoto.html" data-o="https://vernissagessp.com.br/img/p/netso-terego-galeria-aura.webp.webp">Ziel Karapotó</a></li>
+</ul></section>
+<p class="at-n" id="nada" hidden>Ninguém com esse nome por aqui ainda.</p>
 </div>
-<div id="porqtd" style="display:none"><div class="grid2">
-<a href="https://vernissagessp.com.br/a/vik-muniz.html" data-b="vik muniz">Vik Muniz</a>
-<a href="https://vernissagessp.com.br/a/almir-mavignier.html" data-b="almir mavignier">Almir Mavignier</a>
-<a href="https://vernissagessp.com.br/a/andre-vargas.html" data-b="andré vargas">André Vargas</a>
-<a href="https://vernissagessp.com.br/a/andrea-natali.html" data-b="andrea natali">Andrea Natali</a>
-<a href="https://vernissagessp.com.br/a/anna-maria-maiolino.html" data-b="anna maria maiolino">Anna Maria Maiolino</a>
-<a href="https://vernissagessp.com.br/a/aurelino-dos-santos.html" data-b="aurelino dos santos">Aurelino dos Santos</a>
-<a href="https://vernissagessp.com.br/a/barbara-banida.html" data-b="bárbara banida">Bárbara Banida</a>
-<a href="https://vernissagessp.com.br/a/beatriz-lindenberg.html" data-b="beatriz lindenberg">Beatriz Lindenberg</a>
-<a href="https://vernissagessp.com.br/a/cristiano-kana.html" data-b="cristiano kana">Cristiano Kana</a>
-<a href="https://vernissagessp.com.br/a/david-almeida.html" data-b="david almeida">David Almeida</a>
-<a href="https://vernissagessp.com.br/a/ernesto-neto.html" data-b="ernesto neto">Ernesto Neto</a>
-<a href="https://vernissagessp.com.br/a/felipe-scandelari.html" data-b="felipe scandelari">Felipe Scandelari</a>
-<a href="https://vernissagessp.com.br/a/flavia-fabbriziani.html" data-b="flavia fabbriziani">Flavia Fabbriziani</a>
-<a href="https://vernissagessp.com.br/a/frederico-ravioli.html" data-b="frederico ravioli">Frederico Ravioli</a>
-<a href="https://vernissagessp.com.br/a/gabriela-siqueira.html" data-b="gabriela siqueira">Gabriela Siqueira</a>
-<a href="https://vernissagessp.com.br/a/joao-rietmann.html" data-b="joão rietmann">João Rietmann</a>
-<a href="https://vernissagessp.com.br/a/lidia-lisboa.html" data-b="lídia lisboa">Lídia Lisboa</a>
-<a href="https://vernissagessp.com.br/a/luisa-bresser.html" data-b="luisa bresser">Luisa Bresser</a>
-<a href="https://vernissagessp.com.br/a/lygia-pape.html" data-b="lygia pape">Lygia Pape</a>
-<a href="https://vernissagessp.com.br/a/maria-do-carmo-verdi.html" data-b="maria do carmo verdi">Maria do Carmo Verdi</a>
-<a href="https://vernissagessp.com.br/a/michael-naify.html" data-b="michael naify">Michael Naify</a>
-<a href="https://vernissagessp.com.br/a/oto-ferreira.html" data-b="oto ferreira">Oto Ferreira</a>
-<a href="https://vernissagessp.com.br/a/poli-pieratti.html" data-b="poli pieratti">Poli Pieratti</a>
-<a href="https://vernissagessp.com.br/a/rochelle-costi.html" data-b="rochelle costi">Rochelle Costi</a>
-<a href="https://vernissagessp.com.br/a/sara-ramo.html" data-b="sara ramo">Sara Ramo</a>
-<a href="https://vernissagessp.com.br/a/sheila-hicks.html" data-b="sheila hicks">Sheila Hicks</a>
-<a href="https://vernissagessp.com.br/a/tamara-roman.html" data-b="tamara roman">Tamara Roman</a>
-<a href="https://vernissagessp.com.br/a/vivian-caccuri.html" data-b="vivian caccuri">Vivian Caccuri</a>
-<a href="https://vernissagessp.com.br/a/yohana-oizumi.html" data-b="yohana oizumi">Yohana Oizumi</a>
-<a href="https://vernissagessp.com.br/a/abbas-kiarostami.html" data-b="abbas kiarostami">Abbas Kiarostami</a>
-<a href="https://vernissagessp.com.br/a/adam-leef.html" data-b="adam leef">Adam Leef</a>
-<a href="https://vernissagessp.com.br/a/adolfo-estrada.html" data-b="adolfo estrada">Adolfo Estrada</a>
-<a href="https://vernissagessp.com.br/a/adriana-varejao.html" data-b="adriana varejão">Adriana Varejão</a>
-<a href="https://vernissagessp.com.br/a/adriano-gambarini.html" data-b="adriano gambarini">Adriano Gambarini</a>
-<a href="https://vernissagessp.com.br/a/alan-berry.html" data-b="alan berry">Alan Berry</a>
-<a href="https://vernissagessp.com.br/a/alberto-boni.html" data-b="alberto boni">Alberto Boni</a>
-<a href="https://vernissagessp.com.br/a/alberto-pitta.html" data-b="alberto pitta">Alberto Pitta</a>
-<a href="https://vernissagessp.com.br/a/aldir-mendes-de-souza.html" data-b="aldir mendes de souza">Aldir Mendes de Souza</a>
-<a href="https://vernissagessp.com.br/a/alessandro-correa.html" data-b="alessandro corrêa">Alessandro Corrêa</a>
-<a href="https://vernissagessp.com.br/a/alex-oliveira.html" data-b="alex oliveira">Alex Oliveira</a>
-<a href="https://vernissagessp.com.br/a/alexander-apostol.html" data-b="alexander apóstol">Alexander Apóstol</a>
-<a href="https://vernissagessp.com.br/a/alexandre-barros.html" data-b="alexandre barros">Alexandre Barros</a>
-<a href="https://vernissagessp.com.br/a/alexis-lopes.html" data-b="alexis lopes">Alexis Lopes</a>
-<a href="https://vernissagessp.com.br/a/alfredo-jaar.html" data-b="alfredo jaar">Alfredo Jaar</a>
-<a href="https://vernissagessp.com.br/a/alfredo-spampinato.html" data-b="alfredo spampinato">Alfredo Spampinato</a>
-<a href="https://vernissagessp.com.br/a/alice-leite-flores.html" data-b="alice leite flores">Alice Leite Flores</a>
-<a href="https://vernissagessp.com.br/a/alice-shintani.html" data-b="alice shintani">Alice Shintani</a>
-<a href="https://vernissagessp.com.br/a/alice-yura.html" data-b="alice yura">Alice Yura</a>
-<a href="https://vernissagessp.com.br/a/aline-moreno.html" data-b="aline moreno">Aline Moreno</a>
-<a href="https://vernissagessp.com.br/a/aline-setton.html" data-b="aline setton">Aline Setton</a>
-<a href="https://vernissagessp.com.br/a/allisson-opitz.html" data-b="állisson opitz">Állisson Opitz</a>
-<a href="https://vernissagessp.com.br/a/amalia-giacomini.html" data-b="amalia giacomini">Amalia Giacomini</a>
-<a href="https://vernissagessp.com.br/a/amanda-fahur.html" data-b="amanda fahur">Amanda Fahur</a>
-<a href="https://vernissagessp.com.br/a/amilcar-de-castro.html" data-b="amilcar de castro">Amilcar de Castro</a>
-<a href="https://vernissagessp.com.br/a/ana-kawajiri.html" data-b="ana kawajiri">Ana Kawajiri</a>
-<a href="https://vernissagessp.com.br/a/ana-leal.html" data-b="ana leal">Ana Leal</a>
-<a href="https://vernissagessp.com.br/a/ana-raylander-martis-dos-anjos.html" data-b="ana raylander mártis dos anjos">Ana Raylander Mártis dos Anjos</a>
-<a href="https://vernissagessp.com.br/a/ana-zala.html" data-b="ana zala">Ana Zala</a>
-<a href="https://vernissagessp.com.br/a/anderson-borba.html" data-b="anderson borba">Anderson Borba</a>
-<a href="https://vernissagessp.com.br/a/andre-barion.html" data-b="andré barion">André Barion</a>
-<a href="https://vernissagessp.com.br/a/andre-crespo.html" data-b="andré crespo">André Crespo</a>
-<a href="https://vernissagessp.com.br/a/andre-felipe.html" data-b="andré felipe">André Felipe</a>
-<a href="https://vernissagessp.com.br/a/andre-felipe-cardoso.html" data-b="andré felipe cardoso">André Felipe Cardoso</a>
-<a href="https://vernissagessp.com.br/a/andre-ricardo.html" data-b="andré ricardo">André Ricardo</a>
-<a href="https://vernissagessp.com.br/a/andre-tietzmann.html" data-b="andré tietzmann">André Tietzmann</a>
-<a href="https://vernissagessp.com.br/a/andrea-tavares.html" data-b="andréa tavares">Andréa Tavares</a>
-<a href="https://vernissagessp.com.br/a/andreia-reis.html" data-b="andréia reis">Andréia Reis</a>
-<a href="https://vernissagessp.com.br/a/andrey-rossi.html" data-b="andrey rossi">Andrey Rossi</a>
-<a href="https://vernissagessp.com.br/a/ani-cuenca.html" data-b="ani cuenca">Ani Cuenca</a>
-<a href="https://vernissagessp.com.br/a/anna-bella-geiger.html" data-b="anna bella geiger">Anna Bella Geiger</a>
-<a href="https://vernissagessp.com.br/a/anna-guerra.html" data-b="anna guerra">Anna Guerra</a>
-<a href="https://vernissagessp.com.br/a/antonio-bokel.html" data-b="antonio bokel">Antonio Bokel</a>
-<a href="https://vernissagessp.com.br/a/antonio-dorta.html" data-b="antonio dorta">Antonio Dorta</a>
-<a href="https://vernissagessp.com.br/a/antonio-peticov.html" data-b="antonio peticov">Antonio Peticov</a>
-<a href="https://vernissagessp.com.br/a/arivanio-kixelo.html" data-b="arivanio kixelô">Arivanio Kixelô</a>
-<a href="https://vernissagessp.com.br/a/arnold-schmidt.html" data-b="arnold schmidt">Arnold Schmidt</a>
-<a href="https://vernissagessp.com.br/a/arthur-bispo-do-rosario.html" data-b="arthur bispo do rosário">Arthur Bispo do Rosário</a>
-<a href="https://vernissagessp.com.br/a/arthur-luiz-piza.html" data-b="arthur luiz piza">Arthur Luiz Piza</a>
-<a href="https://vernissagessp.com.br/a/artur-matuck.html" data-b="artur matuck">Artur Matuck</a>
-<a href="https://vernissagessp.com.br/a/atsushi-kaga.html" data-b="atsushi kaga">Atsushi Kaga</a>
-<a href="https://vernissagessp.com.br/a/ayako-rokkaku.html" data-b="ayako rokkaku">Ayako Rokkaku</a>
-<a href="https://vernissagessp.com.br/a/ayrson-heraclito.html" data-b="ayrson heráclito">Ayrson Heráclito</a>
-<a href="https://vernissagessp.com.br/a/barrao.html" data-b="barrão">Barrão</a>
-<a href="https://vernissagessp.com.br/a/bea-meira.html" data-b="beá meira">Beá Meira</a>
-<a href="https://vernissagessp.com.br/a/beatriz-buendia.html" data-b="beatriz buendia">Beatriz Buendia</a>
-<a href="https://vernissagessp.com.br/a/beatriz-milhazes.html" data-b="beatriz milhazes">Beatriz Milhazes</a>
-<a href="https://vernissagessp.com.br/a/beto-shwafaty.html" data-b="beto shwafaty">Beto Shwafaty</a>
-<a href="https://vernissagessp.com.br/a/biarritzzz.html" data-b="biarritzzz">biarritzzz</a>
-<a href="https://vernissagessp.com.br/a/binario-armada.html" data-b="binário armada">Binário Armada</a>
-<a href="https://vernissagessp.com.br/a/blecaute.html" data-b="blecaute">Blecaute</a>
-<a href="https://vernissagessp.com.br/a/bradley-theodore.html" data-b="bradley theodore">Bradley Theodore</a>
-<a href="https://vernissagessp.com.br/a/bruno-baptistelli.html" data-b="bruno baptistelli">Bruno Baptistelli</a>
-<a href="https://vernissagessp.com.br/a/bruno-cancado.html" data-b="bruno cançado">Bruno Cançado</a>
-<a href="https://vernissagessp.com.br/a/bruno-romi.html" data-b="bruno romi">Bruno Romi</a>
-<a href="https://vernissagessp.com.br/a/carla-chaim.html" data-b="carla chaim">Carla Chaim</a>
-<a href="https://vernissagessp.com.br/a/carlos-matuck.html" data-b="carlos matuck">Carlos Matuck</a>
-<a href="https://vernissagessp.com.br/a/carlos-zilio.html" data-b="carlos zilio">Carlos Zilio</a>
-<a href="https://vernissagessp.com.br/a/carmezia-emiliano.html" data-b="carmézia emiliano">Carmézia Emiliano</a>
-<a href="https://vernissagessp.com.br/a/carolina-caycedo.html" data-b="carolina caycedo">Carolina Caycedo</a>
-<a href="https://vernissagessp.com.br/a/carolina-colichio.html" data-b="carolina colichio">Carolina Colichio</a>
-<a href="https://vernissagessp.com.br/a/carolina-neves.html" data-b="carolina neves">Carolina Neves</a>
-<a href="https://vernissagessp.com.br/a/cassio-michalany.html" data-b="cassio michalany">Cassio Michalany</a>
-<a href="https://vernissagessp.com.br/a/celia-euvaldo.html" data-b="célia euvaldo">Célia Euvaldo</a>
-<a href="https://vernissagessp.com.br/a/cesar-e-lois.html" data-b="cesar &amp; lois">Cesar &amp; Lois</a>
-<a href="https://vernissagessp.com.br/a/ceu-isatto.html" data-b="céu isatto">Céu Isatto</a>
-<a href="https://vernissagessp.com.br/a/charline-von-heyl.html" data-b="charline von heyl">Charline von Heyl</a>
-<a href="https://vernissagessp.com.br/a/chiko.html" data-b="chiko">Chiko</a>
-<a href="https://vernissagessp.com.br/a/chris-ameln.html" data-b="chris ameln">Chris Ameln</a>
-<a href="https://vernissagessp.com.br/a/christine-sun-kim.html" data-b="christine sun kim">Christine Sun Kim</a>
-<a href="https://vernissagessp.com.br/a/ciccio.html" data-b="ciccio">Ciccio</a>
-<a href="https://vernissagessp.com.br/a/clara-moreira.html" data-b="clara moreira">Clara Moreira</a>
-<a href="https://vernissagessp.com.br/a/claudia-alarcon.html" data-b="claudia alarcón">Claudia Alarcón</a>
-<a href="https://vernissagessp.com.br/a/claudia-andujar.html" data-b="claudia andujar">Claudia Andujar</a>
-<a href="https://vernissagessp.com.br/a/claudia-briza.html" data-b="claudia briza">Claudia Briza</a>
-<a href="https://vernissagessp.com.br/a/claudia-marchetti.html" data-b="claudia marchetti">Claudia Marchetti</a>
-<a href="https://vernissagessp.com.br/a/claudia-vicente.html" data-b="claudia vicente">Claudia Vicente</a>
-<a href="https://vernissagessp.com.br/a/claudio-cretti.html" data-b="cláudio cretti">Cláudio Cretti</a>
-<a href="https://vernissagessp.com.br/a/claudio-pastro.html" data-b="cláudio pastro">Cláudio Pastro</a>
-<a href="https://vernissagessp.com.br/a/clovis-aparecido-dos-santos.html" data-b="clovis aparecido dos santos">Clovis Aparecido dos Santos</a>
-<a href="https://vernissagessp.com.br/a/colectivo-acciones-de-arte-cada.html" data-b="colectivo acciones de arte (cada)">Colectivo Acciones de Arte (CADA)</a>
-<a href="https://vernissagessp.com.br/a/coletivo-orian.html" data-b="coletivo orian">Coletivo ORIAN</a>
-<a href="https://vernissagessp.com.br/a/cristina-salgado.html" data-b="cristina salgado">Cristina Salgado</a>
-<a href="https://vernissagessp.com.br/a/daiara-tukano.html" data-b="daiara tukano">Daiara Tukano</a>
-<a href="https://vernissagessp.com.br/a/damian-ortega.html" data-b="damián ortega">Damián Ortega</a>
-<a href="https://vernissagessp.com.br/a/dani-cavalier.html" data-b="dani cavalier">Dani Cavalier</a>
-<a href="https://vernissagessp.com.br/a/daniel-acosta.html" data-b="daniel acosta">Daniel Acosta</a>
-<a href="https://vernissagessp.com.br/a/daniel-almeida.html" data-b="daniel almeida">Daniel Almeida</a>
-<a href="https://vernissagessp.com.br/a/daniel-jorge.html" data-b="daniel jorge">Daniel Jorge</a>
-<a href="https://vernissagessp.com.br/a/daniel-lannes.html" data-b="daniel lannes">Daniel Lannes</a>
-<a href="https://vernissagessp.com.br/a/daniel-steegmann-mangrane.html" data-b="daniel steegmann mangrané">Daniel Steegmann Mangrané</a>
-<a href="https://vernissagessp.com.br/a/denise-milan.html" data-b="denise milan">Denise Milan</a>
-<a href="https://vernissagessp.com.br/a/desali.html" data-b="desali">Desali</a>
-<a href="https://vernissagessp.com.br/a/desiree-hirtenkauf.html" data-b="desirée hirtenkauf">Desirée Hirtenkauf</a>
-<a href="https://vernissagessp.com.br/a/diana-motta.html" data-b="diana motta">Diana Motta</a>
-<a href="https://vernissagessp.com.br/a/diego-bianchi.html" data-b="diego bianchi">Diego Bianchi</a>
-<a href="https://vernissagessp.com.br/a/diego-kohli.html" data-b="diego kohli">Diego Kohli</a>
-<a href="https://vernissagessp.com.br/a/diogo-costa-pinto.html" data-b="diogo costa pinto">Diogo Costa Pinto</a>
-<a href="https://vernissagessp.com.br/a/dora-smek.html" data-b="dora smék">Dora Smék</a>
-<a href="https://vernissagessp.com.br/a/douglas-de-souza.html" data-b="douglas de souza">Douglas de Souza</a>
-<a href="https://vernissagessp.com.br/a/duda-breda.html" data-b="duda breda">Duda Breda</a>
-<a href="https://vernissagessp.com.br/a/edgar-calel.html" data-b="edgar calel">Edgar Calel</a>
-<a href="https://vernissagessp.com.br/a/edgard-de-souza.html" data-b="edgard de souza">Edgard de Souza</a>
-<a href="https://vernissagessp.com.br/a/edival-ramosa.html" data-b="edival ramosa">Edival Ramosa</a>
-<a href="https://vernissagessp.com.br/a/edson-pfutzenreuter.html" data-b="edson pfutzenreuter">Edson Pfutzenreuter</a>
-<a href="https://vernissagessp.com.br/a/eduardo-coimbra.html" data-b="eduardo coimbra">Eduardo Coimbra</a>
-<a href="https://vernissagessp.com.br/a/eduardo-mattos.html" data-b="eduardo mattos">Eduardo Mattos</a>
-<a href="https://vernissagessp.com.br/a/efe-godoy.html" data-b="efe godoy">Efe Godoy</a>
-<a href="https://vernissagessp.com.br/a/efrain-almeida.html" data-b="efrain almeida">Efrain Almeida</a>
-<a href="https://vernissagessp.com.br/a/elaine-fontes.html" data-b="elaine fontes">Elaine Fontes</a>
-<a href="https://vernissagessp.com.br/a/elisa-arruda.html" data-b="elisa arruda">Elisa Arruda</a>
-<a href="https://vernissagessp.com.br/a/elisa-sighicelli.html" data-b="elisa sighicelli">Elisa Sighicelli</a>
-<a href="https://vernissagessp.com.br/a/elizabeth-jobim.html" data-b="elizabeth jobim">Elizabeth Jobim</a>
-<a href="https://vernissagessp.com.br/a/elvis-almeida.html" data-b="elvis almeida">Elvis Almeida</a>
-<a href="https://vernissagessp.com.br/a/emanoel-araujo.html" data-b="emanoel araujo">Emanoel Araujo</a>
-<a href="https://vernissagessp.com.br/a/emanuel-nassar.html" data-b="emanuel nassar">Emanuel Nassar</a>
-<a href="https://vernissagessp.com.br/a/emer-freire.html" data-b="emer freire">Emer Freire</a>
-<a href="https://vernissagessp.com.br/a/enio-sergio.html" data-b="enio sérgio">Enio Sérgio</a>
-<a href="https://vernissagessp.com.br/a/erica-magalhaes.html" data-b="érica magalhães">Érica Magalhães</a>
-<a href="https://vernissagessp.com.br/a/esther-morgannah.html" data-b="esther morgannah">Esther Morgannah</a>
-<a href="https://vernissagessp.com.br/a/estudio-campana.html" data-b="estúdio campana">Estúdio Campana</a>
-<a href="https://vernissagessp.com.br/a/everson-fonseca.html" data-b="everson fonseca">Everson Fonseca</a>
-<a href="https://vernissagessp.com.br/a/fabiana-de-barros.html" data-b="fabiana de barros">Fabiana de Barros</a>
-<a href="https://vernissagessp.com.br/a/fabiana-preti.html" data-b="fabiana preti">Fabiana Preti</a>
-<a href="https://vernissagessp.com.br/a/fabio-caramuru.html" data-b="fabio caramuru">Fabio Caramuru</a>
-<a href="https://vernissagessp.com.br/a/fabio-miguez.html" data-b="fabio miguez">Fabio Miguez</a>
-<a href="https://vernissagessp.com.br/a/fabricio-augusto.html" data-b="fabricio augusto">Fabricio Augusto</a>
-<a href="https://vernissagessp.com.br/a/fause-hauten.html" data-b="fause hauten">Fause Hauten</a>
-<a href="https://vernissagessp.com.br/a/felipe-cohen.html" data-b="felipe cohen">Felipe Cohen</a>
-<a href="https://vernissagessp.com.br/a/felipe-visor.html" data-b="felipe visor">Felipe Visor</a>
-<a href="https://vernissagessp.com.br/a/fellipe-lopes.html" data-b="fellipe lopes">Fellipe Lopes</a>
-<a href="https://vernissagessp.com.br/a/fernanda-pacca.html" data-b="fernanda pacca">Fernanda Pacca</a>
-<a href="https://vernissagessp.com.br/a/fernanda-pompermayer.html" data-b="fernanda pompermayer">Fernanda Pompermayer</a>
-<a href="https://vernissagessp.com.br/a/fernanda-valadares.html" data-b="fernanda valadares">Fernanda Valadares</a>
-<a href="https://vernissagessp.com.br/a/fernando-lemos.html" data-b="fernando lemos">Fernando Lemos</a>
-<a href="https://vernissagessp.com.br/a/fernando-moletta.html" data-b="fernando moletta">Fernando Moletta</a>
-<a href="https://vernissagessp.com.br/a/flavia-junqueira.html" data-b="flávia junqueira">Flávia Junqueira</a>
-<a href="https://vernissagessp.com.br/a/flavio-rossi.html" data-b="flavio rossi">Flavio Rossi</a>
-<a href="https://vernissagessp.com.br/a/florian-raiss.html" data-b="florian raiss">Florian Raiss</a>
-<a href="https://vernissagessp.com.br/a/francisco-galeno.html" data-b="francisco galeno">Francisco Galeno</a>
-<a href="https://vernissagessp.com.br/a/frederico-filippi.html" data-b="frederico filippi">Frederico Filippi</a>
-<a href="https://vernissagessp.com.br/a/frei-agostinho-de-jesus.html" data-b="frei agostinho de jesus">Frei Agostinho de Jesus</a>
-<a href="https://vernissagessp.com.br/a/frida-harari-sitton.html" data-b="frida harari sitton">Frida Harari Sitton</a>
-<a href="https://vernissagessp.com.br/a/fyodor-pavlov-andreevich.html" data-b="fyodor pavlov andreevich">Fyodor Pavlov Andreevich</a>
-<a href="https://vernissagessp.com.br/a/gabriel-bonatto.html" data-b="gabriel bonatto">Gabriel Bonatto</a>
-<a href="https://vernissagessp.com.br/a/gabriel-omep.html" data-b="gabriel omep">Gabriel Omep</a>
-<a href="https://vernissagessp.com.br/a/gabriel-pessoto.html" data-b="gabriel pessoto">Gabriel Pessoto</a>
-<a href="https://vernissagessp.com.br/a/gabriel-ussami.html" data-b="gabriel ussami">Gabriel Ussami</a>
-<a href="https://vernissagessp.com.br/a/gabriella-arantes.html" data-b="gabriella arantes">Gabriella Arantes</a>
-<a href="https://vernissagessp.com.br/a/gabrilandia.html" data-b="gabrilândia">Gabrilândia</a>
-<a href="https://vernissagessp.com.br/a/gaspar-gasparian.html" data-b="gaspar gasparian">Gaspar Gasparian</a>
-<a href="https://vernissagessp.com.br/a/george-love.html" data-b="george love">George Love</a>
-<a href="https://vernissagessp.com.br/a/germana-monte-mor.html" data-b="germana monte-mór">Germana Monte-Mór</a>
-<a href="https://vernissagessp.com.br/a/gi-monteiro.html" data-b="gi monteiro">Gi Monteiro</a>
-<a href="https://vernissagessp.com.br/a/giba-gomes.html" data-b="giba gomes">Giba Gomes</a>
-<a href="https://vernissagessp.com.br/a/gilberto-alexandre-sobrinho.html" data-b="gilberto alexandre sobrinho">Gilberto Alexandre Sobrinho</a>
-<a href="https://vernissagessp.com.br/a/gio-soifer.html" data-b="gio soifer">Gio Soifer</a>
-<a href="https://vernissagessp.com.br/a/giovani-fantauzzi.html" data-b="giovani fantauzzi">Giovani Fantauzzi</a>
-<a href="https://vernissagessp.com.br/a/giovanna-mitrani.html" data-b="giovanna mitrani">Giovanna Mitrani</a>
-<a href="https://vernissagessp.com.br/a/gisele-hasler.html" data-b="gisele hasler">Gisele Hasler</a>
-<a href="https://vernissagessp.com.br/a/giulia-bianchi.html" data-b="giulia bianchi">Giulia Bianchi</a>
-<a href="https://vernissagessp.com.br/a/glauco-rodrigues.html" data-b="glauco rodrigues">Glauco Rodrigues</a>
-<a href="https://vernissagessp.com.br/a/grada-kilomba.html" data-b="grada kilomba">Grada Kilomba</a>
-<a href="https://vernissagessp.com.br/a/gretta-sarfaty.html" data-b="gretta sarfaty">Gretta Sarfaty</a>
-<a href="https://vernissagessp.com.br/a/gu-da-cei.html" data-b="gu da cei">Gu da Cei</a>
-<a href="https://vernissagessp.com.br/a/gui-teixeira.html" data-b="gui teixeira">Gui Teixeira</a>
-<a href="https://vernissagessp.com.br/a/guilherme-santos-da-silva.html" data-b="guilherme santos da silva">Guilherme Santos da Silva</a>
-<a href="https://vernissagessp.com.br/a/gunga-guerra.html" data-b="gunga guerra">Gunga Guerra</a>
-<a href="https://vernissagessp.com.br/a/gustavo-silvamaral.html" data-b="gustavo silvamaral">Gustavo Silvamaral</a>
-<a href="https://vernissagessp.com.br/a/hector-babenco.html" data-b="hector babenco">Hector Babenco</a>
-<a href="https://vernissagessp.com.br/a/heinz-mack.html" data-b="heinz mack">Heinz Mack</a>
-<a href="https://vernissagessp.com.br/a/helio-oiticica.html" data-b="hélio oiticica">Hélio Oiticica</a>
-<a href="https://vernissagessp.com.br/a/henrique-cutait.html" data-b="henrique cutait">Henrique Cutait</a>
-<a href="https://vernissagessp.com.br/a/henrique-detomi.html" data-b="henrique detomi">Henrique Detomi</a>
-<a href="https://vernissagessp.com.br/a/hermelindo-fiaminghi.html" data-b="hermelindo fiaminghi">Hermelindo Fiaminghi</a>
-<a href="https://vernissagessp.com.br/a/ieda-iane.html" data-b="ieda iane">Ieda Iane</a>
-<a href="https://vernissagessp.com.br/a/igor-romana.html" data-b="igor romana">Igor Romana</a>
-<a href="https://vernissagessp.com.br/a/inou.html" data-b="inou">Inou</a>
-<a href="https://vernissagessp.com.br/a/iran-do-espirito-santo.html" data-b="iran do espírito santo">Iran do Espírito Santo</a>
-<a href="https://vernissagessp.com.br/a/isabelle-passos.html" data-b="isabelle passos">Isabelle Passos</a>
-<a href="https://vernissagessp.com.br/a/ismael-nery.html" data-b="ismael nery">Ismael Nery</a>
-<a href="https://vernissagessp.com.br/a/ivan-campos.html" data-b="ivan campos">Ivan Campos</a>
-<a href="https://vernissagessp.com.br/a/jacque-faus.html" data-b="jacque faus">Jacque Faus</a>
-<a href="https://vernissagessp.com.br/a/jacqueline-humphries.html" data-b="jacqueline humphries">Jacqueline Humphries</a>
-<a href="https://vernissagessp.com.br/a/jacson-trierveiler.html" data-b="jacson trierveiler">Jacson Trierveiler</a>
-<a href="https://vernissagessp.com.br/a/jaider-esbell.html" data-b="jaider esbell">Jaider Esbell</a>
-<a href="https://vernissagessp.com.br/a/jamac-jardim-miriam-arte-clube.html" data-b="jamac — jardim miriam arte clube">JAMAC — Jardim Miriam Arte Clube</a>
-<a href="https://vernissagessp.com.br/a/james-rowland.html" data-b="james rowland">James Rowland</a>
-<a href="https://vernissagessp.com.br/a/jane-jin-kaisen.html" data-b="jane jin kaisen">Jane Jin Kaisen</a>
-<a href="https://vernissagessp.com.br/a/janet-vollebregt.html" data-b="janet vollebregt">Janet Vollebregt</a>
-<a href="https://vernissagessp.com.br/a/jaques-faing.html" data-b="jaques faing">Jaques Faing</a>
-<a href="https://vernissagessp.com.br/a/jarbas-lopes.html" data-b="jarbas lopes">Jarbas Lopes</a>
-<a href="https://vernissagessp.com.br/a/jean-claracq.html" data-b="jean claracq">Jean Claracq</a>
-<a href="https://vernissagessp.com.br/a/jean-manzon.html" data-b="jean manzon">Jean Manzon</a>
-<a href="https://vernissagessp.com.br/a/jeane-terra.html" data-b="jeane terra">Jeane Terra</a>
-<a href="https://vernissagessp.com.br/a/jessica-costa.html" data-b="jessica costa">Jessica Costa</a>
-<a href="https://vernissagessp.com.br/a/jesus-soto.html" data-b="jesús soto">Jesús Soto</a>
-<a href="https://vernissagessp.com.br/a/joan-miro.html" data-b="joan miró">Joan Miró</a>
-<a href="https://vernissagessp.com.br/a/joao-faveret.html" data-b="joão faveret">João Faveret</a>
-<a href="https://vernissagessp.com.br/a/joao-luiz-musa.html" data-b="joão luiz musa">João Luiz Musa</a>
-<a href="https://vernissagessp.com.br/a/joao-maria-gusmao.html" data-b="joão maria gusmão">João Maria Gusmão</a>
-<a href="https://vernissagessp.com.br/a/joao-nascimento.html" data-b="joão nascimento">João Nascimento</a>
-<a href="https://vernissagessp.com.br/a/joao-trevisan.html" data-b="joão trevisan">João Trevisan</a>
-<a href="https://vernissagessp.com.br/a/joeun-kim-aatchim.html" data-b="joeun kim aatchim">Joeun Kim Aatchim</a>
-<a href="https://vernissagessp.com.br/a/johanna-calle.html" data-b="johanna calle">Johanna Calle</a>
-<a href="https://vernissagessp.com.br/a/jose-bento.html" data-b="josé bento">José Bento</a>
-<a href="https://vernissagessp.com.br/a/jose-bernardo-cardoso-junior.html" data-b="josé bernardo cardoso júnior">José Bernardo Cardoso Júnior</a>
-<a href="https://vernissagessp.com.br/a/jose-damasceno.html" data-b="josé damasceno">José Damasceno</a>
-<a href="https://vernissagessp.com.br/a/jose-patricio.html" data-b="josé patrício">José Patrício</a>
-<a href="https://vernissagessp.com.br/a/joseca-yanomami.html" data-b="joseca yanomami">Joseca Yanomami</a>
-<a href="https://vernissagessp.com.br/a/josef-hofer.html" data-b="josef hofer">Josef Hofer</a>
-<a href="https://vernissagessp.com.br/a/josias-teofilo.html" data-b="josias teófilo">Josias Teófilo</a>
-<a href="https://vernissagessp.com.br/a/judy-chicago.html" data-b="judy chicago">Judy Chicago</a>
-<a href="https://vernissagessp.com.br/a/julia-pereira.html" data-b="julia pereira">Julia Pereira</a>
-<a href="https://vernissagessp.com.br/a/juliana-dos-santos.html" data-b="juliana dos santos">Juliana dos Santos</a>
-<a href="https://vernissagessp.com.br/a/julio-le-parc.html" data-b="julio le parc">Julio Le Parc</a>
-<a href="https://vernissagessp.com.br/a/kansai-noguchi.html" data-b="kansai noguchi">Kansai Noguchi</a>
-<a href="https://vernissagessp.com.br/a/karen-de-picciotto.html" data-b="karen de picciotto">Karen de Picciotto</a>
-<a href="https://vernissagessp.com.br/a/karla-koehler.html" data-b="karla koehler">Karla Koehler</a>
-<a href="https://vernissagessp.com.br/a/kaya-agari.html" data-b="kaya agari">Kaya Agari</a>
-<a href="https://vernissagessp.com.br/a/kilian-glasner.html" data-b="kilian glasner">Kilian Glasner</a>
-<a href="https://vernissagessp.com.br/a/kim-gordon.html" data-b="kim gordon">Kim Gordon</a>
-<a href="https://vernissagessp.com.br/a/kuenan-mayu.html" data-b="kuenan mayu">Kuenan Mayu</a>
-<a href="https://vernissagessp.com.br/a/la-chola-poblete.html" data-b="la chola poblete">La Chola Poblete</a>
-<a href="https://vernissagessp.com.br/a/laura-belem.html" data-b="laura belém">Laura Belém</a>
-<a href="https://vernissagessp.com.br/a/laura-villarosa.html" data-b="laura villarosa">Laura Villarosa</a>
-<a href="https://vernissagessp.com.br/a/leandersson.html" data-b="leandersson">Leandersson</a>
-<a href="https://vernissagessp.com.br/a/leao-serva.html" data-b="leão serva">Leão Serva</a>
-<a href="https://vernissagessp.com.br/a/liane-roditi.html" data-b="liane roditi">Liane Roditi</a>
-<a href="https://vernissagessp.com.br/a/lorenzo-muratorio.html" data-b="lorenzo muratorio">Lorenzo Muratorio</a>
-<a href="https://vernissagessp.com.br/a/luana-vitra.html" data-b="luana vitra">Luana Vitra</a>
-<a href="https://vernissagessp.com.br/a/lucas-almeida.html" data-b="lucas almeida">Lucas Almeida</a>
-<a href="https://vernissagessp.com.br/a/lucas-matoso.html" data-b="lucas matoso">Lucas Matoso</a>
-<a href="https://vernissagessp.com.br/a/lucas-quintas.html" data-b="lucas quintas">Lucas Quintas</a>
-<a href="https://vernissagessp.com.br/a/lucas-simoes.html" data-b="lucas simões">Lucas Simões</a>
-<a href="https://vernissagessp.com.br/a/lucia-koch.html" data-b="lucia koch">Lucia Koch</a>
-<a href="https://vernissagessp.com.br/a/lucia-nogueira.html" data-b="lucia nogueira">Lucia Nogueira</a>
-<a href="https://vernissagessp.com.br/a/luciana-arantes.html" data-b="luciana arantes">Luciana Arantes</a>
-<a href="https://vernissagessp.com.br/a/luis-fernando-verissimo.html" data-b="luis fernando verissimo">Luis Fernando Verissimo</a>
-<a href="https://vernissagessp.com.br/a/luisa-martins.html" data-b="luísa martins">Luísa Martins</a>
-<a href="https://vernissagessp.com.br/a/luisa-matsushita.html" data-b="luísa matsushita">Luísa Matsushita</a>
-<a href="https://vernissagessp.com.br/a/luise-weiss.html" data-b="luise weiss">Luise Weiss</a>
-<a href="https://vernissagessp.com.br/a/luiz-83.html" data-b="luiz 83">Luiz 83</a>
-<a href="https://vernissagessp.com.br/a/luiz-carlos-paulino.html" data-b="luiz carlos paulino">Luiz Carlos Paulino</a>
-<a href="https://vernissagessp.com.br/a/luiz-fukushiro.html" data-b="luiz fukushiro">Luiz Fukushiro</a>
-<a href="https://vernissagessp.com.br/a/luiz-gonzaga.html" data-b="luiz gonzaga">Luiz Gonzaga</a>
-<a href="https://vernissagessp.com.br/a/luiz-roque.html" data-b="luiz roque">Luiz Roque</a>
-<a href="https://vernissagessp.com.br/a/luiz-sacilotto.html" data-b="luiz sacilotto">Luiz Sacilotto</a>
-<a href="https://vernissagessp.com.br/a/luiz-zerbini.html" data-b="luiz zerbini">Luiz Zerbini</a>
-<a href="https://vernissagessp.com.br/a/luiza-lukah.html" data-b="luiza lukah">Luiza Lukah</a>
-<a href="https://vernissagessp.com.br/a/lydia-okumura.html" data-b="lydia okumura">Lydia Okumura</a>
-<a href="https://vernissagessp.com.br/a/maazo-heck.html" data-b="maazo heck">Maazo Heck</a>
-<a href="https://vernissagessp.com.br/a/madalena-dos-santos-reinbolt.html" data-b="madalena dos santos reinbolt">Madalena dos Santos Reinbolt</a>
-<a href="https://vernissagessp.com.br/a/madu-peruzzo.html" data-b="madu peruzzo">Madu Peruzzo</a>
-<a href="https://vernissagessp.com.br/a/maltchique.html" data-b="maltchique">Maltchique</a>
-<a href="https://vernissagessp.com.br/a/manoel-veiga.html" data-b="manoel veiga">Manoel Veiga</a>
-<a href="https://vernissagessp.com.br/a/manuel-herreros.html" data-b="manuel herreros">Manuel Herreros</a>
-<a href="https://vernissagessp.com.br/a/manuela-costa-lima.html" data-b="manuela costa lima">Manuela Costa Lima</a>
-<a href="https://vernissagessp.com.br/a/marcelle-nascimento.html" data-b="marcelle nascimento">Marcelle Nascimento</a>
-<a href="https://vernissagessp.com.br/a/marcelo-pacheco.html" data-b="marcelo pacheco">Marcelo Pacheco</a>
-<a href="https://vernissagessp.com.br/a/marcia-grostein.html" data-b="marcia grostein">Marcia Grostein</a>
-<a href="https://vernissagessp.com.br/a/marcus-vinicius.html" data-b="marcus vinícius">Marcus Vinícius</a>
-<a href="https://vernissagessp.com.br/a/margarida-l-kanciukaitis-pandolfo.html" data-b="margarida l. kanciukaitis pandolfo">Margarida L. Kanciukaitis Pandolfo</a>
-<a href="https://vernissagessp.com.br/a/mari-dagli.html" data-b="mari dagli">Mari Dagli</a>
-<a href="https://vernissagessp.com.br/a/maria-helena-andres.html" data-b="maria helena andrés">Maria Helena Andrés</a>
-<a href="https://vernissagessp.com.br/a/mariana-guardani.html" data-b="mariana guardani">Mariana Guardani</a>
-<a href="https://vernissagessp.com.br/a/mariana-longo.html" data-b="mariana longo">Mariana Longo</a>
-<a href="https://vernissagessp.com.br/a/mariana-rocha.html" data-b="mariana rocha">Mariana Rocha</a>
-<a href="https://vernissagessp.com.br/a/marina-camargo.html" data-b="marina camargo">Marina Camargo</a>
-<a href="https://vernissagessp.com.br/a/marina-cespe.html" data-b="marina cespe">Marina Cespe</a>
-<a href="https://vernissagessp.com.br/a/marina-hachem.html" data-b="marina hachem">Marina Hachem</a>
-<a href="https://vernissagessp.com.br/a/marina-rodrigues.html" data-b="marina rodrigues">Marina Rodrigues</a>
-<a href="https://vernissagessp.com.br/a/marina-sadala.html" data-b="marina sadala">Marina Sadala</a>
-<a href="https://vernissagessp.com.br/a/marina-sader.html" data-b="marina sader">Marina Sader</a>
-<a href="https://vernissagessp.com.br/a/marina-weffort.html" data-b="marina weffort">Marina Weffort</a>
-<a href="https://vernissagessp.com.br/a/marinalva-rosa.html" data-b="marinalva rosa">Marinalva Rosa</a>
-<a href="https://vernissagessp.com.br/a/marion-de-martino.html" data-b="marion de martino">Marion De Martino</a>
-<a href="https://vernissagessp.com.br/a/marlan-cotrim.html" data-b="marlan cotrim">Marlan Cotrim</a>
-<a href="https://vernissagessp.com.br/a/marlene-barros.html" data-b="marlene barros">Marlene Barros</a>
-<a href="https://vernissagessp.com.br/a/marta-strambi.html" data-b="marta strambi">Marta Strambi</a>
-<a href="https://vernissagessp.com.br/a/martin-parr.html" data-b="martin parr">Martin Parr</a>
-<a href="https://vernissagessp.com.br/a/marysia-portinari.html" data-b="marysia portinari">Marysia Portinari</a>
-<a href="https://vernissagessp.com.br/a/masao-yamamoto.html" data-b="masao yamamoto">Masao Yamamoto</a>
-<a href="https://vernissagessp.com.br/a/mateo-lopez.html" data-b="mateo lópez">Mateo López</a>
-<a href="https://vernissagessp.com.br/a/mateo-manaure.html" data-b="mateo manaure">Mateo Manaure</a>
-<a href="https://vernissagessp.com.br/a/matheus-machado.html" data-b="matheus machado">Matheus Machado</a>
-<a href="https://vernissagessp.com.br/a/mauricio-parra.html" data-b="mauricio parra">Mauricio Parra</a>
-<a href="https://vernissagessp.com.br/a/mauricius-farina.html" data-b="mauricius farina">Mauricius Farina</a>
-<a href="https://vernissagessp.com.br/a/mauro-restiffe.html" data-b="mauro restiffe">Mauro Restiffe</a>
-<a href="https://vernissagessp.com.br/a/maya-weishof.html" data-b="maya weishof">Maya Weishof</a>
-<a href="https://vernissagessp.com.br/a/melissa-de-oliveira.html" data-b="melissa de oliveira">Melissa de Oliveira</a>
-<a href="https://vernissagessp.com.br/a/mexa.html" data-b="mexa">MEXA</a>
-<a href="https://vernissagessp.com.br/a/michaela-a-f.html" data-b="michaela a f">Michaela A F</a>
-<a href="https://vernissagessp.com.br/a/michelle-rosset.html" data-b="michelle rosset">Michelle Rosset</a>
-<a href="https://vernissagessp.com.br/a/miguel-penha.html" data-b="miguel penha">Miguel Penha</a>
-<a href="https://vernissagessp.com.br/a/mitsy-queiroz.html" data-b="mitsy queiroz">Mitsy Queiroz</a>
-<a href="https://vernissagessp.com.br/a/moara-tupinamba.html" data-b="moara tupinambá">Moara Tupinambá</a>
-<a href="https://vernissagessp.com.br/a/moffat-takadiwa.html" data-b="moffat takadiwa">Moffat Takadiwa</a>
-<a href="https://vernissagessp.com.br/a/monica-ventura.html" data-b="mônica ventura">Mônica Ventura</a>
-<a href="https://vernissagessp.com.br/a/montez-magno.html" data-b="montez magno">Montez Magno</a>
-<a href="https://vernissagessp.com.br/a/mucki-botkay.html" data-b="mucki botkay">Mucki Botkay</a>
-<a href="https://vernissagessp.com.br/a/naia-ceschin.html" data-b="naia ceschin">Naia Ceschin</a>
-<a href="https://vernissagessp.com.br/a/naira-pennacchi.html" data-b="naira pennacchi">Naira Pennacchi</a>
-<a href="https://vernissagessp.com.br/a/natha-calhova.html" data-b="natha calhova">Natha Calhova</a>
-<a href="https://vernissagessp.com.br/a/nazas.html" data-b="nazas">Nazas</a>
-<a href="https://vernissagessp.com.br/a/nelson-felix.html" data-b="nelson felix">Nelson Felix</a>
-<a href="https://vernissagessp.com.br/a/neyde-joppert.html" data-b="neyde joppert">Neyde Joppert</a>
-<a href="https://vernissagessp.com.br/a/nicole-leite.html" data-b="nicole leite">Nicole Leite</a>
-<a href="https://vernissagessp.com.br/a/nilda-neves.html" data-b="nilda neves">Nilda Neves</a>
-<a href="https://vernissagessp.com.br/a/nina-horikawa.html" data-b="nina horikawa">Nina Horikawa</a>
-<a href="https://vernissagessp.com.br/a/nino-kapanadze.html" data-b="nino kapanadze">Nino Kapanadze</a>
-<a href="https://vernissagessp.com.br/a/nuno-ramos.html" data-b="nuno ramos">Nuno Ramos</a>
-<a href="https://vernissagessp.com.br/a/olinda-tupinamba.html" data-b="olinda tupinambá">Olinda Tupinambá</a>
-<a href="https://vernissagessp.com.br/a/olivia-lacerda.html" data-b="olívia lacerda">Olívia Lacerda</a>
-<a href="https://vernissagessp.com.br/a/orima.html" data-b="orimà">Orimà</a>
-<a href="https://vernissagessp.com.br/a/oriol-vilanova.html" data-b="oriol vilanova">Oriol Vilanova</a>
-<a href="https://vernissagessp.com.br/a/pablo-accinelli.html" data-b="pablo accinelli">Pablo Accinelli</a>
-<a href="https://vernissagessp.com.br/a/pablo-delano.html" data-b="pablo delano">Pablo Delano</a>
-<a href="https://vernissagessp.com.br/a/pascale-marthine-tayou.html" data-b="pascale marthine tayou">Pascale Marthine Tayou</a>
-<a href="https://vernissagessp.com.br/a/patricia-guerreiro.html" data-b="patricia guerreiro">Patricia Guerreiro</a>
-<a href="https://vernissagessp.com.br/a/patricia-peixoto.html" data-b="patricia peixoto">Patricia Peixoto</a>
-<a href="https://vernissagessp.com.br/a/paul-kopkau.html" data-b="paul kopkau">Paul Kopkau</a>
-<a href="https://vernissagessp.com.br/a/paula-huven.html" data-b="paula huven">Paula Huven</a>
-<a href="https://vernissagessp.com.br/a/paula-siebra.html" data-b="paula siebra">Paula Siebra</a>
-<a href="https://vernissagessp.com.br/a/paulo-monteiro.html" data-b="paulo monteiro">Paulo Monteiro</a>
-<a href="https://vernissagessp.com.br/a/paulo-pedro-leal.html" data-b="paulo pedro leal">Paulo Pedro Leal</a>
-<a href="https://vernissagessp.com.br/a/pedro-franca.html" data-b="pedro frança">Pedro França</a>
-<a href="https://vernissagessp.com.br/a/pedro-horak.html" data-b="pedro hórak">Pedro Hórak</a>
-<a href="https://vernissagessp.com.br/a/pedro-sodre.html" data-b="pedro sodré">Pedro Sodré</a>
-<a href="https://vernissagessp.com.br/a/pedro-zylbersztajn.html" data-b="pedro zylbersztajn">Pedro Zylbersztajn</a>
-<a href="https://vernissagessp.com.br/a/peter-granados.html" data-b="peter granados">Peter Granados</a>
-<a href="https://vernissagessp.com.br/a/peter-shear.html" data-b="peter shear">Peter Shear</a>
-<a href="https://vernissagessp.com.br/a/phil-haji-touma.html" data-b="phil haji-touma">Phil Haji-Touma</a>
-<a href="https://vernissagessp.com.br/a/pinky-wainer.html" data-b="pinky wainer">Pinky Wainer</a>
-<a href="https://vernissagessp.com.br/a/rachel-zuanon.html" data-b="rachel zuanon">Rachel Zuanon</a>
-<a href="https://vernissagessp.com.br/a/rafael-beck.html" data-b="rafael beck">Rafael Beck</a>
-<a href="https://vernissagessp.com.br/a/rafael-pagatini.html" data-b="rafael pagatini">Rafael Pagatini</a>
-<a href="https://vernissagessp.com.br/a/ranchinho.html" data-b="ranchinho">Ranchinho</a>
-<a href="https://vernissagessp.com.br/a/raphael-dea-toledo.html" data-b="raphael dea toledo">Raphael Dea Toledo</a>
-<a href="https://vernissagessp.com.br/a/raphael-escobar.html" data-b="raphael escobar">Raphael Escobar</a>
-<a href="https://vernissagessp.com.br/a/raphael-tepedino.html" data-b="raphael tepedino">Raphael Tepedino</a>
-<a href="https://vernissagessp.com.br/a/raphaela-melsohn.html" data-b="raphaela melsohn">Raphaela Melsohn</a>
-<a href="https://vernissagessp.com.br/a/raul-mourao.html" data-b="raul mourão">Raul Mourão</a>
-<a href="https://vernissagessp.com.br/a/rebeca-carapia.html" data-b="rebeca carapiá">Rebeca Carapiá</a>
-<a href="https://vernissagessp.com.br/a/rebecca-watson-horn.html" data-b="rebecca watson horn">Rebecca Watson Horn</a>
-<a href="https://vernissagessp.com.br/a/regina-jose-galindo.html" data-b="regina josé galindo">Regina José Galindo</a>
-<a href="https://vernissagessp.com.br/a/renata-egreja.html" data-b="renata egreja">Renata Egreja</a>
-<a href="https://vernissagessp.com.br/a/renata-tassinari.html" data-b="renata tassinari">Renata Tassinari</a>
-<a href="https://vernissagessp.com.br/a/ricardo-ribeiro.html" data-b="ricardo ribeiro">Ricardo Ribeiro</a>
-<a href="https://vernissagessp.com.br/a/ricardo-rojas.html" data-b="ricardo rojas">Ricardo Rojas</a>
-<a href="https://vernissagessp.com.br/a/ricardo-sanchez.html" data-b="ricardo sanchez">Ricardo Sanchez</a>
-<a href="https://vernissagessp.com.br/a/rita-lessa.html" data-b="rita lessa">Rita Lessa</a>
-<a href="https://vernissagessp.com.br/a/robert-mapplethorpe.html" data-b="robert mapplethorpe">Robert Mapplethorpe</a>
-<a href="https://vernissagessp.com.br/a/roberto-burle-marx.html" data-b="roberto burle marx">Roberto Burle Marx</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-andrade.html" data-b="rodrigo andrade">Rodrigo Andrade</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-barrales.html" data-b="rodrigo barrales">Rodrigo Barrales</a>
-<a href="https://vernissagessp.com.br/a/rodrigo-linhares.html" data-b="rodrigo linhares">Rodrigo Linhares</a>
-<a href="https://vernissagessp.com.br/a/roffa.html" data-b="roffa">Roffa</a>
-<a href="https://vernissagessp.com.br/a/rosa-elena-curruchich.html" data-b="rosa elena curruchich">Rosa Elena Curruchich</a>
-<a href="https://vernissagessp.com.br/a/rosa-magalhaes.html" data-b="rosa magalhães">Rosa Magalhães</a>
-<a href="https://vernissagessp.com.br/a/rosangela-renno.html" data-b="rosângela rennó">Rosângela Rennó</a>
-<a href="https://vernissagessp.com.br/a/rubem-valentim.html" data-b="rubem valentim">Rubem Valentim</a>
-<a href="https://vernissagessp.com.br/a/rubens-matuck.html" data-b="rubens matuck">Rubens Matuck</a>
-<a href="https://vernissagessp.com.br/a/ruchita.html" data-b="ruchita">Ruchita</a>
-<a href="https://vernissagessp.com.br/a/samuel-alves-de-jesus.html" data-b="samuel alves de jesus">Samuel Alves de Jesus</a>
-<a href="https://vernissagessp.com.br/a/san-bertini.html" data-b="san bertini">San Bertini</a>
-<a href="https://vernissagessp.com.br/a/sandra-anselmi.html" data-b="sandra anselmi">Sandra Anselmi</a>
-<a href="https://vernissagessp.com.br/a/sandra-cinto.html" data-b="sandra cinto">Sandra Cinto</a>
-<a href="https://vernissagessp.com.br/a/santiago-yahuarcani.html" data-b="santiago yahuarcani">Santiago Yahuarcani</a>
-<a href="https://vernissagessp.com.br/a/sarah-morris.html" data-b="sarah morris">Sarah Morris</a>
-<a href="https://vernissagessp.com.br/a/sato-do-brasil.html" data-b="sato do brasil">Sato do Brasil</a>
-<a href="https://vernissagessp.com.br/a/selva-de-carvalho.html" data-b="selva de carvalho">Selva de Carvalho</a>
-<a href="https://vernissagessp.com.br/a/sergej-jensen.html" data-b="sergej jensen">Sergej Jensen</a>
-<a href="https://vernissagessp.com.br/a/sergio-free.html" data-b="sérgio free">Sérgio Free</a>
-<a href="https://vernissagessp.com.br/a/sergio-lucena.html" data-b="sergio lucena">Sergio Lucena</a>
-<a href="https://vernissagessp.com.br/a/sergio-niculitcheff.html" data-b="sérgio niculitcheff">Sérgio Niculitcheff</a>
-<a href="https://vernissagessp.com.br/a/sergio-sister.html" data-b="sérgio sister">Sérgio Sister</a>
-<a href="https://vernissagessp.com.br/a/sheila-kracochansky.html" data-b="sheila kracochansky">Sheila Kracochansky</a>
-<a href="https://vernissagessp.com.br/a/silvana-boni.html" data-b="silvana boni">Silvana Boni</a>
-<a href="https://vernissagessp.com.br/a/silvio-dworecki.html" data-b="silvio dworecki">Silvio Dworecki</a>
-<a href="https://vernissagessp.com.br/a/sol-calero.html" data-b="sol calero">Sol Calero</a>
-<a href="https://vernissagessp.com.br/a/solange-pessoa.html" data-b="solange pessoa">Solange Pessoa</a>
-<a href="https://vernissagessp.com.br/a/sylvana-lobo.html" data-b="sylvana lobo">Sylvana Lobo</a>
-<a href="https://vernissagessp.com.br/a/sylvia-furegatti.html" data-b="sylvia furegatti">Sylvia Furegatti</a>
-<a href="https://vernissagessp.com.br/a/sylvia-soglia.html" data-b="sylvia sóglia">Sylvia Sóglia</a>
-<a href="https://vernissagessp.com.br/a/syotatsu.html" data-b="syotatsu">Syotatsu</a>
-<a href="https://vernissagessp.com.br/a/tais-koshino.html" data-b="tais koshino">Tais Koshino</a>
-<a href="https://vernissagessp.com.br/a/talita-hoffmann.html" data-b="talita hoffmann">Talita Hoffmann</a>
-<a href="https://vernissagessp.com.br/a/tania-ximena.html" data-b="tania ximena">Tania Ximena</a>
-<a href="https://vernissagessp.com.br/a/tarsila-do-amaral.html" data-b="tarsila do amaral">Tarsila do Amaral</a>
-<a href="https://vernissagessp.com.br/a/tatiana-blass.html" data-b="tatiana blass">Tatiana Blass</a>
-<a href="https://vernissagessp.com.br/a/thamiris-mandu.html" data-b="thamiris mandú">Thamiris Mandú</a>
-<a href="https://vernissagessp.com.br/a/thany-sanches.html" data-b="thany sanches">Thany Sanches</a>
-<a href="https://vernissagessp.com.br/a/thia-sguoti.html" data-b="thiá sguoti">Thiá Sguoti</a>
-<a href="https://vernissagessp.com.br/a/thiago-martins-de-melo.html" data-b="thiago martins de melo">Thiago Martins de Melo</a>
-<a href="https://vernissagessp.com.br/a/tiago-alencar.html" data-b="tiago alencar">Tiago Alencar</a>
-<a href="https://vernissagessp.com.br/a/tito-terapia.html" data-b="tito terapia">Tito Terapia</a>
-<a href="https://vernissagessp.com.br/a/tomie-ohtake.html" data-b="tomie ohtake">Tomie Ohtake</a>
-<a href="https://vernissagessp.com.br/a/toni-pires.html" data-b="toni pires">Toni Pires</a>
-<a href="https://vernissagessp.com.br/a/ubirajara-ribeiro.html" data-b="ubirajara ribeiro">Ubirajara Ribeiro</a>
-<a href="https://vernissagessp.com.br/a/uyra.html" data-b="uýra">Uýra</a>
-<a href="https://vernissagessp.com.br/a/valdirlei-dias-nunes.html" data-b="valdirlei dias nunes">Valdirlei Dias Nunes</a>
-<a href="https://vernissagessp.com.br/a/valentina-liernur.html" data-b="valentina liernur">Valentina Liernur</a>
-<a href="https://vernissagessp.com.br/a/valentina-tedeschi.html" data-b="valentina tedeschi">Valentina Tedeschi</a>
-<a href="https://vernissagessp.com.br/a/vania-mignone.html" data-b="vânia mignone">Vânia Mignone</a>
-<a href="https://vernissagessp.com.br/a/verena-smit.html" data-b="verena smit">Verena Smit</a>
-<a href="https://vernissagessp.com.br/a/veridiana-magalhaes.html" data-b="veridiana magalhães">Veridiana Magalhães</a>
-<a href="https://vernissagessp.com.br/a/vhils.html" data-b="vhils">Vhils</a>
-<a href="https://vernissagessp.com.br/a/victor-arruda.html" data-b="victor arruda">Victor Arruda</a>
-<a href="https://vernissagessp.com.br/a/victoria-serednicki.html" data-b="victoria serednicki">Victoria Serednicki</a>
-<a href="https://vernissagessp.com.br/a/wagner-carvalho.html" data-b="wagner carvalho">Wagner Carvalho</a>
-<a href="https://vernissagessp.com.br/a/walter-pimentel.html" data-b="walter pimentel">Walter Pimentel</a>
-<a href="https://vernissagessp.com.br/a/weslley-ferreira.html" data-b="weslley ferreira">Weslley Ferreira</a>
-<a href="https://vernissagessp.com.br/a/william-baglione.html" data-b="william baglione">William Baglione</a>
-<a href="https://vernissagessp.com.br/a/witor-ressutti.html" data-b="witor ressutti">Witor Ressutti</a>
-<a href="https://vernissagessp.com.br/a/wojtek-kostrzewa.html" data-b="wojtek kostrzewa">Wojtek Kostrzewa</a>
-<a href="https://vernissagessp.com.br/a/wolfram-ullrich.html" data-b="wolfram ullrich">Wolfram Ullrich</a>
-<a href="https://vernissagessp.com.br/a/xinga-xow.html" data-b="xinga xow">Xinga Xow</a>
-<a href="https://vernissagessp.com.br/a/yael-bartana.html" data-b="yael bartana">Yael Bartana</a>
-<a href="https://vernissagessp.com.br/a/yanaki-herrera.html" data-b="yanaki herrera">Yanaki Herrera</a>
-<a href="https://vernissagessp.com.br/a/yaraca.html" data-b="yaraçá">Yaraçá</a>
-<a href="https://vernissagessp.com.br/a/yasmin-guimaraes.html" data-b="yasmin guimarães">Yasmin Guimarães</a>
-<a href="https://vernissagessp.com.br/a/zanine-caldas.html" data-b="zanine caldas">Zanine Caldas</a>
-<a href="https://vernissagessp.com.br/a/zeh-palito.html" data-b="zéh palito">Zéh Palito</a>
-<a href="https://vernissagessp.com.br/a/zico-farina.html" data-b="zico farina">Zico Farina</a>
-<a href="https://vernissagessp.com.br/a/ziel-karapoto.html" data-b="ziel karapotó">Ziel Karapotó</a>
-</div></div>
 <footer>
-<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/exposicoes-em-cartaz.html">Em cartaz</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a></nav></div>
+<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="https://vernissagessp.com.br/">Agenda</a><a href="https://vernissagessp.com.br/arquivo.html">Acervo</a><a href="https://vernissagessp.com.br/artistas.html">Artistas</a><a href="https://vernissagessp.com.br/editais.html">Editais</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a></nav></div>
 <div class="fg"><a href="https://vernissagessp.com.br/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
 <div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair.</small><div><a href="https://vernissagessp.com.br/robo.html">Fontes e robô</a><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>
@@ -1368,11 +919,29 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
     h.style.marginLeft='0'; h.style.fontSize=top.f+'px'; h.setAttribute('aria-label',nome); alvo.textContent='';
     top.l.forEach(function(x){ var s=document.createElement('span'); s.style.cssText='display:block;width:max-content;white-space:nowrap;margin-left:'+tinta(x).e+'em'; s.textContent=x; alvo.appendChild(s); s._t=tinta(x); });
     /* a página pode espaçar as letras um pouco diferente da régua: acerta pela largura real */
+    if(h.tagName==='H1'){ var mt=c.measureText(top.l[0].toUpperCase()), H=c.measureText('H'), bl=(80+mt.fontBoundingBoxAscent-mt.fontBoundingBoxDescent)/200; h._cap=[bl-H.actualBoundingBoxAscent/100,bl]; h._top=bl-mt.actualBoundingBoxAscent/100; }
     for(var k=0;k<2;k++){ var f=parseFloat(h.style.fontSize), m=0; [].forEach.call(alvo.children,function(s){ m=Math.max(m,s.getBoundingClientRect().width+(s._t.w-s._t.a)*f); }); if(m)h.style.fontSize=f*W/m+'px'; }
+    if(h._cap)h.style.marginTop=Math.max(6,Math.min(12,innerWidth*.007))-h._top*parseFloat(h.style.fontSize)+'px';
   }
   function todos(){ els.forEach(ajusta); }
   todos(); if(document.fonts&&document.fonts.load)document.fonts.load('800 100px Switzer').then(todos,function(){});
   var lw=innerWidth; addEventListener('resize',function(){ if(innerWidth!==lw){lw=innerWidth;todos();} });
+})();
+
+(function(){
+  [].forEach.call(document.querySelectorAll('.cz-r'),function(t){
+    var x0=0,s0=0,v=0,ux=0,ut=0,on=0,moveu=0,q=0;
+    function ve(){ t.classList.toggle('pega',t.scrollWidth>t.clientWidth+4); }
+    ve(); if(window.ResizeObserver){ var o=new ResizeObserver(ve); o.observe(t); [].forEach.call(t.children,function(a){o.observe(a);}); }
+    t.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    t.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button||!t.classList.contains('pega'))return; cancelAnimationFrame(q); on=1; moveu=0; x0=ux=e.clientX; ut=e.timeStamp; s0=t.scrollLeft; v=0; });
+    addEventListener('pointermove',function(e){ if(!on)return; var d=e.clientX-x0; if(!moveu&&Math.abs(d)<6)return; moveu=1; t.classList.add('puxa'); t.scrollLeft=s0-d; var dt=e.timeStamp-ut; if(dt>0)v=.7*(ux-e.clientX)/dt+.3*v; ux=e.clientX; ut=e.timeStamp; });
+    function solta(e){ if(!on)return; on=0; if(!moveu)return; if(e.timeStamp-ut>80)v=0; var u=performance.now();
+      (function anda(n){ var dt=Math.min(40,Math.max(0,n-u)); u=n; t.scrollLeft+=v*dt; v*=Math.pow(.995,dt); if(Math.abs(v)>.03)q=requestAnimationFrame(anda); else t.classList.remove('puxa'); })(u);
+      setTimeout(function(){moveu=0;},0); }
+    addEventListener('pointerup',solta); addEventListener('pointercancel',solta);
+    t.addEventListener('click',function(e){ if(moveu){e.preventDefault();e.stopPropagation();} },true);
+  });
 })();
 
 (function(){
@@ -1604,16 +1173,21 @@ VSPrc();
 </script>
 <script>
 (function(){
-var q='',modo='az';
+var q='',so=false,raiz=document.getElementById('at'),lis=[].slice.call(raiz.querySelectorAll('li')),secs=[].slice.call(raiz.querySelectorAll('section')),zs=[].slice.call(document.querySelectorAll('#az a'));
 function ap(){
-  var alvo=document.getElementById(modo==='az'?'porletra':'porqtd'),n=0;
-  [].forEach.call(alvo.querySelectorAll('.grid2 a'),function(a){var ok=!q||a.dataset.b.indexOf(q)>-1;a.style.display=ok?'':'none';if(ok)n++;});
-  [].forEach.call(alvo.querySelectorAll('section.let'),function(s){var v=[].some.call(s.querySelectorAll('a'),function(a){return a.style.display!=='none'});s.style.display=v?'':'none';});
-  document.getElementById('cont').innerHTML='<b>'+n+'</b> artista'+(n===1?'':'s');
+  var n=0; lis.forEach(function(l){var ok=(!q||l.dataset.b.indexOf(q)>-1)&&(!so||l.className==='on');l.hidden=!ok;if(ok)n++;});
+  secs.forEach(function(s,i){var v=!!s.querySelector('li:not([hidden])');s.hidden=!v;zs[i].classList.toggle('no',!v);});
+  document.getElementById('nada').hidden=n>0; document.getElementById('cont').textContent=n+(n===1?' artista':' artistas');
 }
-document.getElementById('q').addEventListener('input',function(){q=this.value.toLowerCase().trim();ap();});
-document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});modo=b.dataset.o;
-  document.getElementById('porletra').style.display=modo==='az'?'':'none';document.getElementById('porqtd').style.display=modo==='qtd'?'':'none';document.getElementById('az').style.display=modo==='az'?'':'none';ap();});
+document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();ap();});
+document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
+/* a obra acompanha o mouse, sempre do lado que tem espaço */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var im=new Image(),cx=document.createElement('div'),alvo=null; cx.className='at-o'; cx.appendChild(im); im.alt=''; document.body.appendChild(cx);
+  function poe(e){var w=cx.offsetWidth,h=cx.offsetHeight,g=document.createRange(),y=e.clientY-h/2; g.selectNodeContents(alvo); var r=g.getBoundingClientRect(),x=r.right+24; if(x+w>innerWidth-16)x=r.left-w-24; cx.style.transform='translate('+Math.max(16,x)+'px,'+Math.max(76,Math.min(innerHeight-h-16,y))+'px)';}
+  raiz.addEventListener('pointerover',function(e){var a=e.target.closest('a[data-o]'); if(a===alvo)return; alvo=a; cx.classList.remove('on'); if(!a)return; im.onload=function(){if(alvo===a){poe(e);cx.classList.add('on');}}; im.src=a.dataset.o;});
+  raiz.addEventListener('pointermove',function(e){if(alvo)poe(e);}); raiz.addEventListener('pointerleave',function(){alvo=null;cx.classList.remove('on');}); addEventListener('scroll',function(){alvo=null;cx.classList.remove('on');},{passive:true});
+}
 ap();
 })();
 </script>
