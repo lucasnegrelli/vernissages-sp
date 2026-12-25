@@ -138,84 +138,31 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exposure-sponsors/CcoR9D0m1tvXfOx0XwZs-bHHOMf3e7v0AV3y2m9j4.png",
-        "md5": "4ee638e242d92c2d34e3d70c5352dca4",
-        "fonte": "site",
-        "w": 1920,
-        "h": 515,
-        "kb": 33,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/06/Sol-Calero-Casa-Maria-Lionza-2026_1-scaled.jpg",
+        "md5": "25da125b5218f81a3b774ea7c00b3323",
+        "fonte": "aqa",
+        "chapa": 0.754,
+        "w": 2560,
+        "h": 1808,
+        "kb": 375,
         "serveObra": false,
-        "serveComFoco": false
+        "serveComFoco": true
       },
       {
         "n": 2,
-        "url": "https://assets.masp.org.br/uploads/exhibition-views/x0YLYGHt0C7LzYelW5tm-axYnpzj6CcPRmRdlMXas.jpg",
-        "md5": "d0233795754602feb897603ac08dc3bf",
-        "fonte": "site",
-        "w": 4000,
-        "h": 2182,
-        "kb": 3860,
-        "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 3,
-        "url": "https://assets.masp.org.br/uploads/exhibition-views/1h5QL9jWockDpsN5lavM-AFJF80NyTJ2FdgnswvUo.jpg",
-        "md5": "71cf6a279c024dc4e242a9b2f4a2b900",
-        "fonte": "site",
-        "w": 4000,
-        "h": 3418,
-        "kb": 4933,
-        "serveObra": true,
-        "serveComFoco": true
-      },
-      {
-        "n": 4,
-        "url": "https://assets.masp.org.br/uploads/exhibition-views/rHueiRRPwQQn34aR88HZ-SUaqY95l9vSwouoWMAh9.jpg",
-        "md5": "289dba742b1a60c7c9567a040ee8f0b5",
-        "fonte": "site",
-        "w": 4000,
-        "h": 2151,
-        "kb": 4603,
-        "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 5,
-        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/KXIDvu13Tei8maroG2My-ZrDK3fcKoFdH8CCpIPmw.jpg",
-        "md5": "43f91563baebe132d850c9e53d870379",
-        "fonte": "site",
-        "w": 4000,
-        "h": 2667,
-        "kb": 3204,
-        "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 6,
-        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/NTCbw2L6b6ZrrnNbZ9vK-iHZBug7eUVixswKM1A4e.jpg",
-        "md5": "8f784f07f7d1efd0705971f8dca8eb97",
-        "fonte": "site",
-        "w": 4000,
-        "h": 2666,
-        "kb": 4506,
-        "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 7,
-        "url": "https://nyc3.digitaloceanspaces.com/masp/uploads/exhibition-views/RS8QUYgu3SU4HOar3PLt-9qvsEy6mQf7RvKhhlyAh.jpg",
-        "md5": "76bf9b00fdb68545c04fbfc8e7ab9f03",
-        "fonte": "site",
-        "w": 4000,
-        "h": 2667,
-        "kb": 4882,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/06/Sol-Calero-Casa-Maria-Lionza-2026_1.jpg",
+        "md5": "4cc9a34ccb2200f68bcac2f2d50154cf",
+        "fonte": "aqa",
+        "chapa": 0.763,
+        "w": 9933,
+        "h": 7016,
+        "kb": 3146,
         "serveObra": false,
         "serveComFoco": true
       }
     ],
-    "credLegenda": null,
-    "atualizado": "2026-12-12",
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-25",
     "escolhida": 3,
     "img": "img/casa-maria-lionza-masp.jpg",
     "cred": "Cortesia MASP",
@@ -650,6 +597,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2025/11/captura-de-tela-2026-05-19-as-114154.png",
         "md5": "6ad0eda7c02eddb1824928a06dd66350",
         "fonte": "site",
+        "chapa": 0.028,
+        "daCasa": true,
         "w": 2358,
         "h": 1745,
         "kb": 2563,
@@ -661,6 +610,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2025/11/retrato-diane-lima-foto-mariana-valente.jpg",
         "md5": "2611783eabbb51db83490c2fc3809ee3",
         "fonte": "site",
+        "chapa": 0.148,
+        "daCasa": false,
         "w": 2493,
         "h": 2493,
         "kb": 1144,
@@ -672,6 +623,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2026/05/giovanna-querido-gerente-de-projetos-da-curadoria-do-39o-panorama-da-arte-brasileira.jpeg",
         "md5": "e6699fd8a6b589cf3c8a444b46946b0e",
         "fonte": "site",
+        "chapa": 0.281,
+        "daCasa": false,
         "w": 400,
         "h": 400,
         "kb": 22,
@@ -683,6 +636,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2026/05/allan-weber-por-marina-zabenzi.jpg",
         "md5": "7aaa47fe5a530ae91956da8222a77849",
         "fonte": "site",
+        "chapa": 0.09,
+        "daCasa": false,
         "w": 3088,
         "h": 2048,
         "kb": 1786,
@@ -694,6 +649,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2026/05/amori-por-roger-luz1.jpeg",
         "md5": "2593f820d7db3e1ae192770033c4a8de",
         "fonte": "site",
+        "chapa": 0.083,
+        "daCasa": false,
         "w": 3854,
         "h": 3600,
         "kb": 2339,
@@ -705,6 +662,8 @@
         "url": "https://mam.org.br/wp-content/uploads/2026/05/ana-claudia-almeida-foto-marina-lima1.jpg",
         "md5": "805fe60cdac95cb093d87916e4a28e21",
         "fonte": "site",
+        "chapa": 0.079,
+        "daCasa": false,
         "w": 1553,
         "h": 1545,
         "kb": 290,
@@ -716,26 +675,17 @@
         "url": "https://mam.org.br/wp-content/uploads/2026/05/03-foto-felpsac.jpeg",
         "md5": "249548fbb81fca07031b8a8934eb88c6",
         "fonte": "site",
+        "chapa": 0.053,
+        "daCasa": false,
         "w": 4000,
         "h": 4793,
         "kb": 2619,
         "serveObra": true,
         "serveComFoco": true
-      },
-      {
-        "n": 8,
-        "url": "https://mam.org.br/wp-content/uploads/2026/05/retrato-anti-ribeiro-por-mitsy-queiroz-440x440.jpg",
-        "md5": "0c2bcb5251c58a507afdbd2d6bc56c31",
-        "fonte": "site",
-        "w": 440,
-        "h": 440,
-        "kb": 30,
-        "serveObra": false,
-        "serveComFoco": false
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-11-13",
+    "atualizado": "2026-12-25",
     "sem": "key visual com o título em areia; é arte de divulgação com texto, não obra",
     "semEm": "2026-10-26",
     "escolhida": 7,
@@ -2655,6 +2605,8 @@
         "url": "https://pacodasartes.org.br/wp-content/uploads/2026/11/STD_EntreParenteses_abertura_01.png",
         "md5": "b60c9144fa7cf1108178055b03f726a1",
         "fonte": "site",
+        "chapa": 0.144,
+        "daCasa": false,
         "w": 1082,
         "h": 721,
         "kb": 708,
@@ -2663,7 +2615,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-18",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
@@ -2713,6 +2665,8 @@
         "url": "https://nyc3.digitaloceanspaces.com/masp/images/img_01_masp_preto_branco.jpg",
         "md5": "2e9488f19a6085e89dd8ce6cf419425c",
         "fonte": "site",
+        "chapa": 0.537,
+        "daCasa": false,
         "w": 1366,
         "h": 654,
         "kb": 175,
@@ -2721,7 +2675,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-18",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
@@ -2806,6 +2760,8 @@
         "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite2007/usr/images/news/main_image/26/whatsapp-image-2026-11-23-at-15.49.20.jpeg",
         "md5": "68ee8c8ea53388b1e739c49cdcc54b00",
         "fonte": "site",
+        "chapa": 0.686,
+        "daCasa": true,
         "w": 635,
         "h": 804,
         "kb": 20,
@@ -2817,6 +2773,8 @@
         "url": "https://pinakotheke.com.br/custom_images/1200x630c/usr/images/news/main_image/26/whatsapp-image-2026-11-23-at-15.49.20.jpeg",
         "md5": "21b100704e5b071907fd19722d30675a",
         "fonte": "site",
+        "chapa": 0.472,
+        "daCasa": true,
         "w": 1200,
         "h": 630,
         "kb": 88,
@@ -2825,7 +2783,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-18",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-11-30"
   },
@@ -2865,6 +2823,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/11/captura-de-tela-2026-11-09-as-094855.png",
         "md5": "f26694a798936ca1339ebbb278412a2c",
         "fonte": "site",
+        "chapa": 0.202,
+        "daCasa": false,
         "w": 1198,
         "h": 768,
         "kb": 1626,
@@ -2876,6 +2836,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/10/2026-sm-lady-snowblood-ph-eduardo-ortega-ddh-7-1-scaled.jpg",
         "md5": "53ce796d0f354626c91dab301b09e34c",
         "fonte": "site",
+        "chapa": 0.116,
+        "daCasa": false,
         "w": 2560,
         "h": 1415,
         "kb": 1333,
@@ -2887,6 +2849,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/10/2026-sm-lady-snowblood-ph-eduardo-ortega-ddh-6.jpg",
         "md5": "9d41c054b0e9df9b43f8503a087a4eda",
         "fonte": "site",
+        "chapa": 0.077,
+        "daCasa": false,
         "w": 5000,
         "h": 2006,
         "kb": 3781,
@@ -2898,6 +2862,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/10/2026-sm-lady-snowblood-ph-eduardo-ortega-ddh-1-1-scaled.jpg",
         "md5": "d1b62db11e201ec3ac3e4b95200451ad",
         "fonte": "site",
+        "chapa": 0.08,
+        "daCasa": false,
         "w": 2560,
         "h": 1325,
         "kb": 1728,
@@ -2909,6 +2875,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/10/2026-sm-lady-snowblood-ph-eduardo-ortega-ddh-4-1.jpg",
         "md5": "e030a39d414b421b0e6308c7a72742b2",
         "fonte": "site",
+        "chapa": 0.199,
+        "daCasa": false,
         "w": 5000,
         "h": 3247,
         "kb": 5381,
@@ -2920,6 +2888,8 @@
         "url": "https://fdag.com.br/app/uploads/2026/10/01.jpg",
         "md5": "d7475bd7e1b53c3149dd54909b6c1bbf",
         "fonte": "site",
+        "chapa": 0.231,
+        "daCasa": false,
         "w": 3500,
         "h": 2694,
         "kb": 5330,
@@ -2928,7 +2898,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -2944,6 +2914,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/9e1e3e26-da34-4ca0-a75b-790f5c37fa0a/_MG_0018_1-copy.jpg?format=2500w",
         "md5": "45baaee0dacc5cd5c61fb050636768dc",
         "fonte": "site",
+        "chapa": 0.089,
+        "daCasa": true,
         "w": 2346,
         "h": 1564,
         "kb": 218,
@@ -2955,6 +2927,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/6814ad1bfe5e532bccb52c87/2aa23a0b-d05d-4fae-97f8-1085b4cd9ac9/_MG_0022-copy.jpg?format=2500w",
         "md5": "64bd7a3b738d2a73c6107b99404d56cf",
         "fonte": "site",
+        "chapa": 0.148,
+        "daCasa": false,
         "w": 2346,
         "h": 1564,
         "kb": 209,
@@ -2963,7 +2937,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -2979,6 +2953,8 @@
         "url": "https://storage-ndt.nyc3.cdn.digitaloceanspaces.com/fmloa-site/prod/static/images/modal/newsletters.webp",
         "md5": "fd3d6fae03f05df9c44c111043ec09c2",
         "fonte": "site",
+        "chapa": 0.004,
+        "daCasa": true,
         "w": 532,
         "h": 339,
         "kb": 118,
@@ -2987,7 +2963,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3002,6 +2978,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-17.jpg",
         "md5": "d8d573dfc0a1e05a8cf0d06c025658a4",
         "fonte": "site",
+        "chapa": 0.022,
+        "daCasa": false,
         "w": 900,
         "h": 1000,
         "kb": 504,
@@ -3013,6 +2991,8 @@
         "url": "https://www.galleriacontinua.com/img/galleria-continua-2022.png",
         "md5": "a53765afb96f47b8f5cd83c6fa6fab02",
         "fonte": "site",
+        "chapa": 0.516,
+        "daCasa": true,
         "w": 1000,
         "h": 118,
         "kb": 24,
@@ -3024,6 +3004,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-04.jpg",
         "md5": "638fc6e34eef872da8fa1b67dcb796ac",
         "fonte": "site",
+        "chapa": 0.025,
+        "daCasa": false,
         "w": 1000,
         "h": 667,
         "kb": 221,
@@ -3035,6 +3017,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-01.jpg",
         "md5": "93deec386b8b819381ad007465fb66b1",
         "fonte": "site",
+        "chapa": 0.008,
+        "daCasa": false,
         "w": 1000,
         "h": 667,
         "kb": 207,
@@ -3046,6 +3030,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-21.jpg",
         "md5": "03d836cc1962d63120af9c1e83d80831",
         "fonte": "site",
+        "chapa": 0.028,
+        "daCasa": false,
         "w": 1000,
         "h": 882,
         "kb": 286,
@@ -3057,6 +3043,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-37.jpg",
         "md5": "8b50d76b73cb95a9c84cc727b96b062f",
         "fonte": "site",
+        "chapa": 0.023,
+        "daCasa": false,
         "w": 1000,
         "h": 585,
         "kb": 194,
@@ -3068,6 +3056,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-43.jpg",
         "md5": "9bcff498641e8b712fa00bdeabd5507d",
         "fonte": "site",
+        "chapa": 0.066,
+        "daCasa": false,
         "w": 1000,
         "h": 551,
         "kb": 175,
@@ -3079,6 +3069,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-46.jpg",
         "md5": "73c19b37256d840b61990ab65fe39fb7",
         "fonte": "site",
+        "chapa": 0.035,
+        "daCasa": false,
         "w": 1000,
         "h": 667,
         "kb": 214,
@@ -3090,6 +3082,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-60.jpg",
         "md5": "2cb7137f645bf50bf9aa3b7107b839dc",
         "fonte": "site",
+        "chapa": 0.035,
+        "daCasa": false,
         "w": 1000,
         "h": 667,
         "kb": 323,
@@ -3101,6 +3095,8 @@
         "url": "https://www.galleriacontinua.com/assets/artists_images/Friction_Archaeology_of_the_Present-Alexandre_Farto_aka_vhils_web-50.jpg",
         "md5": "dcc7a534a854f5e7d892de92fcdae15d",
         "fonte": "site",
+        "chapa": 0.02,
+        "daCasa": false,
         "w": 1000,
         "h": 667,
         "kb": 361,
@@ -3109,7 +3105,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3217,6 +3213,8 @@
         "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2025/09/INTIMUS-preto.png",
         "md5": "72747036213d08a5d0da43e006615567",
         "fonte": "site",
+        "chapa": 0.658,
+        "daCasa": false,
         "w": 2480,
         "h": 585,
         "kb": 37,
@@ -3228,6 +3226,8 @@
         "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2024/02/Nubank.png",
         "md5": "3deb70072eb316075b2a5e8cb490aa35",
         "fonte": "site",
+        "chapa": 0.521,
+        "daCasa": false,
         "w": 1250,
         "h": 685,
         "kb": 40,
@@ -3239,6 +3239,8 @@
         "url": "https://www.institutotomieohtake.org.br/wp-content/uploads/2026/08/Credit-Saison-Brazil_Renata.png",
         "md5": "f8b8de2aac68e2d98d3605017ef99c2b",
         "fonte": "site",
+        "chapa": 0.861,
+        "daCasa": false,
         "w": 1080,
         "h": 1080,
         "kb": 33,
@@ -3247,7 +3249,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3308,12 +3310,14 @@
     "candidatos": [
       {
         "n": 1,
-        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/expo_uma-historia-do-poder-na-africa.jpg",
-        "md5": "ceacdd77b703a32d14d158afddc4904b",
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/vitrine-branca.jpg",
+        "md5": "ceb50eef5c1d94a2214da40494382332",
         "fonte": "site",
+        "chapa": 0.112,
+        "daCasa": true,
         "w": 1920,
         "h": 1240,
-        "kb": 1293,
+        "kb": 296,
         "serveObra": false,
         "serveComFoco": true
       },
@@ -3322,6 +3326,8 @@
         "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/cropped-mab-preto.png",
         "md5": "70805b7166df81399499045ff0648b66",
         "fonte": "site",
+        "chapa": 0.57,
+        "daCasa": true,
         "w": 791,
         "h": 144,
         "kb": 20,
@@ -3333,6 +3339,8 @@
         "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/11/Imagem1.jpg",
         "md5": "6d181a0d2cff8ea990b8d0a462b7ea44",
         "fonte": "site",
+        "chapa": 0.643,
+        "daCasa": false,
         "w": 1299,
         "h": 729,
         "kb": 188,
@@ -3341,7 +3349,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3425,6 +3433,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/5f7b807fac6ef802125e197b/5cb20855-f911-4e8c-acf1-cb9eeb87b880/24919_Ziel+Karapot%C3%B3%2C+Vestigios%2C+2022.+Foto_+Flavio+Freire.jpg?format=2500w",
         "md5": "7c63b18e9bf73071084ad60172f74fad",
         "fonte": "site",
+        "chapa": 0.469,
+        "daCasa": false,
         "w": 2500,
         "h": 1667,
         "kb": 289,
@@ -3433,40 +3443,20 @@
       },
       {
         "n": 2,
-        "url": "https://images.squarespace-cdn.com/content/v1/5f7b807fac6ef802125e197b/5cb20855-f911-4e8c-acf1-cb9eeb87b880/24919_Ziel+Karapot%C3%B3%2C+Vestigios%2C+2022.+Foto_+Flavio+Freire.jpg?format=2500w",
-        "md5": "2c6ab94e537235812994b012e892268b",
-        "fonte": "site",
-        "w": 2500,
-        "h": 1667,
-        "kb": 189,
-        "serveObra": false,
-        "serveComFoco": true
-      },
-      {
-        "n": 3,
         "url": "https://images.squarespace-cdn.com/content/v1/5f7b807fac6ef802125e197b/21930fa8-16c9-4096-bb99-d850bc442b9b/24919_Ziel+Karapot%C3%B3%2C+Vestigios%2C+2022.+Foto_+Flavio+Freire+%281%29.jpg?format=2500w",
         "md5": "be4c6988f8e9de183182a556f89b6aeb",
         "fonte": "site",
+        "chapa": 0.322,
+        "daCasa": false,
         "w": 2500,
         "h": 1667,
         "kb": 508,
         "serveObra": false,
         "serveComFoco": true
-      },
-      {
-        "n": 4,
-        "url": "https://images.squarespace-cdn.com/content/v1/5f7b807fac6ef802125e197b/21930fa8-16c9-4096-bb99-d850bc442b9b/24919_Ziel+Karapot%C3%B3%2C+Vestigios%2C+2022.+Foto_+Flavio+Freire+%281%29.jpg?format=2500w",
-        "md5": "960d740a29dbea4c23547c856d7f585e",
-        "fonte": "site",
-        "w": 2500,
-        "h": 1667,
-        "kb": 300,
-        "serveObra": false,
-        "serveComFoco": true
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3594,6 +3584,8 @@
         "url": "https://www.dangaleria.com.br/app/uploads/2026/11/capa-2.png",
         "md5": "b8691dabb312beb46b287c9d5cb0b63c",
         "fonte": "site",
+        "chapa": 0.066,
+        "daCasa": true,
         "w": 912,
         "h": 1200,
         "kb": 1634,
@@ -3605,6 +3597,8 @@
         "url": "https://www.dangaleria.com.br/app/uploads/2020/04/detalhe14123-1.jpg",
         "md5": "6cd952c2660584b9b8b10c176a360d6d",
         "fonte": "site",
+        "chapa": 0.084,
+        "daCasa": false,
         "w": 1990,
         "h": 960,
         "kb": 1599,
@@ -3613,7 +3607,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3923,6 +3917,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795882889539-SRCCSZJI0ARVP33GNQB6/261117-Central-ph+Ana+Pigosso-013-web-expandida.jpg?format=2500w",
         "md5": "cc973c067f6616521828b279c5a3a631",
         "fonte": "site",
+        "chapa": 0.178,
+        "daCasa": false,
         "w": 2500,
         "h": 1406,
         "kb": 394,
@@ -3934,6 +3930,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795119772301-1AOHH4HZEZC3V0VL8NA1/Raphaela%2BMelsohn_ID%2B7011_ft%2B%255Bph%255D%2BAna%2BPigosso_cortesia%2Bcentral_web.jpg?format=2500w",
         "md5": "ceff089b51d83d33f26183bc28e6faef",
         "fonte": "site",
+        "chapa": 0.095,
+        "daCasa": false,
         "w": 2500,
         "h": 1406,
         "kb": 137,
@@ -3942,7 +3940,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -3957,6 +3955,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795884347523-F0PWJRY81N49XT822YXX/261126-Central-vistas-ph%2BAna%2BPigosso-001-web.jpg?format=2500w",
         "md5": "08fc92c296e3d334201dace6ff8e2560",
         "fonte": "site",
+        "chapa": 0.392,
+        "daCasa": false,
         "w": 2500,
         "h": 1406,
         "kb": 291,
@@ -3968,6 +3968,8 @@
         "url": "https://images.squarespace-cdn.com/content/v1/62a1065dc3312a38fe5914c1/1795123785613-GMMP5B0DO1OTCV5FT6V3/Andr%C3%A9+Felipe+Cardoso_ID6997_ft+%5Bph%5D+Ana+Pigosso_web-site.jpg?format=2500w",
         "md5": "26758f4b999de8fd20cf4dae39abfb93",
         "fonte": "site",
+        "chapa": 0.537,
+        "daCasa": false,
         "w": 2500,
         "h": 1406,
         "kb": 480,
@@ -3976,7 +3978,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4127,6 +4129,8 @@
         "url": "https://casadopovo.org.br/wp-content/uploads/2026/11/img_8872-scaled-aspect-ratio-1920-1080-scaled.png",
         "md5": "c4fc72c023006f5c9fa9d694e284f772",
         "fonte": "site",
+        "chapa": 0.028,
+        "daCasa": true,
         "w": 2560,
         "h": 1439,
         "kb": 4848,
@@ -4135,9 +4139,76 @@
       },
       {
         "n": 2,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/12/img_1047-1.jpg",
+        "md5": "9e8cc11a54ad02f6b5b10d71aea7617a",
+        "fonte": "site",
+        "chapa": 0.028,
+        "daCasa": false,
+        "w": 3398,
+        "h": 1803,
+        "kb": 2485,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/07/whatsapp-image-2026-07-27-at-10-22-03.jpeg",
+        "md5": "1bcb2dc53c7c797a5c79f2fa08ba3042",
+        "fonte": "site",
+        "chapa": 0.014,
+        "daCasa": false,
+        "w": 1600,
+        "h": 1180,
+        "kb": 320,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/04/1989-maestrina-hugueta-sendacz-1.jpg",
+        "md5": "312c322c64bde6a42543f36482f53172",
+        "fonte": "site",
+        "chapa": 0.012,
+        "daCasa": false,
+        "w": 1417,
+        "h": 880,
+        "kb": 189,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/04/casa_do_povo_rejuvenesca-3edouardfraipont.jpg",
+        "md5": "7f1cb7585dd93212a2fc0abbaf5bbf6c",
+        "fonte": "site",
+        "chapa": 0.037,
+        "daCasa": false,
+        "w": 7039,
+        "h": 4698,
+        "kb": 14577,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://casadopovo.org.br/wp-content/uploads/2026/07/casadopovo_jan_24_peroladutra-171.jpg",
+        "md5": "af4dc42d55c75202a01ae9924ff37e10",
+        "fonte": "site",
+        "chapa": 0.088,
+        "daCasa": false,
+        "w": 4267,
+        "h": 6400,
+        "kb": 3741,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
         "url": "https://casadopovo.org.br/wp-content/uploads/2026/11/img_8872.png",
         "md5": "a9b226bde838d8c9f505b4c73b2908fa",
         "fonte": "site",
+        "chapa": 0.024,
+        "daCasa": false,
         "w": 7917,
         "h": 3750,
         "kb": 5694,
@@ -4146,7 +4217,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4181,7 +4252,8 @@
   "Cláudio Pastro — Uma ponte entre dois mundos|Museu de Arte Sacra de São Paulo": {
     "links": {
       "site": "https://museuartesacra.org.br/claudio-pastro-uma-ponte-entre-dois-mundos/",
-      "siteConfianca": 4
+      "siteConfianca": 4,
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
     },
     "candidatos": [
       {
@@ -4223,6 +4295,8 @@
         "url": "https://museuartesacra.org.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-24-at-13.54.10.jpeg",
         "md5": "dd1efc5efd1705f9296fc1d76a8f1a30",
         "fonte": "site",
+        "chapa": 0.391,
+        "daCasa": true,
         "w": 1600,
         "h": 900,
         "kb": 397,
@@ -4234,6 +4308,8 @@
         "url": "https://museuartesacra.org.br/wp-content/uploads/2022/05/samas.png",
         "md5": "c7d48408f238a9b7f845796d353a068b",
         "fonte": "site",
+        "chapa": 0.833,
+        "daCasa": true,
         "w": 1146,
         "h": 565,
         "kb": 132,
@@ -4242,7 +4318,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-08",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4257,6 +4333,8 @@
         "url": "https://memorialdaresistenciasp.org.br/wp-content/uploads/2026/06/regua_no-olho-da-rua.jpg",
         "md5": "99d6c0dfa170f8f31ccc7362d89254cd",
         "fonte": "site",
+        "chapa": 0.85,
+        "daCasa": false,
         "w": 9686,
         "h": 630,
         "kb": 251,
@@ -4268,6 +4346,8 @@
         "url": "https://memorialdaresistenciasp.org.br/wp-content/uploads/2026/06/No_olho_03_JUL2026_IM.jpg",
         "md5": "41eab735ec24f43c647bf6f07859683d",
         "fonte": "site",
+        "chapa": 0.035,
+        "daCasa": false,
         "w": 1772,
         "h": 1182,
         "kb": 1147,
@@ -4276,7 +4356,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4291,6 +4371,8 @@
         "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022_vert-scaled2025.png",
         "md5": "327fed881a0ccb4b2d62b2b6f1a3c13e",
         "fonte": "site",
+        "chapa": 0.929,
+        "daCasa": true,
         "w": 1600,
         "h": 2844,
         "kb": 349,
@@ -4302,6 +4384,8 @@
         "url": "https://www.museudalinguaportuguesa.org.br/wp-content/uploads/2025/05/00___Regua_Reconstrucao_2022-scaled2025.png",
         "md5": "79db4fca90b7f7939eb4baad76bc715d",
         "fonte": "site",
+        "chapa": 0.9,
+        "daCasa": true,
         "w": 1600,
         "h": 872,
         "kb": 211,
@@ -4313,6 +4397,8 @@
         "url": "https://barra.brasil.gov.br/imagens/vlibras.gif",
         "md5": "47cef883bb6234ae91b5db9f2dc4d026",
         "fonte": "site",
+        "chapa": 0.634,
+        "daCasa": false,
         "w": 132,
         "h": 116,
         "kb": 107,
@@ -4321,7 +4407,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-13",
+    "atualizado": "2026-12-25",
     "sem": "manual: as duas candidatas do site são a régua de patrocinadores (07/12)",
     "semEm": "2026-12-07"
   },
@@ -4336,6 +4422,8 @@
         "url": "https://museudaimigracao.org.br//uploads//portal//eventos//exposicoes//design-sem-nome-9-05-12-2026-13-29.png",
         "md5": "36c6288cee22d8270bc3182eb60b28cb",
         "fonte": "site",
+        "chapa": 0.041,
+        "daCasa": false,
         "w": 1366,
         "h": 707,
         "kb": 2068,
@@ -4347,6 +4435,8 @@
         "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/expo-26-11-2026-13-20.png",
         "md5": "23d9ff5c7109ab694dba7440b5283229",
         "fonte": "site",
+        "chapa": 0.167,
+        "daCasa": false,
         "w": 1277,
         "h": 510,
         "kb": 596,
@@ -4355,7 +4445,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-13",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4370,6 +4460,8 @@
         "url": "https://museudaimigracao.org.br//uploads//portal//eventos//exposicoes//img-6054jpg-04-08-2026-15-40.jpeg",
         "md5": "594f6e838b35d8955c4b0fe25d24da06",
         "fonte": "site",
+        "chapa": 0.009,
+        "daCasa": false,
         "w": 5712,
         "h": 4284,
         "kb": 6631,
@@ -4381,6 +4473,8 @@
         "url": "https://museudaimigracao.org.br/uploads/portal/eventos/eventos/abertura-expo-26-06-2026-18-05.png",
         "md5": "e56827d367bab86e949588ce1de46e45",
         "fonte": "site",
+        "chapa": 0.068,
+        "daCasa": false,
         "w": 1277,
         "h": 510,
         "kb": 1064,
@@ -4389,7 +4483,7 @@
       }
     ],
     "credLegenda": null,
-    "atualizado": "2026-12-07",
+    "atualizado": "2026-12-25",
     "sem": "auto: nenhuma candidata passou na régua (formato de obra, >=1200 px, nome sem cara de cartaz/logo)",
     "semEm": "2026-12-07"
   },
@@ -4494,5 +4588,842 @@
     "img": "img/56-anual-de-arte-faap-mab-faap.jpg",
     "cred": "Cortesia MAB FAAP",
     "motivo": "auto: 1772x2658, fonte site"
+  },
+  "Fóssil Ficção — Diego Bianchi|Galeria Vermelho": {
+    "links": {
+      "site": "https://galeriavermelho.com.br/exposicoes/#fossil-ficcao",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://galeriavermelho.com.br/wp-content/uploads/2022/04/social-share.png",
+        "md5": "3717863e02e0852f1c521b27032f12c4",
+        "fonte": "site",
+        "chapa": 0.96,
+        "daCasa": true,
+        "w": 1200,
+        "h": 630,
+        "kb": 25,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Sequência ritmada — Melissa de Oliveira|Galeria Vermelho": {
+    "links": {
+      "site": "https://galeriavermelho.com.br/exposicoes/#sequencia-ritmada",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://galeriavermelho.com.br/wp-content/uploads/2022/04/social-share.png",
+        "md5": "3717863e02e0852f1c521b27032f12c4",
+        "fonte": "site",
+        "chapa": 0.96,
+        "daCasa": true,
+        "w": 1200,
+        "h": 630,
+        "kb": 25,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Ensaios da Permanência|Galeria Tato": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Coisas que brilham no escuro e/ou My Secret Life — Leandersson|Galeria Tato": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Da Xilogravura à Impressão 3D|Galeria Tato": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Mundos em Construção|MuBE": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Rosa Magalhães: Esplendor Caleidoscópico|Sesc Pompeia": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Trocas e Olhares 2|Sesc Santana": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "RUA: Substantivo feminino|Sesc Santo Amaro": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Memórias Uchinanchu|Sesc Casa Verde": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "NÓS: Arte & Ciência por Mulheres|Sesc Casa Verde": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Galeno, o mistério do simples|Caixa Cultural São Paulo": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Cosmo/Chão|Sesc Avenida Paulista": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Do Pranto o Oceano, e Nadamos no Amor — Zéh Palito|Sesc Belenzinho": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "KAABOK – Nós Existimos em Todos os Lugares|Sesc 24 de Maio": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Margem de Dentro – Não vi o bastante do que pensei ter visto demais|Sesc Ipiranga": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Ecomusica: sons da natureza|Sesc Vila Mariana": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "As sete voltas do Tamanduateí|Sesc Parque Dom Pedro II": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos|Casa Guilherme de Almeida": {
+    "links": {
+      "site": "https://www.casaguilhermedealmeida.org.br/programacao/ver-programacao.php?idprogramacao=1774&iddata=6148",
+      "siteConfianca": 25
+    },
+    "candidatos": []
+  },
+  "História Natural: A Dança dos Monstros — Estúdio Campana|Centro Cultural FIESP": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Traçando Verissimo: o mundo fabuloso do mestre do humor|Centro Cultural FIESP": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Entrecódigos: imaginação e realidade na era da IA|Itaú Cultural": {
+    "links": {
+      "site": "https://www.itaucultural.org.br/secoes/agenda/entrecodigos-coloca-arte-e-inteligencia-artificial-em-dialogo-no-itau-cultural",
+      "siteConfianca": 3
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://s3.sa-east-1.amazonaws.com/prd.editor.fundacaoitau.org.br/public/image/21005/file/optimized-20968a4fdebac4791a21929852efd2e5.jpeg",
+        "md5": "4ff5644c5faea0035b8ed0d01e96ff39",
+        "fonte": "site",
+        "chapa": 0.115,
+        "daCasa": true,
+        "w": 1352,
+        "h": 376,
+        "kb": 161,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Ocupação Hector Babenco|Itaú Cultural": {
+    "links": {
+      "site": "https://www.itaucultural.org.br/secoes/agenda/mostra-de-cinema-homenageia-hector-babenco",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://s3.sa-east-1.amazonaws.com/prd.editor.fundacaoitau.org.br/public/image/20892/file/optimized-1b8a1d7e171b0b6389b70052a46ca2e3.jpeg",
+        "md5": "96d3373c43309f4ceaeb355f206e5d9d",
+        "fonte": "site",
+        "chapa": 0.19,
+        "daCasa": false,
+        "w": 1500,
+        "h": 1008,
+        "kb": 906,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Ocupação Luiz Gonzaga|Itaú Cultural": {
+    "links": {
+      "site": "https://www.itaucultural.org.br/secoes/agenda/o-rei-do-baiao-luiz-gonzaga-e-homenageado-pelo-projeto-ocupacao",
+      "siteConfianca": 9
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://s3.sa-east-1.amazonaws.com/prd.editor.fundacaoitau.org.br/public/image/21028/file/optimized-3076535b1ca6c4d20fec2cbd7406ef17.jpeg",
+        "md5": "21afb2a87021db68ed93479d13a83a12",
+        "fonte": "site",
+        "chapa": 0.262,
+        "daCasa": true,
+        "w": 1735,
+        "h": 1575,
+        "kb": 514,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Ismael Nery: armadilha moderna|Pinacoteca de São Paulo": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/ismael-nery-armadilha-moderna-pinacoteca-sao-paulo/",
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/ismael-nery-armadilha-moderna/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/08/6a903e8f234a749af25351df_Ismael_Nery_1_JUL2026_IM-e1787684642902.jpg",
+        "md5": "2c8191ead0fdf030f26e347c0af7e599",
+        "fonte": "aqa",
+        "chapa": 0.062,
+        "w": 1077,
+        "h": 785,
+        "kb": 211,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/09/pop-up_funcionamento-fim-de-ano_v3.jpg",
+        "md5": "e332c8c7ae7278dd5ed43af42b61f0fc",
+        "fonte": "site",
+        "chapa": 0.907,
+        "daCasa": true,
+        "w": 2250,
+        "h": 2250,
+        "kb": 282,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2025/12/re%CC%81gua_ismael-nery_jul26_f.png",
+        "md5": "ec736625180ff9264c6f80f2cbdc69be",
+        "fonte": "site",
+        "chapa": 0.947,
+        "daCasa": false,
+        "w": 5560,
+        "h": 2822,
+        "kb": 204,
+        "serveObra": false,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-25"
+  },
+  "Luana Vitra: Bandeira Branca|Pinacoteca de São Paulo": {
+    "links": {
+      "aqa": "https://artequeacontece.com.br/evento/luana-vitra-bandeira-branca-pinacoteca-sao-paulo/",
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/luana-vitra-bandeira-branca/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://artequeacontece.com.br/wp-content/uploads/2026/08/17880507626a937d4ad6579_1788050762_3x2_md.jpg",
+        "md5": "c975650042fa66129d6bf0b6ba462df0",
+        "fonte": "aqa",
+        "chapa": 0.135,
+        "w": 768,
+        "h": 512,
+        "kb": 70,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/09/pop-up_funcionamento-fim-de-ano_v3.jpg",
+        "md5": "e332c8c7ae7278dd5ed43af42b61f0fc",
+        "fonte": "site",
+        "chapa": 0.907,
+        "daCasa": true,
+        "w": 2250,
+        "h": 2250,
+        "kb": 282,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2025/12/regua_luana-vitra-horizontal_f.png",
+        "md5": "8e872f1d3e3eb60bb6447c29fda6fdbe",
+        "fonte": "site",
+        "chapa": 0.939,
+        "daCasa": false,
+        "w": 4696,
+        "h": 974,
+        "kb": 90,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": "Foto: Divulgação",
+    "atualizado": "2026-12-25"
+  },
+  "Luiz Roque, Urubu|Pinacoteca de São Paulo": {
+    "links": {
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/luiz-roque-urubu/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/09/pop-up_funcionamento-fim-de-ano_v3.jpg",
+        "md5": "e332c8c7ae7278dd5ed43af42b61f0fc",
+        "fonte": "site",
+        "chapa": 0.907,
+        "daCasa": true,
+        "w": 2250,
+        "h": 2250,
+        "kb": 282,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2025/12/regua-luizroquev2.png",
+        "md5": "f9cb64907b45f90f86d6f6560f679ae3",
+        "fonte": "site",
+        "chapa": 0.925,
+        "daCasa": false,
+        "w": 8693,
+        "h": 1965,
+        "kb": 367,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Paulo Pedro Leal: trágico subúrbio|Pinacoteca de São Paulo": {
+    "links": {
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/paulo-pedro-leal-2/",
+      "siteConfianca": 16
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/09/pop-up_funcionamento-fim-de-ano_v3.jpg",
+        "md5": "e332c8c7ae7278dd5ed43af42b61f0fc",
+        "fonte": "site",
+        "chapa": 0.907,
+        "daCasa": true,
+        "w": 2250,
+        "h": 2250,
+        "kb": 282,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2025/12/regua_ppl_pinacoteca_mar26.png",
+        "md5": "7b386b64c3a812306b56dd71167aae3b",
+        "fonte": "site",
+        "chapa": 0.949,
+        "daCasa": false,
+        "w": 9593,
+        "h": 1838,
+        "kb": 173,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Nós, Jovens|Pinacoteca Contemporânea": {
+    "links": {
+      "site": "https://pinacoteca.org.br/programacao/exposicoes/nos-jovens/",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/09/pop-up_funcionamento-fim-de-ano_v3.jpg",
+        "md5": "e332c8c7ae7278dd5ed43af42b61f0fc",
+        "fonte": "site",
+        "chapa": 0.907,
+        "daCasa": true,
+        "w": 2250,
+        "h": 2250,
+        "kb": 282,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://pinacoteca.org.br/wp-content/uploads/2026/10/pina-r-nosjovens.png",
+        "md5": "44bd7a02104978c6f34be4b795227dbf",
+        "fonte": "site",
+        "chapa": 0.893,
+        "daCasa": false,
+        "w": 1709,
+        "h": 165,
+        "kb": 57,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Língua-Mãe — Pinky Wainer|Museu Judaico de São Paulo": {
+    "links": {
+      "site": "https://museujudaicosp.org.br/evento/lingua-mae-pinky-wainer/",
+      "siteConfianca": 12
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museujudaicosp.org.br/wp-content/uploads/2026/12/lingua-mae-pinky-wainer-capa-2400x1200-1.jpg",
+        "md5": "bfe33295e0d8ceb371834c9394fbfe6d",
+        "fonte": "site",
+        "chapa": 0.111,
+        "daCasa": false,
+        "w": 2400,
+        "h": 1200,
+        "kb": 560,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museujudaicosp.org.br/wp-content/uploads/2026/12/lingua-mae-pinky-wainer-slider-mobile.jpg",
+        "md5": "2987831a2b3dd9b876acabd7c74f0b6b",
+        "fonte": "site",
+        "chapa": 0.083,
+        "daCasa": false,
+        "w": 1080,
+        "h": 1350,
+        "kb": 284,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Gigantes, do tamanho de uma casa — Andréa Tavares|MAB FAAP": {
+    "links": {
+      "siteErro": "nenhum link casou com o titulo (home + indices, ate com render)"
+    },
+    "candidatos": []
+  },
+  "Longitudes — Johanna Calle|Galeria Marília Razuk": {
+    "links": {
+      "site": "https://www.galeriamariliarazuk.com.br/exhibitions/166-johanna-calle-longitudes/",
+      "siteConfianca": 10
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/exhibitions/images/exhibitions/166/_mg_8233-copy.jpg",
+        "md5": "9eae8d9da4d183216772b4eb89d66565",
+        "fonte": "site",
+        "chapa": 0.328,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 175,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/images/exhibitions/group_images_override/166/captura-de-tela-2026-09-06-a-s-16.42.28.png",
+        "md5": "065fbc633461a92c904f2f1ab5ccc40c",
+        "fonte": "site",
+        "chapa": 0.285,
+        "daCasa": false,
+        "w": 922,
+        "h": 1182,
+        "kb": 133,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/exhibitions/images/exhibitions/166/_mg_8237_1-copy.jpg",
+        "md5": "7cc8da6c064f411ab1c084b4f51ef461",
+        "fonte": "site",
+        "chapa": 0.066,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 196,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/exhibitions/images/exhibitions/166/_mg_8237-copy.jpg",
+        "md5": "dc38513d241856581cd4f77a50c7bbfd",
+        "fonte": "site",
+        "chapa": 0.066,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 193,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_limit,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/exhibitions/images/exhibitions/166/_mg_8235-copy.jpg",
+        "md5": "44a04e6569b4751868ff89effddcdd37",
+        "fonte": "site",
+        "chapa": 0.106,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 223,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://static-assets.artlogic.net/w_2600,h_2600,c_fill,f_auto,fl_lossy,q_auto/ws-artlogicwebsite0100/usr/images/artists/artwork_image_for_artists_page/items/f9/f9d50ad58bf74d2882125cb0b925aa21/obras_high-3.jpg",
+        "md5": "65e968b845313b2f53330c1ca9ee6421",
+        "fonte": "site",
+        "chapa": 0.504,
+        "daCasa": false,
+        "w": 2600,
+        "h": 2600,
+        "kb": 784,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Tudo que paira — Josias Teófilo|MIS — Museu da Imagem e do Som": {
+    "links": {
+      "site": "https://mis-sp.org.br/exposicao/tudo-que-paira-nova-fotografia-2026/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://mis-sp.org.br/wp-content/uploads/2026/11/regua_NOVA-FOTO_posit_horiz-V3-scaled.png",
+        "md5": "d34109c2bacec6521bb87c52b48fbf33",
+        "fonte": "site",
+        "chapa": 0.945,
+        "daCasa": false,
+        "w": 2560,
+        "h": 1091,
+        "kb": 194,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 2,
+        "url": "https://mis-sp.org.br/wp-content/uploads/2023/12/cropped-marca-texto-768x71.png",
+        "md5": "10b25492774636cc01b8001dc8a24656",
+        "fonte": "site",
+        "chapa": 0.529,
+        "daCasa": true,
+        "w": 768,
+        "h": 71,
+        "kb": 22,
+        "serveObra": false,
+        "serveComFoco": false
+      },
+      {
+        "n": 3,
+        "url": "https://mis-sp.org.br/wp-content/uploads/2026/11/regua_NOVA-FOTO_posit_horiz-V3.png",
+        "md5": "9d7bc267c57a178cc4a0ecceb6eab440",
+        "fonte": "site",
+        "chapa": 0.957,
+        "daCasa": false,
+        "w": 7329,
+        "h": 3124,
+        "kb": 261,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Sala de vídeo: Edgar Calel|MASP": {
+    "links": {
+      "site": "https://masp.org.br/exposicoes/sala-de-video-edgar-calel",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://nyc3.digitaloceanspaces.com/masp/images/img_01_masp_preto_branco.jpg",
+        "md5": "2e9488f19a6085e89dd8ce6cf419425c",
+        "fonte": "site",
+        "chapa": 0.537,
+        "daCasa": false,
+        "w": 1366,
+        "h": 654,
+        "kb": 175,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Revista Raça Brasil: 30 Anos|Museu Afro Brasil Emanoel Araujo": {
+    "links": {
+      "site": "https://museuafrobrasil.org.br/exposicao/exposicao-revista-raca-brasil-30-anos/",
+      "siteConfianca": 13
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/12/vitrine-branca.jpg",
+        "md5": "ceb50eef5c1d94a2214da40494382332",
+        "fonte": "site",
+        "chapa": 0.112,
+        "daCasa": true,
+        "w": 1920,
+        "h": 1240,
+        "kb": 296,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museuafrobrasil.org.br/wp-content/uploads/2026/06/cropped-mab-preto.png",
+        "md5": "70805b7166df81399499045ff0648b66",
+        "fonte": "site",
+        "chapa": 0.57,
+        "daCasa": true,
+        "w": 791,
+        "h": 144,
+        "kb": 20,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Personagens em Cena|Museu de Arte Sacra de São Paulo": {
+    "links": {
+      "site": "https://museuartesacra.org.br/visita-especial-exposicao-personagens-em-cena-as-historias-do-presepio/",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2026/10/PRESEPRIO-site.png",
+        "md5": "653d3a01981ddb8adb7d7f872e7abf5e",
+        "fonte": "site",
+        "chapa": 0.735,
+        "daCasa": true,
+        "w": 1600,
+        "h": 900,
+        "kb": 509,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://museuartesacra.org.br/wp-content/uploads/2022/05/samas.png",
+        "md5": "c7d48408f238a9b7f845796d353a068b",
+        "fonte": "site",
+        "chapa": 0.833,
+        "daCasa": true,
+        "w": 1146,
+        "h": 565,
+        "kb": 132,
+        "serveObra": false,
+        "serveComFoco": false
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
+  },
+  "Jokerman — Marcelo Pacheco|Quadra Galeria": {
+    "links": {
+      "site": "https://quadra.me/exposicoes/madeira-de-vento/",
+      "siteConfianca": 7
+    },
+    "candidatos": [
+      {
+        "n": 1,
+        "url": "https://quadra.me/wp-content/uploads/2023/06/MG_4960-copy.jpg",
+        "md5": "f0b2d5eb3a23df0be38c8380c2bd6cc6",
+        "fonte": "site",
+        "chapa": 0.098,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 1001,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 2,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4959-copy.jpg",
+        "md5": "034c2301fc6540b09b6f08662bdc5be7",
+        "fonte": "site",
+        "chapa": 0.131,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 992,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 3,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4963-copy.jpg",
+        "md5": "ede49ee7edca3ea86330768056e1bd5f",
+        "fonte": "site",
+        "chapa": 0.109,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 995,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 4,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4971-copy.jpg",
+        "md5": "a0b6a017b6438bb7ea511dd9c59228de",
+        "fonte": "site",
+        "chapa": 0.275,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 901,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 5,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4878-copy.jpg",
+        "md5": "0111bffcfe0e39f0eecc6cdaf79da39c",
+        "fonte": "site",
+        "chapa": 0.528,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 1151,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 6,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4882-copy.jpg",
+        "md5": "1579a08e20adf17ce423ae15b39754c9",
+        "fonte": "site",
+        "chapa": 0.299,
+        "daCasa": false,
+        "w": 2052,
+        "h": 1728,
+        "kb": 3519,
+        "serveObra": true,
+        "serveComFoco": true
+      },
+      {
+        "n": 7,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4885-copy.jpg",
+        "md5": "a7224f8313d06a02f75dab052bd94fb5",
+        "fonte": "site",
+        "chapa": 0.772,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 1299,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 8,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4886-copy.jpg",
+        "md5": "f6e4b4b6f6886577771cffa933435e21",
+        "fonte": "site",
+        "chapa": 0.639,
+        "daCasa": false,
+        "w": 2346,
+        "h": 1564,
+        "kb": 1479,
+        "serveObra": false,
+        "serveComFoco": true
+      },
+      {
+        "n": 9,
+        "url": "https://quadra.me/wp-content/uploads/2023/07/MG_4887-copy.jpg",
+        "md5": "aea06653bbb5c1392fc8cb38b115dd7e",
+        "fonte": "site",
+        "chapa": 0.753,
+        "daCasa": false,
+        "w": 1620,
+        "h": 2160,
+        "kb": 1339,
+        "serveObra": true,
+        "serveComFoco": true
+      }
+    ],
+    "credLegenda": null,
+    "atualizado": "2026-12-25"
   }
 }
