@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/es/base.css?435b0360">
-<script src="/es/tela.js?d5289b53"></script>
+<link rel="stylesheet" href="/es/base.css?5911e83a">
+<script src="/es/tela.js?588c4026"></script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
 <script defer src="https://vernissagessp.com.br/logo.js"></script>
@@ -587,6 +587,9 @@ function ap(){
 }
 document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();ap();});
 document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
+ap();
+})();
+</script><script>(function(){var raiz=document.querySelector('#at,.cz-a');if(!raiz)return;
 /* a obra acompanha o mouse, sempre do lado que tem espaço */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   var im=new Image(),cx=document.createElement('div'),alvo=null; cx.className='at-o'; cx.appendChild(im); im.alt=''; document.body.appendChild(cx);
@@ -594,8 +597,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   raiz.addEventListener('pointerover',function(e){var a=e.target.closest('a[data-o]'); if(a===alvo)return; alvo=a; cx.classList.remove('on'); if(!a)return; im.onload=function(){if(alvo===a){poe(e);cx.classList.add('on');}}; im.src=a.dataset.o;});
   raiz.addEventListener('pointermove',function(e){if(alvo)poe(e);}); raiz.addEventListener('pointerleave',function(){alvo=null;cx.classList.remove('on');}); addEventListener('scroll',function(){alvo=null;cx.classList.remove('on');},{passive:true});
 }
-ap();
-})();
-</script>
+})();</script>
 </body>
 </html>
