@@ -66,6 +66,10 @@ jobs:
       - name: Radar do Res Artis
         run: node radar-resartis.js || echo "radar do Res Artis falhou, segue com o arquivo anterior"
 
+      # Mapas Culturais: consulta publica das plataformas de prefeituras e estados. Falha nao derruba o build.
+      - name: Radar dos editais publicos
+        run: node radar-mapas.js || echo "radar dos Mapas Culturais falhou, segue com o arquivo anterior"
+
       # Nomes dos artistas que cada galeria publica no proprio site. So rele a cada 30 dias.
       - name: Artistas das galerias
         run: node artistas-casas.js || echo "::warning::artistas das galerias falhou, segue com a lista anterior"
@@ -83,7 +87,7 @@ jobs:
         run: |
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
-          juntar() { git add -A acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/resumo.json; }
+          juntar() { git add -A acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/resumo.json; }
           juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."

@@ -52,18 +52,41 @@
   /* aqui perto: faixa de ponta a ponta, cada obra inteira, todas na mesma altura (a largura segue a proporção) */
   [].forEach.call(cz.querySelectorAll('.fx a'), function (a) { var im = a.querySelector('img'), r = a.querySelector('.rc'); if (!im || !r) return; function ve() { var ar = parseFloat(getComputedStyle(r).getPropertyValue('--ar')) || im.naturalWidth / im.naturalHeight; if (ar) a.style.flexGrow = ar; } new MutationObserver(ve).observe(r, { attributes: true }); if (im.complete && im.naturalWidth) ve(); else im.addEventListener('load', ve); });
 
-  /* ---------- história do artista: a foto troca no mesmo ponto em que a cor troca ---------- */
-  var fotos = [].slice.call(cz.querySelectorAll('.az-r .pal img')), passos = [].slice.call(cz.querySelectorAll('.az-r .ps')), naTela = 0;
-  function troca() { if (!fotos.length) return; var n = 0; passos.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .55) n = i; }); if (n === naTela) return; naTela = n; [n + 1, n].forEach(function (k) { if (fotos[k]) fotos[k].loading = 'eager'; }); fotos.forEach(function (f, i) { f.classList.toggle('on', i === n); }); passos.forEach(function (s, i) { s.classList.toggle('on', i === n); }); }
-  /* obra em pé: o texto encosta na foto */
-  fotos.forEach(function (f, i) { function p() { if (f.naturalWidth) passos[i].style.setProperty('--ar', f.naturalWidth / f.naturalHeight); } p(); f.addEventListener('load', p); });
-  if (passos[0]) passos[0].classList.add('on');
+  /* ---------- parede do artista: a rolagem da página leva a parede para o lado, com um deslize leve ---------- */
+  var par = cz.querySelector('.az-r'), jan = par && par.querySelector('.jan'), pas = par && par.querySelector('.pas'), passos = par ? [].slice.call(par.querySelectorAll('.ps')) : [];
+  var larga = matchMedia('(min-width:801px)'), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, curso = 0, tem = 0, quer = 0, roda = 0;
+  function topoPar() { return par.getBoundingClientRect().top + scrollY; }
+  function desliza() { roda = 0; var d = quer - tem; tem = quieto || Math.abs(d) < .4 ? quer : tem + d * .16; pas.style.transform = 'translate3d(' + -tem + 'px,0,0)'; if (tem !== quer) { roda = requestAnimationFrame(desliza); cor(); } }
+  function parede() {
+    if (!par) return; var l = larga.matches; par.classList.toggle('anda', l);
+    if (!l) { par.style.height = ''; pas.style.transform = ''; tem = quer = curso = 0; return; }
+    curso = Math.max(0, pas.offsetWidth - document.documentElement.clientWidth); par.style.height = curso + innerHeight + 'px'; anda2(true);
+  }
+  function anda2(ja) { if (!par || !larga.matches) return; quer = Math.min(curso, Math.max(0, -par.getBoundingClientRect().top)); if (ja === true) { tem = quer; pas.style.transform = 'translate3d(' + -tem + 'px,0,0)'; } else if (!roda && quer !== tem) roda = requestAnimationFrame(desliza); }
+  function vaiA(el, suave) { if (!el || !par.contains(el)) return; if (!larga.matches) return el.scrollIntoView(); var g = parseFloat(getComputedStyle(pas).paddingLeft); scrollTo({ top: topoPar() + Math.min(curso, Math.max(0, el.offsetLeft - g)), behavior: suave && !quieto ? 'smooth' : 'auto' }); }
+  if (par) {
+    if (window.ResizeObserver) new ResizeObserver(parede).observe(pas); addEventListener('resize', parede); parede();
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); [].forEach.call(par.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); } }, { rootMargin: '120% 0px' }).observe(par);
+    /* links para uma obra, teclado e gesto de lado no trackpad */
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#obra-"]'); if (a) { e.preventDefault(); vaiA(document.getElementById(a.getAttribute('href').slice(1)), true); } });
+    par.addEventListener('focusin', function (e) { jan.scrollLeft = 0; if (e.target.matches(':focus-visible')) vaiA(e.target.closest('.ps')); });
+    par.addEventListener('wheel', function (e) { if (larga.matches && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); scrollBy(0, e.deltaX); } }, { passive: false });
+    if (/^#obra-/.test(location.hash)) addEventListener('load', function () { parede(); vaiA(document.getElementById(location.hash.slice(1))); });
+  }
 
   /* ---------- cor da obra ---------- */
   var cenas = [].slice.call(cz.querySelectorAll('[data-f]')), tema = document.querySelector('meta[name=theme-color]'), atual = null, marcado = 0;
   function pinta(f, t) { if (f === atual) return; atual = f; raiz.setProperty('--paper', f); ['--ink', '--terra', '--mute'].forEach(function (v) { raiz.setProperty(v, t); }); if (tema) tema.content = f; var v = parseInt(f.slice(1), 16), claro = (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11 > 128; raiz.setProperty('--sb', claro ? '#0A0A0A' : '#FFFFFF'); raiz.setProperty('--sf', claro ? '#FFFFFF' : '#0A0A0A'); }
   /* começa branca; a cor entra quando a obra entra; depois das obras o fundo é preto */
-  function mede() { marcado = 0; troca(); if (!cenas.length) return; var alvo = null, meio = innerHeight * .55; if (scrollY > 40) { cenas.forEach(function (s) { if (s.getBoundingClientRect().top < meio) alvo = s; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) alvo = cenas[cenas.length - 1]; } pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A'); }
+  function cor() {
+    if (!cenas.length) return; var alvo = null, meio = innerHeight * .55, lado = innerWidth * .6;
+    if (scrollY > 40) {
+      cenas.forEach(function (s) { var r = s.getBoundingClientRect(), dentro = par && par.contains(s) && larga.matches; if (dentro ? par.getBoundingClientRect().top < meio && r.left < lado : r.top < meio) alvo = s; });
+      if (scrollY + innerHeight > document.documentElement.scrollHeight - 60) alvo = cenas[cenas.length - 1];
+    }
+    pinta(alvo ? alvo.dataset.f : '#FFFFFF', alvo ? alvo.dataset.t : '#0A0A0A');
+  }
+  function mede() { marcado = 0; anda2(); cor(); }
   addEventListener('scroll', function () { if (!marcado) marcado = requestAnimationFrame(mede); }, { passive: true });
   mede(); requestAnimationFrame(function () { requestAnimationFrame(function () { cz.classList.add('viva'); document.body.classList.add('cz-b'); }); });
 

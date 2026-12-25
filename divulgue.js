@@ -92,6 +92,37 @@
     ev.preventDefault(); abreP(a.dataset.artista);
   });
   if (location.hash === '#portfolio' && window.HTMLDialogElement) abreP();
+  /* ajuda com um edital (links para #ajuda) */
+  var da;
+  function abreA(edital) {
+    if (!dlg) monta();
+    if (!da) {
+      da = document.createElement('dialog'); da.className = 'dv'; da.setAttribute('aria-labelledby', 'da-t');
+      da.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="da-t">Ajuda com edital</h2><form novalidate><div class="g">' +
+        campo('n', 'Seu nome', 'autocomplete="name"', 'w') + campo('e', 'Qual edital', 'placeholder="se ainda não escolheu, deixe em branco"', 'w') +
+        '<label class="w">Já expôs?<select name="x"><option>Nunca</option><option>Só em coletiva</option><option>Já fiz individual</option></select></label>' +
+        campo('l', 'Link do seu trabalho', 'inputmode="url" placeholder="Instagram, Drive, PDF"', 'w') + '<label class="w">Onde travou?<textarea name="b"></textarea></label>' + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
+        '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Enviar por e-mail</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Abre o seu e-mail com tudo escrito. A inscrição continua sendo feita por você, no site do edital.</p></form>';
+      document.body.appendChild(da);
+      var q = function (n) { return da.querySelector('[name=' + n + ']'); }, diga = function (t) { da.querySelector('.m').textContent = t; };
+      var txt = function () {
+        var falta = [['n', 'nome'], ['l', 'link do trabalho'], ['c', 'seu contato']].filter(function (r) { var i = q(r[0]), v = !i.value.trim(); if (v) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return v; });
+        if (falta.length) { diga('Falta: ' + falta.map(function (r) { return r[1]; }).join(', ') + '.'); q(falta[0][0]).focus(); return ''; }
+        diga(''); return ['AJUDA COM EDITAL'].concat([['Nome', 'n'], ['Edital', 'e'], ['Já expôs', 'x'], ['Trabalho', 'l'], ['Dúvida', 'b'], ['Contato', 'c']].map(function (r) { var v = q(r[1]).value.trim(); return v ? r[0] + ': ' + v : ''; })).filter(Boolean).join('\n');
+      };
+      da.querySelector('.x').onclick = function () { da.close(); };
+      da.addEventListener('click', function (ev) { if (ev.target === da) { var r = da.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) da.close(); } });
+      da.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Ajuda com edital: ' + (q('e').value.trim() || q('n').value.trim())) + '&body=' + encodeURIComponent(t); diga('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.'); };
+      da.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
+    }
+    if (edital) da.querySelector('[name=e]').value = edital; da.showModal(); da.scrollTop = 0;
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#ajuda"]');
+    if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
+    ev.preventDefault(); abreA(a.dataset.edital);
+  });
+  if (location.hash === '#ajuda' && window.HTMLDialogElement) abreA();
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#divulgue"]');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;

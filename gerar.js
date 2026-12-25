@@ -291,27 +291,26 @@ b.forEach(function(q,n){ q.addEventListener('click',function(){ if(!d)monta(); v
 })();
 </script>`;
 /* [artista, qual das cenas abre o carrossel] */
-const VITRINE = [['carmezia-emiliano', 0], ['rebeca-carapia', 2], ['andre-vargas', 1], ['alice-shintani', 4], ['barrao', 0], ['juliana-dos-santos', 0], ['vik-muniz', 4], ['sara-ramo', 4]];
+const VITRINE = [['carmezia-emiliano', 0], ['rebeca-carapia', 2], ['andre-vargas', 1], ['alice-shintani', 4], ['barrao', 0], ['juliana-dos-santos', 0], ['vik-muniz', 4], ['oto-ferreira', 0], ['sara-ramo', 4]];
 function paginaParaArtistas(acervo) {
-  const nArt = Object.keys(acervo.artistas).length, nCartaz = acervo.expos.filter(e => estado(e).k !== 'off').length;
-  const lin = [['Exposições da agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Quem é', 'Uma frase sua e dados corrigidos', 'Texto completo, com a sua revisão'], ['Obras fora de exposição', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, separadas por série`], ['Ficha de cada obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Trajetória e coleções', 'O que já é público', 'O currículo que você mandar'], ['Site, Instagram e e-mail', 'Não', 'Sim, no alto da página'], ['Comissão sobre venda', 'Nenhuma', 'Nenhuma']];
+  const nArt = Object.keys(acervo.artistas).length, nCartaz = emCartaz(acervo).filter(e => estado(e).k === 'on').length;
+  const lin = [['Suas mostras na agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Texto sobre você', 'Uma frase', 'Completo, escrito com você'], ['Obras além das que estão em mostra', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, por série`], ['Ficha da obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Currículo', 'O que já é público', 'O que você quiser mostrar'], ['Seu site, Instagram e e-mail', 'Não', 'No alto da página'], ['Comissão se a obra vender', 'Nenhuma', 'Nenhuma']];
   /* páginas de verdade passando sozinhas, uma obra de cada; o botão abre a que está na tela */
   const fila = VITRINE.map(([k, i]) => ({ k, n: (acervo.artistas[k] || {}).nome, o: ((INFO_ART[k] || {}).cenas || [])[i] })).filter(x => x.n && x.o);
   const slide = x => `<a href="${SITE}/a/${x.k}.html" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
   const corpo = `<div class="pa">
-<h1 class="pa-t">Sua obra além<br>da exposição</h1>
-<div class="pa-i"><p class="ab">A mostra acaba em dois meses. A página fica. Suas obras, seu texto e sua trajetória no guia que as pessoas abrem para escolher o que ver.</p><p class="pa-a"><a class="ok" href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></div>
+<h1 class="pa-t">A mostra acaba.<br>A página fica.</h1>
+<div class="pa-i"><p class="ab">Você passa um ano fazendo e a exposição dura dois meses. Aqui o trabalho continua aberto, grande na tela, com o seu nome na porta.</p><p class="pa-a"><a class="ok" href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></div>
 ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de artistas no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>` : ''}
-<section class="pa-c"><h2>Uma página por dentro</h2><dl class="pa-l"><div><dt>Uma obra por tela</dt><dd>A foto entra inteira, sem corte e sem nada escrito por cima. A página toma a cor da obra e muda quando chega a próxima.</dd></div><div><dt>Onde ver agora</dt><dd>Endereço com rota e data de encerramento. Sai sozinho quando a mostra acaba.</dd></div><div><dt>Quem é você</dt><dd>O trabalho explicado em português claro, para quem nunca ouviu falar de você.</dd></div><div><dt>Trajetória ligada</dt><dd>Individuais, bienais e coleções. Cada linha leva à obra, à casa ou ao museu.</dd></div></dl></section>
-<section class="pa-x"><h2>A agenda não se compra</h2><p>Ter página, grátis ou completa, não muda quem entra na agenda nem a ordem das mostras. É por isso que as pessoas confiam no guia.</p></section>
-<section class="pa-c"><h2>Quem chega até ela</h2><ol><li><b>Quem está vendo a agenda</b>São ${nCartaz} mostras em cartaz. Seu nome, em cada mostra sua, leva para a sua página.</li><li><b>Quem procura seu nome</b>A página entra na lista que o guia envia ao Google e ao Bing, com o texto pronto para busca. A posição, ninguém promete.</li><li><b>Quem gostou da obra</b>Curador, colecionador ou visitante encontra onde ver, quem representa você e como falar com você.</li></ol></section>
+<section class="pa-c"><h2>O que tem lá dentro</h2><dl class="pa-l"><div><dt>Uma parede só sua</dt><dd>As obras ficam lado a lado, na mesma altura, inteiras. Nada escrito por cima. A página pega a cor de cada uma.</dd></div><div><dt>Onde ver de perto</dt><dd>Se você está em cartaz, aparece o endereço, a rota e o último dia. Fechou, a gente tira.</dd></div><div><dt>Você, em português</dt><dd>Sem texto de parede que ninguém entende. É a explicação que você daria para uma visita no ateliê.</dd></div><div><dt>O caminho até aqui</dt><dd>Mostras, bienais, prêmios, coleções. O que tiver link, leva até lá.</dd></div></dl></section>
+<section class="pa-x"><h2>A agenda não se compra</h2><p>Ninguém paga para entrar na agenda, nem para aparecer antes dos outros. Com página ou sem página, a regra é igual para todo mundo.</p></section>
+<section class="pa-c"><h2>Quem chega na sua página</h2><ol><li><b>Quem está escolhendo o que ver</b>Hoje são ${nCartaz} mostras em cartaz no guia. Se você está em uma delas, seu nome leva para lá.</li><li><b>Quem ouviu falar de você</b>E foi procurar no Google. A página já nasce pronta para busca. O lugar na fila, ninguém garante.</li><li><b>Quem quer falar com você</b>Curador, colecionador, galeria. A pessoa vê o trabalho e encontra o seu contato na versão completa.</li></ol></section>
 <section class="pa-t"><table><thead><tr><td></td><th scope="col">Grátis</th><th scope="col">Completa</th></tr></thead><tbody>
 ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}
 </tbody></table>
-<p>A completa está abrindo aos poucos. Você conhece as condições antes de qualquer cobrança e decide depois.</p></section>
-<section class="pa-c"><h2>Como funciona</h2><ol><li><b>Você manda o material</b>Nome, uma exposição que já fez e o link das imagens.</li><li><b>A gente monta</b>Confirma pelo Instagram ou e-mail que é você mesmo, escreve e desenha a página.</li><li><b>Você aprova</b>Vê tudo antes. Só vai para o ar com o seu ok, e dá para trocar ou tirar depois.</li></ol></section>
-<section class="pa-c"><h2>O que separar</h2><dl class="pa-l"><div><dt>Imagens</dt><dd>Obra inteira, sem texto por cima, com pelo menos 2.000 pixels no lado maior. Um link do Drive ou do WeTransfer resolve.</dd></div><div><dt>Ficha</dt><dd>Título, ano, técnica e medida de cada obra, e o nome de quem fotografou.</dd></div><div><dt>Sobre você</dt><dd>Cidade, formação e três linhas sobre o que você faz, do jeito que contaria para um amigo. O texto final a gente escreve junto.</dd></div><div><dt>Trajetória</dt><dd>Seu currículo como estiver, em PDF ou no corpo do e-mail. A gente organiza.</dd></div></dl></section>
-<section class="pa-c"><h2>Bom saber</h2><dl class="pa-l"><div><dt>Para quem é</dt><dd>Para quem já expôs, em qualquer espaço: museu, galeria, ateliê aberto ou mostra independente. Quem cuida da obra de um artista também pode mandar.</dd></div><div><dt>Já estou no guia</dt><dd>Talvez: são ${nArt} artistas. <a href="${SITE}/artistas.html">Procure seu nome</a> e complete a página que já existe.</dd></div><div><dt>De quem são as imagens</dt><dd>Suas. A autorização vale só para o Vernissages, e a foto sai com o crédito que você mandar.</dd></div><div><dt>Tenho galeria</dt><dd>Ela aparece na página, com link. Se você preferir, o contato é o dela.</dd></div></dl><p class="pa-o">As páginas mostradas aqui foram montadas pelo guia com informação pública e fotos de divulgação, sempre com crédito e link para a fonte. O artista pode trocar ou tirar quando quiser.</p></section>
+<p>A completa está começando agora, com poucos artistas por vez. Se tiver custo, você sabe quanto é antes de decidir.</p></section>
+<section class="pa-c"><h2>Do ateliê para o ar</h2><ol><li><b>Você manda o que tem</b>Fotos boas, a ficha de cada obra e umas linhas sobre você. O currículo vai do jeito que estiver.</li><li><b>A gente monta</b>Escreve, organiza e desenha. Antes, confirma que é você mesmo.</li><li><b>Você vê primeiro</b>Não gostou de uma frase ou de uma foto? Muda. Só vai para o ar com o seu ok.</li></ol></section>
+<section class="pa-c"><h2>Perguntas</h2><dl class="pa-l"><div><dt>Nunca expus. Posso ter uma?</dt><dd>Por enquanto a página é de quem já mostrou o trabalho em algum lugar. Vale ateliê aberto, feira e coletiva entre amigos. Ainda não rolou? <a href="${SITE}/editais.html">Comece por estes editais</a>, que a gente ajuda.</dd></div><div><dt>Será que eu já estou no guia?</dt><dd>Pode ser. São ${nArt} artistas. <a href="${SITE}/artistas.html">Procure seu nome</a>. Se a página já existe, é só completar.</dd></div><div><dt>As fotos continuam minhas?</dt><dd>Sempre. Você autoriza só o Vernissages, e o crédito sai como você mandar.</dd></div><div><dt>Tenho galeria. Tem problema?</dt><dd>Nenhum. Ela aparece com link e, se preferir, o contato é o dela.</dd></div><div><dt>Dá para mudar depois?</dt><dd>Dá. Trocar obra, corrigir texto ou tirar tudo do ar, quando quiser.</dd></div><div><dt>Quem fez as páginas que aparecem aqui?</dt><dd>A gente, com informação pública e foto de divulgação, sempre com crédito e link. Se o artista quiser trocar ou tirar, é só falar.</dd></div></dl></section>
 <section class="pf-p"><h2>Bora montar a sua?</h2><p><a href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></section>
 </div>`;
   const scripts = `<script>
@@ -363,19 +362,20 @@ function paginaArtista(k, at, porId) {
   /* trajetória ligada: o título abre a mostra do guia ou a obra nesta página; o lugar abre a casa no guia ou o site oficial */
   const obrasP = p.cenas || [], iguala = t => slug(t).replace(/^(o|a|os|as)-/, '');
   const noGuia = t => { const m = ms.find(x => slug(titCurto(x)) === slug(t)) || Object.values(porId).find(x => t.length > 14 && slug(titCurto(x)) === slug(t)), i = obrasP.findIndex(o => iguala(t).startsWith(iguala(o.t)) || (o.em && iguala(o.em) === iguala(t))); return m ? `<a href="${M(m)}">${esc(t)}</a>` : i > -1 ? `<a href="#obra-${i + 1}">${esc(t)}</a>` : esc(t); };
-  /* a história: a foto fica parada, inteira, e troca quando o texto muda de assunto. A primeira é a mostra em cartaz com a frase
-     que resume o artista; as outras são obras. Uma página só, contínua: quem muda de cor é o fundo todo, sem bloco nem emenda. */
+  /* a parede: todas as obras na mesma altura, lado a lado, cada uma com a sua legenda. A primeira é a mostra em cartaz com a frase
+     que resume o artista; as outras são obras. Quem muda de cor é o fundo todo, sem bloco nem emenda. */
   const tambem = obrasP.length ? agora.filter(m => m !== cenas[0]) : agoraT;
   /* na página do artista a letra é sempre preta ou branca, a que ler melhor sobre a cor da obra */
   const pb = f => { const l = [1, 3, 5].map(k => parseInt(f.slice(k, k + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), y = .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; return 1.05 / (y + .05) > (y + .05) / .053 ? '#FFFFFF' : '#0A0A0A'; };
   const passos = obrasP.length ? [
-    ...(cenas[0] ? [{ m: cenas[0], src: leveUrl(cenas[0], 'g'), alt: titCurto(cenas[0]), f: (CORES[cenas[0].id] || {}).f || '#FFFFFF', c: pb((CORES[cenas[0].id] || {}).f || '#FFFFFF') }] : []),
+    ...(cenas[0] ? [{ m: cenas[0], ...(p.abre ? { src: `${SITE}/${p.abre.img}.webp`, w: p.abre.w, h: p.abre.h, cr: p.abre.cred } : { src: leveUrl(cenas[0], 'g') }), alt: titCurto(cenas[0]), f: (CORES[cenas[0].id] || {}).f || '#FFFFFF', c: pb((CORES[cenas[0].id] || {}).f || '#FFFFFF') }] : []),
     ...obrasP.map(o => ({ o, src: `${SITE}/${o.img}.webp`, alt: `${o.t}, de ${at.nome}`, f: o.f, c: pb(o.f), w: o.w, h: o.h }))] : [];
   const foto = (x, i) => `<img src="${x.src}"${x.w ? ` width="${x.w}" height="${x.h}"` : ''} alt="${esc(x.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
-  const passo = (x, i) => `<div class="ps" data-f="${x.f}" data-t="${x.c}"${x.o ? ` id="obra-${obrasP.indexOf(x.o) + 1}"` : ''}>${foto(x, 1)}<div class="tx">${x.m
-    ? `<p class="ab">${esc(p.texto)}</p><p class="na">Na foto, <a href="${M(x.m)}">${esc(titCurto(x.m))}</a>, ${agoraF.length ? 'em cartaz' : 'que passou'} na agenda. ${x.m.cred ? esc(x.m.cred) + '.' : ''}</p>`
+  const passo = (x, i) => `<div class="ps" data-f="${x.f}" data-t="${x.c}"${x.o ? ` id="obra-${obrasP.indexOf(x.o) + 1}"` : ''}>${foto(x, i)}<div class="tx">${x.m
+    ? `<p class="ab">${esc(p.texto)}</p><p class="na">Na foto, <a href="${M(x.m)}">${esc(titCurto(x.m))}</a>, ${agoraF.length ? 'em cartaz' : 'que passou'} na agenda. ${x.cr || x.m.cred ? esc(x.cr || x.m.cred) + '.' : ''}</p>`
     : `<h2 style="--l:${Math.max(...x.o.t.split(/\s+/).map(q => q.length))}">${esc(x.o.t)}</h2>${x.o.ano ? `<span class="q">${esc(x.o.ano)}</span>` : ''}<p>${esc(x.o.x)}</p><small>${esc(x.o.cred)}. <a href="${esc(x.o.ver[1])}" rel="noopener">Ver em ${esc(x.o.ver[0])}</a></small>`}</div></div>`;
-  const historia = passos.length ? `<section class="az-r"><div class="pal" aria-hidden="true">${passos.map((x, i) => foto(x, i).replace(/alt="[^"]*"/, `alt=""${i ? '' : ' class="on"'}`)).join('')}</div><div class="pas">${passos.map(passo).join('\n')}</div></section>` : '';
+  const mx = Math.max(1.5, ...passos.map(x => x.w ? x.w / x.h : 0)).toFixed(3);
+  const historia = passos.length ? `<section class="az-r" style="--mx:${mx}"><div class="jan"><div class="pas">${passos.map(passo).join('\n')}</div></div></section>` : '';
   const obras = (p.obras || []).slice(0, completo ? OBRAS_COMPLETO : OBRAS_GRATIS), series = [...new Set(obras.map(o => o.serie || ''))];
   const quem = (p.sobre || []).length ? `<div class="az-b">${p.sobre.map(x => `<p>${esc(x)}</p>`).join('')}</div>` : '';
   const fatos = (p.fatos || []).length ? `<dl class="az-d">${p.fatos.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : '';
@@ -530,13 +530,17 @@ function estadoEdital(ed) {
 /* radar: o que a busca automática achou (sites de arte e Instagram). Fora do prazo some sozinho. */
 function carregarRadar() {
   const out = [];
-  for (const [arq, via] of [['radar/editais.json', 'sites'], ['radar/editais-ig.json', 'instagram'], ['radar/editais-perfis.json', 'instagram'], ['radar/editais-sites.json', 'site'], ['radar/editais-apoio.json', 'plataforma'], ['radar/editais-resartis.json', 'plataforma']]) {
+  for (const [arq, via] of [['radar/editais.json', 'sites'], ['radar/editais-ig.json', 'instagram'], ['radar/editais-perfis.json', 'instagram'], ['radar/editais-sites.json', 'site'], ['radar/editais-mapas.json', 'site'], ['radar/editais-apoio.json', 'plataforma'], ['radar/editais-resartis.json', 'plataforma']]) {
     try {
       const j = JSON.parse(fs.readFileSync(path.join(RAIZ, arq), 'utf8'));
       (j.itens || []).forEach(x => {
         if (!x || !x.t || !x.link) return;
         /* ruído: chamada já fechada, conversa, palestra e resultado não são oportunidade aberta */
         if (/inscri[çc][õo]es\s+(fechadas|encerradas)|\bencerrad[ao]s?\b|\bresultado\b|bate-papo|\bconversa\b|palestra|jardin|\bgarden|webinar|\bart fair\b|for galleries|\bexhibitors?\b|light festival|\bbooth\b|lan[çc]amento de livro/i.test(x.t)) return;
+        /* perfil de listas no Instagram: sem prazo é propaganda ou resposta a dúvida, não chamada */
+        if (via === 'instagram' && !x.prazo && x.onde === 'exterior') return;
+        /* residência só de teatro não é para o leitor daqui */
+        if (/\bplaywrights?\b|theatre-makers/i.test(x.resumo || '') && !/visual art/i.test(x.resumo || '')) return;
         const vivo = x.prazo ? x.prazo >= HOJE : (x.pub ? difDias(x.pub, HOJE) <= 45 : (x.visto && difDias(x.visto, HOJE) <= 10));
         if (vivo) out.push({ ...x, via: x.via || via });
       });
@@ -560,17 +564,17 @@ function paginaEditais(editais) {
   const ondeDe = txt => /são paulo|sp\b/i.test(txt || '') ? 'sp' : /exterior|internacional|londres|lisboa|paris|berlim/i.test(txt || '') ? 'exterior' : 'brasil';
 
   /* o conferido à mão vale mais que o mesmo link achado pelo radar */
-  const semBarra = l => String(l || '').replace(/\/$/, ''), conferidos = new Set(editais.map(e => semBarra(e.link)));
+  const semBarra = l => String(l || '').replace(/\/$/, ''), conferidos = new Set(editais.flatMap(e => [e.link, ...(e.tb || [])]).map(semBarra));
   /* uma lista só: os editais conferidos à mão e os achados do radar, ordenados pelo prazo */
   const todos = [
     ...editais.map(e => {
       const cat = e.cat in CAT_EDITAL ? e.cat : 'chamada';
-      return { conf: true, t: e.t, org: e.org || '', cat, onde: ondeDe(e.onde), prazo: e.prazo || '', link: e.link || '#', d: e.d || '', taxa: e.taxa || '',
+      return { conf: true, t: e.t, org: e.org || '', cat, onde: ondeDe(e.onde), prazo: e.prazo || '', link: e.link || '#', d: e.d || '', taxa: e.taxa || '', cidade: e.cidade || '', comeco: e.comeco || '',
         meta: [e.quem ? 'Quem pode: ' + e.quem : '', e.onde ? 'Abrangência: ' + e.onde : '', e.valor || '', e.taxa ? 'Inscrição ' + e.taxa : '', e.fonte ? 'Fonte: ' + e.fonte : ''].filter(Boolean).join(' · ') };
     }),
     ...radar.filter(r => !conferidos.has(semBarra(r.link))).map(r => {
       const cat = r.cat in CAT_EDITAL ? r.cat : 'chamada';
-      return { conf: false, t: r.t, org: r.fonte || '', cat, onde: r.onde in ONDE_EDITAL ? r.onde : 'brasil', prazo: r.prazo || '', link: r.link, d: r.resumo || '', pub: r.pub, custo: r.custo || '', taxaTxt: r.taxaTxt || '', cita: r.cita || [],
+      return { conf: false, t: r.t, org: r.fonte || '', cidade: r.cidade || '', cat, onde: r.onde in ONDE_EDITAL ? r.onde : 'brasil', prazo: r.prazo || '', link: r.link, d: r.resumo || '', pub: r.pub, custo: r.custo || '', taxaTxt: r.taxaTxt || '', cita: r.cita || [],
         meta: r.via === 'site' ? 'Lido na página oficial de quem abriu a chamada' : r.via === 'plataforma' ? 'Listado por ' + String(r.fonte || '').split(' · ')[0] + '; o link leva à página do programa' : 'Achado automaticamente' + (r.via === 'instagram' ? ' no Instagram' : '') };
     })
   ].map(x => ({ ...x, st: estadoEdital({ prazo: x.prazo }) }));
@@ -630,28 +634,41 @@ function paginaEditais(editais) {
   /* uma linha só, para Brasil e exterior: prazo, o que é, condições. No Brasil o título é maior e tem resumo. */
   /* resumo cortado no meio da palavra volta até a última pausa; país vem em inglês nas listas de fora */
   const inteiro = d => { const t = String(d).trim(); if (/[.!?…]$/.test(t)) return t; const c = t.replace(/[^.;!?]*$/, '').replace(/[;\s]+$/, ''); return c.length > 40 ? c.replace(/([^.!?])$/, '$1.') : t.replace(/\s+\S*$/, '') + '…'; };
-  const PAIS = { Brazil: 'Brasil', Italy: 'Itália', Portugal: 'Portugal', Spain: 'Espanha', France: 'França', Germany: 'Alemanha', Serbia: 'Sérvia', Nepal: 'Nepal', Greece: 'Grécia', Colombia: 'Colômbia', 'United States': 'Estados Unidos', USA: 'Estados Unidos', 'United Kingdom': 'Reino Unido', Japan: 'Japão', Estonia: 'Estônia', Finland: 'Finlândia', Iceland: 'Islândia', Netherlands: 'Países Baixos', Mexico: 'México', India: 'Índia', Austria: 'Áustria', Switzerland: 'Suíça', Belgium: 'Bélgica', Croatia: 'Croácia', Turkey: 'Turquia', Morocco: 'Marrocos', Poland: 'Polônia', Hungary: 'Hungria', Ireland: 'Irlanda', Canada: 'Canadá', Norway: 'Noruega', Sweden: 'Suécia', Denmark: 'Dinamarca' };
+  /* onde é: primeiro a cidade conferida, depois o país do Res Artis, depois o que o texto da chamada disser */
+  const PAIS = { Brazil: 'Brasil', Italy: 'Itália', Portugal: 'Portugal', Spain: 'Espanha', France: 'França', Germany: 'Alemanha', Serbia: 'Sérvia', Nepal: 'Nepal', Greece: 'Grécia', Colombia: 'Colômbia', 'United States': 'Estados Unidos', USA: 'Estados Unidos', 'United Kingdom': 'Reino Unido', Japan: 'Japão', Estonia: 'Estônia', Finland: 'Finlândia', Iceland: 'Islândia', Netherlands: 'Países Baixos', Mexico: 'México', India: 'Índia', Austria: 'Áustria', Switzerland: 'Suíça', Belgium: 'Bélgica', Croatia: 'Croácia', Turkey: 'Turquia', Morocco: 'Marrocos', Poland: 'Polônia', Hungary: 'Hungria', Ireland: 'Irlanda', Canada: 'Canadá', Norway: 'Noruega', Sweden: 'Suécia', Denmark: 'Dinamarca', Australia: 'Austrália', 'Dominican Republic': 'República Dominicana', 'Costa Rica': 'Costa Rica', China: 'China', Argentina: 'Argentina', Chile: 'Chile', Peru: 'Peru', Uruguay: 'Uruguai', Scotland: 'Escócia', Georgia: 'Geórgia', Romania: 'Romênia', Bulgaria: 'Bulgária', Lithuania: 'Lituânia', Latvia: 'Letônia', Slovenia: 'Eslovênia', 'Czech Republic': 'República Tcheca', 'South Korea': 'Coreia do Sul', Indonesia: 'Indonésia', Thailand: 'Tailândia', Vietnam: 'Vietnã', Senegal: 'Senegal', 'South Africa': 'África do Sul', Egypt: 'Egito', Israel: 'Israel', Cuba: 'Cuba', Ecuador: 'Equador', Bolivia: 'Bolívia', Global: 'On-line' };
+  const CIDADE = [[/Berlin|Berlim|Kippenberger|Schwabach|Alemanha|alemã|German federal/i, 'Alemanha'], [/Hy[eè]res|Fran[cç]a|Provence|Prieur[eé]|Paris/i, 'França'], [/Merida|M[eé]xico|Yucat/i, 'México'], [/Tokyo|T[oó]quio/i, 'Japão'], [/Seoul|Korea/i, 'Coreia do Sul'], [/New York|Washington|Philadelphia|California|\bU\.?S\.?A?\b/, 'Estados Unidos'], [/London|Londres|\bUK\b/, 'Reino Unido'], [/Lisbo[an]|Porto\b/i, 'Portugal'], [/Venice|Veneza|Rom[ea]\b|Milan/i, 'Itália'], [/worldwide online|virtual exhibition|online exhibition/i, 'On-line']];
+  const paisDe = x => { const s = `${x.t} ${x.d}`, k = Object.keys(PAIS).map(n => [s.search(new RegExp('\\b' + n + '\\b', 'i')), n]).filter(r => r[0] > -1).sort((a, b) => a[0] - b[0])[0]; return k ? PAIS[k[1]] : (CIDADE.find(([r]) => r.test(s + ' ' + x.org)) || [])[1] || ''; };
   const custoTxt = x => x.custo === 'taxa' ? (x.taxaTxt || 'Com taxa').replace(/^a partir/, 'A partir').replace(/, menciona bolsa/, ', cita bolsa') : x.custo === 'parcial' ? 'Financiada em parte' : x.custo === 'apoio' ? 'Com apoio' : x.conf && x.taxa ? 'Inscrição ' + x.taxa : '';
-  const lugarE = x => { const o = PAIS[orgDe(x)] || orgDe(x); return /^Instagram/.test(o) || !o ? (x.onde === 'exterior' ? '' : ONDE_EDITAL[x.onde]) : o; };
+  const lugarE = x => { if (x.cidade) return x.cidade; const o = PAIS[orgDe(x)]; if (o) return o; if (x.onde !== 'exterior') return /Instagram/.test(x.org) || !orgDe(x) ? ONDE_EDITAL[x.onde] : orgDe(x).replace(/^FAAP MAB$/, 'São Paulo, SP'); const p = paisDe(x); if (!p) semLugar.push(x.t + ' ' + x.link); return p || 'Ver na chamada'; };
+  const semLugar = [];
   const lembrete = x => x.prazo ? `<a class="e2ics" href="${ics(x)}" download="prazo-${slug(x)}.ics" aria-label="Lembrete no calendário: ${esc(limpaT(x.t))}">Lembrete</a>` : '';
-  const item = g => (x, extra) => `<li ${dados(x, g, extra, 'ei')}>
+  const item = g => (x, extra) => { const br = g === 'br' || g === 'pe'; return `<li ${dados(x, g, extra, 'ei')}>
 <div class="ei-p"><b>${quandoCurto(x)}</b><span>${faltam(x)}</span></div>
-<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${g === 'br' && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
+<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${br && x.comeco ? `<p class="co">${esc(x.comeco)}</p>` : ''}${br && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
 <div class="ei-l">${esc(CAT_EDITAL[x.cat])}<span>${esc(lugarE(x))}</span></div>
-<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}</div>
-</li>`;
+<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}${g === 'pe' ? `<a href="${SITE}/editais.html#ajuda" data-edital="${esc(limpaT(x.t))}">Quero ajuda</a>` : ''}</div>
+</li>`; };
 
   /* quem cobra do artista não disputa espaço com edital: vai para o fim, numa lista à parte */
   const ordena = (a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.conf - a.conf);
   const vivos = todos.filter(x => x.st.n >= 0 || !x.prazo).sort(ordena);
-  const noBrasil = vivos.filter(x => !pago(x) && x.onde !== 'exterior');
+  const comecar = vivos.filter(x => x.comeco && !pago(x));
+  const noBrasil = vivos.filter(x => !pago(x) && x.onde !== 'exterior' && !x.comeco);
   const noExterior = vivos.filter(x => !pago(x) && x.onde === 'exterior');
   const cobram = vivos.filter(pago);
   const secao = (g, titulo, lista, fn, lim) => !lista.length ? '' :
-    `<section class="e2g" data-g="${g}"><h2>${titulo}</h2><ul class="e2 e2-${g}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
-  const corpoLista = secao('br', 'No Brasil', noBrasil, item('br'), 12) +
+    `<section class="e2g" data-g="${g}"><h2>${titulo}</h2><ul class="e2 e2-${g}${g === 'br' || g === 'pe' ? ' e2b' : ''}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
+  /* a primeira inscrição: o que separar quando o currículo ainda não tem exposição, e quem ajuda */
+  const primeira = `<section class="e1" id="primeira"><h2>Sua primeira inscrição</h2><div class="e1-g">
+<div><h3>Currículo sem exposição</h3><p>Escreva o que você já fez: curso, ateliê, feira, mural, zine, capa de disco. Quem está começando tem currículo curto mesmo.</p></div>
+<div><h3>As fotos contam mais</h3><p>De cinco a oito trabalhos que conversem entre si. Obra inteira, luz de dia, fundo limpo. Em cada uma, título, ano, técnica e medida.</p></div>
+<div><h3>O texto é seu</h3><p>O que você faz, com o quê e por quê, em dez linhas. Leia em voz alta. Onde travar, corte.</p></div>
+</div><div class="e1-a"><p>Travou? Diga qual é o edital e mande o que você tem. A gente olha com você e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.</p><a class="ok" href="${SITE}/editais.html#ajuda">Quero ajuda</a></div></section>
+`;
+  const corpoLista = secao('pe', 'Para quem nunca expôs', comecar, item('pe'), 6) + primeira + secao('br', 'No Brasil', noBrasil, item('br'), 12) +
     secao('ex', 'No exterior', noExterior, item('ex'), 20) +
     secao('tx', 'Residências que cobram do artista', cobram, item('tx'), 8);
+  if (semLugar.length) console.log('editais sem lugar:\n  ' + semLugar.join('\n  '));
 
   const css = `<style>
 .eh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,3.2vw,60px);align-items:end}.eh .g{margin-bottom:0}.eh p{margin:0 0 .35em;font-weight:500;font-size:clamp(21px,1.9vw,33px);line-height:1.15;letter-spacing:-.03em;text-wrap:pretty}
@@ -661,17 +678,20 @@ function paginaEditais(editais) {
 ul.e2{list-style:none;margin:0;padding:0;display:grid;gap:clamp(34px,3.2vw,56px)}ul.e2-ex,ul.e2-tx{gap:0}
 li.ei{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,2fr) minmax(0,2fr);gap:0 clamp(20px,2.4vw,44px);align-items:baseline;scroll-margin-top:96px;font-size:17px;line-height:1.35;letter-spacing:-.01em}
 .ei-p b{font-weight:500}.ei-p span{color:var(--mute);margin-left:.6em}.urg .ei-p span{color:var(--ink)}.ei-l span,.ei-c a{display:block}.ei-l span{color:var(--mute)}.ei-c a{width:max-content;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.ei-t a{display:block;font-weight:700;text-wrap:pretty}.ei-t a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.05em}.e2-br .ei-t a{font-size:clamp(26px,2.5vw,44px);line-height:1;letter-spacing:-.05em}.e2-br .ei-p span{display:block;margin:0}.ei-t p{margin:12px 0 0;max-width:34em;font-size:clamp(17px,1.2vw,20px);line-height:1.4;text-wrap:pretty}
+.ei-t a{display:block;font-weight:700;text-wrap:pretty}.ei-t a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.05em}.e2b .ei-t a{font-size:clamp(26px,2.5vw,44px);line-height:1;letter-spacing:-.05em}.e2b .ei-p span{display:block;margin:0}.ei-t p{margin:12px 0 0;max-width:34em;font-size:clamp(17px,1.2vw,20px);line-height:1.4;text-wrap:pretty}
 .e2-ex li.ei,.e2-tx li.ei{padding:9px 0;grid-template-columns:minmax(0,2fr) minmax(0,5.2fr) minmax(0,2.4fr) minmax(0,2.8fr)}.e2-ex .ei-l,.e2-tx .ei-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e2-ex .ei-l span,.e2-tx .ei-l span{display:inline;margin-left:.6em}.e2-ex .ei-c,.e2-tx .ei-c{display:flex;justify-content:space-between;gap:14px}.e2-ex .ei-c a,.e2-tx .ei-c a{flex:none;margin-left:auto}
 ul.e2 li.mais{display:none}.e2g.aberto li.mais,body.filtrando li.mais{display:grid}
+.ei-t p.co{margin-top:12px;font-weight:700}.ei-t p.co+p{margin-top:4px}.e2-pe .ei-c{display:grid;gap:4px;justify-items:start}
+.e1{margin-top:clamp(64px,7vw,120px)}.e1 h2{display:block;margin:0;font-weight:700;text-transform:none;font-size:clamp(38px,5.4vw,96px);line-height:.92;letter-spacing:-.065em}.e1-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,3.4vw,64px);margin-top:clamp(28px,3vw,52px)}.e1 h3{margin:0 0 .5em;font-weight:700;font-size:clamp(20px,1.6vw,27px);line-height:1.1;letter-spacing:-.035em;text-transform:none}.e1 p{margin:0;font-size:clamp(17px,1.25vw,21px);line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
+.e1-a{display:flex;align-items:center;justify-content:space-between;gap:24px clamp(24px,3.4vw,64px);margin-top:clamp(34px,3.4vw,60px)}.e1-a p{max-width:44em}.e1-a .ok{flex:none;padding:17px 26px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;letter-spacing:-.02em}body.filtrando .e1{display:none}
 .vmais{display:block;margin:clamp(40px,4vw,70px) 0 0;padding:15px 22px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px}body.filtrando .vmais{display:none}
 .en{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(20px,2.4vw,40px);margin-top:clamp(80px,10vw,170px)}.en h2{display:block;margin:0;font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.en p{margin:0;max-width:38em;font-size:clamp(17px,1.25vw,20px);line-height:1.45;text-wrap:pretty}.en p+p{margin-top:1em}.en a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:800px){.eh{grid-template-columns:minmax(0,1fr)}.ef .busca{order:0;width:100%}.ef>div{gap:2px 20px}li.ei{grid-template-columns:minmax(0,1fr);gap:5px}.e2-br .ei-p span{display:inline;margin-left:.6em}.ei-l span{display:inline;margin-left:.6em}.e2-br .ei-t a{font-size:28px}.e2-ex .ei-t a,.e2-tx .ei-t a{font-size:20px;line-height:1.15;letter-spacing:-.03em}.e2-ex li.ei,.e2-tx li.ei{padding:15px 0;grid-template-columns:minmax(0,1fr)}.ei-c{display:flex;gap:20px}.e2-ex .ei-c,.e2-tx .ei-c{justify-content:flex-start;gap:20px}.e2-ex .ei-c a,.e2-tx .ei-c a{margin:0}.ei-t p{margin-top:8px}.en{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.eh{grid-template-columns:minmax(0,1fr)}.ef .busca{order:0;width:100%}.ef>div{gap:2px 20px}li.ei{grid-template-columns:minmax(0,1fr);gap:5px}.e2b .ei-p span{display:inline;margin-left:.6em}.ei-l span{display:inline;margin-left:.6em}.e2b .ei-t a{font-size:28px}.e2-ex .ei-t a,.e2-tx .ei-t a{font-size:20px;line-height:1.15;letter-spacing:-.03em}.e2-ex li.ei,.e2-tx li.ei{padding:15px 0;grid-template-columns:minmax(0,1fr)}.ei-c{display:flex;gap:20px}.e2-ex .ei-c,.e2-tx .ei-c{justify-content:flex-start;gap:20px}.e2-ex .ei-c a,.e2-tx .ei-c a{margin:0}.ei-t p{margin-top:8px}.en,.e1-g{grid-template-columns:minmax(0,1fr)}.e1-a{display:block}.e1-a .ok{display:block;margin-top:22px;text-align:center}.e2-pe .ei-c{display:flex;flex-wrap:wrap;gap:4px 20px}}
 </style>`;
 
   const corpo = `${css}
 <div class="eh"><h1 class="g">Editais</h1>
-<p>Editais, residências e prêmios abertos para artista, do prazo mais curto ao mais longo.</p></div>
+<p>O que está aberto para artista, do prazo mais curto ao mais longo. Nunca expôs? Tem chamada para você também.</p></div>
 <div class="ef">
 <input class="busca" id="q" type="search" placeholder="Buscar edital ou organizador" autocomplete="off">
 <div id="fc"><button type="button" class="chip on" data-c="all">Todos</button>${Object.keys(CAT_EDITAL).map(c => `<button type="button" class="chip" data-c="${c}">${PLURAL_EDITAL[c]}</button>`).join('')}</div>
@@ -680,7 +700,7 @@ ul.e2 li.mais{display:none}.e2g.aberto li.mais,body.filtrando li.mais{display:gr
 ${todos.length ? corpoLista : '<p class="txt">Nenhuma oportunidade aberta no momento.</p>'}
 
 <section class="en" id="outras"><h2>De onde vem</h2><div>
-<p>Todo dia o guia lê as páginas de quem abre a chamada, sites de arte, perfis do Instagram e duas listas: <a href="https://apoio.art/" target="_blank" rel="noopener">apoio.art</a> e <a href="https://www.resartis.org/open-calls/" target="_blank" rel="noopener">Res Artis</a>. A lista completa está em <a href="${SITE}/robo.html">Fontes e robô</a>.</p>
+<p>Todo dia o guia lê as páginas de quem abre a chamada, sites de arte, as plataformas de cultura de prefeituras e estados, perfis do Instagram e duas listas: <a href="https://apoio.art/" target="_blank" rel="noopener">apoio.art</a> e <a href="https://www.resartis.org/open-calls/" target="_blank" rel="noopener">Res Artis</a>. A lista completa está em <a href="${SITE}/robo.html">Fontes e robô</a>.</p>
 <p>O prazo vem do texto de cada fonte. Leia sempre o regulamento oficial, porque prorrogação é comum. Passou a data, a chamada sai sozinha.</p></div></section>`;
 
   const scripts = `<script>

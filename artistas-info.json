@@ -1278,5 +1278,133 @@
     "c": "#ffffff"
    }
   ]
+ },
+ "oto-ferreira": {
+  "nasc": "Serrinha, Bahia, 1995",
+  "texto": "Começou como luthier. Hoje talha troncos e pranchas e devolve cor à madeira.",
+  "fatos": [
+   [
+    "Também é",
+    "Luthier e violinista"
+   ],
+   [
+    "Residência",
+    "Domo Damo, São Paulo, 2025"
+   ]
+  ],
+  "gal": [
+   "Verve Galeria"
+  ],
+  "fontes": [
+   [
+    "Verve Galeria",
+    "https://www.vervegaleria.com/artistas/oto-ferreira/"
+   ],
+   [
+    "Texto de Renato de Cara",
+    "https://www.vervegaleria.com/exposicoes/cerne/"
+   ]
+  ],
+  "sobre": [
+   "A madeira vem de poda, de troca e de obra. Roxinho, imbuia e eucalipto aparecem na mostra atual, e o tom de cada madeira puxa o desenho.",
+   "Fazia instrumentos musicais antes das esculturas. O ritmo ficou: o gesto se repete até a superfície parecer água ou nuvem.",
+   "O trabalho parte do cotidiano e do sagrado afro-brasileiro, com pintura, desenho e escultura feitos para orixás e santos de devoção. Em Cerne, a figura sai de cena e ficam a madeira, a cor e o corte."
+  ],
+  "cv": [
+   [
+    "2026",
+    "Cerne",
+    "Verve Galeria, São Paulo"
+   ],
+   [
+    "2026",
+    "39º Panorama da Arte Brasileira",
+    "MAM São Paulo"
+   ],
+   [
+    "2026",
+    "Para um retornar e além",
+    "Centro Cultural São Paulo"
+   ],
+   [
+    "2026",
+    "Que Beleza!",
+    "Galeria Luisa Strina, São Paulo"
+   ],
+   [
+    "2025",
+    "Àjò",
+    "Verve Galeria, São Paulo"
+   ],
+   [
+    "2025",
+    "Mais Brincar",
+    "Galeria Refresco, Rio de Janeiro"
+   ],
+   [
+    "2022",
+    "Adupé-Iowo-Olorún",
+    "Galeria Belizário, São Paulo"
+   ],
+   [
+    "2022",
+    "Encruzilhada",
+    "MAM Bahia, Salvador"
+   ]
+  ],
+  "colecoes": [],
+  "cenas": [
+   {
+    "img": "img/a/oto-ferreira-1",
+    "w": 1200,
+    "h": 1800,
+    "t": "Existirá em Outro Momento",
+    "ano": "2026",
+    "x": "Uma prancha de madeira, três braços escuros e a marca do corte por toda parte. A cor entra por cima e deixa ver a madeira.",
+    "cred": "Foto de Ana Pigosso. Cortesia Verve Galeria",
+    "ver": [
+     "Verve Galeria",
+     "https://www.vervegaleria.com/exposicoes/cerne/"
+    ],
+    "f": "#57b3a5",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/oto-ferreira-2",
+    "w": 1200,
+    "h": 1800,
+    "t": "Àqueles que Sorriem e Dançam nas Tempestades",
+    "ano": "2026",
+    "x": "Quatro pranchas que não se encostam, quase dois metros de altura. A pintura passa de uma para a outra e o vão continua o desenho.",
+    "cred": "Foto de Ana Pigosso. Cortesia Verve Galeria",
+    "ver": [
+     "Verve Galeria",
+     "https://www.vervegaleria.com/exposicoes/cerne/"
+    ],
+    "f": "#5a2140",
+    "c": "#0a0a0a"
+   },
+   {
+    "img": "img/a/oto-ferreira-3",
+    "w": 1200,
+    "h": 1800,
+    "t": "Sublimação em Cinco Atos",
+    "ano": "2026",
+    "x": "Pedaços de madeira talhada e pintada, empilhados um sobre o outro, com paralelepípedos na base. Leva também carbono.",
+    "cred": "Foto de Ana Pigosso. Cortesia Verve Galeria",
+    "ver": [
+     "Verve Galeria",
+     "https://www.vervegaleria.com/exposicoes/cerne/"
+    ],
+    "f": "#6b3a24",
+    "c": "#0a0a0a"
+   }
+  ],
+  "abre": {
+   "img": "img/a/oto-ferreira-4",
+   "w": 1800,
+   "h": 1200,
+   "cred": "Foto de Ana Pigosso. Cortesia Verve Galeria"
+  }
  }
 }
