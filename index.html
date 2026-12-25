@@ -440,6 +440,25 @@ footer .ig svg,footer .ig{display:block}footer .ig{align-self:flex-start;font-si
 .botoes .bt.ico{padding:0 13px}.item .lk .ico svg{display:block}
 footer .peq a{color:inherit}.visits{margin:0}
 @media(max-width:700px){.barra-fixa{height:50px}.barra-fixa b.vivo{font-size:20px}footer .fl{display:block}footer .fl p{margin-bottom:20px}footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}footer .fg{margin:44px 0 20px}}
+/* ---------- mapa: filtro em texto, obra no painel, nome das casas no próprio mapa ---------- */
+.mapaSec{border-top:0}#mapaMl{opacity:0;transition:opacity .5s}#mapaMl.ok{opacity:1}
+.mapaSec .filtros{gap:16px;padding-bottom:26px}.mapaSec .f-linha{gap:12px 26px}
+.mapaSec .seg{border:0;gap:26px}.mapaSec .seg button,.mapaSec .tg,.mapaSec select,.mapaSec .f-mais{border:0;background-color:transparent;color:#A3A3A3;padding:6px 0;font:500 17px/1.2 Switzer,sans-serif;letter-spacing:-.015em;text-transform:none}
+.mapaSec select{padding-right:20px}.mapaSec .seg button:not(.on):hover,.mapaSec .tg:not(.on):hover{background:transparent;color:var(--paper)}
+.mapaSec .seg button.on,.mapaSec .tg.on{background:transparent;color:var(--paper);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.mapaSec .f-busca{border-bottom:0;background:#1C1C1C;padding:13px 16px;font-size:17px;font-weight:500}.mapaSec .f-busca::placeholder{color:#A3A3A3}.mapaSec .f-busca:focus{outline:2px solid var(--paper)}
+.mapaSec .f-res{font-size:17px;letter-spacing:-.015em;text-transform:none;color:#A3A3A3}#mapaNum{display:none}
+.mapaBox{height:min(86vh,860px)}
+.painel{width:min(400px,calc(100% - 2*var(--gut)));padding:0 0 22px;gap:0;bottom:auto;max-height:calc(100% - 2*var(--gut))}.painel>*{margin-left:20px;margin-right:20px}
+.painel .pf{margin:0 0 18px;background:#F2F2F2;cursor:pointer;display:block;width:100%;padding:0}.painel .pf img{display:block;width:100%;max-height:min(44vh,420px);object-fit:contain}
+.painel h3{font-size:clamp(25px,2.1vw,34px);letter-spacing:-.05em}.painel .sem{margin-top:20px}
+.painel .nm{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.painel .bairro{font:500 15px/1.4 Switzer,sans-serif;margin-top:10px}.painel .bairro a{display:inline;margin:0}.painel .bairro>*{display:inline}.painel .info{font-size:15px;line-height:1.4;color:var(--mute);margin-top:4px}
+.painel .ex{border:0;padding:0;margin-top:20px}.painel .ex b{font-weight:700;font-size:19px;line-height:1.08;letter-spacing:-.04em;text-transform:none}.painel .ex small{font-size:15px}.painel .ex i{display:block;font-size:15px;letter-spacing:-.01em;text-transform:none;font-weight:500;color:var(--mute);margin-top:3px}.painel .ex:hover b{text-decoration:underline;text-underline-offset:3px}
+.painel .ac .bt{border:0;padding:0;font-size:22px;background:none;color:var(--ink)}.painel .ac{gap:16px;padding-top:22px}
+.leg{font-size:14px;letter-spacing:-.01em;text-transform:none;background:none;padding:0;color:#C4C4C4}
+@media(max-width:900px){.mapaSec .f-linha{gap:14px 22px}.mapaSec .seg{gap:20px;scrollbar-width:none;margin-right:calc(-1*var(--gut));width:auto;padding-right:var(--gut)}.mapaSec .seg button{flex:none;padding:10px 0}.mapaSec .f-mais{padding:10px 0;color:var(--paper);text-decoration:underline;text-underline-offset:5px}.mapaSec .tg,.mapaSec select{padding-top:10px;padding-bottom:10px}
+.mapaBox{height:auto}#mapaCanvas{height:62vh}.leg{position:static;padding:14px var(--gut) 18px;background:var(--ink)}.mapaBox{display:flex;flex-direction:column}.leg{order:1}.painel{order:2;width:auto;padding-bottom:26px}.painel>*{margin-left:var(--gut);margin-right:var(--gut)}.painel .pf img{max-height:none}}
 </style>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="medir.js"></script>
@@ -1299,7 +1318,7 @@ function iniciaMapa(){
   }catch(_){falha();return;}
   mapa.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
   mapa.on('error',()=>{});
-  mapa.on('load',()=>{
+  mapa.once('style.load',()=>{
     mapa.getStyle().layers.forEach(l=>{
       const id=l.id,t=l.type;
       try{
@@ -1331,6 +1350,10 @@ function iniciaMapa(){
     mapa.on('click','pts',e=>{const n=e.features[0].properties.n;selecionar(n,true);});
     mapa.on('mouseenter','pts',()=>mapa.getCanvas().style.cursor='pointer');
     mapa.on('mouseleave','pts',()=>mapa.getCanvas().style.cursor='');
+    /* nome da casa ao lado do ponto quando a pessoa chega perto; quem tem mostra ganha a vez */
+    mapa.addLayer({id:'nomes',type:'symbol',source:'v',filter:['>',['get','est'],0],minzoom:12.4,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],12.4,11.5,15,15],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.95,'text-justify':'auto','text-max-width':9,'symbol-sort-key':['-',0,['get','a']]},paint:{'text-color':'#FFFFFF','text-halo-color':'#0A0A0A','text-halo-width':1.6}});
+    mapa.on('click','nomes',e=>selecionar(e.features[0].properties.n,true));
+    cx.classList.add('ok');
     mapaPronto=true;
     aplicaCorMapa();
     /* pulso nas aberturas */
@@ -1361,18 +1384,19 @@ function atualizaMapa(){
 function selecionar(nome,voar){
   const v=vByName[nome]; if(!v)return;
   painelV=nome; renderPainel();
-  if(voar&&mapa&&mapaPronto&&typeof v.lat==='number')mapa.easeTo({center:[v.lng,v.lat],zoom:Math.max(mapa.getZoom(),13),duration:700});
+  if(voar&&mapa&&mapaPronto&&typeof v.lat==='number')mapa.easeTo({center:[v.lng,v.lat],zoom:Math.max(mapa.getZoom(),13),offset:innerWidth>900?[-200,0]:[0,0],duration:700});
 }
 function renderPainel(){
   const el=document.getElementById('painel');
   const v=vByName[painelV]; if(!v){el.innerHTML='<div class="k">Toque num ponto do mapa</div>';return;}
   const L=expos.filter(e=>e.ven===v);
   const it=ingTxt(v);
-  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div class="k">'+esc(v.tipo)+(v.z?' · Zona '+esc(v.z):'')+'</div><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button></div>'+
-    '<h3>'+casaLink(v)+'</h3><div class="bairro">'+esc(v.b||'')+'</div>'+endLink(v)+
-    (F.near&&userPos?'<div class="k" style="color:var(--terra)">'+distKm(v).toFixed(1).replace('.',',')+' km de você</div>':'')+
-    '<div class="k" style="text-transform:none;letter-spacing:0;font-size:13px">'+esc(horaTxt(v))+(it?'<br>'+esc(it):'')+'</div>'+
-    (L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><i>'+esc(tagE(e))+'</i><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'</div>').join(''):'<div class="ex" style="cursor:default"><small>Sem mostra na agenda agora.</small></div>')+
+  const ob=L.find(e=>e.img);
+  el.innerHTML=(ob?'<button type="button" class="pf" data-act="ficha" data-id="'+ob.k+'" aria-label="'+esc(tituloLimpo(ob))+'"><img src="'+esc(leve(ob.img,'p'))+'" alt="" onerror="this.parentNode.remove()"></button>':'')+
+    '<div class="nm'+(ob?'':' sem')+'"><h3>'+casaLink(v)+'</h3><button type="button" class="favbt'+(favs.has(v.name)?' on':'')+'" data-act="fav" data-v="'+esc(v.name)+'" aria-label="Favoritar" title="Favoritar">&#9829;</button></div>'+
+    '<div class="bairro">'+endLink(v)+(v.b?'<span>, '+esc(v.b)+'</span>':'')+'</div>'+
+    '<div class="info">'+(F.near&&userPos?distKm(v).toFixed(1).replace('.',',')+' km de você<br>':'')+esc(horaTxt(v))+(it?'<br>'+esc(it):'')+'</div>'+
+    (L.length?L.map(e=>'<div class="ex" data-act="ficha" data-id="'+e.k+'"><b>'+esc(tituloLimpo(e))+'</b>'+(e.a?'<small>'+esc(e.a)+'</small>':'')+'<i>'+esc(tagE(e))+'</i></div>').join(''):'<div class="info">Sem mostra na agenda agora.</div>')+
     '<div class="ac">'+btnsCasa(v,'bt',true)+'</div>';
 }
 
