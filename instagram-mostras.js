@@ -225,7 +225,7 @@ async function main() {
       if (i >= 0) {
         if (!existente.fim && r.fim) add.push(['fim', r.fim]);
         if (!existente.a && r.artista) add.push(['a', r.artista]);
-        if ((!existente.img || existente.vista) && img && !existente.img) add.push(['img', img], ['cred', 'Cortesia ' + p.venue]);
+        if ((!existente.img || existente.vista) && img && !existente.img) console.log(`  FOTO SUGERIDA  ${p.venue}: ${existente.t}`); /* 25/12/2026: a regra errou 7 de 8 fotos; foto só entra depois de alguém olhar */
         if (add.length) {
           for (const [campo, valor] of add) {
             const re = new RegExp(`([,{])${campo}:"[^"]*"`);
@@ -244,7 +244,7 @@ async function main() {
     if (motivo) { duvidas.push(`${p.venue} ${p.url}: "${nome}" ${motivo}`); continue; }
     if (jaNesteLote.some(x => x.v === p.venue && mesmoTitulo(x.t, nome))) continue;   // vários posts da mesma mostra: só um
     const d = (r.d && r.d.length >= 60 ? r.d : `Exposição${r.artista ? ' de ' + r.artista : ''} na ${p.venue}. Abertura em ${r.ini ? r.ini.split('-').reverse().join('/') : 'data não divulgada'}${r.fim ? ', em cartaz até ' + r.fim.split('-').reverse().join('/') : '; encerramento não divulgado'}.`).replace(/ — /g, ', ');
-    const e = { t: nome, a: r.artista || '', v: p.venue, ini: r.ini, fim: r.fim || null, d, img, cred: img ? 'Cortesia ' + p.venue : '' };
+    const e = { t: nome, a: r.artista || '', v: p.venue, ini: r.ini, fim: r.fim || null, d, img: '', cred: '' }; /* entra sem foto: ver FOTO SUGERIDA */
     jaNesteLote.push(e);
     novas.push({ e, post: p, curador: r.curador, texto: r.texto });
   }

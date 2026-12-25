@@ -657,3 +657,4 @@ Não. A busca e o site funcionam sem ela.||No. The search and the website work w
 Já tenho site ou programa de acervo. Serve?||I already have a website or inventory software. Does it work?||Ya tengo sitio o programa de acervo. ¿Sirve?
 Serve. Se está bom, fica. A gente cuida só do que falta.||It does. If it is good, it stays. We only take care of what is missing.||Sirve. Si está bien, se queda. Nos ocupamos solo de lo que falta.
 Não. A agenda não se compra, e a regra vale para todo mundo.||No. The listings are not for sale, and the rule is the same for everyone.||No. La agenda no se compra, y la regla vale para todos.
+~(.+), a ([\d,.]+ k?m)||$1, $2 away||$1, a $2
