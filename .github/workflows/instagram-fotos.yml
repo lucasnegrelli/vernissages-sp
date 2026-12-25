@@ -74,28 +74,18 @@ jobs:
           if node check.js; then echo "ok=1" >> "$GITHUB_OUTPUT"
           else echo "::warning::check.js reprovou: nada foi gravado nesta rodada"; git checkout -- dados.js; fi
 
-      - name: Commitar
-        if: steps.raspa.outputs.faltam != '0' && steps.valida.outputs.ok == '1'
-        run: |
-          git config user.name "vernissages-bot"
-          git config user.email "actions@github.com"
-          git add dados.js img
-          if git diff --staged --quiet; then
-            echo "Nada mudou."
-            exit 0
-          fi
-          git commit -m "Instagram: fotos de obra para mostras sem imagem"
-          for i in 1 2 3 4 5; do
-            if git push; then
-              exit 0
-            fi
-            echo "push rejeitado, tentativa $i - rebaseando e tentando de novo"
-            git fetch origin main
-            git rebase --autostash origin/main || exit 1
-            sleep 3
-          done
-          echo "Falhou ao empurrar apos 5 tentativas."
-          exit 1
+      # 25/12/2026: na primeira leitura pela API oficial, 7 de 8 fotos escolhidas por regra estavam erradas
+      # (gente posando, campanha, outra mostra). Daqui não sai mais commit: vira candidata para conferência.
+      - name: Guardar candidatas
+        if: steps.raspa.outputs.faltam != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidatas-instagram
+          path: |
+            PENDENTE/instagram-fotos.json
+            PENDENTE/candidatas
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Resumo
         if: always()
