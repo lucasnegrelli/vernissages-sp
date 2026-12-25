@@ -215,6 +215,10 @@
   "f": "#047a5d",
   "t": "#ffffff"
  },
+ "zona-serigrafica--a7ma-galeria": {
+  "f": "#d1a84c",
+  "t": "#672800"
+ },
  "casa:amoa-konoya-arte-indigena": {
   "f": "#9f6e49",
   "t": "#0a0a0a"
@@ -702,9 +706,5 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
- },
- "zona-serigrafica--a7ma-galeria": {
-  "f": "#d1a84c",
-  "t": "#672800"
  }
 }
