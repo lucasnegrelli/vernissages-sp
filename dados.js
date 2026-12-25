@@ -425,11 +425,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "As sete voltas do Tamanduateí",
-  v: "Sesc Parque Dom Pedro II",
+  t: "Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos",
+  v: "Casa Guilherme de Almeida",
   quem: "",
-  txt: "Mostra de abertura da nova unidade do Sesc no centro, sobre o rio Tamanduateí. Curadoria de Eduardo Sterzi e Veronica Stigger.",
-  link: "https://www.sescsp.org.br/unidades/parque-dom-pedro-ii/",
+  txt: "Recorte do acervo da casa em torno das crônicas de Natal. Encerramento não divulgado. Abertura em 22 de dezembro.",
+  link: "https://www.casaguilhermedealmeida.org.br",
   publi: false
 };
 
@@ -444,6 +444,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-25", k:"Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos|Casa Guilherme de Almeida"},
   {d:"2026-12-24", k:"As sete voltas do Tamanduateí|Sesc Parque Dom Pedro II"},
   {d:"2026-12-23", k:"plano dos desejos — André Felipe Cardoso|Central Galeria"},
   {d:"2026-12-22", k:"Aquilo que nos resiste — Ani Cuenca|Galeria Lume"},
@@ -593,5 +594,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "24/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "25/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
