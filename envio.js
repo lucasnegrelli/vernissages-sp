@@ -1,7 +1,7 @@
 /* Manda os formulários do site para a planilha de pedidos (Google do Vernissages). Usado por divulgue.js e pela home.
    Sem endereço, ou se o envio falhar, quem chama cai no e-mail. */
 window.VSP_ENVIO = (function () {
-  var URL_PEDIDOS = '';
+  var URL_PEDIDOS = 'https://script.google.com/macros/s/AKfycbyiu3UsGFVRrOHLP4ZEN_cFzkUooRAj-IQqc2dMHqaVb07ap0t_KhGOiPo0AgMRMxYY/exec';
   function arquivo(f) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1] || ''); }; r.onerror = no; r.readAsDataURL(f); }); }
   /* reduz a foto no aparelho da pessoa: 2400 px bastam para a página e o envio fica leve */
   function foto(f) {
