@@ -51,7 +51,7 @@ img{max-width:100%}
 .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:10px}
 .kick span{color:var(--ink)}
 h1{font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,96px);line-height:.9;letter-spacing:-.045em;margin:0 0 clamp(14px,2vw,26px);text-wrap:pretty;overflow-wrap:break-word}
-h1.g{font-size:clamp(46px,10vw,168px);line-height:.84}
+h1.g{font-size:clamp(46px,10vw,168px);line-height:.84}html[lang=es] .eh h1.g{font-size:clamp(40px,6.6vw,112px);overflow-wrap:normal}@media(min-width:801px){html[lang=es] .eh{grid-template-columns:auto minmax(0,1fr)}}
 h1 .tag{font-size:12px;letter-spacing:.12em;vertical-align:middle;margin-left:14px;line-height:1}
 h2{font-weight:800;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.035em;text-transform:uppercase;line-height:.95;margin:clamp(36px,5vw,72px) 0 clamp(12px,1.6vw,20px);padding-bottom:12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:14px;text-wrap:pretty}
 h2 small{font-size:12px;letter-spacing:.14em;color:var(--mute);font-weight:600}
@@ -351,6 +351,16 @@ h2.sc,.ano>h2,section.let>h2{font-size:clamp(26px,2.6vw,42px);margin-bottom:clam
 .mc h3{display:block;margin:clamp(46px,5.4vw,90px) 0 clamp(18px,1.8vw,28px);font-weight:500;text-transform:none;font-size:clamp(17px,1.35vw,22px);line-height:1.35;letter-spacing:-.015em}.mc .cz-r{padding-bottom:0}.mc .cz-r a:not(:has(.rc)){align-self:flex-start}
 .mx-g:has(figcaption) .mx-t{padding-bottom:28px}
 .nf>p{margin:22px 0 0;font-size:clamp(17px,1.35vw,22px)}.nf>p a{font-weight:700;text-decoration:underline;text-underline-offset:4px}.mx .cz-g{display:block}.mx .cz-g>h2{max-width:none;width:auto;white-space:nowrap;margin-bottom:clamp(18px,1.8vw,28px)}.mc .cz-r span{color:rgba(255,255,255,.72)}
+/* línguas no topo ficam junto do menu */
+.topo nav{margin-left:auto}
+/* línguas: três letras discretas; no celular fica só a atual, que abre as outras */
+.lg{display:inline-flex;gap:12px;font-size:13px;font-weight:500;letter-spacing:0;flex:none}
+.lg a,.nav .lg a{padding:6px 0;opacity:.45;font-size:13px;font-weight:500;color:inherit;text-transform:none;letter-spacing:0}.lg a:hover,.lg a[aria-current]{opacity:1}.lg a::after{display:none!important}
+@media(max-width:800px){
+  .lg.ab{position:relative;z-index:70}.lg.ab a:not([aria-current]){display:none}.lg.ab a[aria-current]{order:-1}
+  .lg.ab.on{position:absolute;right:14px;top:9px;flex-direction:column;gap:0;background:#fff;color:#0A0A0A;padding:4px 14px 8px;margin-right:-14px}.lg.ab.on a{display:block;padding:8px 0;opacity:1}
+  html[lang=es] .topo nav{gap:10px}html[lang=es] .topo nav a{font-size:13px}html[lang=es] .topo nav a:nth-child(2){display:none}
+}
 /* rodapé: tudo numa linha até a margem direita e a marca de ponta a ponta */
 footer{margin-top:clamp(90px,14vh,170px);padding-bottom:14px;color:var(--ink);font-size:17px;line-height:1.45;letter-spacing:-.01em}
 footer a:hover{opacity:.5;color:inherit}footer p{margin:0}footer .fl,footer .fp{display:flex;justify-content:space-between;align-items:baseline;gap:14px 40px;flex-wrap:wrap}
@@ -394,7 +404,7 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
   .mc h2{white-space:normal;text-wrap:balance;font-size:clamp(38px,calc((100vw - 2*var(--gut))/(var(--l)*.635)),23vw);line-height:.88}.mx-g:has(figcaption) .mx-t{padding-bottom:0}
   .mx-g,.mx.so .mx-t,.ar-t{grid-template-columns:minmax(0,1fr)}.mx figure{margin:0 calc(-1*var(--gut))}.mx figure .rc{width:100%}.mx figcaption{max-width:none;margin-right:var(--gut)}
   ul.lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}ul.lista li .thl{height:170px;max-width:none}ul.lista li .thl .rc{width:min(100%,calc(170px*var(--ar,1.3)))}ul.lista li .t{font-size:18px}ul.lista li:not(:has(.thl)) .t{font-size:24px}ul.lista li .l2{font-size:17px}
-  .topo nav{gap:18px}.topo nav a:first-child,.topo nav a.cta{display:none}.chips .rot{min-width:100%}
+  .topo nav{gap:16px;margin-left:auto}.topo nav a:first-child,.topo nav a.cta{display:none}.chips .rot{min-width:100%}
   footer .fl{display:block}footer .fl p{margin-bottom:20px}footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}footer .fg{margin:44px 0 20px}
 }
 `;
@@ -447,6 +457,8 @@ const NOME_JS = `
 `;
 
 const RC_JS = `
+/* língua, no celular: tocar na atual abre as outras */
+(function(){var g=document.querySelector('.lg.ab');if(!g)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lg.ab a[aria-current]');if(a)e.preventDefault();g.classList.toggle('on',!!a&&innerWidth<=800&&!g.classList.contains('on'))})})();
 (function(){
 ${RC_JS_RECORTE}
 var A={};
@@ -494,6 +506,13 @@ const NAV = [
   ['/', 'Agenda'], ['/arquivo.html', 'Acervo'], ['/artistas.html', 'Artistas'], ['/editais.html', 'Editais']
 ];
 
+/* páginas que existem em inglês e espanhol (traduzir.js gera /en/ e /es/) */
+const traduzida = rel => rel === '/' || /^\/((m|a|casa)\/.+|arquivo|artistas|editais|para-artistas|robo|exposicoes-em-cartaz)\.html$/.test(rel);
+function linguas(rel, topo) {
+  const r = traduzida(rel) ? rel : '/';
+  return `<span class="lg${topo ? ' ab' : ''}" role="group" aria-label="Língua">` + [['pt', '', 'pt-BR', 'Português'], ['en', '/en', 'en', 'English'], ['es', '/es', 'es', 'Español']].map(([l, p, h, n]) => `<a href="${SITE}${p}${r}" hreflang="${h}" lang="${l}" title="${n}"${l === 'pt' ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') + '</span>\n';
+}
+const alternativas = rel => traduzida(rel) ? [['pt-BR', ''], ['en', '/en'], ['es', '/es'], ['x-default', '']].map(([l, p]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${p}${rel}">`).join('') : '';
 function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo, noindex, foto }) {
   const rel = String(canonical || '').replace(SITE, '') || '/';
   const ativo = href => rel === href || (href === '/artistas.html' && (/^\/(a\/|para-artistas|portfolio)/.test(rel)));
@@ -504,7 +523,7 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo,
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ''}
+<link rel="canonical" href="${canonical}">${noindex ? '\n<meta name="robots" content="noindex,follow">' : alternativas(rel)}
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
@@ -533,13 +552,13 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` +
 ${NAV.map(([h, t]) => `<a href="${SITE}${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
 <a class="cta" data-act="form" href="${SITE}/#divulgue">Divulgue</a>
 </nav>
-</header>
+${linguas(rel, 1)}</header>
 <main class="wrap${wide ? ' wide' : ''}">
 ${corpo}
 <footer>
 <div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav></div>
 <div class="fg"><a href="${SITE}/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
-<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. <a href="${SITE}/robo.html">Fontes e robô</a></small><div><a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
+<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. <a href="${SITE}/robo.html">Fontes e robô</a></small><div>${linguas(rel)}<a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>
 </main>
 <script>${NOME_JS}${TRILHO_JS}${RC_JS}</script>

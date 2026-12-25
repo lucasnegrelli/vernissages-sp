@@ -341,7 +341,7 @@ function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
   const espacos = [...new Set(ms.map(m => m.v))];
-  const desc = corta(((INFO_ART[k] || {}).texto ? INFO_ART[k].texto + ' ' : '') + `${at.nome} em São Paulo: ${ms.length} exposição(ões) registrada(s)${espacos.length ? ' em ' + espacos.slice(0, 3).join(', ') : ''}. Histórico de mostras, datas e galerias.`, 165);
+  const desc = corta(((INFO_ART[k] || {}).texto ? INFO_ART[k].texto + ' ' : '') + `${at.nome} em São Paulo: ${ms.length} ${ms.length === 1 ? 'exposição' : 'exposições'}${espacos.length ? ' em ' + espacos.slice(0, 3).join(', ') : ''}. Histórico de mostras, datas e galerias.`, 165);
   const agora = ms.filter(m => estado(m).k !== 'off');
 
   /* galeria que publica o nome na própria lista de artistas (artistas-casas.json); sedes da mesma galeria contam uma vez */

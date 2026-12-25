@@ -1,0 +1,511 @@
+# Português||English||Español. Uma frase por linha, exatamente como aparece na tela. Linha com ~ no começo é padrão (regex).
+Principal||Main||Principal
+Rodapé||Footer||Pie de página
+Vernissages SP, início||Vernissages SP, home||Vernissages SP, inicio
+Agenda||What's on||Agenda
+Acervo||Archive||Archivo
+Artistas||Artists||Artistas
+Artista||Artist||Artista
+Editais||Open calls||Convocatorias
+Edital||Open call||Convocatoria
+Divulgue||Submit||Publica
+Exposições em São Paulo, todo dia.||Exhibitions in São Paulo, every day.||Exposiciones en São Paulo, todos los días.
+Datas conforme divulgação das casas. Confirme antes de sair.||Dates as announced by each venue. Check before you go.||Fechas según cada espacio. Confirma antes de salir.
+Fontes e robô||Sources and bot||Fuentes y robot
+Site||Website||Sitio web
+Como chegar||Directions||Cómo llegar
+Fechar||Close||Cerrar
+coletiva||group show||colectiva
+Coletiva||Group show||Colectiva
+individual||solo show||individual
+Individual||Solo show||Individual
+Exposição individual||Solo show||Exposición individual
+Exposição individual.||Solo show.||Exposición individual.
+Exposição coletiva||Group show||Exposición colectiva
+Exposição coletiva.||Group show.||Exposición colectiva.
+Em cartaz||On view||En cartel
+em cartaz||on view||en cartel
+Ver a casa||See the venue||Ver el espacio
+Aqui perto||Nearby||Cerca de aquí
+Outras exposições na casa||Other exhibitions here||Otras exposiciones en este espacio
+Já passou por aqui||Previously here||Ya pasó por aquí
+Sobre a casa||About the venue||Sobre el espacio
+Trabalha aqui?||Do you work here?||¿Trabajas aquí?
+Corrija ou mande a próxima mostra||Correct something or send the next show||Corrige o envía la próxima muestra
+Sem mostra em cartaz na agenda agora.||No show listed here right now.||Sin muestra en cartel en la agenda ahora.
+Sem mostra na agenda agora.||No show listed here right now.||Sin muestra en la agenda ahora.
+Fazer a pé||Walk it||Hacerlo a pie
+Desde||Since||Desde
+Fundação||Founded by||Fundación
+Direção||Director||Dirección
+E-mail||Email||Correo
+Telefone||Phone||Teléfono
+Entrada gratuita||Free admission||Entrada gratuita
+Entrada gratuita.||Free admission.||Entrada gratuita.
+Encerramento não divulgado||Closing date not announced||Cierre no divulgado
+encerramento não divulgado||closing date not announced||cierre no divulgado
+confirme com a casa||check with the venue||confirma con el espacio
+Esta página é sua?||Is this your page?||¿Esta página es tuya?
+Mande obras e corrija os dados||Send works and correct the details||Envía obras y corrige los datos
+Já mostrou em||Has shown at||Ya mostró en
+Em cartaz em||On view at||En cartel en
+Onde ver agora||Where to see it now||Dónde ver ahora
+Também em cartaz||Also on view||También en cartel
+Galeria||Gallery||Galería
+Galerias||Galleries||Galerías
+Dos mesmos artistas||By the same artists||De los mismos artistas
+Do mesmo artista||By the same artist||Del mismo artista
+Da mesma artista||By the same artist||De la misma artista
+Nasceu em||Born in||Nació en
+Vive em||Lives in||Vive en
+Quem é||About||Quién es
+Trajetória||Career||Trayectoria
+Fontes:||Sources:||Fuentes:
+Está nas coleções||In the collections of||Está en las colecciones
+Na foto,||Pictured:||En la foto,
+Abrir a página||Open the page||Abrir la página
+# datas da ficha
+fecha hoje||closes today||cierra hoy
+fecha amanhã||closes tomorrow||cierra mañana
+último dia||last day||último día
+Abre hoje||Opens today||Se inaugura hoy
+Abre amanhã||Opens tomorrow||Se inaugura mañana
+hoje||today||hoy
+Hoje||Today||Hoy
+amanhã||tomorrow||mañana
+Amanhã||Tomorrow||Mañana
+Todos os dias||Every day||Todos los días
+Fechado hoje||Closed today||Cerrado hoy
+Já fechou||Closed for the day||Ya cerró
+Já fechou hoje||Closed for the day||Ya cerró hoy
+Aberto agora||Open now||Abierto ahora
+Entrada||Admission||Entrada
+Horário||Hours||Horario
+Ingresso a confirmar||Ticket price to be confirmed||Entrada por confirmar
+ingresso a confirmar||ticket price to be confirmed||entrada por confirmar
+# 404
+Página não encontrada | Vernissages SP||Page not found | Vernissages SP||Página no encontrada | Vernissages SP
+# editais
+Editais, residências e chamadas para artistas em São Paulo | Vernissages SP||Open calls, residencies and grants for artists in São Paulo | Vernissages SP||Convocatorias, residencias y becas para artistas en São Paulo | Vernissages SP
+O que está aberto para artista, do prazo mais curto ao mais longo. Nunca expôs? Tem chamada para você também.||What is open to artists, from the closest deadline to the furthest. Never exhibited? There are calls for you too.||Lo que está abierto para artistas, del plazo más corto al más largo. ¿Nunca expusiste? También hay convocatorias para ti.
+Todos||All||Todas
+Todas||All||Todas
+Residências||Residencies||Residencias
+Residência||Residency||Residencia
+Prêmios||Prizes||Premios
+Prêmio||Prize||Premio
+Chamadas||Calls||Llamados
+Chamada||Call||Llamado
+Bolsas||Grants||Becas
+Bolsa||Grant||Beca
+Fomentos||Funding||Fomentos
+Fomento||Funding||Fomento
+Buscar||Search||Buscar
+Para quem nunca expôs||If you have never exhibited||Para quien nunca expuso
+Não exige experiência em exposição.||No exhibition experience required.||No exige experiencia en exposiciones.
+O regulamento não exige exposição anterior.||The rules do not require previous exhibitions.||Las bases no exigen exposición anterior.
+Só para quem nunca fez individual e não tem galeria.||Only for artists who have never had a solo show and have no gallery.||Solo para quien nunca hizo una individual y no tiene galería.
+Exposições 2027 em Campo Largo||2027 exhibitions in Campo Largo||Exposiciones 2027 en Campo Largo
+Prevê 30 projetos para a Casa da Cultura e o Museu Histórico, com duas semanas de mostra cada um. A inscrição é por formulário.||30 projects for the Casa da Cultura and the Museu Histórico, each on view for two weeks. Apply through a form.||Prevé 30 proyectos para la Casa da Cultura y el Museu Histórico, con dos semanas de muestra cada uno. La inscripción es por formulario.
+Um dos salões mais antigos do estado. Aceita até três obras feitas a partir de 2024, de pintura a net-art. A primeira fase é toda on-line. Prêmios de R$ 40 mil e R$ 5 mil.||One of the oldest salons in the state. Up to three works made since 2024, from painting to net art. The first stage is entirely online. Prizes of R$ 40,000 and R$ 5,000.||Uno de los salones más antiguos del estado. Acepta hasta tres obras hechas desde 2024, de pintura a net-art. La primera fase es toda en línea. Premios de R$ 40 mil y R$ 5 mil.
+R$ 30 mil para produzir as obras e a primeira individual montada por eles. Pede de cinco a oito imagens, uma biografia curta e um texto sobre a pesquisa. A vaga é uma só.||R$ 30,000 to produce the works, plus a first solo show put on by them. They ask for five to eight images, a short bio and a text about your research. There is only one place.||R$ 30 mil para producir las obras y la primera individual montada por ellos. Pide de cinco a ocho imágenes, una biografía corta y un texto sobre la investigación. Hay una sola plaza.
+Inscrição gratuita||Free to apply||Inscripción gratuita
+Lembrete||Reminder||Recordatorio
+Quero ajuda||I want help||Quiero ayuda
+Sua primeira inscrição||Your first application||Tu primera inscripción
+Currículo sem exposição||A CV with no exhibitions||Currículum sin exposiciones
+Escreva o que você já fez: curso, ateliê, feira, mural, zine, capa de disco. Quem está começando tem currículo curto mesmo.||Write down what you have done: courses, studio, fairs, murals, zines, record covers. If you are starting out, a short CV is normal.||Escribe lo que ya hiciste: curso, taller, feria, mural, fanzine, tapa de disco. Quien empieza tiene un currículum corto, es normal.
+As fotos contam mais||Photos count the most||Las fotos cuentan más
+De cinco a oito trabalhos que conversem entre si. Obra inteira, luz de dia, fundo limpo. Em cada uma, título, ano, técnica e medida.||Five to eight works that speak to each other. The whole work, daylight, clean background. For each one: title, year, medium and size.||De cinco a ocho trabajos que conversen entre sí. Obra entera, luz de día, fondo limpio. En cada una, título, año, técnica y medidas.
+O texto é seu||The text is yours||El texto es tuyo
+O que você faz, com o quê e por quê, em dez linhas. Leia em voz alta. Onde travar, corte.||What you do, with what and why, in ten lines. Read it aloud. Where you stumble, cut.||Qué haces, con qué y por qué, en diez líneas. Léelo en voz alta. Donde te trabes, corta.
+Travou? Diga qual é o edital e mande o que você tem. A gente olha com você e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.||Stuck? Tell us which call it is and send what you have. We go through it with you and point out what is missing. It is free for now. Nobody can promise you will be selected.||¿Te trabaste? Dinos cuál es la convocatoria y manda lo que tienes. Lo miramos contigo y señalamos lo que falta. Por ahora es gratis. La aprobación nadie la promete.
+No Brasil||In Brazil||En Brasil
+No exterior||Abroad||En el exterior
+Dois artistas, com cachê de R$ 500 cada, para a mostra de 23 de janeiro. Pede portfólio e de três a cinco fotos.||Two artists, with a R$ 500 fee each, for the show on 23 January. Asks for a portfolio and three to five photos.||Dos artistas, con honorarios de R$ 500 cada uno, para la muestra del 23 de enero. Pide portafolio y de tres a cinco fotos.
+Duas instalações inéditas, uma no Beco do Pinto e outra na Capela do Morumbi, com R$ 248 mil cada. Pede portfólio de exposições produzidas pela empresa.||Two new installations, one at Beco do Pinto and one at Capela do Morumbi, with R$ 248,000 each. Asks for a portfolio of exhibitions produced by the company.||Dos instalaciones inéditas, una en Beco do Pinto y otra en Capela do Morumbi, con R$ 248 mil cada una. Pide portafolio de exposiciones producidas por la empresa.
+Quatro exposições de arte contemporânea. Pede projeto da mostra, plano de montagem, currículo e portfólio.||Four contemporary art exhibitions. Asks for an exhibition project, installation plan, CV and portfolio.||Cuatro exposiciones de arte contemporáneo. Pide proyecto de la muestra, plan de montaje, currículum y portafolio.
+Só para quem nasceu ou mora no Nordeste. Seleciona 40 obras para a mostra de 2027.||Only for people born or living in Brazil's Northeast. Selects 40 works for the 2027 show.||Solo para quien nació o vive en el Nordeste de Brasil. Selecciona 40 obras para la muestra de 2027.
+O museu recebe propostas de exposição em fluxo contínuo, por formulário online. Não há data de encerramento divulgada.||The museum takes exhibition proposals all year round, through an online form. No closing date has been announced.||El museo recibe propuestas de exposición de forma continua, por formulario en línea. No hay fecha de cierre divulgada.
+Sem data||No date||Sin fecha
+ver no site||see website||ver en el sitio
+Com apoio||With support||Con apoyo
+Financiada em parte||Partly funded||Financiada en parte
+Sem viagem||No travel||Sin viaje
+On-line||Online||En línea
+Residências que cobram do artista||Residencies that charge the artist||Residencias que cobran al artista
+De onde vem||Where it comes from||De dónde viene
+Todo dia o guia lê as páginas de quem abre a chamada, sites de arte, as plataformas de cultura de prefeituras e estados, perfis do Instagram e duas listas:||Every day the guide reads the pages of whoever opens the call, art websites, the culture platforms of cities and states, Instagram profiles and two lists:||Todos los días la guía lee las páginas de quien abre la convocatoria, sitios de arte, las plataformas de cultura de ciudades y estados, perfiles de Instagram y dos listas:
+. A lista completa está em||. The full list is in||. La lista completa está en
+O prazo vem do texto de cada fonte. Leia sempre o regulamento oficial, porque prorrogação é comum. Passou a data, a chamada sai sozinha.||The deadline comes from each source's text. Always read the official rules, because extensions are common. Once the date passes, the call drops off by itself.||El plazo viene del texto de cada fuente. Lee siempre las bases oficiales, porque las prórrogas son comunes. Pasada la fecha, la convocatoria sale sola.
+Alemanha||Germany||Alemania
+Argentina||Argentina||Argentina
+Austrália||Australia||Australia
+Áustria||Austria||Austria
+Bélgica||Belgium||Bélgica
+Brasil||Brazil||Brasil
+Canadá||Canada||Canadá
+China||China||China
+Colômbia||Colombia||Colombia
+Coreia do Sul||South Korea||Corea del Sur
+Dinamarca||Denmark||Dinamarca
+Escócia||Scotland||Escocia
+Espanha||Spain||España
+Estados Unidos||United States||Estados Unidos
+Estônia||Estonia||Estonia
+Finlândia||Finland||Finlandia
+França||France||Francia
+Grécia||Greece||Grecia
+Holanda||Netherlands||Países Bajos
+Hungria||Hungary||Hungría
+Índia||India||India
+Inglaterra||England||Inglaterra
+Irlanda||Ireland||Irlanda
+Islândia||Iceland||Islandia
+Itália||Italy||Italia
+Japão||Japan||Japón
+México||Mexico||México
+Noruega||Norway||Noruega
+Países Baixos||Netherlands||Países Bajos
+Polônia||Poland||Polonia
+Portugal||Portugal||Portugal
+Reino Unido||United Kingdom||Reino Unido
+República Dominicana||Dominican Republic||República Dominicana
+República Tcheca||Czech Republic||República Checa
+Sérvia||Serbia||Serbia
+Suécia||Sweden||Suecia
+Suíça||Switzerland||Suiza
+Tailândia||Thailand||Tailandia
+Turquia||Turkey||Turquía
+# para artistas
+Portfólio para artistas | Vernissages SP||Portfolio for artists | Vernissages SP||Portafolio para artistas | Vernissages SP
+A mostra acaba.||The show ends.||La muestra termina.
+A página fica.||The page stays.||La página queda.
+Você passa um ano fazendo e a exposição dura dois meses. Aqui o trabalho continua aberto, grande na tela, com o seu nome na porta.||You spend a year making it and the exhibition lasts two months. Here the work stays open, large on screen, with your name on the door.||Pasas un año haciéndola y la exposición dura dos meses. Aquí el trabajo sigue abierto, grande en la pantalla, con tu nombre en la puerta.
+Quero minha página||I want my page||Quiero mi página
+O que tem lá dentro||What is inside||Qué hay adentro
+Uma parede só sua||A wall of your own||Una pared solo tuya
+As obras ficam lado a lado, na mesma altura, inteiras. Nada escrito por cima. A página pega a cor de cada uma.||The works sit side by side, at the same height, whole. Nothing written over them. The page takes on the colour of each one.||Las obras van lado a lado, a la misma altura, enteras. Nada escrito encima. La página toma el color de cada una.
+Onde ver de perto||Where to see it up close||Dónde verla de cerca
+Se você está em cartaz, aparece o endereço, a rota e o último dia. Fechou, a gente tira.||If you have a show on, the address, directions and last day appear. When it closes, we take it down.||Si estás en cartel, aparecen la dirección, la ruta y el último día. Cuando cierra, lo quitamos.
+Você, em português||You, in plain words||Tú, en palabras simples
+Sem texto de parede que ninguém entende. É a explicação que você daria para uma visita no ateliê.||No wall text nobody understands. It is what you would tell someone visiting your studio.||Sin texto de pared que nadie entiende. Es la explicación que le darías a una visita en el taller.
+O caminho até aqui||The road so far||El camino hasta aquí
+Mostras, bienais, prêmios, coleções. O que tiver link, leva até lá.||Shows, biennials, prizes, collections. Whatever has a link takes you there.||Muestras, bienales, premios, colecciones. Lo que tenga enlace, lleva hasta allá.
+A agenda não se compra||The listings are not for sale||La agenda no se compra
+Ninguém paga para entrar na agenda, nem para aparecer antes dos outros. Com página ou sem página, a regra é igual para todo mundo.||Nobody pays to be listed, or to appear before anyone else. With or without a page, the rule is the same for everyone.||Nadie paga por entrar en la agenda ni por aparecer antes que otros. Con página o sin ella, la regla es igual para todos.
+Quem chega na sua página||Who lands on your page||Quién llega a tu página
+Quem está escolhendo o que ver||People choosing what to see||Quien está eligiendo qué ver
+~Hoje são (\d+) mostras em cartaz no guia\. Se você está em uma delas, seu nome leva para lá\.||There are $1 shows on view in the guide today. If you are in one of them, your name links there.||Hoy hay $1 muestras en cartel en la guía. Si estás en una de ellas, tu nombre lleva hasta allá.
+Quem ouviu falar de você||People who have heard of you||Quien oyó hablar de ti
+E foi procurar no Google. A página já nasce pronta para busca. O lugar na fila, ninguém garante.||And went looking on Google. The page is ready for search from day one. Your place in the results, nobody can guarantee.||Y fue a buscarte en Google. La página ya nace lista para el buscador. El lugar en la lista, nadie lo garantiza.
+Quem quer falar com você||People who want to talk to you||Quien quiere hablar contigo
+Curador, colecionador, galeria. A pessoa vê o trabalho e encontra o seu contato na versão completa.||Curators, collectors, galleries. They see the work and find your contact in the full version.||Curador, coleccionista, galería. La persona ve el trabajo y encuentra tu contacto en la versión completa.
+Grátis||Free||Gratis
+Completa||Full||Completa
+Suas mostras na agenda||Your shows in the listings||Tus muestras en la agenda
+Entram sozinhas||Added automatically||Entran solas
+Texto sobre você||Text about you||Texto sobre ti
+Uma frase||One sentence||Una frase
+Completo, escrito com você||Full, written with you||Completo, escrito contigo
+Obras além das que estão em mostra||Works beyond those on show||Obras además de las que están en muestra
+Até 30, por série||Up to 30, by series||Hasta 30, por serie
+Ficha da obra||Work details||Ficha de la obra
+Título e ano||Title and year||Título y año
+Título, ano, técnica e medida||Title, year, medium and size||Título, año, técnica y medidas
+Currículo||CV||Currículum
+O que já é público||What is already public||Lo que ya es público
+O que você quiser mostrar||Whatever you want to show||Lo que quieras mostrar
+Seu site, Instagram e e-mail||Your website, Instagram and email||Tu sitio, Instagram y correo
+Não||No||No
+Sim||Yes||Sí
+No alto da página||At the top of the page||En lo alto de la página
+Comissão se a obra vender||Commission if a work sells||Comisión si la obra se vende
+Nenhuma||None||Ninguna
+A completa está começando agora, com poucos artistas por vez. Se tiver custo, você sabe quanto é antes de decidir.||The full version is just starting, with a few artists at a time. If there is a cost, you will know how much before deciding.||La completa está empezando ahora, con pocos artistas a la vez. Si tiene costo, sabes cuánto es antes de decidir.
+Do ateliê para o ar||From the studio to the web||Del taller a la web
+Você manda o que tem||You send what you have||Mandas lo que tienes
+Fotos boas, a ficha de cada obra e umas linhas sobre você. O currículo vai do jeito que estiver.||Good photos, the details of each work and a few lines about you. Send the CV as it is.||Fotos buenas, la ficha de cada obra y unas líneas sobre ti. El currículum va como esté.
+A gente monta||We put it together||Nosotros la armamos
+Escreve, organiza e desenha. Antes, confirma que é você mesmo.||We write, organise and design. First, we check that it is really you.||Escribimos, organizamos y diseñamos. Antes, confirmamos que eres tú.
+Você vê primeiro||You see it first||Tú la ves primero
+Não gostou de uma frase ou de uma foto? Muda. Só vai para o ar com o seu ok.||Don't like a sentence or a photo? Change it. It only goes live with your ok.||¿No te gustó una frase o una foto? Se cambia. Solo se publica con tu visto bueno.
+Perguntas||Questions||Preguntas
+Nunca expus. Posso ter uma?||I have never exhibited. Can I have one?||Nunca expuse. ¿Puedo tener una?
+Por enquanto a página é de quem já mostrou o trabalho em algum lugar. Vale ateliê aberto, feira e coletiva entre amigos. Ainda não rolou?||For now, pages are for people who have shown their work somewhere. Open studios, fairs and group shows with friends all count. Not yet?||Por ahora la página es para quien ya mostró su trabajo en algún lugar. Vale taller abierto, feria y colectiva entre amigos. ¿Todavía no?
+Comece por estes editais||Start with these open calls||Empieza por estas convocatorias
+, que a gente ajuda.||, and we will help.||, que te ayudamos.
+Será que eu já estou no guia?||Am I already in the guide?||¿Ya estaré en la guía?
+~Pode ser\. São (\d+) artistas\.||Maybe. There are $1 artists.||Puede ser. Son $1 artistas.
+Procure seu nome||Look for your name||Busca tu nombre
+. Se a página já existe, é só completar.||. If the page exists, just complete it.||. Si la página ya existe, solo hay que completarla.
+As fotos continuam minhas?||Are the photos still mine?||¿Las fotos siguen siendo mías?
+Sempre. Você autoriza só o Vernissages, e o crédito sai como você mandar.||Always. You authorise only Vernissages, and the credit reads as you send it.||Siempre. Autorizas solo a Vernissages, y el crédito sale como lo mandes.
+Tenho galeria. Tem problema?||I have a gallery. Is that a problem?||Tengo galería. ¿Hay problema?
+Nenhum. Ela aparece com link e, se preferir, o contato é o dela.||Not at all. It appears with a link and, if you prefer, the contact can be theirs.||Ninguno. Aparece con enlace y, si prefieres, el contacto es el de ella.
+Dá para mudar depois?||Can I change it later?||¿Se puede cambiar después?
+Dá. Trocar obra, corrigir texto ou tirar tudo do ar, quando quiser.||Yes. Swap works, fix text or take everything down, whenever you like.||Sí. Cambiar obras, corregir texto o bajarlo todo, cuando quieras.
+Quem fez as páginas que aparecem aqui?||Who made the pages shown here?||¿Quién hizo las páginas que aparecen aquí?
+A gente, com informação pública e foto de divulgação, sempre com crédito e link. Se o artista quiser trocar ou tirar, é só falar.||We did, with public information and press photos, always with credit and a link. If the artist wants to change or remove anything, just tell us.||Nosotros, con información pública y fotos de prensa, siempre con crédito y enlace. Si el artista quiere cambiar o quitar algo, solo tiene que avisar.
+Bora montar a sua?||Shall we make yours?||¿Armamos la tuya?
+# robô
+Sobre o nosso robô | Vernissages SP||About our bot | Vernissages SP||Sobre nuestro robot | Vernissages SP
+Nosso robô||Our bot||Nuestro robot
+Todo dia de manhã, ele lê a página de exposições de museus e galerias de São Paulo para as datas do guia saírem certas.||Every morning it reads the exhibition pages of museums and galleries in São Paulo so the guide gets the dates right.||Todas las mañanas lee la página de exposiciones de museos y galerías de São Paulo para que las fechas de la guía salgan bien.
+Como funciona||How it works||Cómo funciona
+O que ele lê||What it reads||Qué lee
+Só páginas públicas: título, artista, datas, foto de divulgação e a lista de artistas da galeria. No guia, a mostra sai com o nome e o endereço da casa, e a foto com o crédito.||Public pages only: title, artist, dates, press photo and the gallery's list of artists. In the guide, the show appears with the venue's name and address, and the photo with its credit.||Solo páginas públicas: título, artista, fechas, foto de prensa y la lista de artistas de la galería. En la guía, la muestra sale con el nombre y la dirección del espacio, y la foto con su crédito.
+O que ele não faz||What it does not do||Qué no hace
+Não entra em área com senha, não preenche formulário, não coleta dado de visitante. Segue o robots.txt e não contorna bloqueio.||It does not enter password-protected areas, fill in forms or collect visitor data. It follows robots.txt and does not work around blocks.||No entra en áreas con contraseña, no llena formularios, no recoge datos de visitantes. Sigue el robots.txt y no esquiva bloqueos.
+Como liberar||How to allow it||Cómo permitirlo
+Se o seu site barra robôs, peça a quem cuida dele para liberar||If your website blocks bots, ask whoever runs it to allow||Si tu sitio bloquea robots, pide a quien lo cuida que permita
+. Ele passa uma vez por dia. Ou mande a programação por e-mail.||. It visits once a day. Or send your programme by email.||. Pasa una vez al día. O manda la programación por correo.
+Corrigir ou sair||Correct or opt out||Corregir o salir
+Data errada, foto que não pode ser usada, não quer mais o robô? Escreva para||Wrong date, a photo that cannot be used, don't want the bot any more? Write to||¿Fecha equivocada, foto que no se puede usar, ya no quieres el robot? Escribe a
+Fontes da agenda||Sources for the listings||Fuentes de la agenda
+Fontes de editais||Sources for open calls||Fuentes de convocatorias
+Editais no Instagram||Open calls on Instagram||Convocatorias en Instagram
+Para ler sem abrir a agenda:||To read without opening the listings:||Para leer sin abrir la agenda:
+lista de tudo o que está em cartaz||list of everything on view||lista de todo lo que está en cartel
+~Identificação técnica: (.+)||Technical identification: $1||Identificación técnica: $1
+# home
+Vernissages SP — Galerias, Aberturas e Roteiros||Vernissages SP — Galleries, openings and exhibitions in São Paulo||Vernissages SP — Galerías, inauguraciones y exposiciones en São Paulo
+Vernissages SP — Galerias e Aberturas||Vernissages SP — Galleries and openings||Vernissages SP — Galerías e inauguraciones
+Mapa vivo da cena de arte de São Paulo: mais de 130 galerias, museus e centros culturais, vernissages da semana, roteiros e agenda de exposições atualizada diariamente.||A living map of São Paulo's art scene: more than 130 galleries, museums and cultural centres, this week's openings and exhibition listings updated daily.||Mapa vivo de la escena de arte de São Paulo: más de 130 galerías, museos y centros culturales, inauguraciones de la semana y agenda de exposiciones actualizada a diario.
+Mapa vivo da cena de arte de São Paulo: vernissages da semana, galerias e museus, roteiros e agenda atualizada diariamente.||A living map of São Paulo's art scene: this week's openings, galleries, museums and listings updated daily.||Mapa vivo de la escena de arte de São Paulo: inauguraciones de la semana, galerías, museos y agenda actualizada a diario.
+Voltar ao topo||Back to top||Volver arriba
+Semana||This week||Semana
+Mapa||Map||Mapa
+Espaços||Spaces||Espacios
+Seções||Sections||Secciones
+Mais páginas||More pages||Más páginas
+Galerias, aberturas e roteiros de arte em São Paulo||Galleries, openings and art in São Paulo||Galerías, inauguraciones y arte en São Paulo
+Divulgue sua abertura||Submit your opening||Publica tu inauguración
+Mapa e filtros||Map and filters||Mapa y filtros
+No mapa||On the map||En el mapa
+Situação||Status||Situación
+Tudo||All||Todo
+Abre em breve||Opening soon||Próximamente
+abre em breve||opening soon||próximamente
+Últimos dias||Last days||Últimos días
+últimos dias||last days||últimos días
+sem mostra||no show||sin muestra
+Sem mostra||No show||Sin muestra
+Buscar galeria, artista, bairro||Search gallery, artist, neighbourhood||Buscar galería, artista, barrio
+Filtros||Filters||Filtros
+Zona||Area||Zona
+Todas as zonas||All areas||Todas las zonas
+Bairro||Neighbourhood||Barrio
+Todos os bairros||All neighbourhoods||Todos los barrios
+Tipo de espaço||Type of space||Tipo de espacio
+Todos os espaços||All spaces||Todos los espacios
+Só galerias||Galleries only||Solo galerías
+Só institucionais||Institutions only||Solo institucionales
+Só híbridos||Hybrid only||Solo híbridos
+Perto de mim||Near me||Cerca de mí
+Favoritos ♥||Favourites ♥||Favoritos ♥
+Limpar filtros||Clear filters||Limpiar filtros
+A cidade agora||The city now||La ciudad ahora
+cada barra é uma mostra. toque numa barra para abrir||each bar is a show. tap one to open it||cada barra es una muestra. toca una para abrirla
+galeria||gallery||galería
+instituição||institution||institución
+híbrido||hybrid||híbrido
+Instituição||Institution||Institución
+Espaço híbrido||Hybrid space||Espacio híbrido
+Buscar espaço||Search spaces||Buscar espacio
+Principais galerias ativas verificadas e espaços institucionais. O estudo FGV/ArteRef contabiliza 67 galerias do mercado primário na cidade, mas a lista nominal completa não foi publicada. Endereços marcados com ~ são aproximados; confirme antes de visitar.||The main active galleries, verified, and institutional spaces. The FGV/ArteRef study counts 67 primary-market galleries in the city, but the full list of names was never published. Addresses marked with ~ are approximate; check before visiting.||Principales galerías activas verificadas y espacios institucionales. El estudio FGV/ArteRef cuenta 67 galerías del mercado primario en la ciudad, pero la lista completa no fue publicada. Las direcciones marcadas con ~ son aproximadas; confirma antes de visitar.
+Experiências imersivas · ingresso pago||Immersive experiences · paid admission||Experiencias inmersivas · entrada de pago
+Projeção e realidade virtual em operação comercial, com bilheteria. Ficam aqui, e não na agenda, porque não são programa de galeria nem de instituição.||Commercial projection and virtual reality experiences, with tickets. They are here, and not in the listings, because they are not gallery or museum programming.||Proyección y realidad virtual en operación comercial, con taquilla. Están aquí, y no en la agenda, porque no son programa de galería ni de institución.
+Você é de um espaço||Are you from a space||¿Eres de un espacio
+ou assessoria?||or a press office?||o una agencia de prensa?
+Mande a sua abertura pelo formulário. Entra na agenda depois de conferida, não publicamos sem checar. É a via para quem só divulga no Instagram.||Send us your opening through the form. It is listed after we check it; nothing is published unchecked. This is the way in if you only post on Instagram.||Manda tu inauguración por el formulario. Entra en la agenda después de revisarla; no publicamos sin comprobar. Es la vía para quien solo difunde en Instagram.
+Agenda revista em||Listings reviewed on||Agenda revisada el
+Não foi possível carregar os dados da agenda. Isso costuma ser um arquivo antigo guardado no aparelho.||The listings could not be loaded. This is usually an old file saved on your device.||No se pudieron cargar los datos de la agenda. Suele ser un archivo antiguo guardado en el dispositivo.
+Limpar e recarregar||Clear and reload||Limpiar y recargar
+Abertura||Opening||Inauguración
+Feira||Fair||Feria
+Ver no mapa||See on the map||Ver en el mapa
+Ficha completa||Full details||Ficha completa
+Saiba mais||Find out more||Saber más
+Apoio · conteúdo patrocinado||Sponsored content||Contenido patrocinado
+Centro||Centre||Centro
+Oeste||West||Oeste
+Sul||South||Sur
+Norte||North||Norte
+Leste||East||Este
+Zona Oeste||West Zone||Zona Oeste
+Zona Sul||South Zone||Zona Sur
+Zona Norte||North Zone||Zona Norte
+Zona Leste||East Zone||Zona Este
+Geolocalização não disponível neste navegador.||Location is not available in this browser.||La geolocalización no está disponible en este navegador.
+Localizando…||Locating…||Ubicando…
+Não consegui acessar sua localização. Verifique a permissão do navegador.||Could not access your location. Check your browser's permission.||No pude acceder a tu ubicación. Revisa el permiso del navegador.
+Use Ctrl + rolagem para dar zoom||Use Ctrl + scroll to zoom||Usa Ctrl + desplazamiento para acercar
+Use ⌘ + rolagem para dar zoom||Use ⌘ + scroll to zoom||Usa ⌘ + desplazamiento para acercar
+Use dois dedos para mover o mapa||Use two fingers to move the map||Usa dos dedos para mover el mapa
+Toque num ponto do mapa||Tap a point on the map||Toca un punto del mapa
+Favoritar||Add to favourites||Agregar a favoritos
+Aberturas da semana||This week's openings||Inauguraciones de la semana
+Acabaram de abrir||Just opened||Recién inauguradas
+Copiar agenda||Copy listings||Copiar agenda
+Nada encontrado com esses filtros.||Nothing found with these filters.||No se encontró nada con esos filtros.
+Nenhum espaço com esses filtros.||No spaces with these filters.||Ningún espacio con esos filtros.
+Rota||Directions||Ruta
+Mais em cartaz||More on view||Más en cartel
+mostras em cartaz||shows on view||muestras en cartel
+fecham em 7 dias||close within 7 days||cierran en 7 días
+abrem em 2 semanas||open within 2 weeks||abren en 2 semanas
+Filtrar por este bairro||Filter by this neighbourhood||Filtrar por este barrio
+Em cartaz e por vir||On view and coming up||En cartel y próximas
+Obras||Works||Obras
+Wikipédia||Wikipedia||Wikipedia
+~(\d+) mostras? com esses filtros||$1 shows with these filters||$1 muestras con esos filtros
+~(\d+) mostras? em cartaz e por vir||$1 shows on view and coming up||$1 muestras en cartel y próximas
+~(\d+) mostras? na agenda atual||$1 current shows||$1 muestras en la agenda actual
+~(\d+) mostras em cartaz||$1 shows on view||$1 muestras en cartel
+~(\d+) por abrir||$1 opening soon||$1 por abrir
+~(\d+) em cartaz||$1 on view||$1 en cartel
+~(\d+) de (\d+)||$1 of $2||$1 de $2
+~de (\d+) espaços com entrada gratuita||of $1 spaces with free admission||de $1 espacios con entrada gratuita
+~em cartaz: (.+)||on view: $1||en cartel: $1
+~inteira (.+)||full price $1||entrada general $1
+# formulários
+Divulgue sua vernissage||Submit your opening||Publica tu inauguración
+Preencha e escolha como enviar. Nada é publicado sem checagem.||Fill it in and choose how to send it. Nothing is published unchecked.||Completa y elige cómo enviarlo. Nada se publica sin revisar.
+Espaço / galeria||Space / gallery||Espacio / galería
+Nome do espaço||Name of the space||Nombre del espacio
+Título da exposição||Exhibition title||Título de la exposición
+Nome da mostra||Name of the show||Nombre de la muestra
+Artista(s)||Artist(s)||Artista(s)
+Separe por vírgula||Separate with commas||Separa con comas
+Encerramento||Closing||Cierre
+Endereço||Address||Dirección
+Rua, número, bairro||Street, number, neighbourhood||Calle, número, barrio
+Gratuita||Free||Gratuita
+Paga||Paid||De pago
+Sobre a mostra / curadoria||About the show / curators||Sobre la muestra / curaduría
+Duas ou três linhas sobre o trabalho, curadoria, horário da abertura||Two or three lines about the work, curators, opening time||Dos o tres líneas sobre el trabajo, curaduría, hora de la inauguración
+Seu contato (e-mail ou WhatsApp)||Your contact (email or WhatsApp)||Tu contacto (correo o WhatsApp)
+Para retornarmos se faltar alguma informação||So we can get back to you if something is missing||Para responderte si falta alguna información
+Tem release e fotos?||Do you have a press release and photos?||¿Tienes comunicado y fotos?
+Mande para||Send them to||Mándalos a
+Enviar por WhatsApp||Send by WhatsApp||Enviar por WhatsApp
+Enviar||Send||Enviar
+Copiar texto||Copy text||Copiar texto
+Copiar o texto||Copy the text||Copiar el texto
+Quer aparecer como Destaque da semana? Escreva "quero destaque" no campo acima. Todo conteúdo pago entra sempre marcado como patrocinado.||Want to be the highlight of the week? Write "quero destaque" in the field above. All paid content is always marked as sponsored.||¿Quieres ser el destacado de la semana? Escribe "quero destaque" en el campo de arriba. Todo contenido pagado va siempre marcado como patrocinado.
+Enviando.||Sending.||Enviando.
+Enviando, as fotos podem levar um minuto.||Sending, photos may take a minute.||Enviando, las fotos pueden tardar un minuto.
+Recebido. A gente confere e, se faltar algo, fala com você.||Got it. We will check it and, if anything is missing, we will get in touch.||Recibido. Lo revisamos y, si falta algo, te escribimos.
+Recebido. A gente lê e responde por onde você deixou contato.||Got it. We will read it and reply using the contact you left.||Recibido. Lo leemos y respondemos por el contacto que dejaste.
+Não deu para enviar agora. Tente de novo, ou copie o texto e mande para||Could not send right now. Try again, or copy the text and send it to||No se pudo enviar ahora. Intenta de nuevo, o copia el texto y mándalo a
+Copiado! Cole no WhatsApp, e-mail ou DM do Instagram.||Copied! Paste it into WhatsApp, email or an Instagram DM.||¡Copiado! Pégalo en WhatsApp, correo o DM de Instagram.
+Não consegui copiar. Selecione o texto e copie manualmente.||Could not copy. Select the text and copy it by hand.||No pude copiar. Selecciona el texto y cópialo a mano.
+Não consegui copiar. Use o botão de e-mail.||Could not copy. Use the email button.||No pude copiar. Usa el botón de correo.
+Agenda da semana copiada||This week's listings copied||Agenda de la semana copiada
+Não consegui copiar||Could not copy||No pude copiar
+~Falta preencher: (.+)||Missing: $1||Falta completar: $1
+Fotos (até 6)||Photos (up to 6)||Fotos (hasta 6)
+Sua página de artista||Your artist page||Tu página de artista
+Nome artístico||Artist name||Nombre artístico
+Versão||Version||Versión
+Uma exposição de que participou||An exhibition you took part in||Una exposición en la que participaste
+título, espaço e ano||title, venue and year||título, espacio y año
+O seu trabalho, em uma ou duas frases||Your work, in one or two sentences||Tu trabajo, en una o dos frases
+Link das imagens ou do seu site||Link to images or to your website||Enlace de las imágenes o de tu sitio
+Seu e-mail ou WhatsApp||Your email or WhatsApp||Tu correo o WhatsApp
+As obras são minhas, ou represento quem as fez, e autorizo o Vernissages SP a publicar as imagens na página.||The works are mine, or I represent whoever made them, and I authorise Vernissages SP to publish the images on the page.||Las obras son mías, o represento a quien las hizo, y autorizo a Vernissages SP a publicar las imágenes en la página.
+Título, ano, técnica e medida de cada obra podem ir na descrição ou depois. Você vê a página antes de ela ir para o ar.||Title, year, medium and size of each work can go in the description or later. You see the page before it goes live.||Título, año, técnica y medidas de cada obra pueden ir en la descripción o después. Ves la página antes de que se publique.
+Ajuda com edital||Help with an open call||Ayuda con una convocatoria
+Seu nome||Your name||Tu nombre
+Qual edital||Which open call||Qué convocatoria
+se ainda não escolheu, deixe em branco||leave blank if you haven't chosen yet||si aún no elegiste, déjalo en blanco
+Já expôs?||Have you exhibited?||¿Ya expusiste?
+Nunca||Never||Nunca
+Só em coletiva||Only in group shows||Solo en colectivas
+Já fiz individual||I have had a solo show||Ya hice una individual
+Link do seu trabalho||Link to your work||Enlace de tu trabajo
+Onde travou?||Where are you stuck?||¿Dónde te trabaste?
+A inscrição continua sendo feita por você, no site do edital.||You still apply yourself, on the call's website.||La inscripción la sigues haciendo tú, en el sitio de la convocatoria.
+# restante das páginas
+Buscar título, artista, espaço ou bairro||Search title, artist, space or neighbourhood||Buscar título, artista, espacio o barrio
+~(\d+) exposições que já passaram, desde 2026\. O que está em cartaz fica na||$1 past exhibitions, since 2026. What is on view now is in||$1 exposiciones que ya pasaron, desde 2026. Lo que está en cartel está en la
+Ir para a letra||Go to letter||Ir a la letra
+Em cartaz agora||On view now||En cartel ahora
+Ninguém com esse nome por aqui ainda.||Nobody by that name here yet.||Nadie con ese nombre por aquí todavía.
+É artista?||Are you an artist?||¿Eres artista?
+Tenha a sua página||Get your own page||Ten tu página
+Buscar artista||Search artist||Buscar artista
+Páginas de artistas no guia||Artist pages in the guide||Páginas de artistas en la guía
+~Lembrete no calendário: (.+)||Calendar reminder: $1||Recordatorio en el calendario: $1
+Exposições em cartaz||Exhibitions on view||Exposiciones en cartel
+exposições em cartaz hoje em||exhibitions on view today at||exposiciones en cartel hoy en
+museus, galerias e centros culturais de São Paulo, das que fecham primeiro às que ficam mais tempo.||museums, galleries and cultural centres in São Paulo, from the first to close to the longest running.||museos, galerías y centros culturales de São Paulo, de las que cierran primero a las que duran más.
+Fecham em até 14 dias||Closing within 14 days||Cierran en hasta 14 días
+Mais adiante||Later||Más adelante
+. Confirme com a casa antes de sair.||. Check with the venue before you go.||. Confirma con el espacio antes de salir.
+~Divulgação (.+)||Press image: $1||Imagen de prensa: $1
+~(.+?)[.,]? Divulgação (.+)||$1. Press image: $2||$1. Imagen de prensa: $2
+~(.+) \(endereço a confirmar\)||$1 (address to be confirmed)||$1 (dirección por confirmar)
+~(.+) \(endereço exato a confirmar\)||$1 (exact address to be confirmed)||$1 (dirección exacta por confirmar)
+~Quem é (.+)||Who is $1||Quién es $1
+~Texto de (.+)||Text by $1||Texto de $1
+~Fundada em (\d{4}) por (.+)\.||Founded in $1 by $2.||Fundada en $1 por $2.
+Individual em cartaz||Solo show on view||Individual en cartel
+Obras da 34ª Bienal||Works from the 34th Biennial||Obras de la 34ª Bienal
+Bienal de São Paulo||São Paulo Biennial||Bienal de São Paulo
+12ª Bienal do Mercosul||12th Mercosul Biennial||12ª Bienal del Mercosur
+17ª Bienal de Sharjah, anunciada||17th Sharjah Biennial, announced||17ª Bienal de Sharjah, anunciada
+~(\d+)ª Bienal de Veneza||$1#ª Venice Biennale||$1ª Bienal de Venecia
+~(\d+)ª Bienal de Sharjah||$1#ª Sharjah Biennial||$1ª Bienal de Sharjah
+~(\d+)ª Bienal de São Paulo||$1#ª São Paulo Biennial||$1ª Bienal de São Paulo
+, França||, France||, Francia
+, Madri||, Madrid||, Madrid
+Lunds konsthall, Suécia||Lunds konsthall, Sweden||Lunds konsthall, Suecia
+Centre Intermondes, La Rochelle, França||Centre Intermondes, La Rochelle, France||Centre Intermondes, La Rochelle, Francia
+Museo de Arte de Zapopan, México||Museo de Arte de Zapopan, Mexico||Museo de Arte de Zapopan, México
+Emirados Árabes Unidos||United Arab Emirates||Emiratos Árabes Unidos
+Salvador e São Paulo||Salvador and São Paulo||Salvador y São Paulo
+Rio de Janeiro e Nova York||Rio de Janeiro and New York||Río de Janeiro y Nueva York
+~(.+), com ([A-Z].+)||$1, with $2||$1, con $2
+R$ 50, meia R$ 25. Grátis: 3º sábado de cada mês||R$ 50, half price R$ 25. Free: 3rd Saturday of each month||R$ 50, reducida R$ 25. Gratis: 3er sábado de cada mes
+R$ 85, meia R$ 42. Grátis: terças o dia todo (Nubank) e sextas das 18h às 21h (B3)||R$ 85, half price R$ 42. Free: Tuesdays all day (Nubank) and Fridays 6pm to 9pm (B3)||R$ 85, reducida R$ 42. Gratis: martes todo el día (Nubank) y viernes de 18 a 21 h (B3)
+R$ 15, meia R$ 7,50. Grátis: quartas-feiras||R$ 15, half price R$ 7.50. Free: Wednesdays||R$ 15, reducida R$ 7,50. Gratis: miércoles
+R$ 20, meia R$ 10. Grátis: sábados||R$ 20, half price R$ 10. Free: Saturdays||R$ 20, reducida R$ 10. Gratis: sábados
+R$ 40, meia R$ 20. Grátis: sábados e no 2º domingo de cada mês||R$ 40, half price R$ 20. Free: Saturdays and the 2nd Sunday of each month||R$ 40, reducida R$ 20. Gratis: sábados y el 2º domingo de cada mes
+Capa do material do Itaú Cultural — não é reprodução de obra||Cover of the Itaú Cultural material, not a reproduction of a work||Portada del material de Itaú Cultural, no es reproducción de obra
+# títulos e descrições para o buscador
+Acervo de exposições em São Paulo | Vernissages SP||Archive of exhibitions in São Paulo | Vernissages SP||Archivo de exposiciones en São Paulo | Vernissages SP
+~Arquivo histórico com (\d+) exposições .*||Archive of $1 exhibitions at galleries and museums in São Paulo: title, artists, venue, neighbourhood and dates.||Archivo de $1 exposiciones en galerías y museos de São Paulo: título, artistas, espacio, barrio y fechas.
+Artistas com exposições em São Paulo | Vernissages SP||Artists with exhibitions in São Paulo | Vernissages SP||Artistas con exposiciones en São Paulo | Vernissages SP
+~Índice de (\d+) artistas .*||$1 artists with shows at galleries and museums in São Paulo, and where each one has exhibited.||$1 artistas con muestras en galerías y museos de São Paulo, y dónde expuso cada uno.
+~(\d+) editais, residências, prêmios e chamadas .*||$1 open calls, residencies and prizes for visual artists, curators and collectives, from the closest deadline to the furthest. Who can apply and the official link.||$1 convocatorias, residencias y premios para artistas visuales, curadores y colectivos, del plazo más corto al más largo. Quién puede inscribirse y enlace oficial.
+Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.||Have a page with your works, bio and CV in São Paulo's exhibition guide. Free and full versions.||Ten una página con tus obras, bio y currículum en la guía de exposiciones de São Paulo. Versión gratis y versión completa.
+O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.||What the Vernissages SP bot reads on museum and gallery websites, how to allow it, correct information or opt out.||Qué lee el robot de Vernissages SP en los sitios de museos y galerías, cómo permitir el acceso, corregir un dato o pedir salir.
+Exposições em cartaz em São Paulo hoje | Vernissages SP||Exhibitions in São Paulo today | Vernissages SP||Exposiciones en São Paulo hoy | Vernissages SP
+~(\d+) exposições em cartaz em (\d+) museus, .*Atualizado em (.+)\.||$1 exhibitions on view at $2 museums, galleries and cultural centres in São Paulo: dates, address and artists. Updated $3!.||$1 exposiciones en cartel en $2 museos, galerías y centros culturales de São Paulo: fechas, dirección y artistas. Actualizado el $3!.
+~(.+): exposições em cartaz, horário e endereço \| Vernissages SP||$1: exhibitions on view, hours and address | Vernissages SP||$1: exposiciones en cartel, horario y dirección | Vernissages SP
+~(.+): horário, endereço e exposições \| Vernissages SP||$1: hours, address and exhibitions | Vernissages SP||$1: horario, dirección y exposiciones | Vernissages SP
+Língua||Language||Idioma
+visitas||visits||visitas
+. Confirme com a casa antes de sair.||. Check with the venue before you go.||. Confirma con el espacio antes de salir.
+~(.+, São Paulo\.) Endereço, horário e histórico de exposições\.||$1 Address, hours and exhibition history.||$1 Dirección, horario e historial de exposiciones.
+· encerramento não divulgado||· closing date not announced||· cierre no divulgado
+mostras em||shows at||muestras en
+varia conforme a mostra||varies by show||varía según la muestra
+Horário: confirme com a casa||Hours: check with the venue||Horario: confirma con el espacio
+Até —||Until —||Hasta —
+. Foto a partir de 1.600 px, com crédito e o @ da casa.||. Photos from 1,600 px wide, with credit and the venue's @.||. Fotos desde 1.600 px, con crédito y el @ del espacio.
+Duas ou três linhas sobre o trabalho, a curadoria, o horário da abertura||Two or three lines about the work, curators, opening time||Dos o tres líneas sobre el trabajo, curaduría, hora de la inauguración
+Localização||Location||Ubicación
+Abriu||Opened||Abrió
+espaços||venues||espacios
+A confirmar||To be confirmed||Por confirmar
+, em cartaz na agenda.||, on view now.||, en cartel ahora.
+, em cartaz na agenda||, on view now||, en cartel ahora
+Duas ou três linhas sobre o trabalho, curadoria, horário da abertura||Two or three lines about the work, curators, opening time||Dos o tres líneas sobre el trabajo, curaduría, hora de la inauguración
+Matéria e Energia||Matéria e Energia||Matéria e Energia
+abriu||opened||abrió
+Buscar edital ou organizador||Search call or organiser||Buscar convocatoria u organizador
+Buscar edital ou organizador…||Search call or organiser…||Buscar convocatoria u organizador…
+~, em cartaz na agenda\. (.+)||, on view now. $1!||, en cartel ahora. $1!
