@@ -12,8 +12,20 @@
     '.dv .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:26px}.dv label{display:block;font-size:14px}.dv .w{grid-column:1/-1}' +
     '.dv input,.dv select,.dv textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;font:500 16px/1.35 Switzer,sans-serif;color:#0A0A0A;background:#F1F1F1;border:0;border-radius:0}.dv textarea{min-height:96px;resize:vertical}' +
     '.dv :focus-visible{outline:2px solid #0A0A0A;outline-offset:2px}.dv [aria-invalid=true]{outline:2px solid #C1121F}' +
-    '.dv .m{margin:18px 0 0;min-height:1.4em;font-weight:700}.dv .a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}.dv .a .ok{background:#0A0A0A;color:#fff;padding:14px 22px;font-weight:700}.dv .a .cp{text-decoration:underline;text-underline-offset:4px}' +
+    '.dv .ok:disabled{opacity:.45;cursor:default}.dv input[type=file]{font-size:15px}.dv .m{margin:18px 0 0;min-height:1.4em;font-weight:700}.dv .a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:8px}.dv .a .ok{background:#0A0A0A;color:#fff;padding:14px 22px;font-weight:700}.dv .a .cp{text-decoration:underline;text-underline-offset:4px}' +
     '.dv .o{margin:20px 0 0;font-size:14px;color:#5A5A5A;text-wrap:pretty}.dv.c .so-n,.dv:not(.c) .so-c{display:none}.dv .ck{display:flex;gap:12px;align-items:flex-start;font-size:16px}.dv .ck input{width:22px;height:22px;flex:none;margin:0;accent-color:#0A0A0A}@media(max-width:560px){.dv .g{grid-template-columns:minmax(0,1fr)}}';
+  /* envio de verdade; se não der, abre o e-mail com o mesmo texto */
+  function remete(d, tipo, assunto, contato, t, diga, pronto) {
+    var b = d.querySelector('.ok'), g = d.querySelector('[type=file]'), E = window.VSP_ENVIO;
+    var carta = function () { location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(t); };
+    if (b.disabled) return;
+    if (!E || !E.ligado()) { carta(); return diga('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.'); }
+    b.disabled = true; diga(g && g.files.length ? 'Enviando, as fotos podem levar um minuto.' : 'Enviando.');
+    E.manda({ tipo: tipo, assunto: assunto, contato: contato, texto: t }, g && g.files).then(function (r) {
+      b.disabled = false; d.querySelector('form').reset(); diga(pronto + (r.perdidas ? ' Alguma foto não subiu: mande para ' + MAIL + '.' : ''));
+    }, function () { b.disabled = false; diga('Não deu para enviar agora. Tente de novo, ou copie o texto e mande para ' + MAIL + '.'); });
+  }
+  var FOTOS = '<label class="w fo">Fotos (até 6)<input type="file" name="fotos" accept="image/*" multiple></label>';
   function campo(id, rot, extra, cl) { return '<label class="' + (cl || '') + '">' + rot + '<input name="' + id + '" ' + (extra || '') + '></label>'; }
   function monta() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -25,17 +37,17 @@
       campo('end', 'Endereço', '', 'w so-n') + campo('ig', 'Instagram (opcional)', 'placeholder="@perfil"', 'so-n') +
       '<label class="so-n">Entrada<select name="ing"><option>Gratuita</option><option>Paga</option><option>A confirmar</option></select></label>' +
       '<label class="w"><span class="so-n">Sobre a exposição (opcional)</span><span class="so-c">O que está errado e como é o certo</span><textarea name="d"></textarea></label>' +
-      campo('c', 'Seu e-mail ou WhatsApp', '', 'w') + '</div><p class="m" role="status"></p>' +
-      '<div class="a"><button type="submit" class="ok">Enviar por e-mail</button><button type="button" class="cp">Copiar o texto</button></div>' +
-      '<p class="o">Abre o seu e-mail com tudo escrito. <span class="so-n">Anexe ali uma foto de obra, com crédito. </span>Nada é publicado sem conferir.</p></form>';
+      FOTOS.replace('w fo', 'w fo so-n').replace('Fotos (até 6)', 'Fotos de obra, com crédito na descrição (até 6)') + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') + '</div><p class="m" role="status"></p>' +
+      '<div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div>' +
+      '<p class="o">Nada é publicado sem conferir.</p></form>';
     document.body.appendChild(dlg);
     dlg.querySelector('.x').onclick = function () { dlg.close(); };
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { var r = dlg.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dlg.close(); } });
     dlg.querySelectorAll('.tp button').forEach(function (b) { b.onclick = function () { modo(b.dataset.m === 'c'); }; });
     dlg.querySelector('form').onsubmit = function (ev) {
       ev.preventDefault(); var t = texto(); if (!t) return;
-      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent((dlg.classList.contains('c') ? 'Correção: ' + f('v') : 'Vernissage: ' + f('t'))) + '&body=' + encodeURIComponent(t);
-      diz('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.');
+      var c = dlg.classList.contains('c');
+      remete(dlg, c ? 'correcao' : 'mostra', c ? 'Correção: ' + f('v') : 'Vernissage: ' + f('t'), f('c'), t, diz, 'Recebido. A gente confere e, se faltar algo, fala com você.');
     };
     dlg.querySelector('.cp').onclick = function () {
       var t = texto(); if (!t) return;
@@ -70,9 +82,9 @@
     dp.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dp-t">Sua página de artista</h2><form novalidate><div class="g">' +
       campo('n', 'Nome artístico', 'autocomplete="off"', 'w') + '<label>Versão<select name="p"><option>Grátis</option><option>Completa</option></select></label>' + campo('ig', 'Instagram', 'placeholder="@perfil"') +
       campo('e', 'Uma exposição de que participou', 'placeholder="título, espaço e ano"', 'w') + '<label class="w">O seu trabalho, em uma ou duas frases<textarea name="b"></textarea></label>' +
-      campo('l', 'Link das imagens ou do seu site', 'inputmode="url" placeholder="Drive, site, PDF"', 'w') + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
+      campo('l', 'Link das imagens ou do seu site', 'inputmode="url" placeholder="Drive, site, PDF"', 'w') + FOTOS + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
       '<label class="w ck"><input type="checkbox" name="ok"><span>As obras são minhas, ou represento quem as fez, e autorizo o Vernissages SP a publicar as imagens na página.</span></label></div><p class="m" role="status"></p>' +
-      '<div class="a"><button type="submit" class="ok">Enviar por e-mail</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Abre o seu e-mail com tudo escrito. Se preferir, anexe as imagens ali, com título, ano, técnica e medida. Você vê a página antes de ela ir para o ar.</p></form>';
+      '<div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Título, ano, técnica e medida de cada obra podem ir na descrição ou depois. Você vê a página antes de ela ir para o ar.</p></form>';
     document.body.appendChild(dp);
     var q = function (n) { return dp.querySelector('[name=' + n + ']'); }, diga = function (t) { dp.querySelector('.m').textContent = t; };
     function txt() {
@@ -82,7 +94,7 @@
     }
     dp.querySelector('.x').onclick = function () { dp.close(); };
     dp.addEventListener('click', function (ev) { if (ev.target === dp) { var r = dp.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dp.close(); } });
-    dp.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Portfólio: ' + q('n').value.trim()) + '&body=' + encodeURIComponent(t); diga('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.'); };
+    dp.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dp, 'artista', 'Portfólio: ' + q('n').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente olha e responde por onde você deixou contato.'); };
     dp.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
   }
   function abreP(nome) { if (!dp) montaP(); if (nome) dp.querySelector('[name=n]').value = nome; dp.showModal(); dp.scrollTop = 0; }
@@ -102,7 +114,7 @@
         campo('n', 'Seu nome', 'autocomplete="name"', 'w') + campo('e', 'Qual edital', 'placeholder="se ainda não escolheu, deixe em branco"', 'w') +
         '<label class="w">Já expôs?<select name="x"><option>Nunca</option><option>Só em coletiva</option><option>Já fiz individual</option></select></label>' +
         campo('l', 'Link do seu trabalho', 'inputmode="url" placeholder="Instagram, Drive, PDF"', 'w') + '<label class="w">Onde travou?<textarea name="b"></textarea></label>' + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
-        '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Enviar por e-mail</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Abre o seu e-mail com tudo escrito. A inscrição continua sendo feita por você, no site do edital.</p></form>';
+        '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">A inscrição continua sendo feita por você, no site do edital.</p></form>';
       document.body.appendChild(da);
       var q = function (n) { return da.querySelector('[name=' + n + ']'); }, diga = function (t) { da.querySelector('.m').textContent = t; };
       var txt = function () {
@@ -112,7 +124,7 @@
       };
       da.querySelector('.x').onclick = function () { da.close(); };
       da.addEventListener('click', function (ev) { if (ev.target === da) { var r = da.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) da.close(); } });
-      da.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Ajuda com edital: ' + (q('e').value.trim() || q('n').value.trim())) + '&body=' + encodeURIComponent(t); diga('Se o e-mail não abriu, copie o texto e mande para ' + MAIL + '.'); };
+      da.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(da, 'edital', 'Ajuda com edital: ' + (q('e').value.trim() || q('n').value.trim()), q('c').value.trim(), t, diga, 'Recebido. A gente lê e responde por onde você deixou contato.'); };
       da.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
     }
     if (edital) da.querySelector('[name=e]').value = edital; da.showModal(); da.scrollTop = 0;

@@ -522,6 +522,7 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo,
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="${SITE}/medir.js"></script>
 <script defer src="${SITE}/logo.js"></script>
+<script defer src="${SITE}/envio.js"></script>
 <script defer src="${SITE}/divulgue.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` + `ipt>` : ''}
 </head>

@@ -435,6 +435,7 @@ footer .peq a{color:inherit}.visits{margin:0}
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="medir.js"></script>
 <script defer src="logo.js"></script>
+<script defer src="envio.js"></script>
 </head>
 <body>
 
@@ -1547,9 +1548,9 @@ function abreForm(){
     '<div class="fld"><label>Entrada</label><select id="f_ing"><option>Gratuita</option><option>Paga</option><option>A confirmar</option></select></div>'+
     '<div class="fld full"><label>Sobre a mostra / curadoria</label><textarea id="f_d" placeholder="Duas ou três linhas sobre o trabalho, curadoria, horário da abertura"></textarea></div>'+
     '<div class="fld full"><label>Seu contato (e-mail ou WhatsApp) <span class="fereq">*</span></label><input id="f_c" placeholder="Para retornarmos se faltar alguma informação"></div></div>'+
-    '<div class="frel"><b>Tem release e fotos?</b> Anexe no e-mail que vai abrir, ou mande direto para <a href="mailto:'+esc(C.email||'')+'">'+esc(C.email||'')+'</a>. Foto a partir de 1.600 px, com crédito e o @ da casa.</div>'+
+    '<div class="frel"><b>Tem release e fotos?</b> Mande para <a href="mailto:'+esc(C.email||'')+'">'+esc(C.email||'')+'</a>. Foto a partir de 1.600 px, com crédito e o @ da casa.</div>'+
     '<div class="fmsg" id="f_msg"></div><div class="links">'+(C.wa?'<button type="button" class="bt cheio" data-act="enviar" data-via="wa">Enviar por WhatsApp</button>':'')+
-    '<button type="button" class="bt cheio" data-act="enviar" data-via="mail">Enviar por e-mail</button><button type="button" class="bt" data-act="enviar" data-via="copy">Copiar texto</button></div>'+
+    '<button type="button" class="bt cheio" data-act="enviar" data-via="mail">Enviar</button><button type="button" class="bt" data-act="enviar" data-via="copy">Copiar texto</button></div>'+
     '<div class="sub" style="margin-top:14px">Quer aparecer como Destaque da semana? Escreva "quero destaque" no campo acima. Todo conteúdo pago entra sempre marcado como patrocinado.</div>');
 }
 function formTexto(){
@@ -1565,6 +1566,11 @@ function formTexto(){
 function enviarForm(via){
   const txt=formTexto(); if(!txt)return; const C=D.contato||{};
   if(via==='wa'&&C.wa)window.open('https://wa.me/'+C.wa+'?text='+encodeURIComponent(txt),'_blank');
+  else if(via==='mail'&&window.VSP_ENVIO&&VSP_ENVIO.ligado()){
+    const m=document.getElementById('f_msg'),b=modal.querySelector('[data-via=mail]'),val=id=>document.getElementById(id).value.trim(); if(b.disabled)return;
+    b.disabled=true;m.textContent='Enviando.';
+    VSP_ENVIO.manda({tipo:'mostra',assunto:'Vernissage: '+val('f_t'),contato:val('f_c'),texto:txt}).then(()=>{m.textContent='Recebido. A gente confere e, se faltar algo, fala com você.';},()=>{b.disabled=false;m.textContent='Não deu para enviar agora. Tente de novo, ou copie o texto e mande para '+(C.email||'')+'.';});
+  }
   else if(via==='mail')window.open('mailto:'+(C.email||'')+'?subject='+encodeURIComponent('Vernissage: '+document.getElementById('f_t').value)+'&body='+encodeURIComponent(txt),'_blank');
   else navigator.clipboard.writeText(txt).then(()=>{document.getElementById('f_msg').textContent='Copiado! Cole no WhatsApp, e-mail ou DM do Instagram.';}).catch(()=>{document.getElementById('f_msg').textContent='Não consegui copiar. Selecione o texto e copie manualmente.';});
 }
