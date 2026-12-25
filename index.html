@@ -447,6 +447,7 @@ footer .peq a{color:inherit}.visits{margin:0}
 .mapaSec select{padding-right:20px}.mapaSec .seg button:not(.on):hover,.mapaSec .tg:not(.on):hover{background:transparent;color:var(--paper)}
 .mapaSec .seg button.on,.mapaSec .tg.on{background:transparent;color:var(--paper);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .mapaSec .f-busca{border-bottom:0;background:#1C1C1C;padding:13px 16px;font-size:17px;font-weight:500}.mapaSec .f-busca::placeholder{color:#A3A3A3}.mapaSec .f-busca:focus{outline:2px solid var(--paper)}
+.mapaSec .filtros{position:relative}@media(min-width:1100px){.mapaSec .f-res{position:absolute;right:var(--gut);bottom:32px;margin:0}}
 .mapaSec .f-res{font-size:17px;letter-spacing:-.015em;text-transform:none;color:#A3A3A3}#mapaNum{display:none}
 .mapaBox{height:min(86vh,860px)}
 .painel{width:min(400px,calc(100% - 2*var(--gut)));padding:0 0 22px;gap:0;bottom:auto;max-height:calc(100% - 2*var(--gut))}.painel>*{margin-left:20px;margin-right:20px}
@@ -1351,7 +1352,9 @@ function iniciaMapa(){
     mapa.on('mouseenter','pts',()=>mapa.getCanvas().style.cursor='pointer');
     mapa.on('mouseleave','pts',()=>mapa.getCanvas().style.cursor='');
     /* nome da casa ao lado do ponto quando a pessoa chega perto; quem tem mostra ganha a vez */
-    mapa.addLayer({id:'nomes',type:'symbol',source:'v',filter:['>',['get','est'],0],minzoom:12.4,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],12.4,11.5,15,15],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.95,'text-justify':'auto','text-max-width':9,'symbol-sort-key':['-',0,['get','a']]},paint:{'text-color':'#FFFFFF','text-halo-color':'#0A0A0A','text-halo-width':1.6}});
+    mapa.addLayer({id:'nomes',type:'symbol',source:'v',filter:['>',['get','est'],0],minzoom:11.4,layout:{'text-field':['get','n'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],11.4,11.5,15,15],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.25,'text-justify':'auto','text-max-width':9,'symbol-sort-key':['-',0,['get','a']]},paint:{'text-color':'#FFFFFF','text-halo-color':'#0A0A0A','text-halo-width':1.6}});
+    /* reserva invisível em cima de cada ponto: o nome de uma casa não cobre o ponto da outra */
+    mapa.addLayer({id:'reserva',type:'symbol',source:'v',filter:['>',['get','est'],0],minzoom:11.4,layout:{'text-field':'O','text-font':['Noto Sans Bold'],'text-size':16,'text-padding':0,'text-allow-overlap':true},paint:{'text-opacity':0}});
     mapa.on('click','nomes',e=>selecionar(e.features[0].properties.n,true));
     cx.classList.add('ok');
     mapaPronto=true;
@@ -1707,7 +1710,8 @@ renderImersivas();
 document.getElementById('upd').textContent=D.atualizado;
 {const poe=n=>['navEditalN','navEditalN2'].forEach(id=>{const b=document.getElementById(id);if(b&&n){b.textContent=n;b.hidden=false;}});
  poe((D.editais||[]).length);fetch('radar/resumo.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(j&&j.abertos)poe(j.abertos);}).catch(()=>{});}
-painelV=(FOCO&&FOCO.v)||null;
+/* o mapa abre na casa com mais mostras e foto, não numa mostra qualquer */
+{const c={};expos.forEach(e=>{if(e.ven&&e.img&&typeof e.ven.lat==='number')c[e.v]=(c[e.v]||0)+1});painelV=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||(FOCO&&FOCO.v)||null;}
 aplicar();
 iniciaMapa();
 iniciaMovimento();
