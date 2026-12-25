@@ -509,3 +509,5 @@ abriu||opened||abrió
 Buscar edital ou organizador||Search call or organiser||Buscar convocatoria u organizador
 Buscar edital ou organizador…||Search call or organiser…||Buscar convocatoria u organizador…
 ~, em cartaz na agenda\. (.+)||, on view now. $1!||, en cartel ahora. $1!
+~Não deu para enviar agora\. Tente de novo, ou copie o texto e mande para (.+?)\.?||It could not be sent right now. Try again, or copy the text and send it to $1.||No se pudo enviar ahora. Inténtalo de nuevo, o copia el texto y mándalo a $1.
+Recebido. A gente olha e responde por onde você deixou contato.||Got it. We will take a look and reply using the contact you left.||Recibido. Lo miramos y respondemos por el contacto que dejaste.
