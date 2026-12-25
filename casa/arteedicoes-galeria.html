@@ -360,8 +360,8 @@ h2.sc,.ano>h2,section.let>h2{font-size:clamp(26px,2.6vw,42px);margin-bottom:clam
 .lg a,.nav .lg a{padding:6px 0;opacity:.45;font-size:13px;font-weight:500;color:inherit;text-transform:none;letter-spacing:0}.lg a:hover,.lg a[aria-current]{opacity:1}.lg a::after{display:none!important}
 @media(max-width:800px){
   .lg.ab{position:relative;z-index:70}.lg.ab a:not([aria-current]){display:none}.lg.ab a[aria-current]{order:-1}
-  .lg.ab.on{position:absolute;right:14px;top:9px;flex-direction:column;gap:0;background:#fff;color:#0A0A0A;padding:4px 14px 8px;margin-right:-14px}.lg.ab.on a{display:block;padding:8px 0;opacity:1}
-  html[lang=es] .topo nav{gap:10px}html[lang=es] .topo nav a{font-size:13px}html[lang=es] .topo nav a:nth-child(2){display:none}
+  .topo:has(.lg.on) nav{display:none}.lg.ab.on{gap:22px;font-size:15px}.lg.ab.on a{display:block;font-size:15px}.lg.ab.on a[aria-current]{order:0}
+  .topo nav{gap:11px!important}.topo nav a{font-size:13px}html[lang=es] .topo nav a:nth-child(2){display:none}
 }
 /* rodapé: tudo numa linha até a margem direita e a marca de ponta a ponta */
 footer{margin-top:clamp(90px,14vh,170px);padding-bottom:14px;color:var(--ink);font-size:17px;line-height:1.45;letter-spacing:-.01em}
