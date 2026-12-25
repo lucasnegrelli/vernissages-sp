@@ -615,3 +615,45 @@ Só se você quiser. Dá para ligar o acervo ao Claude e pedir um orçamento por
 Tem coisa errada na minha página||Something is wrong on my page||Hay algo mal en mi página
 Ache a galeria na||Find the gallery in the||Busca la galería en la
 e mande a correção. É de graça e não precisa contratar nada.||and send the correction. It is free and you don't have to hire anything.||y manda la corrección. Es gratis y no hay que contratar nada.
+Perguntou o preço na abertura. A ficha ficou para segunda. Na segunda, a vontade já tinha passado.||They asked the price at the opening. The details had to wait until Monday. By Monday, the urge was gone.||Preguntó el precio en la inauguración. La ficha quedó para el lunes. El lunes, las ganas ya se habían ido.
+Quero resolver isso||I want to fix this||Quiero resolver esto
+Acontece aí?||Does this happen to you?||¿Te pasa?
+“Ainda tem aquela azul?”||“Is the blue one still available?”||“¿Todavía tienes aquella azul?”
+A foto está num celular, o preço numa planilha e quem sabe de cabeça saiu para almoçar. A pessoa está ali, esperando.||The photo is on someone's phone, the price is in a spreadsheet and the one who knows it by heart is out to lunch. The person is right there, waiting.||La foto está en un celular, el precio en una planilla y quien lo sabe de memoria salió a almorzar. La persona está ahí, esperando.
+Alguém para tudo, caça a imagem boa, monta um PDF e manda no dia seguinte. Vontade de comprar não espera o dia seguinte.||Someone drops everything, hunts for the good image, puts together a PDF and sends it the next day. The urge to buy does not wait for the next day.||Alguien deja todo, busca la imagen buena, arma un PDF y lo manda al día siguiente. Las ganas de comprar no esperan al día siguiente.
+Ninguém anotou quem era, nem qual obra. Na próxima abertura, começa tudo do zero.||Nobody wrote down who it was, or which work. At the next opening, it all starts from zero.||Nadie anotó quién era ni qué obra. En la próxima inauguración, todo empieza de cero.
+“Quem cuidava disso saiu.”||“The person who handled that left.”||“Quien se ocupaba de eso se fue.”
+E a galeria descobre que o arquivo era a pessoa.||And the gallery finds out that the archive was the person.||Y la galería descubre que el archivo era la persona.
+Acervo arrumado||Inventory in order||Acervo en orden
+Toda obra com foto, ficha e preço, num lugar só.||Every work with photo, details and price, in one place.||Cada obra con foto, ficha y precio, en un solo lugar.
+Você entrega do jeito que está: pasta, HD, conversa de WhatsApp, planilha antiga. A gente junta, tira o repetido e confere com você. O trabalho é numa cópia, no original ninguém mexe.||Hand it over as it is: folders, hard drives, WhatsApp chats, old spreadsheets. We gather it, remove duplicates and check it with you. We work on a copy, nobody touches the originals.||Lo entregas como está: carpetas, disco, chats de WhatsApp, planillas viejas. Lo juntamos, quitamos lo repetido y lo revisamos contigo. Trabajamos en una copia, el original nadie lo toca.
+Busca na mão||Search in your hand||Búsqueda a mano
+A resposta sai com a pessoa ainda na frente da parede.||The answer comes while the person is still in front of the wall.||La respuesta sale con la persona todavía frente a la pared.
+No celular ou no computador, por artista, técnica, medida ou preço. Abre com senha. O que é da galeria não aparece no guia.||On your phone or computer, by artist, medium, size or price. It opens with a password. What belongs to the gallery does not show in the guide.||En el celular o en la computadora, por artista, técnica, medida o precio. Se abre con contraseña. Lo que es de la galería no aparece en la guía.
+Acervo que responde||Inventory that answers||Acervo que responde
+Você pede como pediria para alguém da equipe.||You ask the way you would ask someone on the team.||Pides como le pedirías a alguien del equipo.
+“Pinturas de até 80 cm, até dez mil.”||“Paintings up to 80 cm, up to ten thousand.”||“Pinturas de hasta 80 cm, hasta diez mil.”
+“Monta um orçamento com estas três.”||“Put together a quote with these three.”||“Arma un presupuesto con estas tres.”
+“Faz o catálogo da próxima mostra.”||“Make the catalogue for the next show.”||“Haz el catálogo de la próxima muestra.”
+“Escreve a legenda do post.”||“Write the caption for the post.”||“Escribe el texto del post.”
+Liga no Claude, no ChatGPT e em outras IAs que aceitam MCP, o padrão aberto de conexão. A IA só lê, não altera nem apaga nada. Algumas pedem plano pago, na conta da galeria.||It connects to Claude, ChatGPT and other AIs that accept MCP, the open connection standard. The AI only reads, it does not change or delete anything. Some require a paid plan, on the gallery's own account.||Se conecta a Claude, ChatGPT y otras IA que aceptan MCP, el estándar abierto de conexión. La IA solo lee, no cambia ni borra nada. Algunas piden un plan de pago, en la cuenta de la galería.
+Site da galeria||Gallery website||Sitio de la galería
+O mesmo acervo, aberto para quem está longe.||The same inventory, open to those who are far away.||El mismo acervo, abierto para quien está lejos.
+No seu domínio, com obra grande, página de cada artista e contato fácil de achar. Você escolhe o que aparece e se o preço aparece.||On your domain, with large images, a page for each artist and contact details that are easy to find. You choose what shows and whether prices show.||En tu dominio, con obra grande, página de cada artista y contacto fácil de encontrar. Tú eliges qué aparece y si aparece el precio.
+Gente na porta||People at the door||Gente en la puerta
+Quem está decidindo o que ver já está aqui.||People deciding what to see are already here.||Quien está decidiendo qué ver ya está aquí.
+Suas mostras entram na agenda com foto, endereço e rota. Essa parte é o guia, e é de graça para toda galeria, cliente ou não.||Your shows go in the listings with photo, address and directions. That part is the guide, and it is free for every gallery, client or not.||Tus muestras entran en la agenda con foto, dirección y ruta. Esa parte es la guía, y es gratis para toda galería, cliente o no.
+A próxima parte||What comes next||Lo que sigue
+Quem se interessou, por qual obra, e o que já está reservado ou vendido. Estamos construindo agora. Quem entrar nesta fase ajuda a decidir como funciona.||Who was interested, in which work, and what is already reserved or sold. We are building it now. Whoever joins at this stage helps decide how it works.||Quién se interesó, por qué obra, y qué ya está reservado o vendido. Lo estamos construyendo ahora. Quien entre en esta etapa ayuda a decidir cómo funciona.
+Você mostra a bagunça||You show us the mess||Muestras el desorden
+Toda galeria tem uma. A primeira conversa é de graça e sem compromisso.||Every gallery has one. The first conversation is free, with no strings attached.||Toda galería tiene uno. La primera conversación es gratis y sin compromiso.
+O que mais custa vem primeiro. Prazo e valor saem por escrito antes de começar, e dá para parar nele.||The costliest one comes first. Deadline and price come in writing before we start, and you can stop there.||El que más cuesta va primero. Plazo y valor salen por escrito antes de empezar, y puedes parar ahí.
+Depende do tamanho do acervo e de quais partes você quer. Dá para começar por uma só.||It depends on the size of the inventory and which parts you want. You can start with just one.||Depende del tamaño del acervo y de qué partes quieres. Se puede empezar por una sola.
+Quanto trabalho dá para a minha equipe?||How much work is it for my team?||¿Cuánto trabajo le da a mi equipo?
+Uma conversa no começo e alguém para tirar dúvida quando aparecer obra sem ficha. O resto é com a gente.||One conversation at the start and someone to answer questions when a work has no details. The rest is on us.||Una conversación al comienzo y alguien para aclarar dudas cuando aparezca una obra sin ficha. El resto es cosa nuestra.
+Só quem você der a senha. O guia mostra o que a galeria já divulga.||Only those you give the password to. The guide shows what the gallery already makes public.||Solo a quien le des la contraseña. La guía muestra lo que la galería ya divulga.
+Sou obrigado a usar IA?||Do I have to use AI?||¿Tengo que usar IA?
+Não. A busca e o site funcionam sem ela.||No. The search and the website work without it.||No. La búsqueda y el sitio funcionan sin ella.
+Já tenho site ou programa de acervo. Serve?||I already have a website or inventory software. Does it work?||Ya tengo sitio o programa de acervo. ¿Sirve?
+Serve. Se está bom, fica. A gente cuida só do que falta.||It does. If it is good, it stays. We only take care of what is missing.||Sirve. Si está bien, se queda. Nos ocupamos solo de lo que falta.
+Não. A agenda não se compra, e a regra vale para todo mundo.||No. The listings are not for sale, and the rule is the same for everyone.||No. La agenda no se compra, y la regla vale para todos.
