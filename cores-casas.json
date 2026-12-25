@@ -47,6 +47,10 @@
   "f": "#824d2c",
   "t": "#ffffff"
  },
+ "zona-serigrafica--choque-cultural": {
+  "f": "#d17565",
+  "t": "#0a0a0a"
+ },
  "casa:almeida-e-dale": {
   "f": "#feecd3",
   "t": "#0a0a0a"
@@ -702,9 +706,5 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
- },
- "zona-serigrafica--choque-cultural": {
-  "f": "#d17565",
-  "t": "#0a0a0a"
  }
 }
