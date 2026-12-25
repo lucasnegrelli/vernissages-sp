@@ -135,6 +135,37 @@
     ev.preventDefault(); abreA(a.dataset.edital);
   });
   if (location.hash === '#ajuda' && window.HTMLDialogElement) abreA();
+  /* conversa sobre o serviço para galerias (links para #galeria) */
+  var dg;
+  function abreG() {
+    if (!dlg) monta();
+    if (!dg) {
+      dg = document.createElement('dialog'); dg.className = 'dv'; dg.setAttribute('aria-labelledby', 'dg-t');
+      dg.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dg-t">Conta pra gente</h2><form novalidate><div class="g">' +
+        campo('g', 'Galeria ou espaço', 'autocomplete="organization"', 'w') + campo('n', 'Seu nome', 'autocomplete="name"') + campo('s', 'Site ou Instagram', '') +
+        '<label class="w">O que mais atrapalha hoje?<select name="q"><option>Achar obra, ficha e preço na hora</option><option>Não ter site, ou ter um site ruim</option><option>Arquivos espalhados</option><option>Perder o contato de quem se interessou</option><option>Outra coisa</option></select></label>' +
+        '<label class="w">Quer contar mais? (opcional)<textarea name="b"></textarea></label>' + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
+        '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Não mande senha nem planilha por aqui. Isso fica para a conversa.</p></form>';
+      document.body.appendChild(dg);
+      var q = function (n) { return dg.querySelector('[name=' + n + ']'); }, diga = function (t) { dg.querySelector('.m').textContent = t; };
+      var txt = function () {
+        var falta = [['g', 'galeria'], ['n', 'seu nome'], ['c', 'seu contato']].filter(function (r) { var i = q(r[0]), v = !i.value.trim(); if (v) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return v; });
+        if (falta.length) { diga('Falta: ' + falta.map(function (r) { return r[1]; }).join(', ') + '.'); q(falta[0][0]).focus(); return ''; }
+        diga(''); return ['PARA GALERIAS'].concat([['Galeria', 'g'], ['Nome', 'n'], ['Site ou Instagram', 's'], ['O que atrapalha', 'q'], ['Conta mais', 'b'], ['Contato', 'c']].map(function (r) { var v = q(r[1]).value.trim(); return v ? r[0] + ': ' + v : ''; })).filter(Boolean).join('\n');
+      };
+      dg.querySelector('.x').onclick = function () { dg.close(); };
+      dg.addEventListener('click', function (ev) { if (ev.target === dg) { var r = dg.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dg.close(); } });
+      dg.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dg, 'galeria', 'Para galerias: ' + q('g').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente responde por onde você deixou contato.'); };
+      dg.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
+    }
+    dg.showModal(); dg.scrollTop = 0;
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#galeria"]');
+    if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
+    ev.preventDefault(); abreG();
+  });
+  if (location.hash === '#galeria' && window.HTMLDialogElement) abreG();
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#divulgue"]');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;

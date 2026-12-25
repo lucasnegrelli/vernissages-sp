@@ -11,7 +11,7 @@ const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const dec = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&#9829;/g, '♥').replace(/&amp;/g, '&');
 const cod = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const codA = s => cod(s).replace(/"/g, '&quot;');
-const PAGS = ['arquivo.html', 'artistas.html', 'editais.html', 'para-artistas.html', 'robo.html', 'exposicoes-em-cartaz.html'];
+const PAGS = ['arquivo.html', 'artistas.html', 'editais.html', 'para-artistas.html', 'para-galerias.html', 'robo.html', 'exposicoes-em-cartaz.html'];
 ['m', 'a', 'casa'].forEach(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => /\.html$/.test(f)).forEach(f => PAGS.push(d + '/' + f)));
 const LOC = { en: 'en', es: 'es' }, falta = {};
 const TEM = new Set(PAGS);

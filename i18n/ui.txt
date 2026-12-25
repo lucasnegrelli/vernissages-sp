@@ -511,3 +511,79 @@ Buscar edital ou organizador…||Search call or organiser…||Buscar convocatori
 ~, em cartaz na agenda\. (.+)||, on view now. $1!||, en cartel ahora. $1!
 ~Não deu para enviar agora\. Tente de novo, ou copie o texto e mande para (.+?)\.?||It could not be sent right now. Try again, or copy the text and send it to $1.||No se pudo enviar ahora. Inténtalo de nuevo, o copia el texto y mándalo a $1.
 Recebido. A gente olha e responde por onde você deixou contato.||Got it. We will take a look and reply using the contact you left.||Recibido. Lo miramos y respondemos por el contacto que dejaste.
+# para galerias
+Para galerias: acervo, sistema e site | Vernissages SP||For galleries: inventory, system and website | Vernissages SP||Para galerías: acervo, sistema y sitio | Vernissages SP
+O acervo da galeria numa busca só, com foto, ficha e preço, site próprio e público do guia de exposições de São Paulo.||Your gallery's inventory in one search, with image, details and price, plus your own website and the audience of São Paulo's exhibition guide.||El acervo de la galería en una sola búsqueda, con foto, ficha y precio, sitio propio y el público de la guía de exposiciones de São Paulo.
+Alguém quase||Someone almost||Alguien casi
+comprou.||bought it.||compró.
+Fez três perguntas e foi embora. A obra era boa. Faltou a resposta na hora.||They asked three questions and left. The work was good. The answer came too late.||Hizo tres preguntas y se fue. La obra era buena. Faltó la respuesta a tiempo.
+Falar com a gente||Talk to us||Habla con nosotros
+As três perguntas||The three questions||Las tres preguntas
+“Tem outra dele?”||“Any more by him?”||“¿Hay otra de él?”
+Tem, e você mostra ali mesmo.||Yes, and you show it right there.||Hay, y la muestras ahí mismo.
+O acervo inteiro numa busca só, no celular: por artista, técnica, medida ou preço.||The whole inventory in one search, on your phone: by artist, medium, size or price.||Todo el acervo en una sola búsqueda, en el celular: por artista, técnica, medida o precio.
+“Me manda a ficha?”||“Can you send me the details?”||“¿Me mandas la ficha?”
+Vai antes de a pessoa sair.||Sent before they reach the door.||Llega antes de que la persona salga.
+Foto, técnica, medida, ano e valor juntos em cada obra. O catálogo sai do mesmo lugar.||Image, medium, size, year and price together for every work. The catalogue comes from the same place.||Foto, técnica, medida, año y precio juntos en cada obra. El catálogo sale del mismo lugar.
+“Vou pensar e te falo.”||“Let me think about it.”||“Lo pienso y te digo.”
+E alguém anotou.||And someone wrote it down.||Y alguien lo anotó.
+Quem foi, qual obra e o dia de chamar de novo. Essa parte a gente está fazendo agora.||Who it was, which work, and when to call back. We are building this part now.||Quién fue, qué obra y qué día volver a llamar. Esa parte la estamos haciendo ahora.
+O que a gente faz||What we do||Lo que hacemos
+Arruma o acervo||We sort the inventory||Ordenamos el acervo
+Foto no celular, preço na planilha, ficha no computador de alguém. A gente junta tudo, trabalhando numa cópia. O original fica como está.||Photos on a phone, prices in a spreadsheet, details on someone's computer. We bring it all together, working on a copy. The originals stay as they are.||Fotos en el celular, precios en la planilla, fichas en la computadora de alguien. Juntamos todo, trabajando en una copia. El original queda como está.
+Faz o sistema||We build the system||Hacemos el sistema
+Obras, artistas e exposições num lugar só, com senha. Preço e dado de cliente ficam ali dentro, nunca no guia.||Works, artists and exhibitions in one place, behind a password. Prices and client data stay in there, never in the guide.||Obras, artistas y exposiciones en un solo lugar, con contraseña. Precios y datos de clientes quedan ahí, nunca en la guía.
+Faz o site||We build the website||Hacemos el sitio
+Desenhado para a sua galeria, no seu domínio. Obra grande, história contada e contato fácil de achar.||Designed for your gallery, on your own domain. Large images, a story well told and contact details that are easy to find.||Diseñado para tu galería, en tu dominio. Obra grande, historia bien contada y contacto fácil de encontrar.
+Traz gente para ver||We bring people in||Traemos gente
+Suas mostras já entram no guia. Quem procura o que fazer em São Paulo chega na sua página e dali na sua porta.||Your shows are already in the guide. People looking for things to do in São Paulo land on your page, and from there at your door.||Tus muestras ya entran en la guía. Quien busca qué hacer en São Paulo llega a tu página y de ahí a tu puerta.
+Páginas de galerias no guia||Gallery pages in the guide||Páginas de galerías en la guía
+~^(\d+) casas já têm página no guia, de graça\. Estar aqui não quer dizer que a casa é cliente\.$||$1 venues already have a page in the guide, for free. Being here does not mean the venue is a client.||$1 espacios ya tienen página en la guía, gratis. Estar aquí no quiere decir que el espacio sea cliente.
+No guia||In the guide||En la guía
+Com a gente||With us||Con nosotros
+Também não||Not here either||Tampoco
+Página da galeria, com endereço, horário e mostras||Gallery page, with address, hours and shows||Página de la galería, con dirección, horario y muestras
+Mostras na agenda||Shows in the listings||Muestras en la agenda
+Link para a página de cada artista||Link to each artist's page||Enlace a la página de cada artista
+Acervo organizado, com foto, ficha e preço||Inventory in order, with image, details and price||Acervo ordenado, con foto, ficha y precio
+Busca por artista, técnica, medida e preço||Search by artist, medium, size and price||Búsqueda por artista, técnica, medida y precio
+Site próprio, no seu domínio||Your own website, on your domain||Sitio propio, en tu dominio
+Destaque na agenda||Priority in the listings||Destaque en la agenda
+Dá para fazer só uma parte. O valor depende do tamanho do acervo, e você sabe quanto é antes de começar.||You can take just one part. The price depends on the size of the inventory, and you know it before we start.||Se puede hacer solo una parte. El valor depende del tamaño del acervo, y lo sabes antes de empezar.
+Como a gente trabalha||How we work||Cómo trabajamos
+Conversa||We talk||Conversamos
+Você mostra como é hoje e conta onde a venda trava. Pode vir do jeito que está, ninguém vai reparar.||You show us how things are today and where sales get stuck. Come as you are, nobody minds the mess.||Muestras cómo es hoy y cuentas dónde se traba la venta. Ven como estés, nadie se va a fijar.
+Primeiro o que mais custa||What costs most comes first||Primero lo que más cuesta
+Um problema de cada vez, com prazo e valor combinados antes.||One problem at a time, with deadline and price agreed beforehand.||Un problema a la vez, con plazo y valor acordados antes.
+Tudo no seu nome||Everything in your name||Todo a tu nombre
+Domínio, contas e arquivos são da galeria. A equipe aprende a usar e fica com o manual.||Domain, accounts and files belong to the gallery. Your team learns to use it and keeps the manual.||Dominio, cuentas y archivos son de la galería. El equipo aprende a usarlo y se queda con el manual.
+Cliente aparece antes na agenda?||Do clients come first in the listings?||¿Los clientes aparecen antes en la agenda?
+Não. A agenda não se compra. A regra é a mesma para quem trabalha com a gente e para quem não trabalha.||No. The listings are not for sale. The rule is the same whether you work with us or not.||No. La agenda no se compra. La regla es la misma para quien trabaja con nosotros y para quien no.
+Minha galeria já está no guia?||Is my gallery already in the guide?||¿Mi galería ya está en la guía?
+Provavelmente. Procure o nome na||Probably. Look for it in the||Probablemente. Busca el nombre en la
+lista de espaços||list of venues||lista de espacios
+. Se tem algo errado, a correção é de graça.||. If something is wrong, corrections are free.||. Si algo está mal, la corrección es gratis.
+Tem inteligência artificial?||Is there AI in it?||¿Tiene inteligencia artificial?
+Só se você quiser. Dá para ligar o acervo ao Claude e pedir um orçamento ou um catálogo por escrito. Ele consulta, não altera nada, e a equipe confere antes de mandar. A conta do Claude é da galeria e paga à parte.||Only if you want it. You can connect the inventory to Claude and ask in writing for a quote or a catalogue. It reads, changes nothing, and your team checks before sending. The Claude account is the gallery's and paid separately.||Solo si quieres. Se puede conectar el acervo a Claude y pedir por escrito un presupuesto o un catálogo. Consulta, no cambia nada, y el equipo revisa antes de enviar. La cuenta de Claude es de la galería y se paga aparte.
+Quem vê os meus preços?||Who sees my prices?||¿Quién ve mis precios?
+Quem você der a senha. O guia só mostra o que a galeria já divulga.||Whoever you give the password to. The guide only shows what the gallery already makes public.||A quien le des la contraseña. La guía solo muestra lo que la galería ya divulga.
+Já tenho site. Serve?||I already have a website. Does it work?||Ya tengo sitio. ¿Sirve?
+Serve. Se ele é bom, a gente cuida só do acervo.||It does. If it is good, we only take care of the inventory.||Sirve. Si es bueno, nos ocupamos solo del acervo.
+E se eu quiser sair?||What if I want to leave?||¿Y si quiero salir?
+Leva tudo. Fotos, fichas e planilhas são suas.||You take everything. Photos, details and spreadsheets are yours.||Te llevas todo. Fotos, fichas y planillas son tuyas.
+Qual foi a última que você quase vendeu?||What was the last one you almost sold?||¿Cuál fue la última que casi vendiste?
+Contar pra gente||Tell us||Cuéntanos
+O que a gente faz para galerias||What we do for galleries||Lo que hacemos para galerías
+Conta pra gente||Tell us about it||Cuéntanos
+Galeria ou espaço||Gallery or venue||Galería o espacio
+Site ou Instagram||Website or Instagram||Sitio o Instagram
+O que mais atrapalha hoje?||What gets in the way most today?||¿Qué es lo que más estorba hoy?
+Achar obra, ficha e preço na hora||Finding work, details and price on the spot||Encontrar obra, ficha y precio en el momento
+Não ter site, ou ter um site ruim||No website, or a bad one||No tener sitio, o tener uno malo
+Arquivos espalhados||Scattered files||Archivos dispersos
+Perder o contato de quem se interessou||Losing track of interested buyers||Perder el contacto de quien se interesó
+Outra coisa||Something else||Otra cosa
+Quer contar mais? (opcional)||Want to say more? (optional)||¿Quieres contar más? (opcional)
+Não mande senha nem planilha por aqui. Isso fica para a conversa.||Please don't send passwords or spreadsheets here. That is for the conversation.||No mandes contraseñas ni planillas por aquí. Eso queda para la conversación.
+Recebido. A gente responde por onde você deixou contato.||Got it. We will reply through the contact you left.||Recibido. Respondemos por el contacto que dejaste.
+Na mesma casa||At the same gallery||En la misma casa
