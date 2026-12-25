@@ -166,7 +166,34 @@ async function fotoDaObra(imgs) {
   return '';
 }
 
+/* --fotos (25/12/2026): só completa a foto de mostra que JÁ está no dados.js sem imagem. Troca o passo que chamava o
+   Claude no instagram-fotos.yml. O post tem de citar o título inteiro ou o nome completo do artista e ser carrossel:
+   a capa é quase sempre convite, e convite com foto ao fundo passa pelo flyer.js. */
+async function fotos() {
+  let posts = [];
+  try { posts = JSON.parse(fs.readFileSync(path.join(RAIZ, 'PENDENTE', 'instagram-fotos.json'), 'utf8')); } catch (e) { console.log('sem posts para ler'); return; }
+  const { txt, D } = carregar(), linhas = txt.split('\n'), usadas = new Set();
+  const plano = s => ' ' + norm(limpa(s)).replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  let n = 0;
+  for (const e of D.expos || []) {
+    if (e.img || (e.fim && e.fim < HOJE)) continue;
+    const chaves = [e.t.split(' — ')[0], ...String(e.a || '').split(/,| e /)].map(plano).filter(c => c.trim().length >= 8);
+    const meus = posts.filter(p => p.venue === e.v && (p.imagens || []).length > 1 && !usadas.has(p.url) && chaves.some(c => plano(p.legenda).includes(c)));
+    for (const p of meus) {
+      const img = await fotoDaObra(p.imagens);
+      if (!img) continue;
+      const i = linhas.findIndex(l => l.startsWith('{t:"' + aspas(e.t) + '"') && l.includes('v:"' + aspas(e.v) + '"') && l.includes('img:""'));
+      if (i < 0) break;
+      linhas[i] = linhas[i].replace('img:""', () => 'img:"' + aspas(img) + '"').replace('cred:""', () => 'cred:"' + aspas('Cortesia ' + e.v) + '"');
+      usadas.add(p.url); n++; console.log(`  FOTO  ${e.v}: ${e.t} · ${p.url}`); break;
+    }
+  }
+  console.log(`instagram-mostras --fotos: ${posts.length} post(s), ${n} mostra(s) com foto`);
+  if (n && !SECO) fs.writeFileSync(DADOS, linhas.join('\n'));
+}
+
 async function main() {
+  if (argv.includes('--fotos')) return fotos();
   let posts = [];
   try { posts = JSON.parse(fs.readFileSync(ENTRADA, 'utf8')); } catch (e) { console.log('sem ' + path.relative(RAIZ, ENTRADA)); return; }
   const { txt, D } = carregar();

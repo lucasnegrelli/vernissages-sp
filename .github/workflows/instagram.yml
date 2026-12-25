@@ -66,6 +66,8 @@ jobs:
         id: raspa
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
         run: |
           ARGS="--dias ${{ github.event.inputs.dias || '10' }}"
           if [ -n "${{ github.event.inputs.so }}" ]; then ARGS="$ARGS --so ${{ github.event.inputs.so }}"; fi

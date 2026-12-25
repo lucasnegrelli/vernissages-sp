@@ -44,6 +44,8 @@ jobs:
       - name: Varrer os perfis
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
         run: node radar-ig.js --dias ${{ inputs.dias || 6 }} --por-perfil ${{ inputs.por_perfil || 10 }} | tee /tmp/radar-ig.log
 
       - name: Commitar e pedir o build

@@ -519,7 +519,7 @@ comprou.||bought it.||compró.
 Fez três perguntas e foi embora. A obra era boa. Faltou a resposta na hora.||They asked three questions and left. The work was good. The answer came too late.||Hizo tres preguntas y se fue. La obra era buena. Faltó la respuesta a tiempo.
 Falar com a gente||Talk to us||Habla con nosotros
 As três perguntas||The three questions||Las tres preguntas
-“Tem outra dele?”||“Any more by him?”||“¿Hay otra de él?”
+“Tem outra dele?”||“Any more like this?”||“¿Hay otra de él?”
 Tem, e você mostra ali mesmo.||Yes, and you show it right there.||Hay, y la muestras ahí mismo.
 O acervo inteiro numa busca só, no celular: por artista, técnica, medida ou preço.||The whole inventory in one search, on your phone: by artist, medium, size or price.||Todo el acervo en una sola búsqueda, en el celular: por artista, técnica, medida o precio.
 “Me manda a ficha?”||“Can you send me the details?”||“¿Me mandas la ficha?”
@@ -587,3 +587,31 @@ Quer contar mais? (opcional)||Want to say more? (optional)||¿Quieres contar má
 Não mande senha nem planilha por aqui. Isso fica para a conversa.||Please don't send passwords or spreadsheets here. That is for the conversation.||No mandes contraseñas ni planillas por aquí. Eso queda para la conversación.
 Recebido. A gente responde por onde você deixou contato.||Got it. We will reply through the contact you left.||Recibido. Respondemos por el contacto que dejaste.
 Na mesma casa||At the same gallery||En la misma casa
+Perguntou o preço, pediu a ficha, disse que voltava. Não voltou.||Asked the price, wanted the details, said they would be back. They never came.||Preguntó el precio, pidió la ficha, dijo que volvía. No volvió.
+O que as pessoas perguntam||What people ask||Lo que la gente pregunta
+Tem. Você acha no celular e mostra ali, com a pessoa ainda na frente da parede.||There are. You find them on your phone and show them right there, while the person is still in front of the wall.||Hay. La encuentras en el celular y la muestras ahí, con la persona todavía frente a la pared.
+Vai na hora. Foto, técnica, medida, ano e valor já estão juntos. Ninguém precisa esperar a segunda-feira.||It goes out right away. Image, medium, size, year and price are already together. Nobody has to wait until Monday.||Sale en el momento. Foto, técnica, medida, año y precio ya están juntos. Nadie tiene que esperar al lunes.
+Fica anotado quem foi, qual obra e o dia de chamar de novo. Essa parte a gente ainda está fazendo.||Who it was, which work and when to call back, all written down. We are still building this part.||Queda anotado quién fue, qué obra y qué día volver a llamar. Esa parte todavía la estamos haciendo.
+Junta o que está espalhado||We gather what is scattered||Juntamos lo que está disperso
+A foto está no celular de um, o preço na planilha de outro, a ficha num computador que ninguém mais liga. A gente trabalha numa cópia. O original ninguém mexe.||The photo is on one phone, the price in someone else's spreadsheet, the details on a computer nobody turns on. We work on a copy. Nobody touches the originals.||La foto está en el celular de uno, el precio en la planilla de otro, la ficha en una computadora que ya nadie enciende. Trabajamos en una copia. El original nadie lo toca.
+Põe numa busca só||We put it in one search||Lo ponemos en una sola búsqueda
+Por artista, técnica, medida ou preço. Abre com senha. O que é da galeria fica ali dentro e não aparece no guia.||By artist, medium, size or price. It opens with a password. What belongs to the gallery stays in there and never shows in the guide.||Por artista, técnica, medida o precio. Se abre con contraseña. Lo que es de la galería queda ahí dentro y no aparece en la guía.
+Faz um site com a sua cara||We make a website that looks like you||Hacemos un sitio con tu cara
+No seu domínio, com obra grande e contato fácil de achar. Já tem um bom? Fica com ele.||On your domain, with large images and contact details that are easy to find. Already have a good one? Keep it.||En tu dominio, con obra grande y contacto fácil de encontrar. ¿Ya tienes uno bueno? Quédate con él.
+Quem procura o que ver em São Paulo encontra as suas mostras aqui, com o endereço e a rota até a porta.||People looking for something to see in São Paulo find your shows here, with the address and the way to your door.||Quien busca qué ver en São Paulo encuentra tus muestras aquí, con la dirección y la ruta hasta la puerta.
+O guia continua de graça||The guide stays free||La guía sigue siendo gratis
+Página da galeria, mostras na agenda e link para os artistas são de todo mundo. A gente cobra pelo trabalho no acervo, na busca e no site. Aparecer antes dos outros não está à venda, nem para cliente.||The gallery page, shows in the listings and links to artists are for everyone. We charge for the work on the inventory, the search and the website. Coming before the others is not for sale, not even to clients.||La página de la galería, las muestras en la agenda y el enlace a los artistas son de todos. Cobramos por el trabajo en el acervo, la búsqueda y el sitio. Aparecer antes que los demás no está en venta, ni para clientes.
+Como começa||How it starts||Cómo empieza
+Você conta onde trava||You tell us where it gets stuck||Cuentas dónde se traba
+Pode mostrar a bagunça. Toda galeria tem uma.||Show us the mess. Every gallery has one.||Puedes mostrar el desorden. Toda galería tiene uno.
+A gente pega um problema||We take one problem||Tomamos un problema
+O que mais custa vem primeiro. Prazo e valor você sabe antes, e dá para parar nele.||The costliest one comes first. You know the deadline and the price beforehand, and you can stop there.||El que más cuesta va primero. El plazo y el valor los sabes antes, y puedes parar ahí.
+Fica com você||It stays with you||Queda contigo
+Domínio, contas e arquivos no nome da galeria. A equipe aprende a mexer sem a gente.||Domain, accounts and files in the gallery's name. Your team learns to run it without us.||Dominio, cuentas y archivos a nombre de la galería. El equipo aprende a usarlo sin nosotros.
+Quanto custa?||How much is it?||¿Cuánto cuesta?
+Depende do tamanho do acervo e do que você quer arrumar. A conversa é de graça e o valor vem por escrito.||It depends on the size of the inventory and what you want to fix. The conversation is free and the price comes in writing.||Depende del tamaño del acervo y de lo que quieras ordenar. La conversación es gratis y el valor va por escrito.
+Leva tudo: fotos, fichas e planilhas.||You take everything: photos, details and spreadsheets.||Te llevas todo: fotos, fichas y planillas.
+Só se você quiser. Dá para ligar o acervo ao Claude e pedir um orçamento por escrito. Ele lê e não altera nada. A conta é da galeria, paga à parte.||Only if you want it. You can connect the inventory to Claude and ask for a quote in writing. It reads and changes nothing. The account is the gallery's, paid separately.||Solo si quieres. Se puede conectar el acervo a Claude y pedir un presupuesto por escrito. Lee y no altera nada. La cuenta es de la galería y se paga aparte.
+Tem coisa errada na minha página||Something is wrong on my page||Hay algo mal en mi página
+Ache a galeria na||Find the gallery in the||Busca la galería en la
+e mande a correção. É de graça e não precisa contratar nada.||and send the correction. It is free and you don't have to hire anything.||y manda la corrección. Es gratis y no hay que contratar nada.

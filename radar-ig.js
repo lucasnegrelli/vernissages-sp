@@ -108,6 +108,8 @@ function lerPosts(posts, perfis) {
 }
 
 async function buscarApify(handles) {
+  const oficial = require('./ig-oficial.js');
+  if (oficial.ligado()) return oficial.buscar(handles, { dias: DIAS, limite: POR_PERFIL });
   const token = process.env.APIFY_TOKEN;
   if (!token) { console.error('Falta APIFY_TOKEN (gh secret set APIFY_TOKEN).'); process.exit(2); }
   const r = await fetch('https://api.apify.com/v2/acts/apify~instagram-post-scraper/run-sync-get-dataset-items?timeout=280', {

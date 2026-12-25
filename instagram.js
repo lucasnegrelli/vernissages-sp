@@ -49,6 +49,7 @@
 const fs = require('fs');
 const path = require('path');
 
+const oficial = require('./ig-oficial.js');
 const RAIZ = __dirname;
 const VISTOS = path.join(RAIZ, 'INSTAGRAM-VISTOS.json');
 const DIR_PEND = path.join(RAIZ, 'PENDENTE');
@@ -81,6 +82,8 @@ function venues() {
 
 async function buscarApify(handles, opc) {
   const o = opc || {};
+  /* 25/12/2026: com os segredos IG_LEITURA_*, lê de graça pela API oficial; sem eles, segue pelo Apify */
+  if (oficial.ligado()) return oficial.buscar(handles, { dias: o.dias || DIAS, limite: o.limite || POR_PERFIL });
   const token = process.env.APIFY_TOKEN;
   if (!token) {
     console.error('Falta APIFY_TOKEN. Crie a conta em apify.com, copie o token em Settings > API & Integrations\n' +
@@ -233,6 +236,7 @@ async function faltantes() {
   }
   fs.mkdirSync(DIR_PEND, { recursive: true });
   fs.writeFileSync(path.join(DIR_PEND, 'INSTAGRAM-FOTOS.md'), s);
+  gravar(path.join(DIR_PEND, 'instagram-fotos.json'), posts);   // para o instagram-mostras.js --fotos
   console.log(posts.length + ' posts -> PENDENTE/INSTAGRAM-FOTOS.md');
   if (quebrados.length) console.log('Perfis que não abriram (' + quebrados.length + '):\n  ' + quebrados.join('\n  '));
 }
