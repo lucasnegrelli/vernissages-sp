@@ -23,6 +23,7 @@ function dicUI(L) {
 }
 /* endereço de página interna ganha o prefixo da língua; imagem, script e página só em português ficam como estão */
 function troca(h, L) {
+  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas)\/.*)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
   const m = /^(?:https:\/\/vernissagessp\.com\.br)?\/?([^?#]*)([?#].*)?$/.exec(h);
   if (!m || (/^[a-z]+:/i.test(h) && h.indexOf(SITE) !== 0) || h[0] === '#') return h;
   if (m[1] === '' || TEM.has(decodeURI(m[1]))) return SITE + '/' + L + '/' + m[1] + (m[2] || '');
@@ -94,7 +95,7 @@ function main() {
     fs.writeFileSync(path.join(dir, 'textos.js'), 'window.VSP_TEXTOS=' + JSON.stringify(hom) + ';');
     const tela = `<script src="/${L}/tela.js?${hash(js)}"></script>`;
     for (const rel of PAGS) {
-      const orig = ler(rel); let h = orig;
+      const orig = ler(rel); let h = orig; if (/<body data-mudou/.test(orig)) continue; /* já é atalho para o nacional */
       const titulo = dec(/<title>([^<]*)/.exec(h)[1]), des = dec((/<meta name="description" content="([^"]*)"/.exec(h) || [, ''])[1]);
       const nt = t(titulo), nd = descricao(des, h, t, rel, L); if (nt === titulo && / em | de /.test(titulo) && !/^(m|a)\//.test(rel)) falta['TÍTULO ' + titulo] = 1;
       if (nd === des) falta['DESC ' + rel + ' ' + des] = 1;

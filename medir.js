@@ -16,7 +16,7 @@
     escoa.on = 1; try { g.count(fila.shift()); } catch (e) {}
     setTimeout(function () { escoa.on = 0; escoa(); }, 400);
   }
-  var p = location.pathname.replace(/^\/(en|es)(?=\/)/, '').replace(/^\/|\.html$/g, ''), pag = !p || p === 'index' ? 'home' : /^m\//.test(p) ? 'mostra' : /^a\//.test(p) ? 'artista' : /^casa\//.test(p) ? 'casa' : p;
+  var p = location.pathname.replace(/^\/(en|es)(?=\/)/, '').replace(/^\/|\/$|\.html$/g, ''), pag = !p || p === 'index' ? 'home' : /^m\//.test(p) ? 'mostra' : /^a\//.test(p) ? 'artista' : /^casa\//.test(p) ? 'casa' : p;
   var seg = 0, marcos = { 10: '10s', 30: '30s', 60: '1min', 180: '3min' };
   setInterval(function () { if (document.visibilityState !== 'visible') return; seg++; if (marcos[seg]) manda('tempo-' + pag + '-' + marcos[seg]); }, 1000);
   addEventListener('scroll', function () {

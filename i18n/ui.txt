@@ -86,7 +86,7 @@ ingresso a confirmar||ticket price to be confirmed||entrada por confirmar
 # 404
 Página não encontrada | Vernissages SP||Page not found | Vernissages SP||Página no encontrada | Vernissages SP
 # editais
-Editais, residências e chamadas para artistas em São Paulo | Vernissages SP||Open calls, residencies and grants for artists in São Paulo | Vernissages SP||Convocatorias, residencias y becas para artistas en São Paulo | Vernissages SP
+Editais, residências e chamadas para artistas | Vernissages SP||Open calls, residencies and grants for artists | Vernissages SP||Convocatorias, residencias y becas para artistas | Vernissages SP
 O que está aberto para artista, do prazo mais curto ao mais longo. Nunca expôs? Tem chamada para você também.||What is open to artists, from the closest deadline to the furthest. Never exhibited? There are calls for you too.||Lo que está abierto para artistas, del plazo más corto al más largo. ¿Nunca expusiste? También hay convocatorias para ti.
 Todos||All||Todas
 Todas||All||Todas
@@ -414,7 +414,7 @@ título, espaço e ano||title, venue and year||título, espacio y año
 O seu trabalho, em uma ou duas frases||Your work, in one or two sentences||Tu trabajo, en una o dos frases
 Link das imagens ou do seu site||Link to images or to your website||Enlace de las imágenes o de tu sitio
 Seu e-mail ou WhatsApp||Your email or WhatsApp||Tu correo o WhatsApp
-As obras são minhas, ou represento quem as fez, e autorizo o Vernissages SP a publicar as imagens na página.||The works are mine, or I represent whoever made them, and I authorise Vernissages SP to publish the images on the page.||Las obras son mías, o represento a quien las hizo, y autorizo a Vernissages SP a publicar las imágenes en la página.
+As obras são minhas, ou represento quem as fez, e autorizo o Vernissages a publicar as imagens na página.||The works are mine, or I represent whoever made them, and I authorise Vernissages to publish the images on the page.||Las obras son mías, o represento a quien las hizo, y autorizo a Vernissages a publicar las imágenes en la página.
 Título, ano, técnica e medida de cada obra podem ir na descrição ou depois. Você vê a página antes de ela ir para o ar.||Title, year, medium and size of each work can go in the description or later. You see the page before it goes live.||Título, año, técnica y medidas de cada obra pueden ir en la descripción o después. Ves la página antes de que se publique.
 Ajuda com edital||Help with an open call||Ayuda con una convocatoria
 Seu nome||Your name||Tu nombre
@@ -480,7 +480,7 @@ Acervo de exposições em São Paulo | Vernissages SP||Archive of exhibitions in
 Artistas com exposições em São Paulo | Vernissages SP||Artists with exhibitions in São Paulo | Vernissages SP||Artistas con exposiciones en São Paulo | Vernissages SP
 ~Índice de (\d+) artistas .*||$1 artists with shows at galleries and museums in São Paulo, and where each one has exhibited.||$1 artistas con muestras en galerías y museos de São Paulo, y dónde expuso cada uno.
 ~(\d+) editais, residências, prêmios e chamadas .*||$1 open calls, residencies and prizes for visual artists, curators and collectives, from the closest deadline to the furthest. Who can apply and the official link.||$1 convocatorias, residencias y premios para artistas visuales, curadores y colectivos, del plazo más corto al más largo. Quién puede inscribirse y enlace oficial.
-Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.||Have a page with your works, bio and CV in São Paulo's exhibition guide. Free and full versions.||Ten una página con tus obras, bio y currículum en la guía de exposiciones de São Paulo. Versión gratis y versión completa.
+Tenha uma página com suas obras, bio e currículo no Vernissages. Versão grátis e versão completa.||Have a page with your works, bio and CV on Vernissages. Free and full versions.||Ten una página con tus obras, bio y currículum en Vernissages. Versión gratis y versión completa.
 O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.||What the Vernissages SP bot reads on museum and gallery websites, how to allow it, correct information or opt out.||Qué lee el robot de Vernissages SP en los sitios de museos y galerías, cómo permitir el acceso, corregir un dato o pedir salir.
 Exposições em cartaz em São Paulo hoje | Vernissages SP||Exhibitions in São Paulo today | Vernissages SP||Exposiciones en São Paulo hoy | Vernissages SP
 ~(\d+) exposições em cartaz em (\d+) museus, .*Atualizado em (.+)\.||$1 exhibitions on view at $2 museums, galleries and cultural centres in São Paulo: dates, address and artists. Updated $3!.||$1 exposiciones en cartel en $2 museos, galerías y centros culturales de São Paulo: fechas, dirección y artistas. Actualizado el $3!.

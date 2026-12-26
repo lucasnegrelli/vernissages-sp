@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RAIZ = process.cwd();
-const SITE = 'https://vernissagessp.com.br';
+const SITE = 'https://vernissagessp.com.br', BR = 'https://vernissages.com.br'; /* Editais, Para galerias e Para artistas moram no nacional (nacional.js) */
 const HOJE = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10); // fuso de SP
 
 /* ---------- carrega dados.js ---------- */
@@ -330,7 +330,7 @@ function paginaParaGalerias(acervo, casas) {
   const oferta = (nome, ganho, ps, pede, nota) => `<div><h3>${nome}</h3><div><p class="g">${ganho}</p>${ps.map(t => `<p>${t}</p>`).join('')}${pede ? `<ul>${pede.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${nota ? `<p>${nota}</p>` : ''}</div></div>`;
   const corpo = `<div class="pa pg">
 <h1 class="pa-t">Alguém quase<br>comprou.</h1>
-<div class="pa-i"><p class="ab">Perguntou o preço na abertura. A ficha ficou para segunda. Na segunda, a vontade já tinha passado.</p><p class="pa-a"><a class="ok" href="${SITE}/para-galerias.html#galeria">Quero resolver isso</a></p></div>
+<div class="pa-i"><p class="ab">Perguntou o preço na abertura. A ficha ficou para segunda. Na segunda, a vontade já tinha passado.</p><p class="pa-a"><a class="ok" href="${BR}/para-galerias/#galeria">Quero resolver isso</a></p></div>
 ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de galerias no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>
 <p class="pg-n">${n} casas já têm página no guia, de graça. Estar aqui não quer dizer que a casa é cliente.</p>` : ''}
 <section class="pg-q"><h2>Acontece aí?</h2>
@@ -349,7 +349,7 @@ ${oferta('Gente na porta', 'Quem está decidindo o que ver já está aqui.', ['S
 <section class="pa-x"><h2>A próxima parte</h2><p>Quem se interessou, por qual obra, e o que já está reservado ou vendido. Estamos construindo agora. Quem entrar nesta fase ajuda a decidir como funciona.</p></section>
 <section class="pa-c"><h2>Como começa</h2><ol><li><b>Você mostra a bagunça</b>Toda galeria tem uma. A primeira conversa é de graça e sem compromisso.</li><li><b>A gente pega um problema</b>O que mais custa vem primeiro. Prazo e valor saem por escrito antes de começar, e dá para parar nele.</li><li><b>Fica com você</b>Domínio, contas e arquivos no nome da galeria. A equipe aprende a mexer sem a gente.</li></ol></section>
 <section class="pa-c"><h2>Perguntas</h2><dl class="pa-l"><div><dt>Quanto custa?</dt><dd>Depende do tamanho do acervo e de quais partes você quer. Dá para começar por uma só.</dd></div><div><dt>Quanto trabalho dá para a minha equipe?</dt><dd>Uma conversa no começo e alguém para tirar dúvida quando aparecer obra sem ficha. O resto é com a gente.</dd></div><div><dt>Quem vê os meus preços?</dt><dd>Só quem você der a senha. O guia mostra o que a galeria já divulga.</dd></div><div><dt>Sou obrigado a usar IA?</dt><dd>Não. A busca e o site funcionam sem ela.</dd></div><div><dt>Já tenho site ou programa de acervo. Serve?</dt><dd>Serve. Se está bom, fica. A gente cuida só do que falta.</dd></div><div><dt>Cliente aparece antes na agenda?</dt><dd>Não. A agenda não se compra, e a regra vale para todo mundo.</dd></div><div><dt>E se eu quiser sair?</dt><dd>Leva tudo: fotos, fichas e planilhas.</dd></div><div><dt>Tem coisa errada na minha página</dt><dd>Ache a galeria na <a href="${SITE}/#espacos">lista de espaços</a> e mande a correção. É de graça e não precisa contratar nada.</dd></div></dl></section>
-<section class="pf-p"><h2>Qual foi a última que você quase vendeu?</h2><p><a href="${SITE}/para-galerias.html#galeria">Contar pra gente</a></p></section>
+<section class="pf-p"><h2>Qual foi a última que você quase vendeu?</h2><p><a href="${BR}/para-galerias/#galeria">Contar pra gente</a></p></section>
 </div>`;
   return pagina({ titulo: 'Para galerias: acervo, sistema e site | Vernissages SP', desc: 'Foto, ficha e preço de cada obra na mão, na hora em que alguém pergunta. Acervo arrumado, busca, conexão com IA e site para galerias de arte.', foto: cart('para-galerias', { nome: 'Alguém quase comprou.', sub: ['Para galerias'] , vez: 1 }, ...vitrine), canonical: `${SITE}/para-galerias.html`, corpo, scripts: FILA_JS, wide: true, ogTipo: 'website' });
 }
@@ -371,7 +371,7 @@ function paginaParaArtistas(acervo) {
   const slide = x => `<a href="${SITE}/a/${x.k}.html" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
   const corpo = `<div class="pa">
 <h1 class="pa-t">A mostra acaba.<br>A página fica.</h1>
-<div class="pa-i"><p class="ab">Você passa um ano fazendo e a exposição dura dois meses. Aqui o trabalho continua aberto, grande na tela, com o seu nome na porta.</p><p class="pa-a"><a class="ok" href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></div>
+<div class="pa-i"><p class="ab">Você passa um ano fazendo e a exposição dura dois meses. Aqui o trabalho continua aberto, grande na tela, com o seu nome na porta.</p><p class="pa-a"><a class="ok" href="${BR}/para-artistas/#portfolio">Quero minha página</a></p></div>
 ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de artistas no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>` : ''}
 <section class="pa-c"><h2>O que tem lá dentro</h2><dl class="pa-l"><div><dt>Uma parede só sua</dt><dd>As obras ficam lado a lado, na mesma altura, inteiras. Nada escrito por cima. A página pega a cor de cada uma.</dd></div><div><dt>Onde ver de perto</dt><dd>Se você está em cartaz, aparece o endereço, a rota e o último dia. Fechou, a gente tira.</dd></div><div><dt>Você, em português</dt><dd>Sem texto de parede que ninguém entende. É a explicação que você daria para uma visita no ateliê.</dd></div><div><dt>O caminho até aqui</dt><dd>Mostras, bienais, prêmios, coleções. O que tiver link, leva até lá.</dd></div></dl></section>
 <section class="pa-x"><h2>A agenda não se compra</h2><p>Ninguém paga para entrar na agenda, nem para aparecer antes dos outros. Com página ou sem página, a regra é igual para todo mundo.</p></section>
@@ -381,11 +381,11 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 </tbody></table>
 <p>A completa está começando agora, com poucos artistas por vez. Se tiver custo, você sabe quanto é antes de decidir.</p></section>
 <section class="pa-c"><h2>Do ateliê para o ar</h2><ol><li><b>Você manda o que tem</b>Fotos boas, a ficha de cada obra e umas linhas sobre você. O currículo vai do jeito que estiver.</li><li><b>A gente monta</b>Escreve, organiza e desenha. Antes, confirma que é você mesmo.</li><li><b>Você vê primeiro</b>Não gostou de uma frase ou de uma foto? Muda. Só vai para o ar com o seu ok.</li></ol></section>
-<section class="pa-c"><h2>Perguntas</h2><dl class="pa-l"><div><dt>Nunca expus. Posso ter uma?</dt><dd>Por enquanto a página é de quem já mostrou o trabalho em algum lugar. Vale ateliê aberto, feira e coletiva entre amigos. Ainda não rolou? <a href="${SITE}/editais.html">Comece por estes editais</a>, que a gente ajuda.</dd></div><div><dt>Será que eu já estou no guia?</dt><dd>Pode ser. São ${nArt} artistas. <a href="${SITE}/artistas.html">Procure seu nome</a>. Se a página já existe, é só completar.</dd></div><div><dt>As fotos continuam minhas?</dt><dd>Sempre. Você autoriza só o Vernissages, e o crédito sai como você mandar.</dd></div><div><dt>Tenho galeria. Tem problema?</dt><dd>Nenhum. Ela aparece com link e, se preferir, o contato é o dela.</dd></div><div><dt>Dá para mudar depois?</dt><dd>Dá. Trocar obra, corrigir texto ou tirar tudo do ar, quando quiser.</dd></div><div><dt>Quem fez as páginas que aparecem aqui?</dt><dd>A gente, com informação pública e foto de divulgação, sempre com crédito e link. Se o artista quiser trocar ou tirar, é só falar.</dd></div></dl></section>
-<section class="pf-p"><h2>Bora montar a sua?</h2><p><a href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></section>
+<section class="pa-c"><h2>Perguntas</h2><dl class="pa-l"><div><dt>Nunca expus. Posso ter uma?</dt><dd>Por enquanto a página é de quem já mostrou o trabalho em algum lugar. Vale ateliê aberto, feira e coletiva entre amigos. Ainda não rolou? <a href="${BR}/editais/">Comece por estes editais</a>, que a gente ajuda.</dd></div><div><dt>Será que eu já estou no guia?</dt><dd>Pode ser. São ${nArt} artistas. <a href="${SITE}/artistas.html">Procure seu nome</a>. Se a página já existe, é só completar.</dd></div><div><dt>As fotos continuam minhas?</dt><dd>Sempre. Você autoriza só o Vernissages, e o crédito sai como você mandar.</dd></div><div><dt>Tenho galeria. Tem problema?</dt><dd>Nenhum. Ela aparece com link e, se preferir, o contato é o dela.</dd></div><div><dt>Dá para mudar depois?</dt><dd>Dá. Trocar obra, corrigir texto ou tirar tudo do ar, quando quiser.</dd></div><div><dt>Quem fez as páginas que aparecem aqui?</dt><dd>A gente, com informação pública e foto de divulgação, sempre com crédito e link. Se o artista quiser trocar ou tirar, é só falar.</dd></div></dl></section>
+<section class="pf-p"><h2>Bora montar a sua?</h2><p><a href="${BR}/para-artistas/#portfolio">Quero minha página</a></p></section>
 </div>`;
   const scripts = FILA_JS;
-  return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.', foto: cart('para-artistas', { nome: 'A mostra acaba. A página fica.', sub: ['Para artistas'] , vez: 0 }, ...vitrine), canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
+  return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no Vernissages. Versão grátis e versão completa.', foto: cart('para-artistas', { nome: 'A mostra acaba. A página fica.', sub: ['Para artistas'] , vez: 0 }, ...vitrine), canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
 }
 
 /* página do artista: mesma casca da casa (nome de margem a margem que vira o logo), começa branca, a cor vem da obra e o fim é preto.
@@ -450,7 +450,7 @@ ${resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(v
 ${(p.cv || []).length ? `<section class="az-v"><h2 class="sc">Trajetória</h2><ol>${p.cv.map(([a, t, o]) => `<li><span>${esc(a)}</span><b>${noGuia(t)}</b><i>${lugar(o || '')}</i></li>`).join('')}</ol></section>` : ''}
 ${(p.colecoes || []).length ? `<section class="az-c"><h2 class="sc">Está nas coleções</h2><p>${p.colecoes.map(x => `<span>${lugar(x)}</span>`).join('')}</p></section>` : ''}
 ${naGaleria}
-${cheio ? '' : `<p class="cz-f">Esta página é sua? <a href="${SITE}/para-artistas.html#portfolio" data-artista="${esc(at.nome)}">Mande obras e corrija os dados</a></p>`}
+${cheio ? '' : `<p class="cz-f">Esta página é sua? <a href="${BR}/para-artistas/#portfolio" data-artista="${esc(at.nome)}">Mande obras e corrija os dados</a></p>`}
 ${(p.fontes || []).length && !cheio ? `<p class="az-f">Fontes: ${p.fontes.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join(', ')}</p>` : ''}
 </div>
 </div>`;
@@ -551,7 +551,7 @@ ${grupos[l].map(link).join('\n')}
 </ul></section>`).join('\n')}
 <p class="at-n" id="nada" hidden>Ninguém com esse nome por aqui ainda.</p>
 </div>
-<p class="cz-f">É artista? <a href="${SITE}/para-artistas.html">Tenha a sua página</a></p>`;
+<p class="cz-f">É artista? <a href="${BR}/para-artistas/">Tenha a sua página</a></p>`;
 
   const scripts = `<script>
 (function(){
@@ -597,13 +597,15 @@ function estadoEdital(ed) {
 }
 
 /* radar: o que a busca automática achou (sites de arte e Instagram). Fora do prazo some sozinho. */
+/* links que não abrem mais ou que dizem que encerrou (links-editais.js confere todo dia) */
+const MORTOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'radar/links-mortos.json'), 'utf8')); } catch (_) { return {}; } })(), linkVivo = l => !(MORTOS[l] && MORTOS[l].fora);
 function carregarRadar() {
   const out = [];
   for (const [arq, via] of [['radar/editais.json', 'sites'], ['radar/editais-ig.json', 'instagram'], ['radar/editais-perfis.json', 'instagram'], ['radar/editais-sites.json', 'site'], ['radar/editais-mapas.json', 'site'], ['radar/editais-apoio.json', 'plataforma'], ['radar/editais-resartis.json', 'plataforma']]) {
     try {
       const j = JSON.parse(fs.readFileSync(path.join(RAIZ, arq), 'utf8'));
       (j.itens || []).forEach(x => {
-        if (!x || !x.t || !x.link) return;
+        if (!x || !x.t || !x.link || !linkVivo(x.link)) return;
         /* ruído: chamada já fechada, conversa, palestra e resultado não são oportunidade aberta */
         if (/inscri[çc][õo]es\s+(fechadas|encerradas)|\bencerrad[ao]s?\b|\bresultado\b|bate-papo|\bconversa\b|palestra|jardin|\bgarden|webinar|\bart fair\b|for galleries|\bexhibitors?\b|light festival|\bbooth\b|lan[çc]amento de livro|\bprecisa (daquela for[çc]a|de ajuda)\b|temos na equipe|one swipe away/i.test(x.t)) return;
         /* perfil de listas no Instagram: sem prazo é propaganda ou resposta a dúvida, não chamada */
@@ -628,7 +630,7 @@ function carregarRadar() {
 }
 
 function paginaEditais(editais) {
-  const radar = carregarRadar();
+  const radar = carregarRadar(); editais = editais.filter(e => linkVivo(e.link));
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const ondeDe = txt => /são paulo|sp\b/i.test(txt || '') ? 'sp' : /exterior|internacional|londres|lisboa|paris|berlim/i.test(txt || '') ? 'exterior' : 'brasil';
 
@@ -715,7 +717,7 @@ function paginaEditais(editais) {
 <div class="ei-p"><b>${quandoCurto(x)}</b><span>${faltam(x)}</span></div>
 <div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${br && x.comeco ? `<p class="co">${esc(x.comeco)}</p>` : ''}${br && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
 <div class="ei-l">${esc(CAT_EDITAL[x.cat])}<span>${esc(lugarE(x))}</span></div>
-<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}${g === 'pe' ? `<a href="${SITE}/editais.html#ajuda" data-edital="${esc(limpaT(x.t))}">Quero ajuda</a>` : ''}</div>
+<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}${g === 'pe' ? `<a href="${BR}/editais/#ajuda" data-edital="${esc(limpaT(x.t))}">Quero ajuda</a>` : ''}</div>
 </li>`; };
 
   /* quem cobra do artista não disputa espaço com edital: vai para o fim, numa lista à parte */
@@ -732,7 +734,7 @@ function paginaEditais(editais) {
 <div><h3>Currículo sem exposição</h3><p>Escreva o que você já fez: curso, ateliê, feira, mural, zine, capa de disco. Quem está começando tem currículo curto mesmo.</p></div>
 <div><h3>As fotos contam mais</h3><p>De cinco a oito trabalhos que conversem entre si. Obra inteira, luz de dia, fundo limpo. Em cada uma, título, ano, técnica e medida.</p></div>
 <div><h3>O texto é seu</h3><p>O que você faz, com o quê e por quê, em dez linhas. Leia em voz alta. Onde travar, corte.</p></div>
-</div><div class="e1-a"><p>Travou? Diga qual é o edital e mande o que você tem. A gente olha com você e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.</p><a class="ok" href="${SITE}/editais.html#ajuda">Quero ajuda</a></div></section>
+</div><div class="e1-a"><p>Travou? Diga qual é o edital e mande o que você tem. A gente olha com você e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.</p><a class="ok" href="${BR}/editais/#ajuda">Quero ajuda</a></div></section>
 `;
   const corpoLista = secao('pe', 'Para quem nunca expôs', comecar, item('pe'), 6) + primeira + secao('br', 'No Brasil', noBrasil, item('br'), 12) +
     secao('ex', 'No exterior', noExterior, item('ex'), 20) +
@@ -795,9 +797,9 @@ ap();
 </script>`;
 
   return pagina({
-    titulo: 'Editais, residências e chamadas para artistas em São Paulo | Vernissages SP',
+    titulo: 'Editais, residências e chamadas para artistas | Vernissages SP',
     desc: `${abertos.length} editais, residências, prêmios e chamadas abertos para artistas visuais, curadores e coletivos, do prazo mais curto ao mais longo. Quem pode se inscrever e link oficial.`,
-    foto: cart('editais', { nome: 'Editais', sub: ['Prazos abertos para artistas'], preto: 1 }), canonical: `${SITE}/editais.html`, corpo, wide: true, scripts, ogTipo: 'website'
+    foto: cart('editais', { logo: 'Vernissages', nome: 'Editais', sub: ['Prazos abertos para artistas'], preto: 1 }), canonical: `${SITE}/editais.html`, corpo, wide: true, scripts, ogTipo: 'website'
   });
 }
 
@@ -919,7 +921,7 @@ ${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2><div>${foi.some(e => e.img) ? trilho(foi.filter(e => e.img).slice(0, 12).map(e => [e, anoGuia(e)])) : ''}${foi.some(e => !e.img) ? `<ul class="cz-l">${foi.filter(e => !e.img).slice(0, 12).map(e => `<li><a href="${url(e)}"><b>${esc(tit(e))}</b></a>${quemMostra(e) ? `<span>${esc(quemMostra(e))}</span>` : ''}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><div>${mostraObra.length ? filaArtistas(mostraObra) : ''}${soNome.length ? `<ul class="cz-a${soNome.length > 45 ? ' m' : ''}">${soNome.map(n => `<li>${lkArt(n, 0, 0, true)}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
 ${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
-<p class="cz-f"><span>Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a>${v.tipo === 'galeria' ? `</span><a href="${SITE}/para-galerias.html">O que a gente faz para galerias</a>` : '</span>'}</p>
+<p class="cz-f"><span>Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a>${v.tipo === 'galeria' ? `</span><a href="${BR}/para-galerias/">O que a gente faz para galerias</a>` : '</span>'}</p>
 </div>
 </div>`;
   return pagina({ foto: cart('casa/' + slug(v.name), { nome: v.name, caixa: 'alta', sub: [v.b] }, ...on, ...foi), titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>${soNome.length ? OBRA_MOUSE : ''}` });
@@ -1019,7 +1021,7 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
-  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/editais.html`, `${SITE}/para-artistas.html`, `${SITE}/para-galerias.html`, `${SITE}/robo.html`]
+  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/robo.html`]
     .concat(DATA.venues.filter(v => casaCheia(v, acervo)).map(v => `${SITE}/casa/${slug(v.name)}.html`))
     .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
     .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));

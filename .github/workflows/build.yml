@@ -9,6 +9,7 @@ on:
       - 'cartoes.js'
       - 'index.html'
       - 'traduzir.js'
+      - 'nacional.js'
       - 'i18n/**'
       - 'cores-casas.js'
       - 'casas-info.js'
@@ -74,6 +75,10 @@ jobs:
       - name: Radar dos editais publicos
         run: node radar-mapas.js || echo "radar dos Mapas Culturais falhou, segue com o arquivo anterior"
 
+      # Abre o link de cada edital: página fora do ar ou chamada encerrada não vai para a lista.
+      - name: Links dos editais
+        run: node links-editais.js || echo "::warning::conferência dos links falhou, segue com a lista anterior"
+
       # Nomes dos artistas que cada galeria publica no proprio site. So rele a cada 30 dias.
       - name: Artistas das galerias
         run: node artistas-casas.js || echo "::warning::artistas das galerias falhou, segue com a lista anterior"
@@ -98,9 +103,9 @@ jobs:
           git config user.name "vernissages-bot"
           git config user.email "actions@github.com"
           # inglês e espanhol, por dicionário, sem IA. Se falhar, ficam as versões anteriores
-          traduz() { node traduzir.js || echo "::warning::tradução falhou, seguem as páginas anteriores em inglês e espanhol"; }
+          traduz() { node traduzir.js || echo "::warning::tradução falhou, seguem as páginas anteriores em inglês e espanhol"; node nacional.js || echo "::warning::páginas do nacional falharam, seguem as anteriores"; }
           traduz
-          juntar() { mkdir -p en es; git add -A img/og acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/resumo.json; }
+          juntar() { mkdir -p en es; git add -A br img/og acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/links-mortos.json radar/resumo.json; }
           juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."

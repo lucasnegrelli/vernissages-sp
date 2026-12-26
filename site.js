@@ -507,7 +507,7 @@ VSPrc();
 const rc = (url, extra) => `<div class="rc${extra ? ' ' + extra : ''}" data-u="${esc(url)}"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div>`;
 
 const NAV = [
-  ['/', 'Agenda'], ['/arquivo.html', 'Acervo'], ['/artistas.html', 'Artistas'], ['/editais.html', 'Editais']
+  ['/', 'Agenda'], ['/arquivo.html', 'Acervo'], ['/artistas.html', 'Artistas'], ['https://vernissages.com.br/editais/', 'Editais']
 ];
 
 /* páginas que existem em inglês e espanhol (traduzir.js gera /en/ e /es/) */
@@ -553,14 +553,14 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` +
 <header class="topo">
 <a class="logo" href="${SITE}/">Vernissages SP</a>
 <nav aria-label="Principal">
-${NAV.map(([h, t]) => `<a href="${SITE}${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
+${NAV.map(([h, t]) => `<a href="${h[0] === '/' ? SITE : ''}${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
 <a class="cta" data-act="form" href="${SITE}/#divulgue">Divulgue</a>
 </nav>
 ${linguas(rel, 1)}</header>
 <main class="wrap${wide ? ' wide' : ''}">
 ${corpo}
 <footer>
-<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="${SITE}/editais.html">Editais</a><a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav></div>
+<div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/arquivo.html">Acervo</a><a href="${SITE}/artistas.html">Artistas</a><a href="https://vernissages.com.br/editais/">Editais</a><a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav></div>
 <div class="fg"><a href="${SITE}/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
 <div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. <a href="${SITE}/robo.html">Fontes e robô</a></small><div>${linguas(rel)}<a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>

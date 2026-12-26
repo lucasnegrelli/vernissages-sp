@@ -83,7 +83,7 @@
       campo('n', 'Nome artístico', 'autocomplete="off"', 'w') + '<label>Versão<select name="p"><option>Grátis</option><option>Completa</option></select></label>' + campo('ig', 'Instagram', 'placeholder="@perfil"') +
       campo('e', 'Uma exposição de que participou', 'placeholder="título, espaço e ano"', 'w') + '<label class="w">O seu trabalho, em uma ou duas frases<textarea name="b"></textarea></label>' +
       campo('l', 'Link das imagens ou do seu site', 'inputmode="url" placeholder="Drive, site, PDF"', 'w') + FOTOS + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
-      '<label class="w ck"><input type="checkbox" name="ok"><span>As obras são minhas, ou represento quem as fez, e autorizo o Vernissages SP a publicar as imagens na página.</span></label></div><p class="m" role="status"></p>' +
+      '<label class="w ck"><input type="checkbox" name="ok"><span>As obras são minhas, ou represento quem as fez, e autorizo o Vernissages a publicar as imagens na página.</span></label></div><p class="m" role="status"></p>' +
       '<div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Título, ano, técnica e medida de cada obra podem ir na descrição ou depois. Você vê a página antes de ela ir para o ar.</p></form>';
     document.body.appendChild(dp);
     var q = function (n) { return dp.querySelector('[name=' + n + ']'); }, diga = function (t) { dp.querySelector('.m').textContent = t; };
