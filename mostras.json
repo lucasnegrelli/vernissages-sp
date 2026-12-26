@@ -523,5 +523,570 @@
     "h": 1080
    }
   ]
+ },
+ "mundo-pequeno-martin-parr--centro-cultural-fiesp": {
+  "abre": "Você ri dos turistas. Alguns segundos depois, percebe que é um deles.",
+  "p": [
+   "Martin Parr fotografou gente de férias pelo mundo: a pose, a fila, o celular levantado, a pressa de provar que esteve ali. O livro saiu em 1995 e ele seguiu ampliando a série a cada nova edição.",
+   "São 45 fotografias, com projeções e fotolivros. Entre elas há imagens da edição de 2026, que ele preparou pouco antes de morrer. É a primeira vez que a série vem ao Brasil. Curadoria de João Kulcsár."
+  ],
+  "art": [
+   "Martin Parr",
+   "Fotógrafo britânico. Começou esta série no fim dos anos 1980, e ela já passou por mais de 25 países."
+  ],
+  "cred": "Fotos: Martin Parr. Divulgação Centro Cultural FIESP",
+  "f": [
+   {
+    "img": "img/mostra/mundo-pequeno-martin-parr--centro-cultural-fiesp/1.webp",
+    "w": 2000,
+    "h": 1333
+   },
+   {
+    "img": "img/mostra/mundo-pequeno-martin-parr--centro-cultural-fiesp/2.webp",
+    "w": 2000,
+    "h": 1335
+   },
+   {
+    "img": "img/mostra/mundo-pequeno-martin-parr--centro-cultural-fiesp/3.webp",
+    "w": 1441,
+    "h": 959
+   },
+   {
+    "img": "img/mostra/mundo-pequeno-martin-parr--centro-cultural-fiesp/4.webp",
+    "w": 2000,
+    "h": 1624
+   },
+   {
+    "img": "img/mostra/mundo-pequeno-martin-parr--centro-cultural-fiesp/5.webp",
+    "w": 1484,
+    "h": 1109
+   }
+  ]
+ },
+ "sequencia-ritmada-melissa-de-oliveira--galeria-vermelho": {
+  "abre": "Aqui o barbeiro é autor, e cada cabeça é um mundo.",
+  "p": [
+   "Melissa de Oliveira fotografa os cortes e as cores de cabelo das favelas e periferias como quem monta um arquivo: fundo branco, luz limpa e tamanho monumental, para dar para ver a precisão da navalha.",
+   "Repare nos frascos de Márcia Bottles: são as embalagens de água oxigenada usadas para descolorir, organizadas por cor. Pela sala há também informações sobre os barbeiros e trechos de conversa da artista com Gabriel Zimbardi, que organizou a mostra."
+  ],
+  "art": [
+   "Melissa de Oliveira",
+   "Cresceu no Morro do Dendê, no Rio. Começou a fotografar porque quase não havia registro da história de lá. É a primeira individual dela na galeria."
+  ],
+  "cred": "Cortesia Galeria Vermelho",
+  "f": [
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/1.webp",
+    "w": 1920,
+    "h": 1080
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/2.webp",
+    "w": 720,
+    "h": 1080
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/3.webp",
+    "w": 1620,
+    "h": 1080
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/4.webp",
+    "w": 1620,
+    "h": 1080,
+    "l": "Vista da mostra"
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/5.webp",
+    "w": 721,
+    "h": 1080,
+    "l": "Márcia Bottles"
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/6.webp",
+    "w": 1620,
+    "h": 1080,
+    "l": "Vista da mostra"
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/7.webp",
+    "w": 1920,
+    "h": 1080,
+    "l": "Márcia Bottles, detalhe"
+   },
+   {
+    "img": "img/mostra/sequencia-ritmada-melissa-de-oliveira--galeria-vermelho/8.webp",
+    "w": 1620,
+    "h": 1080,
+    "l": "Vista da mostra"
+   }
+  ]
+ },
+ "le-amazzoni-elisa-sighicelli--galeria-leme": {
+  "abre": "É foto ou é pedra? É foto impressa na pedra.",
+  "p": [
+   "Elisa Sighicelli fotografou esculturas antigas de Amazonas em museus da Itália, da Grécia, da Turquia e da Áustria. Depois imprimiu os detalhes direto no travertino, e os poros da pedra viraram parte da imagem.",
+   "São doze trabalhos. Chegue perto e procure onde acaba a escultura fotografada e onde começa a pedra de verdade. O assunto também pede atenção: nos mitos, essas guerreiras são fortes o bastante para assustar, e quase sempre perdem."
+  ],
+  "art": [
+   "Elisa Sighicelli",
+   "Artista italiana. Pesquisa o que acontece entre a fotografia e a escultura. É a segunda individual dela na galeria."
+  ],
+  "cred": "Cortesia Galeria Leme",
+  "f": [
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/1.webp",
+    "w": 1189,
+    "h": 1686,
+    "l": "Melanippe, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/2.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Vista da mostra"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/3.webp",
+    "w": 1183,
+    "h": 1686,
+    "l": "Antiope, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/4.webp",
+    "w": 1186,
+    "h": 1686,
+    "l": "Penthesilea, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/5.webp",
+    "w": 1186,
+    "h": 1686,
+    "l": "Hegeso, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/6.webp",
+    "w": 1182,
+    "h": 1686,
+    "l": "Alkinoe, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/7.webp",
+    "w": 1187,
+    "h": 1686,
+    "l": "Polemusa, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/8.webp",
+    "w": 1183,
+    "h": 1686,
+    "l": "Asteria, 2026"
+   },
+   {
+    "img": "img/mostra/le-amazzoni-elisa-sighicelli--galeria-leme/9.webp",
+    "w": 1182,
+    "h": 1686,
+    "l": "Cleophis, 2026"
+   }
+  ]
+ },
+ "netso-terego-ziel-karapoto--galeria-aura": {
+  "abre": "Antes de entrar, é preciso saber chegar.",
+  "p": [
+   "É mais ou menos isso que quer dizer netso terego. Ziel Karapotó leva para a tela os grafismos que o povo dele pinta no corpo, com jenipapo, carvão e as próprias mãos no lugar do pincel.",
+   "Não olhe para os desenhos como enfeite. Para os Karapotó, eles têm força: mudam o jeito de tocar, de dançar e de ouvir. Além das telas, há fotografia e instrumentos feitos pelo artista."
+  ],
+  "art": [
+   "Ziel Karapotó",
+   "Tem raízes em Karapotó Terra Nova, no Agreste de Alagoas, e em Karaxuwanassu, em Pernambuco. É a primeira individual dele em São Paulo."
+  ],
+  "cred": "Fotos: Flavio Freire. Cortesia Galeria Aura",
+  "f": [
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/1.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Vestigios, 2022, detalhe"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/2.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Guardiã Celestial, 2025"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/3.webp",
+    "w": 1666,
+    "h": 1666,
+    "l": "Vista da mostra"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/4.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Ukenri, Série Ritual, 2026"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/5.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Ukenri, Série Ritual, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/6.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Toyope, Série Krodi, 2026"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/7.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Toyope, Série Krodi, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/netso-terego-ziel-karapoto--galeria-aura/8.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "Ukenri, Instrumento de poder - Cobra coral, 2026, detalhe"
+   }
+  ]
+ },
+ "a-boca-e-um-lugar-raphaela-melsohn--central-galeria": {
+  "abre": "A boca é onde o lado de fora vira lado de dentro.",
+  "p": [
+   "A ideia vem de uma frase de Jenny Holzer gravada num banco de mármore. Raphaela Melsohn parte dela para fazer tubos, anéis e passagens de cerâmica, além de vídeos e desenhos, tudo inédito.",
+   "Ande em volta das peças e olhe por dentro delas. As marcas da mão ficaram na cerâmica, e os desenhos mostram o caminho até a forma. Curadoria de Galciani Neves."
+  ],
+  "art": [
+   "Raphaela Melsohn",
+   "São 15 anos de trabalho sobre como o espaço muda o jeito da gente ocupar, circular e se relacionar. É a primeira mostra dela na galeria."
+  ],
+  "cred": "Fotos: Ana Pigosso. Cortesia Central Galeria",
+  "f": [
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/1.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "closed circuit, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/2.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "closed circuit, 2026"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/3.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "slippery inside, 2026"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/4.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "open circuit, 2026"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/5.webp",
+    "w": 2000,
+    "h": 1126,
+    "l": "projeto para closed circuit, 2026"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/6.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "projeto para closed circuit, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/7.webp",
+    "w": 2000,
+    "h": 1333,
+    "l": "REPEAT REPEAT REPEAT, série inconvenientes, 2026"
+   },
+   {
+    "img": "img/mostra/a-boca-e-um-lugar-raphaela-melsohn--central-galeria/8.webp",
+    "w": 1567,
+    "h": 881
+   }
+  ]
+ },
+ "plano-dos-desejos-andre-felipe-cardoso--central-galeria": {
+  "abre": "Quase cem coisas achadas pelo caminho, juntas numa parede só.",
+  "p": [
+   "André Felipe Cardoso recolhe objetos e fragmentos por onde passa e trabalha em cima deles e de imagens que já existiam. O que sai daí fica entre o mundo rural, a cultura popular e os saberes quilombolas.",
+   "Comece pela parede grande, que ele levou anos para juntar. Depois chegue perto dos trançados: há fotos no meio da palha e do tecido. O texto crítico é de Lorraine Mendes."
+  ],
+  "art": [
+   "André Felipe Cardoso",
+   "Trabalha com materiais que coleta nos próprios deslocamentos. É a primeira individual dele na galeria."
+  ],
+  "cred": "Fotos: Ana Pigosso. Cortesia Central Galeria",
+  "f": [
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/1.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "duas vezes na vista mais brava (valente), 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/2.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "plano dos desejos (corpo II), 2026"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/3.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "duas vezes na vista mais brava (valente), 2026"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/4.webp",
+    "w": 1560,
+    "h": 1115,
+    "l": "quando eu passo na sua estrada, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/5.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "quando eu passo na sua estrada, 2026"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/6.webp",
+    "w": 2000,
+    "h": 1126,
+    "l": "turvo reluzente, 2026"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/7.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "casulo nº 1, 2026, detalhe"
+   },
+   {
+    "img": "img/mostra/plano-dos-desejos-andre-felipe-cardoso--central-galeria/8.webp",
+    "w": 2000,
+    "h": 1125,
+    "l": "casulo nº 1, 2026"
+   }
+  ]
+ },
+ "tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake": {
+  "abre": "Ela começou a pintar aos 39 anos. Só parou aos 101.",
+  "p": [
+   "Tomie Ohtake chegou a Santos em 1936 e o que ficou foi a luz: dizia que o sol daqui era mais generoso. A mostra segue essa vida em ordem, das primeiras pinturas figurativas às grandes formas de cor.",
+   "São cerca de 150 itens, uns 100 deles pinturas, com cartas, estudos e colagens que quase ninguém tinha visto. Aos sábados e domingos, às 15h, tem visita mediada."
+  ],
+  "art": [
+   "Tomie Ohtake",
+   "Nasceu em Quioto, em 1913, e veio ao Brasil visitar um irmão. Ficou, criou a família em São Paulo e começou a pintar em 1952, em casa, na Mooca."
+  ],
+  "cred": "Cortesia Instituto Tomie Ohtake",
+  "f": [
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/1.webp",
+    "w": 1674,
+    "h": 1683
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/2.webp",
+    "w": 1520,
+    "h": 1528
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/3.webp",
+    "w": 1425,
+    "h": 1443
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/4.webp",
+    "w": 1715,
+    "h": 1750
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/5.webp",
+    "w": 1545,
+    "h": 1560
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/6.webp",
+    "w": 1662,
+    "h": 1680
+   },
+   {
+    "img": "img/mostra/tomie-ohtake-o-sol-daqui--instituto-tomie-ohtake/7.webp",
+    "w": 1433,
+    "h": 1443
+   }
+  ]
+ },
+ "sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca": {
+  "abre": "O que o museu ia jogar fora virou um bosque.",
+  "p": [
+   "Durante dois anos, Sara Ramo juntou objetos, equipamentos velhos e sobras de outras exposições da Pinacoteca. Com isso montou Um bosque, uma mata, uma paisagem por onde você anda.",
+   "São cerca de 90 trabalhos, na maior mostra dela no Brasil. Entre com calma na sala escura de Sombra vulto véspera causa vigília: as formas só aparecem depois de um tempo. Há ainda um corredor tomado por pilhas de doces."
+  ],
+  "art": [
+   "Sara Ramo",
+   "Nasceu em Madri, em 1975, e cresceu entre lá e Araxá, em Minas. Trabalha com o que perdeu a função: coisa quebrada, sem par, esquecida."
+  ],
+  "e": "Grátis aos sábados e no segundo domingo do mês",
+  "cred": "Fotos: Levi Fanan. Cortesia Pinacoteca de São Paulo",
+  "f": [
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/1.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/2.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/3.webp",
+    "w": 1000,
+    "h": 667
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/4.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/5.webp",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/6.webp",
+    "w": 1200,
+    "h": 800
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/7.webp",
+    "w": 2000,
+    "h": 1333
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/8.webp",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "img": "img/mostra/sara-ramo-a-furia-dos-restos-vivos--estacao-pinacoteca/9.webp",
+    "w": 2000,
+    "h": 1334
+   }
+  ]
+ },
+ "atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia": {
+  "abre": "Pinturas tão pequenas que ele consegue fazer no colo.",
+  "p": [
+   "Paulo Monteiro reuniu trabalhos recentes sobre linho e madeira. São formas dentro de formas, cores que não pareciam combinar e bordas que deixam a dúvida: o que está na frente e o que está atrás?",
+   "Olhe as madeiras altas e estreitas. Peças como essas já serviram de base para as esculturas de mesa dele. E repare no traço: ele voltou a desenhar direto na superfície antes de pintar."
+  ],
+  "art": [
+   "Paulo Monteiro",
+   "Desenha desde os anos 1970 e também faz escultura. As linhas longas e curvas daqui lembram os desenhos e as gravuras que ele fez nos anos 1990."
+  ],
+  "cred": "Cortesia Mendes Wood DM",
+  "f": [
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/2.webp",
+    "w": 750,
+    "h": 1125,
+    "l": "Sem título, 2026"
+   },
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/1.webp",
+    "w": 2000,
+    "h": 1334,
+    "l": "Vista da mostra"
+   },
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/3.webp",
+    "w": 750,
+    "h": 1125,
+    "l": "Sem título, 2026"
+   },
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/4.webp",
+    "w": 750,
+    "h": 1125,
+    "l": "Sem título, 2026"
+   },
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/5.webp",
+    "w": 750,
+    "h": 1125,
+    "l": "Sem título, 2026"
+   },
+   {
+    "img": "img/mostra/atras-da-superficie-paulo-monteiro--mendes-wood-dm-casa-iramaia/6.webp",
+    "w": 2000,
+    "h": 1334,
+    "l": "Vista da mostra"
+   }
+  ]
+ },
+ "paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo": {
+  "abre": "Ele vendia os quadros na rua. O museu chegou quase 60 anos depois da morte dele.",
+  "p": [
+   "Paulo Pedro Leal pintou o que via e o que lia: naufrágios, batalhas, brigas de bar, rituais de umbanda, o subúrbio do Rio avançando sobre o campo. São mais de 50 pinturas dos anos 1950 e 1960.",
+   "Procure Afogamento de mendigos, de 1965. Ela trata de um crime real, cometido por agentes do Estado no Rio e revelado pelos jornais em 1963. É a primeira exposição dele numa instituição."
+  ],
+  "art": [
+   "Paulo Pedro Leal",
+   "Viveu de 1894 a 1968. Foi estivador, aprendeu a pintar sozinho e vendia no Passeio Público, no centro do Rio. Dizia ser um pintor espiritual."
+  ],
+  "e": "Grátis aos sábados e no segundo domingo do mês",
+  "cred": "Fotos: Levi Fanan. Cortesia Pinacoteca de São Paulo",
+  "f": [
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/1.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/2.webp",
+    "w": 1152,
+    "h": 531
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/3.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/4.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/5.webp",
+    "w": 2000,
+    "h": 1333
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/6.webp",
+    "w": 2000,
+    "h": 1334
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/7.webp",
+    "w": 2000,
+    "h": 1333
+   },
+   {
+    "img": "img/mostra/paulo-pedro-leal-tragico-suburbio--pinacoteca-de-sao-paulo/8.webp",
+    "w": 2000,
+    "h": 1334
+   }
+  ]
  }
 }
