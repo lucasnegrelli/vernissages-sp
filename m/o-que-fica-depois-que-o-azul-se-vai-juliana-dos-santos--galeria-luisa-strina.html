@@ -360,6 +360,15 @@ h2.sc,.ano>h2,section.let>h2{font-size:clamp(26px,2.6vw,42px);margin-bottom:clam
 .mc-i p{margin:0;max-width:38em;text-wrap:pretty}.mc-v{flex:none;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .mc h3{display:block;margin:clamp(46px,5.4vw,90px) 0 clamp(18px,1.8vw,28px);font-weight:500;text-transform:none;font-size:clamp(17px,1.35vw,22px);line-height:1.35;letter-spacing:-.015em}.mc .cz-r{padding-bottom:0}.mc .cz-r a:not(:has(.rc)){align-self:flex-start}
 .mx-g:has(figcaption) .mx-t{padding-bottom:28px}
+/* mostra contada: tudo numa tela. Texto à esquerda, fotos encaixadas à direita até a borda */
+.mx.xx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,56px);padding-top:0;min-height:calc(100svh - 62px)}main.wrap:has(.mx.xx){padding-top:0}.mx.xx .mx-g{display:contents}
+.mx.xx h1{grid-column:1;padding-top:clamp(12px,1.6vw,28px);font-size:clamp(38px,4.1vw,80px);line-height:.92}.mx.xx h1.l{font-size:clamp(32px,3.2vw,62px)}.mx.xx .mx-a{grid-column:1;font-size:clamp(20px,1.7vw,32px);margin-top:.3em}
+.mx.xx .mx-t{grid-column:1;grid-row:3;max-width:none;display:flex;flex-direction:column;padding:clamp(18px,1.9vw,34px) 0 26px}.mx.xx .mc{grid-column:1/-1}
+.ca{grid-column:2;grid-row:1/4;margin-right:calc(-1*var(--gut));display:flex;flex-direction:column;height:calc(100svh - 64px);min-height:460px;min-width:0}
+.ca-t{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.ca-t::-webkit-scrollbar{display:none}.mx .ca-t figure{flex:0 0 100%;margin:0;height:100%;scroll-snap-align:start;scroll-snap-stop:always}.ca-t .pf-z{height:100%}.ca-t .pf-z img{width:100%;height:100%;object-fit:cover}.mx .ca-t figcaption{display:none}
+.ca-b{display:flex;align-items:center;gap:6px;height:50px;padding:0 calc(var(--gut) - 10px) 0 0;font-size:14px}.ca-b p{margin:0 auto 0 0;padding:0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.ca-b span{font-variant-numeric:tabular-nums;color:var(--mute);margin-right:8px}.ca-b button{width:44px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:22px;cursor:pointer}.ca-b button:hover{opacity:.5}
+.mx .mx-x h2{margin:clamp(16px,1.7vw,30px) 0 .5em;font-weight:700;text-transform:none;font-size:clamp(23px,1.95vw,36px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}.mx-x p{margin:0;font-size:clamp(15.5px,1.08vw,19px);line-height:1.42;text-wrap:pretty}.mx-x p+p{margin-top:.7em}.mx-x p a{font-weight:700}.mx-c .en{margin-top:4px}.mx-c .cr{margin-top:8px;font-size:13px;color:var(--mute)}.mx.xx .mx-c{margin-top:auto;padding-top:20px;font-size:15px}
+@media(min-width:801px) and (max-height:760px){.mx.xx h1,.mx.xx h1.l{font-size:clamp(28px,2.7vw,44px);padding-top:12px}.mx.xx .mx-a{font-size:19px}.mx.xx .mx-t{padding:10px 0 14px}.mx-t .q{font-size:20px}.mx-t .q small{font-size:14px;margin-top:3px}.mx .mx-x h2{font-size:21px;margin-top:12px}.mx-x p{font-size:14.5px;line-height:1.38}.mx.xx .mx-c{padding-top:10px;font-size:14px}.mx-c dl{margin-top:4px}.mx-t .n{font-size:16px}.mx-c .cr{margin-top:3px;font-size:12px}}
 .nf>p{margin:22px 0 0;font-size:clamp(17px,1.35vw,22px)}.nf>p a{font-weight:700;text-decoration:underline;text-underline-offset:4px}.mx .cz-g{display:block}.mx .cz-g>h2{max-width:none;width:auto;white-space:nowrap;margin-bottom:clamp(18px,1.8vw,28px)}.mc .cz-r span{color:rgba(255,255,255,.72)}
 /* línguas no topo ficam junto do menu */
 .topo nav{margin-left:auto}
@@ -412,7 +421,7 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 @media(max-width:800px){
   .mx h1{font-size:clamp(40px,13vw,64px)}.mx h1.l{font-size:clamp(33px,9.6vw,50px)}.ar h1{font-size:20vw}.ar h1.l{font-size:15.5vw}
   .mc h2{white-space:normal;text-wrap:balance;font-size:clamp(38px,calc((100vw - 2*var(--gut))/(var(--l)*.635)),23vw);line-height:.88}.mx-g:has(figcaption) .mx-t{padding-bottom:0}
-  .mx-g,.mx.so .mx-t,.ar-t{grid-template-columns:minmax(0,1fr)}.mx figure{margin:0 calc(-1*var(--gut))}.mx figure .rc{width:100%}.mx figcaption{max-width:none;margin-right:var(--gut)}
+  .mx-g,.mx.so .mx-t,.ar-t{grid-template-columns:minmax(0,1fr)}.mx figure{margin:0 calc(-1*var(--gut))}.mx figure .rc{width:100%}.mx figcaption{max-width:none;margin-right:var(--gut)}.mx.xx{display:flex;flex-direction:column;min-height:0}.ca{position:static;height:auto;min-height:0;margin:20px calc(-1*var(--gut)) 0}.ca-t{flex:none;aspect-ratio:1}.ca-b{padding-right:calc(var(--gut) - 12px)}.ca-b p{padding-left:var(--gut)}.mx.xx .mx-t{padding-bottom:0}.mx.xx .mx-c{margin-top:0}
   ul.lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}ul.lista li .thl{height:170px;max-width:none}ul.lista li .thl .rc{width:min(100%,calc(170px*var(--ar,1.3)))}ul.lista li .t{font-size:18px}ul.lista li:not(:has(.thl)) .t{font-size:24px}ul.lista li .l2{font-size:17px}
   .topo nav{gap:16px;margin-left:auto}.topo nav a:first-child,.topo nav a.cta{display:none}.chips .rot{min-width:100%}
   footer .fl{display:block}footer .fl p{margin-bottom:20px}footer nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}footer .fg{margin:44px 0 20px}
@@ -423,7 +432,7 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 <script defer src="https://vernissagessp.com.br/logo.js"></script>
 <script defer src="https://vernissagessp.com.br/envio.js"></script>
 <script defer src="https://vernissagessp.com.br/divulgue.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"O que fica depois que o azul se vai — Juliana dos Santos","startDate":"2026-11-28","endDate":"2027-01-30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Pinturas com pigmento extraído da flor Clitoria ternatea. O azul oxida e, com os anos, passa a amarelos, verdes, cinzas e violetas.","url":"https://vernissagessp.com.br/m/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa-strina.html","image":"https://vernissagessp.com.br/img/o-que-fica-depois-que-o-azul-se-vai-galeria-luisa-strina.jpg","location":{"@type":"Place","name":"Galeria Luisa Strina","address":{"@type":"PostalAddress","streetAddress":"R. Padre João Manuel, 755","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"performer":[{"@type":"Person","name":"Juliana dos Santos"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"O que fica depois que o azul se vai — Juliana dos Santos","startDate":"2026-11-28","endDate":"2027-01-30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Juliana dos Santos pinta com o pigmento da Clitoria ternatea. A cor oxida e, com os anos, passa a amarelo, verde, cinza e violeta. Em vez de lutar contra isso, ela pinta junto com o tempo. Vale começar pelas obras de 2020 e 2021, que já mudaram bastante, e só depois ver as novas: foi olhando para as antigas que ela escolheu as cores de agora. Em algumas, feitas na pandemia, desenhos e anotações cobertos de azul estão voltando a aparecer.","url":"https://vernissagessp.com.br/m/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa-strina.html","image":"https://vernissagessp.com.br/img/o-que-fica-depois-que-o-azul-se-vai-galeria-luisa-strina.jpg","location":{"@type":"Place","name":"Galeria Luisa Strina","address":{"@type":"PostalAddress","streetAddress":"R. Padre João Manuel, 755","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}},"performer":[{"@type":"Person","name":"Juliana dos Santos"}]}</script>
 </head>
 <body>
 <header class="topo">
@@ -439,17 +448,18 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 </header>
 <main class="wrap wide">
 
-<article class="mx">
+<article class="mx xx">
 <h1 class="l">O que fica depois que o azul se vai</h1>
 <p class="mx-a"><a href="https://vernissages.com.br/artistas/juliana-dos-santos/">Juliana dos Santos</a></p>
 <div class="mx-g">
-<figure><div class="rc" data-u="https://vernissagessp.com.br/img/g/o-que-fica-depois-que-o-azul-se-vai-galeria-luisa-strina.jpg.webp"><img src="https://vernissagessp.com.br/img/g/o-que-fica-depois-que-o-azul-se-vai-galeria-luisa-strina.jpg.webp" alt="" fetchpriority="high" onerror="this.closest('.rc').remove()"></div><figcaption>Foto: Ding Musa. Cortesia Luisa Strina</figcaption></figure>
+<div class="ca" role="region" aria-roledescription="carrossel" aria-label="Fotos da mostra"><div class="ca-t"><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/1.webp" width="2000" height="1415" alt="O que fica depois que o azul se vai" fetchpriority="high"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/2.webp" width="2000" height="1297" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/3.webp" width="2000" height="1243" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/4.webp" width="1500" height="1200" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/5.webp" width="2000" height="1271" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/6.webp" width="2000" height="1333" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure><figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="https://vernissagessp.com.br/img/mostra/o-que-fica-depois-que-o-azul-se-vai-juliana-dos-santos--galeria-luisa/7.webp" width="2000" height="1293" alt="O que fica depois que o azul se vai" loading="lazy"></button><figcaption></figcaption></figure></div>
+<div class="ca-b"><p></p><span></span><button type="button" data-n="-1" aria-label="Foto anterior">←</button><button type="button" data-n="1" aria-label="Próxima foto">→</button></div></div>
 <div class="mx-t">
 <p class="q">Até 30 de janeiro de 2027<small>Abriu em 28 de novembro de 2026, fecha em 35 dias</small></p>
-<p class="d">Pinturas com pigmento extraído da flor Clitoria ternatea. O azul oxida e, com os anos, passa a amarelos, verdes, cinzas e violetas.</p>
+<div class="mx-x"><h2>O azul destas pinturas vem de uma flor. E ele vai embora.</h2><p>Juliana dos Santos pinta com o pigmento da Clitoria ternatea. A cor oxida e, com os anos, passa a amarelo, verde, cinza e violeta. Em vez de lutar contra isso, ela pinta junto com o tempo.</p><p>Vale começar pelas obras de 2020 e 2021, que já mudaram bastante, e só depois ver as novas: foi olhando para as antigas que ela escolheu as cores de agora. Em algumas, feitas na pandemia, desenhos e anotações cobertos de azul estão voltando a aparecer.</p><p><a href="https://vernissages.com.br/artistas/juliana-dos-santos/">Juliana dos Santos</a>. <span>Nasceu em São Paulo, em 1987. Em 2025 mostrou outra etapa desta pesquisa na Pinacoteca, em Temporã, e participou da 36ª Bienal de São Paulo.</span></p></div>
 <div class="mx-c"><p class="n"><a href="https://vernissagessp.com.br/casa/galeria-luisa-strina.html">Galeria Luisa Strina</a></p>
 <p><a class="end" href="https://www.google.com/maps/dir/?api=1&destination=Galeria%20Luisa%20Strina%2C%20R.%20Padre%20Jo%C3%A3o%20Manuel%2C%20755%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener" title="Como chegar">R. Padre João Manuel, 755</a>, Cerqueira César<span class="i"><a class="" href="https://www.luisastrina.com.br" target="_blank" rel="noopener" aria-label="Site" title="Site"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.8 2.8 16.2 0 19M12 2.5c-2.8 2.8-2.8 16.2 0 19"/></svg></a><a class="" href="https://instagram.com/galerialuisastrina" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></span></p>
-<dl><dt>Segunda a sexta</dt><dd>10h às 19h</dd><dt>Sábado</dt><dd>10h às 17h</dd></dl></div>
+<dl><dt>Segunda a sexta</dt><dd>10h às 19h</dd><dt>Sábado</dt><dd>10h às 17h</dd></dl><p class="cr">Fotos: Ding Musa. Cortesia Luisa Strina</p></div>
 </div>
 </div>
 
@@ -735,6 +745,29 @@ window.VSPrc=function(root){[].forEach.call((root||document).querySelectorAll('.
 VSPrc();
 })();
 </script>
-
+<script>
+(function(){
+var c=document.querySelector('.ca'); if(!c)return; var t=c.querySelector('.ca-t'),f=[].slice.call(t.children),b=c.querySelector('.ca-b'),i=0,vivo=!matchMedia('(prefers-reduced-motion:reduce)').matches,r;
+function diz(){ b.querySelector('p').textContent=f[i].querySelector('figcaption').textContent; b.querySelector('span').textContent=(i+1)+'/'+f.length; var p=f[(i+1)%f.length].querySelector('img'); p.loading='eager'; }
+function vai(n,seco){ i=(n+f.length)%f.length; t.scrollTo({left:i*t.clientWidth,behavior:seco||!i||i===f.length-1&&n<0?'auto':'smooth'}); diz(); }
+b.addEventListener('click',function(e){ var q=e.target.closest('button'); if(q){ vivo=false; vai(i+Number(q.dataset.n)); } });
+['pointerdown','wheel','keydown'].forEach(function(n){ t.addEventListener(n,function(e){ if(n!=='wheel'||Math.abs(e.deltaX)>Math.abs(e.deltaY))vivo=false; },{passive:true}); });
+t.addEventListener('scroll',function(){ clearTimeout(r); r=setTimeout(function(){ var n=Math.round(t.scrollLeft/t.clientWidth); if(n!==i){ i=n; diz(); } },90); },{passive:true});
+addEventListener('resize',function(){ vai(i,true); });
+setInterval(function(){ if(vivo&&!document.hidden&&!c.matches(':hover,:focus-within')&&!document.querySelector('dialog[open]')&&c.getBoundingClientRect().bottom>120)vai(i+1); },4500);
+diz();
+})();
+</script><script>
+(function(){
+var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
+function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; d.querySelector('p').innerHTML=b[i].parentNode.querySelector('figcaption').innerHTML; }
+function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
+d.innerHTML='<img alt=""><p></p><div><button type="button" data-n="-1" aria-label="Obra anterior">←</button><button type="button" data-n="1" aria-label="Próxima obra">→</button><button type="button" aria-label="Fechar">×</button></div>'; document.body.appendChild(d);
+d.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t&&t.dataset.n)vai(i+Number(t.dataset.n)); else d.close(); });
+d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')vai(i+1); if(e.key==='ArrowLeft')vai(i-1); });
+var x=0; d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true}); d.addEventListener('touchend',function(e){var k=e.changedTouches[0].clientX-x; if(Math.abs(k)>50)vai(i+(k<0?1:-1));}); }
+b.forEach(function(q,n){ q.addEventListener('click',function(){ if(!d)monta(); vai(n); d.showModal(); }); });
+})();
+</script>
 </body>
 </html>
