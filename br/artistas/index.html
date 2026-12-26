@@ -1138,14 +1138,12 @@ function ap(){
 document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();ap();});
 document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
 ap();
-/* o título veste uma obra em cartaz, outra a cada dia; a letra da vez, que fica presa na tela, veste a do artista apontado.
+/* o título veste uma obra em cartaz, outra a cada dia. Obra dentro da letra é só no título de abertura (Lucas, 26/12/2026).
    Obra clara demais apagaria a letra, então fica o preto */
 var V=document.getElementById('vest'),vez=0;
 function veste(V,u,ok){var im=new Image(),id=++vez;im.onload=function(){if(id!==vez)return;var c=document.createElement('canvas'),x=c.getContext('2d'),s=0,d;c.width=12;c.height=4;x.drawImage(im,0,im.height*.4,im.width,im.width/4,0,0,12,4);try{d=x.getImageData(0,0,12,4).data}catch(e){return}for(var i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(s/48>165)return ok&&ok();V.style.backgroundImage='url("'+u+'")';V.classList.add('on');};im.src=u;}
 var com=[].slice.call(raiz.querySelectorAll('li.on a[data-o]')),k=com.length?Math.floor(Date.now()/864e5)*7%com.length:0,t=0;
 function prox(){if(t++<8&&com.length)veste(V,com[(k+t*5)%com.length].dataset.o,prox);}prox();
-function ap2(e){var a=e.target.closest('a[data-o]');if(a)veste(a.closest('section').querySelector('h2'),a.dataset.o,function(){a.closest('section').querySelector('h2').classList.remove('on');});}
-raiz.addEventListener('pointerover',ap2);raiz.addEventListener('focusin',ap2);
 })();
 </script><script>(function(){var raiz=document.querySelector('#at,.cz-a');if(!raiz)return;
 /* a obra acompanha o mouse, sempre do lado que tem espaço */
