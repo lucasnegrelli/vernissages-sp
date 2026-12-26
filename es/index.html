@@ -1164,7 +1164,7 @@ function carregaImgMarca(url){
 }
 /* asp = largura/altura do título; destW = largura do logo em pixels. Devolve o recorte em pixels da imagem. */
 function melhorTrecho(info,asp,destW){
-  const b=info.box||{x:0,y:0,w:info.W,h:info.H};
+  const b0=info.box||{x:0,y:0,w:info.W,h:info.H},fl=.015,b={x:b0.x+b0.w*fl,y:b0.y+b0.h*fl,w:b0.w*(1-2*fl),h:b0.h*(1-2*fl)};   /* beirada da foto (moldura, sombra, parede) fica fora da letra */
   const W=240,H=Math.max(8,Math.round(W*b.h/b.w)),N=W*H,L=W+1;
   const c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(info.im,b.x,b.y,b.w,b.h,0,0,W,H);
@@ -1191,7 +1191,7 @@ function melhorTrecho(info,asp,destW){
   for(const z of [1,.85,.72,.6,.5,.42,.35,.29]){
     const w=Math.round(W*z),h=Math.max(2,Math.round(w/asp));
     if(h>H)continue;
-    if(top&&b.w*z<destW*.42)break;                 /* ampliar demais borra */
+    if(top&&b.w*z<destW*.64)break;                 /* ampliar demais borra: no máximo 1,5x */
     for(let j=0;j+h<=H;j++)for(let i=0;i+w<=W;i+=2){
       const n=w*h,cheio=som(0,i,j,w,h)/n;
       let pior=1;const t=Math.max(1,Math.floor(w/12));for(let k=0;k<12;k++)pior=Math.min(pior,som(0,i+k*t,j,t,h)/(t*h));   /* nenhuma letra pode cair no vazio */
