@@ -202,31 +202,34 @@ const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Bool
 /* segundo ato da página da mostra: a casa, em preto de ponta a ponta. O nome é o título e leva à página dela;
    embaixo, as outras mostras de lá ou, se não houver, quem é a casa. */
 const atoDaCasa = (e, outras, acervo, casas) => {
-  const f = INFO[e.v] || {}, v = casas.find(x => x.name === e.v), perto = outras.length < 2 && v ? vizinhas(v, acervo, casas) : [], abertas = outras.filter(x => estado(x).k !== 'off').length;
+  const f = !e.cid && INFO[e.v] || {}, v = casas.find(x => e.cid ? x.br.id === e.casa : x.name === e.v), pg = e.cid ? `${SITE}/casa/${e.casa}.html` : temPagina.has(e.v) ? `${SITE}/casa/${slug(e.v)}.html` : '', perto = outras.length < 2 && v ? vizinhas(v, acervo, casas) : [], abertas = outras.filter(x => estado(x).k !== 'off').length;
   const rot = !outras.length ? '' : abertas ? 'Outras exposições na casa' : 'Já passou por aqui';
-  const nome = temPagina.has(e.v) ? `<a href="${SITE}/casa/${slug(e.v)}.html">${esc(e.v)}</a>` : esc(e.v);
+  const nome = pg ? `<a href="${pg}">${esc(e.v)}</a>` : esc(e.v);
   return `<section class="mc">
 <h2 style="--l:${Math.max(4, e.v.length)}">${nome}</h2>
-<div class="mc-i"><p>${rot || esc(f.txt || '')}</p>${temPagina.has(e.v) ? `<a class="mc-v" href="${SITE}/casa/${slug(e.v)}.html">Ver a casa</a>` : ''}</div>
+<div class="mc-i"><p>${rot || esc(f.txt || '')}</p>${pg ? `<a class="mc-v" href="${pg}">Ver a casa</a>` : ''}</div>
 ${outras.length ? trilhoMostras(outras.map(x => [x, quandoCurto(x)])) : ''}
 ${perto.length ? `<h3>Aqui perto</h3>${trilhoMostras(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}` : ''}
 </section>`;
 };
 
 /* ---------- páginas de exposição ---------- */
+/* e.cid: mostra de fora de São Paulo (brasil.js), mesma página; o site ou o post da casa fica no ícone */
 function paginaExpo(e, acervo, casas) {
+  const B = !!e.cid, k = B && casas.find(x => x.br.id === e.casa) || {}, CID = B ? k.br.cid : 'São Paulo', addr = B ? k.addr : e.addr, bairro = B ? k.b : e.bairro, arq = 'm/' + (B ? e.arq : e.id);
+  const noIg = /instagram\.com/.test(e.fonte || ''), elos = B ? { site: noIg ? k.site : e.fonte || k.site, igUrl: noIg ? e.fonte : k.ig ? 'https://instagram.com/' + k.ig : '' } : null;
   const st = estado(e);
   const arts = artistasDe(e);
-  const periodo = e.fim
+  const periodo = B && !e.ini ? (e.fim ? `até ${dataLonga(e.fim)}` : 'em cartaz') : e.fim
     ? `${dataLonga(e.ini)} a ${dataLonga(e.fim)}`
     : `a partir de ${dataLonga(e.ini)}`;
-  const desc = corta(`${[e.t, ...arts.filter(n => !e.t.includes(n))].join(', ')}. ${e.v}, ${e.bairro}, São Paulo. ${periodo[0].toUpperCase() + periodo.slice(1)}.${e.d ? ' ' + e.d : ''}`, 165);
+  const desc = corta(`${[e.t, ...arts.filter(n => !e.t.includes(n))].join(', ')}. ${[e.v, bairro, CID].filter(Boolean).join(', ')}. ${periodo[0].toUpperCase() + periodo.slice(1)}.${e.d ? ' ' + e.d : ''}`, 165);
   const img = imgUrl(e);
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
   const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && t.includes(arts[0]);   // mostra com o nome do artista: não repete embaixo
-  const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? `Encerrada em ${dataLonga(e.fim)}` : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
-  const nota = e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
+  const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? (e.fim ? `Encerrada em ${dataLonga(e.fim)}` : 'Encerrada') : B && /^(Longa|Até)/.test(e.ql) ? e.ql : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
+  const nota = B && !e.ini ? (st.k === 'off' || e.fim ? '' : /^Longa/.test(e.ql) ? '' : 'Encerramento não divulgado') : e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
   const corpo = `
 <article class="mx${img ? '' : ' so'}">
@@ -237,12 +240,12 @@ ${img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority=
 <div class="mx-t">
 <p class="q">${quando}<small>${esc(nota)}</small></p>
 ${e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
-<div class="mx-c"><p class="n">${linkCasa(e.v)}</p>
-<p>${endLink(e.v, e.addr)}, ${esc(e.bairro)}<span class="i">${icones(e, '')}</span></p>
-${st.k === 'off' ? '' : horasDl(e.v)}</div>
+<div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
+<p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
+${B || st.k === 'off' ? '' : horasDl(e.v)}</div>
 </div>
 </div>
-${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${anoGuia(x)}`]))) : ''}
+${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
 ${atoDaCasa(e, outras, acervo, casas)}
 </article>`;
 
@@ -250,23 +253,23 @@ ${atoDaCasa(e, outras, acervo, casas)}
     '@context': 'https://schema.org',
     '@type': 'ExhibitionEvent',
     name: e.t,
-    startDate: e.ini,
+    ...(e.ini ? { startDate: e.ini } : {}),
     ...(e.fim ? { endDate: e.fim } : {}),
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     description: e.d || desc,
-    url: `${SITE}/m/${e.id}.html`,
+    url: `${SITE}/${arq}.html`,
     ...(img ? { image: img } : {}),
     location: {
       '@type': 'Place', name: e.v,
-      address: { '@type': 'PostalAddress', streetAddress: String(e.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' }
+      address: { '@type': 'PostalAddress', streetAddress: String(addr).replace(' ~', ''), addressLocality: CID, addressRegion: B ? k.br.uf : 'SP', addressCountry: 'BR' }
     },
     ...(arts.length ? { performer: arts.map(n => ({ '@type': 'Person', name: n })) } : {})
   };
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true, foto: cart('m/' + e.id, { nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
+    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
   });
 }
 
@@ -571,14 +574,12 @@ function ap(){
 document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();ap();});
 document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
 ap();
-/* o título veste uma obra em cartaz, outra a cada dia; a letra da vez, que fica presa na tela, veste a do artista apontado.
+/* o título veste uma obra em cartaz, outra a cada dia. Obra dentro da letra é só no título de abertura (Lucas, 26/12/2026).
    Obra clara demais apagaria a letra, então fica o preto */
 var V=document.getElementById('vest'),vez=0;
 function veste(V,u,ok){var im=new Image(),id=++vez;im.onload=function(){if(id!==vez)return;var c=document.createElement('canvas'),x=c.getContext('2d'),s=0,d;c.width=12;c.height=4;x.drawImage(im,0,im.height*.4,im.width,im.width/4,0,0,12,4);try{d=x.getImageData(0,0,12,4).data}catch(e){return}for(var i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(s/48>165)return ok&&ok();V.style.backgroundImage='url("'+u+'")';V.classList.add('on');};im.src=u;}
 var com=[].slice.call(raiz.querySelectorAll('li.on a[data-o]')),k=com.length?Math.floor(Date.now()/864e5)*7%com.length:0,t=0;
 function prox(){if(t++<8&&com.length)veste(V,com[(k+t*5)%com.length].dataset.o,prox);}prox();
-function ap2(e){var a=e.target.closest('a[data-o]');if(a)veste(a.closest('section').querySelector('h2'),a.dataset.o,function(){a.closest('section').querySelector('h2').classList.remove('on');});}
-raiz.addEventListener('pointerover',ap2);raiz.addEventListener('focusin',ap2);
 })();
 </script>` + OBRA_MOUSE;
 
@@ -1029,7 +1030,8 @@ function main() {
   fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true });
   DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo, DATA.venues)));
   /* casas de fora: mesma página, montada aqui e entregue ao vernissages.com.br pelo nacional.js */
-  { const L = require('./brasil.js').casas(), so = { ...nacional, expos: fora, atuais: fora.map(e => e.id) }, tp = temPagina; temPagina = new Set(); L.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', v.br.id + '.html'), paginaCasa(v, { ...so, expos: fora.filter(e => e.casa === v.br.id || !L.some(o => o.name === v.name && o.br.id !== v.br.id && o.br.id === e.casa)) }, L))); temPagina = tp; }
+  { const L = require('./brasil.js').casas(), so = { ...nacional, expos: fora, atuais: fora.map(e => e.id) }, tp = temPagina; temPagina = new Set(); L.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', v.br.id + '.html'), paginaCasa(v, { ...so, expos: fora.filter(e => e.casa === v.br.id || !L.some(o => o.name === v.name && o.br.id !== v.br.id && o.br.id === e.casa)) }, L)));
+    fora.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.arq + '.html'), paginaExpo(e, { ...nacional, atuais: so.atuais }, L))); temPagina = tp; }
   /* páginas gerais com o nome na língua da página (traduzir.js troca o endereço da imagem) */
   for (const [l, t] of [['en', { acervo: 'Archive', artistas: 'Artists', 'em-cartaz': 'On view', editais: ['Open calls', 'Deadlines open to artists'], robo: 'Our bot', 'para-galerias': 'Someone almost bought it.', 'para-artistas': 'The show ends. The page stays.' }], ['es', { acervo: 'Archivo', artistas: 'Artistas', 'em-cartaz': 'En cartel', editais: ['Convocatorias', 'Plazos abiertos para artistas'], robo: 'Nuestro robot', 'para-galerias': 'Alguien casi compró.', 'para-artistas': 'La muestra termina. La página queda.' }]])
     for (const [id, n] of Object.entries(t)) { const base = cartaoDe(id); if (base) cartao(l + '/' + id, { ...base, nome: [].concat(n)[0], ...(base.sub ? { sub: Array.isArray(n) ? [n[1]] : [] } : {}) }); }

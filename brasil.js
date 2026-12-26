@@ -4,7 +4,7 @@
    Pelo require: entrega as mostras no formato do acervo, para a página de cada artista somar São Paulo e o resto do Brasil.
    Fora do ar, vale a cópia anterior. BR_PASTA=<pasta do vernissages-br> lê do computador em vez da rede. */
 const fs = require('fs'), path = require('path');
-const R = __dirname, ARQ = path.join(R, 'radar', 'brasil.json'), FOTOS = path.join(R, 'img', 'br'), BR = 'https://vernissages.com.br', RAW = 'https://raw.githubusercontent.com/lucasnegrelli/vernissages-br/main/dados.json';
+const R = __dirname, ARQ = path.join(R, 'radar', 'brasil.json'), FOTOS = path.join(R, 'img', 'br'), BR = 'https://vernissages.com.br', SP = 'https://vernissagessp.com.br', RAW = 'https://raw.githubusercontent.com/lucasnegrelli/vernissages-br/main/dados.json';
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 function mostras() {
@@ -13,8 +13,8 @@ function mostras() {
   /* "Fulano e Beltrano" são dois artistas; "e outros" e "Coletiva" não são ninguém */
   const nomes = a => String(a || '').split(',').flatMap(x => x.replace(/ e outr[oa]s$/, '').split(' e ')).map(x => x.trim()).filter(x => x && !/^(coletiva|vários artistas|outr[oa]s|acervo d.+|coleção .+|arte nas coleções .+)$/i.test(x)).join(', ');
   return D.mostras.filter(m => K[m.v]).map(m => { const k = K[m.v], f = m.img && `img/br/${m.img}.webp`;
-    return { id: `br--${slug(m.t)}--${m.v}`, t: m.t, a: nomes(m.a || m.ar), col: !m.a || / e outr[oa]s$|coletiva|acervo|cole[cç]/i.test(m.a), v: k.n, addr: k.end || '', ini: m.ini || '', fim: m.fim || null, sai: m.sai || '', d: '', cred: m.cr || '', img: f && fs.existsSync(path.join(R, f)) ? f : '', src: m.img ? `${BR}/img/${m.img}` : '',
-      ql: m.longa ? 'Longa duração' : !m.fim ? 'Término não divulgado' : m.mes ? 'Até ' + MES[+m.fim.slice(5, 7) - 1] : '', casa: `${k.c}--${slug(k.n)}`, cid: C[k.c] || '', url: (m.fim || m.sai) && (m.fim || m.sai) < new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10) && m.u ? m.u : `${BR}/${k.c}/#mostra-${slug(m.t)}`, urlCid: `${BR}/${k.c}/` }; });
+    return { id: `br--${slug(m.t)}--${m.v}`, t: m.t, a: nomes(m.a || m.ar), col: !m.a || / e outr[oa]s$|coletiva|acervo|cole[cç]/i.test(m.a), v: k.n, addr: k.end || '', ini: m.mes ? '' : m.ini || '', fim: m.fim || null, sai: m.sai || '', d: '', cred: m.cr || '', img: f && fs.existsSync(path.join(R, f)) ? f : '', src: m.img ? `${BR}/img/${m.img}` : '',
+      ql: m.longa ? 'Longa duração' : !m.fim ? 'Término não divulgado' : m.mes ? 'Até ' + MES[+m.fim.slice(5, 7) - 1] : '', casa: `${k.c}--${slug(k.n)}`, cid: C[k.c] || '', arq: `${k.c}--${slug(k.n)}--${slug(m.t)}`, fonte: m.u || '', url: `${SP}/m/${k.c}--${slug(k.n)}--${slug(m.t)}.html`, /* nacional.js troca por vernissages.com.br/<cidade>/<casa>/<mostra>/ */ urlCid: `${BR}/${k.c}/` }; });
 }
 /* as casas de fora, no formato das de São Paulo: gerar.js monta a página, nacional.js põe em vernissages.com.br/<cidade>/<casa>/ */
 function casas() {

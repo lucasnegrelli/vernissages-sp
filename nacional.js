@@ -34,6 +34,7 @@ ${ling}</header>`, 'o topo');
   /* endereços: as três páginas sobem; o resto (mostra, casa, artista, robô) segue em São Paulo */
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(editais|para-galerias|para-artistas)\.html/g, (_, l, q) => `${BR}/${l || ''}${q}/`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (_, l, k) => `${BR}/${l || ''}artistas/${k ? k + '/' : ''}`);
+  h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?m\/([a-z0-9-]+?)--([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k, m) => `${BR}/${l || ''}${c}/${k}/${m}/`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?casa\/([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k) => `${BR}/${l || ''}${c}/${k}/`);
   h = h.replace(/((?:src|href)=")\/(?!\/)/g, (_, a) => a + SP + '/');
   h = h.replace(/ \| Vernissages SP(?=<|")/g, ' | Vernissages');
@@ -88,16 +89,17 @@ if (require.main === module) (async () => {
     }
   }
   fs.writeFileSync(path.join(R, 'br', 'artistas', 'base.css'), css);
-  /* casas de fora de São Paulo: nunca moram aqui, só passam para ganhar tradução. Vão para br/casas/<cidade>--<casa>.html */
+  /* casas e mostras de fora de São Paulo: nunca moram aqui, só passam para ganhar tradução.
+     Vão para br/casas/<cidade>--<casa>.html e br/mostras/<cidade>--<casa>--<mostra>.html */
   let nc = 0;
-  for (const L of LS) {
-    const de = path.join(R, L, 'casa'), l = fs.existsSync(de) ? fs.readdirSync(de).filter(f => /^[a-z0-9-]+--[a-z0-9-]+\.html$/.test(f)) : []; if (!l.length) continue;
-    const d = path.join(R, 'br', L, 'casas'); fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true });
+  for (const L of LS) for (const [pa, vai, ER] of [['casa', 'casas', /^[a-z0-9-]+--[a-z0-9-]+\.html$/], ['m', 'mostras', /^(?:[a-z0-9]+-)*[a-z0-9]+--(?:[a-z0-9]+-)*[a-z0-9]+--(?:[a-z0-9]+-)*[a-z0-9]+\.html$/]]) {
+    const de = path.join(R, L, pa), l = fs.existsSync(de) ? fs.readdirSync(de).filter(f => ER.test(f)) : []; if (!l.length) continue;
+    const d = path.join(R, 'br', L, vai); fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true });
     for (const f of l) { fs.writeFileSync(path.join(d, f), enxuga(sobe(fs.readFileSync(path.join(de, f), 'utf8'), L, 'casa'), css)); fs.rmSync(path.join(de, f)); nc++; }
   }
   /* links das páginas daqui vão direto, sem passar pelo atalho */
   let troc = 0; if (la.size) for (const L of LS) for (const d of ['', 'm', 'casa']) { const q = path.join(R, L, d); if (!fs.existsSync(q)) continue; for (const f of fs.readdirSync(q).filter(x => /\.html$/.test(x) && !(d === '' && x === 'index.html'))) {
     const h = fs.readFileSync(path.join(q, f), 'utf8'); if (/<body data-mudou/.test(h)) continue;
     const x = h.replace(/href="https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (m, l, k) => la.has((l || '') + 'artistas/' + (k ? k + '/' : '')) ? 'href="' + BR + '/' + (l || '') + 'artistas/' + (k ? k + '/' : '') : m); if (x !== h) { fs.writeFileSync(path.join(q, f), x); troc++; } } }
-  console.log(`nacional: ${n} páginas prontas em br/, ${a} atalhos para vernissages.com.br; casas de fora: ${nc} páginas; artistas: ${na} páginas, ${aa} atalhos, links trocados em ${troc} páginas`);
+  console.log(`nacional: ${n} páginas prontas em br/, ${a} atalhos para vernissages.com.br; casas e mostras de fora: ${nc} páginas; artistas: ${na} páginas, ${aa} atalhos, links trocados em ${troc} páginas`);
 })();
