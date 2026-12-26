@@ -263,7 +263,7 @@ footer a{border:0}footer .peq{display:flex;flex-wrap:wrap;gap:4px 26px}footer .p
 .lede+.busca{display:block;width:min(100%,460px);margin:clamp(22px,2.4vw,38px) 0 18px;border:0;background:#F1F1F1;padding:12px 14px;font-size:18px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none}.lede+.busca::placeholder{color:#6A6A6A}
 /* índice de artistas: letra grande à esquerda, nomes em colunas, quem está em cartaz em preto e os outros apagados */
 .at .g{margin-bottom:clamp(26px,3vw,50px)}.at-f{display:flex;justify-content:space-between;align-items:baseline;gap:20px 40px;flex-wrap:wrap}
-.at-m{display:flex;flex-wrap:wrap;gap:6px 30px}.at-m button{font:700 clamp(20px,1.9vw,30px)/1.1 Switzer,sans-serif;letter-spacing:-.04em;color:#767676;background:none;border:0;padding:8px 0;cursor:pointer}.at-m button[aria-pressed=true]{color:var(--ink)}.at-m span{font-size:.55em;font-weight:500;letter-spacing:0;vertical-align:.62em;margin-left:2px}
+.at-v{background-size:cover;background-position:50% 50%;-webkit-background-clip:text;background-clip:text;padding:.1em .06em .06em 0;margin:-.1em 0}.at-v.on,.at section h2.on{color:transparent}.at section h2.on{background-size:cover;background-position:50% 50%;-webkit-background-clip:text;background-clip:text}.at-m{display:flex;flex-wrap:wrap;gap:6px 30px}.at-m button{font:700 clamp(20px,1.9vw,30px)/1.1 Switzer,sans-serif;letter-spacing:-.04em;color:#767676;background:none;border:0;padding:8px 0;cursor:pointer}.at-m button[aria-pressed=true]{color:var(--ink)}.at-m span{font-size:.55em;font-weight:500;letter-spacing:0;vertical-align:.62em;margin-left:2px}
 .at .busca{width:min(100%,380px);margin:0;border:0;background:#F1F1F1;padding:12px 14px;font-size:18px;line-height:1.2;letter-spacing:-.01em}.at .busca::placeholder{color:#6A6A6A}
 .at-z{position:sticky;top:64px;z-index:5;display:flex;justify-content:space-between;margin:clamp(18px,2vw,34px) 0 0;padding:12px 0;background:var(--paper);font-size:16px;font-weight:500}.at-z a{padding:4px 2px}.at-z a:hover{opacity:.45}.at-z .no{opacity:.22;pointer-events:none}
 .at section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:0 clamp(20px,2.4vw,40px);padding-top:clamp(34px,4.4vw,70px);scroll-margin-top:96px}.at section[hidden],.at li[hidden]{display:none}
@@ -439,7 +439,7 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 </header>
 <main class="wrap wide">
 <div class="at" id="at">
-<h1 class="g">Artistas</h1>
+<h1 class="g"><span class="at-v" id="vest">Artistas</span></h1>
 <div class="at-f"><div class="at-m" id="ord"><button type="button" data-o="todos" aria-pressed="true">Todos <span>465</span></button><button type="button" data-o="on" aria-pressed="false">Em cartaz agora <span>185</span></button></div>
 <input class="busca" id="q" type="search" placeholder="Buscar artista" aria-label="Buscar artista" autocomplete="off"></div>
 <nav class="at-z" id="az" aria-label="Ir para a letra"><a href="#l-A">A</a><a href="#l-B">B</a><a href="#l-C">C</a><a href="#l-D">D</a><a href="#l-E">E</a><a href="#l-F">F</a><a href="#l-G">G</a><a href="#l-H">H</a><a href="#l-I">I</a><a href="#l-J">J</a><a href="#l-K">K</a><a href="#l-L">L</a><a href="#l-M">M</a><a href="#l-N">N</a><a href="#l-O">O</a><a href="#l-P">P</a><a href="#l-R">R</a><a href="#l-S">S</a><a href="#l-T">T</a><a href="#l-U">U</a><a href="#l-V">V</a><a href="#l-W">W</a><a href="#l-X">X</a><a href="#l-Y">Y</a><a href="#l-Z">Z</a></nav>
@@ -1248,6 +1248,14 @@ function ap(){
 document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();ap();});
 document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
 ap();
+/* o título veste uma obra em cartaz, outra a cada dia; a letra da vez, que fica presa na tela, veste a do artista apontado.
+   Obra clara demais apagaria a letra, então fica o preto */
+var V=document.getElementById('vest'),vez=0;
+function veste(V,u,ok){var im=new Image(),id=++vez;im.onload=function(){if(id!==vez)return;var c=document.createElement('canvas'),x=c.getContext('2d'),s=0,d;c.width=12;c.height=4;x.drawImage(im,0,im.height*.4,im.width,im.width/4,0,0,12,4);try{d=x.getImageData(0,0,12,4).data}catch(e){return}for(var i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(s/48>165)return ok&&ok();V.style.backgroundImage='url("'+u+'")';V.classList.add('on');};im.src=u;}
+var com=[].slice.call(raiz.querySelectorAll('li.on a[data-o]')),k=com.length?Math.floor(Date.now()/864e5)*7%com.length:0,t=0;
+function prox(){if(t++<8&&com.length)veste(V,com[(k+t*5)%com.length].dataset.o,prox);}prox();
+function ap2(e){var a=e.target.closest('a[data-o]');if(a)veste(a.closest('section').querySelector('h2'),a.dataset.o,function(){a.closest('section').querySelector('h2').classList.remove('on');});}
+raiz.addEventListener('pointerover',ap2);raiz.addEventListener('focusin',ap2);
 })();
 </script><script>(function(){var raiz=document.querySelector('#at,.cz-a');if(!raiz)return;
 /* a obra acompanha o mouse, sempre do lado que tem espaço */

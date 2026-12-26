@@ -355,6 +355,10 @@
   "f": "#af8550",
   "t": "#0a0a0a"
  },
+ "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo": {
+  "f": "#c6ae82",
+  "t": "#0a0a0a"
+ },
  "casa:pivo": {
   "f": "#a22948",
   "t": "#ffffff"
@@ -390,6 +394,22 @@
  "casa:mac-usp": {
   "f": "#e6c290",
   "t": "#0a0a0a"
+ },
+ "afriquia-o-artista-como-colecionador--museu-afro-brasil-emanoel-araujo": {
+  "f": "#be240d",
+  "t": "#ffffff"
+ },
+ "nzo-memorias-afro-brasileiras--museu-afro-brasil-emanoel-araujo": {
+  "f": "#760800",
+  "t": "#f99169"
+ },
+ "encantario-ibejis-salve-as-criancas--museu-afro-brasil-emanoel-araujo": {
+  "f": "#d4691b",
+  "t": "#0a0a0a"
+ },
+ "emanoel-araujo-ventos-do-benim--museu-afro-brasil-emanoel-araujo": {
+  "f": "#054a74",
+  "t": "#ffffff"
  },
  "casa:oca-pavilhao-lucas-nogueira-garcez": {
   "f": "#ffd991",
@@ -551,6 +571,10 @@
   "f": "#808080",
   "t": "#0a0a0a"
  },
+ "da-xilogravura-a-impressao-3d--galeria-tato": {
+  "f": "#acb375",
+  "t": "#003f61"
+ },
  "casa:gravura-brasileira": {
   "f": "#e6dfcf",
   "t": "#0a0a0a"
@@ -589,6 +613,10 @@
  },
  "hyundai-translocal-series-via-satelite-dialogos-com-nam-june-paik-biarritzzz-chr--pinacoteca-contemporanea": {
   "f": "#b3d2f7",
+  "t": "#0a0a0a"
+ },
+ "nos-jovens--pinacoteca-contemporanea": {
+  "f": "#f03c07",
   "t": "#0a0a0a"
  },
  "casa:quadra-galeria": {
@@ -702,33 +730,5 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
- },
- "afriquia-o-artista-como-colecionador--museu-afro-brasil-emanoel-araujo": {
-  "f": "#be240d",
-  "t": "#ffffff"
- },
- "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo": {
-  "f": "#c6ae82",
-  "t": "#0a0a0a"
- },
- "nos-jovens--pinacoteca-contemporanea": {
-  "f": "#f03c07",
-  "t": "#0a0a0a"
- },
- "da-xilogravura-a-impressao-3d--galeria-tato": {
-  "f": "#acb375",
-  "t": "#003f61"
- },
- "emanoel-araujo-ventos-do-benim--museu-afro-brasil-emanoel-araujo": {
-  "f": "#054a74",
-  "t": "#ffffff"
- },
- "encantario-ibejis-salve-as-criancas--museu-afro-brasil-emanoel-araujo": {
-  "f": "#d4691b",
-  "t": "#0a0a0a"
- },
- "nzo-memorias-afro-brasileiras--museu-afro-brasil-emanoel-araujo": {
-  "f": "#760800",
-  "t": "#f99169"
  }
 }
