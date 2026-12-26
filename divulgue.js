@@ -135,6 +135,26 @@
     ev.preventDefault(); abreA(a.dataset.edital);
   });
   if (location.hash === '#ajuda' && window.HTMLDialogElement) abreA();
+  /* aviso de mostra nova (links para #avise, na página do artista) */
+  var dv;
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href$="#avise"]'); if (!a || ev.button || !window.HTMLDialogElement) return; ev.preventDefault();
+    if (!dlg) monta();
+    if (!dv) {
+      dv = document.createElement('dialog'); dv.className = 'dv'; dv.setAttribute('aria-labelledby', 'dv2-t');
+      dv.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dv2-t">Avise-me</h2><form novalidate><div class="g">' + campo('c', 'Seu e-mail', 'type="email" autocomplete="email" inputmode="email"', 'w') +
+        '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Quero o aviso</button></div><p class="o">Um e-mail quando entrar mostra nova. Seu endereço só serve para isso, e todo aviso tem o link para sair.</p></form>';
+      document.body.appendChild(dv);
+      var i = dv.querySelector('[name=c]'), b = dv.querySelector('.ok'), diga = function (t) { dv.querySelector('.m').textContent = t; };
+      dv.querySelector('.x').onclick = function () { dv.close(); };
+      dv.querySelector('form').onsubmit = function (ev) {
+        ev.preventDefault(); if (b.disabled) return; if (!/^\S+@\S+\.\S{2,}$/.test(i.value.trim())) { i.setAttribute('aria-invalid', 'true'); diga('Confira o e-mail.'); return i.focus(); }
+        i.removeAttribute('aria-invalid'); b.disabled = true; diga('Enviando.');
+        window.VSP_ENVIO.manda({ tipo: 'avise', contato: i.value.trim(), artista: dv.dataset.k }).then(function () { b.disabled = false; i.value = ''; diga('Falta um passo: confirme no e-mail que a gente mandou.'); }, function () { b.disabled = false; diga('Não deu para enviar agora. Tente de novo mais tarde.'); });
+      };
+    }
+    dv.dataset.k = a.dataset.k; dv.querySelector('.m').textContent = ''; dv.showModal();
+  });
   /* conversa sobre o serviço para galerias (links para #galeria) */
   var dg;
   function abreG() {

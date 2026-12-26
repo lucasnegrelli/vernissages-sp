@@ -392,6 +392,8 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 /* página do artista: mesma casca da casa (nome de margem a margem que vira o logo), começa branca, a cor vem da obra e o fim é preto.
    Primeiro onde ver, depois a mostra em cartaz, quem é, uma obra por tela, trajetória e coleções. Nada de vizinhança: isso é da casa. */
 /* na página do artista a casa vem com a cidade, porque ele circula */
+/* botão "Avise-me": só ligar depois que o Avisos.gs estiver autorizado e publicado no Google do Vernissages */
+const AVISOS = false;
 const casaDe = m => m.cid ? `<a href="${SITE}/casa/${m.casa}.html">${esc(m.v)}</a>` : linkCasa(m.v), cidadeDe = m => m.cid || 'São Paulo', comCidade = m => casaDe(m) + (m.v.includes(cidadeDe(m)) ? '' : ', ' + esc(cidadeDe(m)));
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
@@ -442,7 +444,7 @@ function paginaArtista(k, at, porId) {
   const naGaleria = colegas.length > 2 ? `<section class="cz-g"><h2>Na mesma casa<br><span class="dn">${linkCasa(minhaGal)}</span></h2>${filaArtistas([...colegas.slice(giro), ...colegas.slice(0, giro)].slice(0, 10))}</section>` : '';
   const corpo = `<div class="cz az">
 <h1 class="nc" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
-<div class="cz-s">${!cenas.length && agora.length ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
+<div class="cz-s">${!cenas.length && agora.length ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}${AVISOS ? `<p><a href="#avise" data-k="${k}">Avise-me da próxima mostra</a></p>` : ''}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
 ${historia || cenas.map(cena).join('\n')}
 ${p.texto && !historia ? `<section class="az-q" data-f="#FFFFFF" data-t="#0A0A0A"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
 ${obras.length ? `<div class="pf" data-f="#FFFFFF" data-t="#0A0A0A">${series.map(x => `<section class="pf-s"><h2>${esc(x || 'Obras')}</h2>${filasObra(obras.filter(o => (o.serie || '') === x))}</section>`).join('\n')}</div>` : ''}
@@ -1012,6 +1014,9 @@ function main() {
   const porIdBR = { ...porId }; Object.defineProperty(porIdBR, '#artistas', { value: todos }); Object.defineProperty(porIdBR, '#expos', { value: nacional.expos });
   Object.keys(todos).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, todos[k], porIdBR)));
 
+  /* lista que o aviso por e-mail consulta: mostras em cartaz e futuras de cada artista */
+  { const ag = {}; Object.keys(todos).forEach(k => { ag[k] = { n: todos[k].nome, m: todos[k].mostras.map(i => porId[i]).filter(e => e && estado(e).k !== 'off').map(e => ({ id: e.id, t: titCurto(e), v: e.v, c: cidadeDe(e), ini: e.ini || '', fim: e.fim || '', u: linkMostra(e) })) }; });
+    fs.mkdirSync(path.join(RAIZ, 'br'), { recursive: true }); fs.writeFileSync(path.join(RAIZ, 'br', 'agenda.json'), JSON.stringify(ag)); }
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(todos, nacional));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));

@@ -24,7 +24,7 @@ window.VSP_ENVIO = (function () {
       var L = [].slice.call(arquivos || [], 0, 6);
       return L.reduce(function (a, f) { return a.then(function (r) { return foto(f).then(function (x) { r.push(x); return r; }); }); }, Promise.resolve([])).then(function (F) {
         var ok = F.filter(Boolean), c = window.AbortController && new AbortController(), t = c && setTimeout(function () { c.abort(); }, 90000);
-        return fetch(URL_PEDIDOS, { method: 'POST', signal: c ? c.signal : undefined, body: JSON.stringify({ tipo: p.tipo, assunto: p.assunto, contato: p.contato, texto: p.texto, pagina: location.href.split('#')[0], fotos: ok }) })
+        return fetch(URL_PEDIDOS, { method: 'POST', signal: c ? c.signal : undefined, body: JSON.stringify({ tipo: p.tipo, assunto: p.assunto, contato: p.contato, texto: p.texto, artista: p.artista, pagina: location.href.split('#')[0], fotos: ok }) })
           .then(function (r) { return r.json(); }).then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.erro); return { codigo: r.codigo, perdidas: L.length - (r.fotos || 0) }; });
       });
     }
