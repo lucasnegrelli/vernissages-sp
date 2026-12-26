@@ -4,7 +4,7 @@
    Não publica nada: grava ig-brasil-saida.json para conferência. Para quando a Meta avisa que o limite está perto. */
 const fs = require('fs');
 const A = 'https://graph.facebook.com/v23.0', T = process.env.IG_LEITURA_TOKEN, I = process.env.IG_LEITURA_ID;
-const TETO = 85, MAX2 = +process.env.SEGUNDA || 160;
+const TETO = 88, MAX2 = +process.env.SEGUNDA || 0;
 const cid = {}, fila = [];
 for (const l of fs.readFileSync('ig-brasil.txt', 'utf8').split(/\r?\n/)) { const [c, ...h] = l.trim().split(/\s+/); for (const x of h) if (!cid[x]) { cid[x] = c; fila.push(x); } }
 const out = {}, marc = {}; let uso = 0, parar = '';
