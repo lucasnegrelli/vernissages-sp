@@ -218,13 +218,23 @@ ${perto.length ? `<h3>Aqui perto</h3>${trilhoMostras(perto.map(x => [x.e, `${x.o
    abre: a frase grande; p: dois parágrafos; art: [nome, quem é]; f: fotos, a primeira é a de abertura; cred; e: entrada; h: horário (só fora de SP) */
 const MOSTRAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'mostras.json'), 'utf8')); } catch (e) { return {}; } })();
 const artistas_link = n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`;
-const figMostra = (f, alt, lento = true) => `<figure style="--ar:${(f.w / f.h).toFixed(4)}"><img src="${SITE}/${esc(f.img)}" width="${f.w}" height="${f.h}" alt="${esc(f.alt || f.l || alt)}"${lento ? ' loading="lazy"' : ' fetchpriority="high"'}>${f.l ? `<figcaption>${esc(f.l)}</figcaption>` : ''}</figure>`;
-/* obras: duas lado a lado, uma sozinha bem grande, e de novo. Nunca sobra uma pequena no fim */
-const obrasMostra = (l, alt) => {
-  const r = []; let i = 0, par = l.length % 3 !== 1;
-  while (i < l.length) { const n = par && l.length - i >= 2 ? 2 : 1; r.push(l.slice(i, i + n)); i += n; par = !par; }
-  return r.map(x => `<div class="ob-r${x.length === 1 ? ' um' : ''}">${x.map(f => figMostra(f, alt)).join('')}</div>`).join('\n');
-};
+/* carrossel: uma foto por vez, cortada para encher o quadro; o clique abre inteira. Passa sozinho até alguém mexer.
+   Legenda e setas ficam embaixo, nunca sobre a obra */
+const carrossel = (l, alt) => `<div class="ca" role="region" aria-roledescription="carrossel" aria-label="Fotos da mostra"><div class="ca-t">${l.map((f, i) => `<figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="${SITE}/${esc(f.img)}" width="${f.w}" height="${f.h}" alt="${esc(f.l || alt)}"${f.pos ? ` style="object-position:${esc(f.pos)}"` : ''}${i ? ' loading="lazy"' : ' fetchpriority="high"'}></button><figcaption>${esc(f.l || '')}</figcaption></figure>`).join('')}</div>
+<div class="ca-b"><p></p><span></span><button type="button" data-n="-1" aria-label="Foto anterior">←</button><button type="button" data-n="1" aria-label="Próxima foto">→</button></div></div>`;
+const CARRO_JS = `<script>
+(function(){
+var c=document.querySelector('.ca'); if(!c)return; var t=c.querySelector('.ca-t'),f=[].slice.call(t.children),b=c.querySelector('.ca-b'),i=0,vivo=!matchMedia('(prefers-reduced-motion:reduce)').matches,r;
+function diz(){ b.querySelector('p').textContent=f[i].querySelector('figcaption').textContent; b.querySelector('span').textContent=(i+1)+'/'+f.length; var p=f[(i+1)%f.length].querySelector('img'); p.loading='eager'; }
+function vai(n,seco){ i=(n+f.length)%f.length; t.scrollTo({left:i*t.clientWidth,behavior:seco||!i||i===f.length-1&&n<0?'auto':'smooth'}); diz(); }
+b.addEventListener('click',function(e){ var q=e.target.closest('button'); if(q){ vivo=false; vai(i+Number(q.dataset.n)); } });
+['pointerdown','wheel','keydown'].forEach(function(n){ t.addEventListener(n,function(e){ if(n!=='wheel'||Math.abs(e.deltaX)>Math.abs(e.deltaY))vivo=false; },{passive:true}); });
+t.addEventListener('scroll',function(){ clearTimeout(r); r=setTimeout(function(){ var n=Math.round(t.scrollLeft/t.clientWidth); if(n!==i){ i=n; diz(); } },90); },{passive:true});
+addEventListener('resize',function(){ vai(i,true); });
+setInterval(function(){ if(vivo&&!document.hidden&&!c.matches(':hover,:focus-within')&&!document.querySelector('dialog[open]')&&c.getBoundingClientRect().bottom>120)vai(i+1); },4500);
+diz();
+})();
+</script>`;
 /* e.cid: mostra de fora de São Paulo (brasil.js), mesma página; o site ou o post da casa fica no ícone */
 function paginaExpo(e, acervo, casas) {
   const B = !!e.cid, k = B && casas.find(x => x.br.id === e.casa) || {}, CID = B ? k.br.cid : 'São Paulo', addr = B ? k.addr : e.addr, bairro = B ? k.b : e.bairro, arq = 'm/' + (B ? e.arq : e.id);
@@ -248,19 +258,16 @@ function paginaExpo(e, acervo, casas) {
 <h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => `<a href="${SITE}/a/${slug(arts[0])}.html">${m}</a>`) : esc(t)}</h1>
 ${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
 <div class="mx-g">
-${X ? figMostra({ ...X.f[0], alt: X.f[0].l || titCurto(e), l: [X.f[0].l, X.cred].filter(Boolean).join('. ') }, titCurto(e), false) : img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
+${X ? carrossel(X.f, titCurto(e)) : img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 <div class="mx-t">
 <p class="q">${quando}<small>${esc(nota)}</small></p>
-${e.d && !X ? `<p class="d">${esc(e.d)}</p>` : ''}
+${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${artistas_link(X.art[0])}. ${esc(X.art[1])}</p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
 <div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
 <p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
-${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}</div>
+${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X ? `<p class="cr">${esc(X.cred)}</p>` : ''}</div>
 </div>
 </div>
-${X ? `<section class="mx-x"><h2>${esc(X.abre)}</h2><div>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}</div></section>
-<section class="ob">${obrasMostra(X.f.slice(1), titCurto(e))}</section>
-<section class="mx-q"><h2>${artistas_link(X.art[0])}</h2><p>${esc(X.art[1])}</p></section>` : ''}
-${deles.length ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
+${deles.length && !X ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
 ${atoDaCasa(e, outras, acervo, casas)}
 </article>`;
 
@@ -284,7 +291,7 @@ ${atoDaCasa(e, outras, acervo, casas)}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
+    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, scripts: X ? CARRO_JS + ZOOM_JS : '', noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
   });
 }
 
