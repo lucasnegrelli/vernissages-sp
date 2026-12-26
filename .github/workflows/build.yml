@@ -16,6 +16,7 @@ on:
       - 'casas-info.js'
       - 'artistas-casas.js'
       - 'horarios.js'
+      - 'mostras.json'
       - 'fotos-acervo.json'
       - 'radar/editais-ig.json'
       - 'radar/editais-perfis.json'

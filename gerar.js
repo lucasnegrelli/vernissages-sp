@@ -261,7 +261,7 @@ ${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.m
 ${X ? carrossel(X.f, titCurto(e)) : img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 <div class="mx-t">
 <p class="q">${quando}<small>${esc(nota)}</small></p>
-${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${artistas_link(X.art[0])}. ${esc(X.art[1])}</p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
+${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${artistas_link(X.art[0])}. <span>${esc(X.art[1])}</span></p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
 <div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
 <p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
 ${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X ? `<p class="cr">${esc(X.cred)}</p>` : ''}</div>
