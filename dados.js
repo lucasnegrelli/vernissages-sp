@@ -248,7 +248,6 @@ const EXPOS = [
 {t:"Desenhos — Marcus Vinícius",a:"Marcus Vinícius",v:"Galeria Marcelo Guarnieri",ini:"2026-11-11",fim:"2027-01-30",d:"Cerca de 70 obras de 2025 e 2026, em MDF laminado e perfis de alumínio, entre desenho, pintura, escultura e colagem. Texto crítico de José Augusto Ribeiro.",img:"img/desenhos-galeria-marcelo-guarnieri.jpg",cred:"Cortesia Galeria Marcelo Guarnieri",vista:true},
 {t:"África: ancestralidade e sincretismos",a:"",v:"Fundação Maria Luisa e Oscar Americano",ini:"2026-10-24",fim:"2027-03-01",d:"Reúne 94 peças, entre máscaras, esculturas, bustos e objetos ligados à religiosidade de povos do continente africano.",img:"img/africa-ancestralidade-oscar-americano.jpg",cred:"Cortesia Fundação Maria Luisa e Oscar Americano"},
 {t:"Atrito: arqueologia do presente — Vhils",a:"Vhils",v:"Galleria Continua São Paulo",ini:"2026-11-14",fim:"2027-02-20",d:"Curadoria de Ana Carolina Ralston. Exposição do artista português Alexandre Farto, o Vhils. De terça a sexta, das 10h às 18h, e sábado, das 10h às 15h. Entrada gratuita.",img:"img/atrito-galleria-continua-sao-paulo.jpg",cred:"Foto: Jose Pando Lucas. Cortesia Galleria Continua"},
-{t:"Tédio — Daniel Lannes",a:"Daniel Lannes",v:"Galeria Luis Maluf",ini:"2026-11-28",fim:"2026-12-18",d:"Pinturas que revisitam a história de Adão e Eva no Éden. Integra a programação dos 12 anos da galeria. Na unidade da Barra Funda, R. Brigadeiro Galvão, 996. Entrada gratuita.",img:"img/tedio-galeria-luis-maluf.jpg",cred:"Daniel Lannes, detalhe. Cortesia Galeria Luis Maluf"},
 {t:"(entre parênteses: a arte de Florian Raiss)",a:"Florian Raiss",v:"Paço das Artes",ini:"2026-12-03",fim:"2027-02-14",d:"Curadoria de Tadeu Chiarelli, realização da Galeria Lume. Antologia do escultor, que viveu de 1955 a 2018. Abertura em 3 de dezembro, das 17h às 21h. Entrada gratuita.",img:"img/entre-parenteses-a-arte-de-florian-raiss-paco-das-artes.png",cred:"Cortesia Paço das Artes"},
 {t:"Lost in Translation (Encontros e desencontros) — Vik Muniz",a:"Vik Muniz",v:"Casa-ateliê Tomie Ohtake",ini:"2026-11-29",fim:"2027-02-28",d:"Curadoria de Tálisson Melo. Fotografias da série Metachrome, de 2024 e 2025, e trabalhos de 2026 reinterpretam composições de Tomie Ohtake na casa em que a artista viveu. Entrada paga.",img:"img/lost-in-translation-casa-atelie-tomie-ohtake.jpg",cred:"Vik Muniz, Color Studies 13, after Tomie Ohtake. Cortesia Instituto Tomie Ohtake"},
 {t:"Jesús Soto",a:"Jesús Soto",v:"MASP",ini:"2026-11-27",fim:"2027-04-04",d:"Curadoria de Adriano Pedrosa e Mateus Nunes. Obras do início da década de 1950 ao final dos anos 1980 do artista venezuelano, nome da arte cinética e autor dos Penetráveis.",img:"img/jesus-soto-masp.jpg",cred:"Jesús Soto, Materia y vibración, 1961. Cortesia Archives Soto, Paris"},
@@ -276,7 +275,6 @@ const EXPOS = [
    creditados. Apareceu errada no salao de 25/09 (a parede pendurou a mesma
    imagem que ja tinha passado por todas as medidas, sem ninguem checar SE ERA
    a obra). Achar a reproducao certa com a Luciana Brito antes de repor. */
-{t:"É Tempo Ainda",v:"Janaina Torres Galeria",ini:"2026-08-15",fim:"2026-12-18",d:"Vinte e seis artistas de gerações diferentes, com curadoria de Heloisa Amaral Peixoto, nos dez anos da galeria.",img:"img/e-tempo-ainda-janaina-torres-galeria.webp",cred:"Cortesia Janaina Torres Galeria"},
 {t:"Uma Obra: Pintura sem fim",a:"Gui Teixeira",v:"Pinacoteca de São Paulo",ini:"2026-07-04",fim:"2028-01-31",d:"Terceira edição do projeto Uma Obra: uma parede de carpete recebe centenas de peças de feltro colorido que o público move e recompõe (Pina Luz). Colaboração do artista Gui Teixeira.",img:"img/uma-obra-pintura-sem-fim-pinacoteca-de-sao-paulo.jpg",cred:"Cortesia Pinacoteca de São Paulo"},
 {t:"Beatriz Milhazes: gravuras do acervo da Pinacoteca",a:"Beatriz Milhazes",v:"Estação Pinacoteca",ini:"2026-05-16",fim:"2027-03-14",d:"27 gravuras feitas entre 1996 e 2019 com a Durham Press (Pina Estação).",img:"img/beatriz-milhazes-gravuras-do-acervo-da-pinacoteca-estacao-pi.webp",cred:"Beatriz Milhazes, O pato, 1996. Foto: Cortesia da artista e Pinacoteca de São Paulo",foco:50},
 {t:"Ibirapema — Olinda Tupinambá",a:"Olinda Tupinambá",v:"Pinacoteca de São Paulo",ini:"2026-04-11",fim:"2026-12-27",d:"Filme de 2022 comissionado para a mostra Atos Modernos, com a transformação em onça como método. Curadoria de Ana Paula Lopes."},
@@ -312,8 +310,6 @@ const EXPOS = [
 {t:"Metragens — Pablo Accinelli e Gustavo Silvamaral",a:"Pablo Accinelli, Gustavo Silvamaral",v:"Casa de Cultura do Parque",ini:"2026-10-03",fim:"2027-04-25",d:"Projeto concebido em colaboração, no programa No Deck, com vidro, metal e utensílios de limpeza. Texto crítico de Omar Porto. Quarta a domingo, 11h às 18h.",img:"img/metragens-casa-de-cultura-do-parque.webp",cred:"Cortesia Casa de Cultura do Parque"},
 {t:"Marília Mendonça: Sentimento Louco",a:"",v:"MIS — Museu da Imagem e do Som",ini:"2026-10-09",fim:"2027-01-25",d:"Primeira grande exposição sobre a trajetória de Marília Mendonça, com memórias, objetos pessoais, música e audiovisual.",img:"img/marilia-mendonca-sentimento-louco-mis-museu-da-imagem-e-do-s.jpg",cred:"Cortesia MIS — Museu da Imagem e do Som"},
 {t:"NZO: Memórias Afro-brasileiras",a:"",v:"Museu Afro Brasil Emanoel Araujo",ini:"2026-09-26",fim:"2027-02-28",d:"Primeira exposição da Rede de Acervos Afro-brasileiros, com curadoria compartilhada e mais de 150 obras e registros de diferentes regiões do país.",img:"",cred:""},
-{t:"Aquilo Que Não Cabe — Jessica Costa",a:"Jessica Costa",v:"Zipper Galeria",ini:"2026-10-08",fim:"2026-12-18",d:"Individual com curadoria de Carollina Lauriano, a primeira da artista no salão principal. Esculturas e tapeçarias que usam a modelagem de vestuário para pensar o volume do corpo. Abertura em 8 de outubro, das 18h às 21h.",img:"img/aquilo-que-nao-cabe-zipper-galeria.jpg",cred:"Jessica Costa, Voluptuosa II, 2026. Divulgação Zipper Galeria",foco:52,img2:"img/aquilo-que-nao-cabe-zipper-galeria-2.jpg"},
-{t:"O Vaso de Ojuara — Claudia Marchetti",a:"Claudia Marchetti",v:"Zipper Galeria",ini:"2026-10-08",fim:"2026-12-18",d:"Individual no Zip'Up com texto crítico de Paula Alzugaray: quatorze pinturas recentes, o primeiro conjunto da artista em vinte anos. Abertura em 8 de outubro, das 18h às 21h.",img:"img/o-vaso-de-ojuara-zipper-galeria.jpg",cred:"Foto: Biah Schmidt / Zipper Galeria",foco:70,img2:"img/o-vaso-de-ojuara-zipper-galeria-2.jpg"},
 {t:"Jacqueline Humphries e JH Studio",a:"Jacqueline Humphries, Peter Granados, Paul Kopkau, Ciccio",v:"Auroras",ini:"2026-10-17",fim:"2027-01-16",d:"Primeira exposição de Humphries no Brasil, com pinturas e seis livros de artista, e obras de três artistas do seu ateliê. Abertura em 17 de outubro, das 14h às 17h, com performance de Arto Lindsay às 16h. Em cartaz até 16 de janeiro de 2027.",img:"img/jacqueline-humphries-e-jh-studio-auroras.jpg",cred:"Cortesia Auroras"},
 {t:"Pequenos Afetos",a:"",v:"Farol Santander",ini:"2026-10-16",fim:"2027-01-10",d:"Nova exposição temporária do Farol Santander, que estreia em 16 de outubro. Visitação de terça a domingo, das 9h às 20h, com última entrada às 19h.",img:"img/pequenos-afetos-farol-santander.jpg",cred:"Cortesia Farol Santander"},
 {t:"Belezas Brasileiras",a:"Adriano Gambarini, Gabriel Bonatto, Ricardo Rojas, Toni Pires",v:"MIS — Museu da Imagem e do Som",ini:"2026-10-13",fim:null,d:"Quatro ensaios fotográficos percorrem a Caatinga, a Serra da Mantiqueira, a paisagem urbana paulistana e cenas do cotidiano. Abertura em 13 de outubro, às 19h; encerramento não divulgado.",img:"img/belezas-brasileiras-mis-museu-da-imagem-e-do-som.jpg",cred:"Cortesia MIS — Museu da Imagem e do Som"},
@@ -431,11 +427,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos",
-  v: "Casa Guilherme de Almeida",
-  quem: "",
-  txt: "Recorte do acervo da casa em torno das crônicas de Natal. Encerramento não divulgado. Abertura em 22 de dezembro.",
-  link: "https://www.casaguilhermedealmeida.org.br",
+  t: "Ensaios da Permanência",
+  v: "Galeria Tato",
+  quem: "Anna Guerra, Desirée Hirtenkauf, Lucas Quintas, Luiz 83, Pedro Hórak",
+  txt: "Coletiva com curadoria de Rafael Tenius, que reúne cinco artistas na sede da galeria. Abertura em 12 de dezembro, até 16 de janeiro.",
+  link: "https://www.galeriatato.com",
   publi: false
 };
 
@@ -450,6 +446,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-26", k:"Ensaios da Permanência|Galeria Tato"},
   {d:"2026-12-25", k:"Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos|Casa Guilherme de Almeida"},
   {d:"2026-12-24", k:"As sete voltas do Tamanduateí|Sesc Parque Dom Pedro II"},
   {d:"2026-12-23", k:"plano dos desejos — André Felipe Cardoso|Central Galeria"},
@@ -600,5 +597,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "25/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "26/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
