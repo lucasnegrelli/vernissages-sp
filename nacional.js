@@ -4,13 +4,16 @@
      1. grava em br/ a versão de cada uma com o topo, o rodapé e os endereços do site nacional (pt, en e es);
         o gerar.js de vernissages-br busca essas cópias todo dia e publica;
      2. troca a página daqui por um atalho para o endereço novo, só se o endereço novo estiver respondendo.
-   Quem abre um link antigo, inclusive com #ajuda, cai na mesma página. Uso: node nacional.js [--sem-atalho] */
-const fs = require('fs'), path = require('path');
-const SP = 'https://vernissagessp.com.br', BR = 'https://vernissages.com.br', PAGS = ['editais', 'para-galerias', 'para-artistas'];
+   Quem abre um link antigo, inclusive com #ajuda, cai na mesma página. Uso: node nacional.js [--sem-atalho]
+   Artistas (lista e uma página por nome, com as mostras do Brasil inteiro) seguem o mesmo caminho: vão para br/artistas/,
+   o endereço antigo vira atalho e os links das mostras e casas daqui passam a apontar para lá. Só vale para artista que já
+   está no sitemap do nacional: enquanto ele não publica, a página daqui continua de pé. */
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const SP = 'https://vernissagessp.com.br', BR = 'https://vernissages.com.br', PAGS = ['editais', 'para-galerias', 'para-artistas'], MENU = ['artistas', ...PAGS];
 const TX = {
-  '': { ini: 'Vernissages, início', nav: ['Cidades', 'Editais', 'Galerias', 'Artistas', 'Divulgue'], pe: 'Exposições pelo Brasil, cidade por cidade.', data: 'Datas conforme divulgação das casas. Confirme antes de sair.', robo: 'Fontes e robô', foi: 'Esta página mudou de endereço' },
-  'en/': { ini: 'Vernissages, home', nav: ['Cities', 'Open calls', 'Galleries', 'Artists', 'Submit'], pe: 'Exhibitions across Brazil, city by city.', data: 'Dates as published by each venue. Check before you go.', robo: 'Sources and bot', foi: 'This page has moved' },
-  'es/': { ini: 'Vernissages, inicio', nav: ['Ciudades', 'Convocatorias', 'Galerías', 'Artistas', 'Difunde'], pe: 'Exposiciones por Brasil, ciudad por ciudad.', data: 'Fechas según cada espacio. Confirma antes de salir.', robo: 'Fuentes y robot', foi: 'Esta página cambió de dirección' }
+  '': { ini: 'Vernissages, início', nav: ['Cidades', 'Artistas', 'Editais', 'Para galerias', 'Para artistas', 'Divulgue'], pe: 'Exposições pelo Brasil, cidade por cidade.', data: 'Datas conforme divulgação das casas. Confirme antes de sair.', robo: 'Fontes e robô', foi: 'Esta página mudou de endereço' },
+  'en/': { ini: 'Vernissages, home', nav: ['Cities', 'Artists', 'Open calls', 'For galleries', 'For artists', 'Submit'], pe: 'Exhibitions across Brazil, city by city.', data: 'Dates as published by each venue. Check before you go.', robo: 'Sources and bot', foi: 'This page has moved' },
+  'es/': { ini: 'Vernissages, inicio', nav: ['Ciudades', 'Artistas', 'Convocatorias', 'Para galerías', 'Para artistas', 'Difunde'], pe: 'Exposiciones por Brasil, ciudad por ciudad.', data: 'Fechas según cada espacio. Confirma antes de salir.', robo: 'Fuentes y robot', foi: 'Esta página cambió de dirección' }
 };
 const CID = [['São Paulo', SP + '/'], ['Rio de Janeiro', 'rio-de-janeiro'], ['Belo Horizonte', 'belo-horizonte'], ['Curitiba', 'curitiba'], ['Porto Alegre', 'porto-alegre'], ['Salvador', 'salvador'], ['Recife', 'recife'], ['Brasília', 'brasilia'], ['Fortaleza', 'fortaleza'], ['Florianópolis', 'florianopolis']];
 const troca = (h, a, b, nome) => { const n = h.replace(a, typeof b === 'function' ? b : () => b); if (n === h) throw new Error('nacional.js: a página mudou, não achei ' + nome); return n; };
@@ -22,19 +25,22 @@ function sobe(h, L, p) {
 <a class="logo" href="${casa}">Vernissages</a>
 <nav aria-label="Principal">
 <a href="${casa}#cidades">${t.nav[0]}</a>
-${PAGS.map((q, i) => `<a href="${BR}/${L}${q}/"${q === p ? ' aria-current="page"' : ''}>${t.nav[i + 1]}</a>`).join('\n')}
-<a class="cta" data-act="form" href="${SP}/${L}#divulgue">${t.nav[4]}</a>
+${MENU.map((q, i) => `<a href="${BR}/${L}${q}/"${q === p ? ' aria-current="page"' : ''}>${t.nav[i + 1]}</a>`).join('\n')}
+<a class="cta" data-act="form" href="${SP}/${L}#divulgue">${t.nav[5]}</a>
 </nav>
 ${ling}</header>`, 'o topo');
   h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><p>${t.pe}</p><nav>${CID.map(([n, u]) => `<a href="${cidade(u)}">${n}</a>`).join('')}</nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
   /* endereços: as três páginas sobem; o resto (mostra, casa, artista, robô) segue em São Paulo */
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(editais|para-galerias|para-artistas)\.html/g, (_, l, q) => `${BR}/${l || ''}${q}/`);
+  h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (_, l, k) => `${BR}/${l || ''}artistas/${k ? k + '/' : ''}`);
   h = h.replace(/((?:src|href)=")\/(?!\/)/g, (_, a) => a + SP + '/');
   h = h.replace(/ \| Vernissages SP(?=<|")/g, ' | Vernissages');
   h = h.replace(/<link rel="icon"[^>]*>(?=<link rel="icon")/, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="${BR}/icone.svg" type="image/svg+xml">`);
   /* o logo lê a cor da obra num canvas; imagem de outro endereço só deixa com crossorigin */
   h = h.replace(/<img (?![^>]*crossorigin)(?=[^>]*src="https:\/\/vernissagessp)/g, '<img crossorigin="anonymous" ');
+  /* no celular cabem três: Artistas, Editais e Para galerias. Para artistas está no pé da lista de artistas e na home */
+  h = troca(h, '</head>', `<style>@media(max-width:800px){.topo nav a[href*="/para-artistas/"]{display:none}html[lang=es] .topo nav a:nth-child(2){display:inline}html[lang=es] .topo nav{gap:8px!important}.topo nav a{font-size:13px}html[lang=es] .topo nav a{font-size:12px}}</style>\n</head>`, 'o fim da cabeça');
   h = troca(h, '<script data-goatcounter', `<script>window.goatcounter={path:function(p){return '/br'+p}}</script>\n<script data-goatcounter`, 'a contagem de visitas');
   const sobra = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').match(/.{30}Vernissages SP.{20}/); if (sobra) console.log(`::warning::${L}${p} ainda diz: ${sobra[0]}`);
   return h;
@@ -54,6 +60,8 @@ async function responde(u) {
   for (let i = 0; i < 3; i++) try { const r = await fetch(u, { signal: AbortSignal.timeout(12000) }), x = r.ok ? await r.text() : ''; if (x.includes(`<link rel="canonical" href="${u}">`) && x.includes('class="topo"')) return true; if (r.status === 404) return false; } catch (e) { /* tenta de novo */ }
   return false;
 }
+/* css igual nas 700 páginas: vai uma vez só, num arquivo */
+const enxuga = (h, css) => h.replace(`<style>${css}</style>`, () => `<link rel="stylesheet" href="${BR}/artistas/base.css?${crypto.createHash('md5').update(css).digest('hex').slice(0, 8)}">`);
 module.exports = { sobe, atalho };
 if (require.main === module) (async () => {
   let n = 0, a = 0;
@@ -62,5 +70,26 @@ if (require.main === module) (async () => {
     const d = path.join(__dirname, 'br', L); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, p + '.html'), sobe(h, L, p)); n++;
     if (!process.argv.includes('--sem-atalho') && await responde(`${BR}/${L}${p}/`)) { fs.writeFileSync(f, atalho(h, L, p)); a++; }
   }
-  console.log(`nacional: ${n} páginas prontas em br/, ${a} atalhos para vernissages.com.br`);
+  /* artistas */
+  const R = __dirname, sem = process.argv.includes('--sem-atalho'), LS = ['', 'en/', 'es/'], daqui = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(R, 'acervo.json'), 'utf8')).artistas));
+  let mapa = ''; if (!sem) try { const r = await fetch(BR + '/sitemap.xml', { signal: AbortSignal.timeout(20000) }); mapa = r.ok ? await r.text() : ''; } catch (e) { /* sem sitemap, sem atalho */ }
+  const la = new Set([...mapa.matchAll(/<loc>https:\/\/vernissages\.com\.br\/((?:en\/|es\/)?artistas\/(?:[^<\/]+\/)?)<\/loc>/g)].map(m => m[1])), css = /<style>([\s\S]*?)<\/style>/.exec(fs.readFileSync(path.join(R, 'arquivo.html'), 'utf8'))[1];
+  const ks = fs.readdirSync(path.join(R, 'a')).filter(f => /\.html$/.test(f)).map(f => f.slice(0, -5)); let na = 0, aa = 0;
+  if (la.size && la.size < ks.length) console.log('::warning::o nacional tem ' + la.size + ' páginas de artista, aqui são ' + ks.length * 3);
+  if (!fs.readFileSync(path.join(R, 'artistas.html'), 'utf8').includes('<body data-mudou')) fs.rmSync(path.join(R, 'br', 'artistas'), { recursive: true, force: true });
+  for (const L of LS) {
+    fs.mkdirSync(path.join(R, 'br', L, 'artistas'), { recursive: true });
+    for (const k of ['', ...ks]) {
+      const f = path.join(R, L, k ? 'a/' + k + '.html' : 'artistas.html'), h = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; if (!h || /<body data-mudou/.test(h)) continue;
+      const p = 'artistas' + (k ? '/' + k : ''); fs.writeFileSync(path.join(R, 'br', L, 'artistas', (k || 'index') + '.html'), enxuga(sobe(h, L, p), css)); na++;
+      if (la.has(L + p + '/')) { fs.writeFileSync(f, atalho(h, L, p)); aa++; }
+      if (k && !daqui.has(k)) fs.rmSync(f); /* artista só de fora nunca teve página aqui */
+    }
+  }
+  fs.writeFileSync(path.join(R, 'br', 'artistas', 'base.css'), css);
+  /* links das páginas daqui vão direto, sem passar pelo atalho */
+  let troc = 0; if (la.size) for (const L of LS) for (const d of ['', 'm', 'casa']) { const q = path.join(R, L, d); if (!fs.existsSync(q)) continue; for (const f of fs.readdirSync(q).filter(x => /\.html$/.test(x) && !(d === '' && x === 'index.html'))) {
+    const h = fs.readFileSync(path.join(q, f), 'utf8'); if (/<body data-mudou/.test(h)) continue;
+    const x = h.replace(/href="https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (m, l, k) => la.has((l || '') + 'artistas/' + (k ? k + '/' : '')) ? 'href="' + BR + '/' + (l || '') + 'artistas/' + (k ? k + '/' : '') : m); if (x !== h) { fs.writeFileSync(path.join(q, f), x); troc++; } } }
+  console.log(`nacional: ${n} páginas prontas em br/, ${a} atalhos para vernissages.com.br; artistas: ${na} páginas, ${aa} atalhos, links trocados em ${troc} páginas`);
 })();

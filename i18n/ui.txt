@@ -436,6 +436,7 @@ Ninguém com esse nome por aqui ainda.||Nobody by that name here yet.||Nadie con
 É artista?||Are you an artist?||¿Eres artista?
 Tenha a sua página||Get your own page||Ten tu página
 Buscar artista||Search artist||Buscar artista
+Buscar artista ou cidade||Search artist or city||Buscar artista o ciudad
 Páginas de artistas no guia||Artist pages in the guide||Páginas de artistas en la guía
 ~Lembrete no calendário: (.+)||Calendar reminder: $1||Recordatorio en el calendario: $1
 Exposições em cartaz||Exhibitions on view||Exposiciones en cartel
@@ -477,8 +478,8 @@ Capa do material do Itaú Cultural — não é reprodução de obra||Cover of th
 # títulos e descrições para o buscador
 Acervo de exposições em São Paulo | Vernissages SP||Archive of exhibitions in São Paulo | Vernissages SP||Archivo de exposiciones en São Paulo | Vernissages SP
 ~Arquivo histórico com (\d+) exposições .*||Archive of $1 exhibitions at galleries and museums in São Paulo: title, artists, venue, neighbourhood and dates.||Archivo de $1 exposiciones en galerías y museos de São Paulo: título, artistas, espacio, barrio y fechas.
-Artistas com exposições em São Paulo | Vernissages SP||Artists with exhibitions in São Paulo | Vernissages SP||Artistas con exposiciones en São Paulo | Vernissages SP
-~Índice de (\d+) artistas .*||$1 artists with shows at galleries and museums in São Paulo, and where each one has exhibited.||$1 artistas con muestras en galerías y museos de São Paulo, y dónde expuso cada uno.
+Artistas em exposição no Brasil | Vernissages||Artists on view in Brazil | Vernissages||Artistas en exposición en Brasil | Vernissages
+~(\d+) artistas com mostras em galerias e museus do Brasil.*||$1 artists with shows at galleries and museums across Brazil: where to see them now and where each one has exhibited.||$1 artistas con muestras en galerías y museos de Brasil: dónde verlos ahora y dónde expuso cada uno.
 ~(\d+) editais, residências, prêmios e chamadas .*||$1 open calls, residencies and prizes for visual artists, curators and collectives, from the closest deadline to the furthest. Who can apply and the official link.||$1 convocatorias, residencias y premios para artistas visuales, curadores y colectivos, del plazo más corto al más largo. Quién puede inscribirse y enlace oficial.
 Tenha uma página com suas obras, bio e currículo no Vernissages. Versão grátis e versão completa.||Have a page with your works, bio and CV on Vernissages. Free and full versions.||Ten una página con tus obras, bio y currículum en Vernissages. Versión gratis y versión completa.
 O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.||What the Vernissages SP bot reads on museum and gallery websites, how to allow it, correct information or opt out.||Qué lee el robot de Vernissages SP en los sitios de museos y galerías, cómo permitir el acceso, corregir un dato o pedir salir.
@@ -658,3 +659,18 @@ Já tenho site ou programa de acervo. Serve?||I already have a website or invent
 Serve. Se está bom, fica. A gente cuida só do que falta.||It does. If it is good, it stays. We only take care of what is missing.||Sirve. Si está bien, se queda. Nos ocupamos solo de lo que falta.
 Não. A agenda não se compra, e a regra vale para todo mundo.||No. The listings are not for sale, and the rule is the same for everyone.||No. La agenda no se compra, y la regla vale para todos.
 ~(.+), a ([\d,.]+ k?m)||$1, $2 away||$1, a $2
+~(.+): obras e exposições \| Vernissages||$1: works and exhibitions | Vernissages||$1: obras y exposiciones | Vernissages
+Longa duração||Long-term||Larga duración
+Término não divulgado||End date not announced||Fecha de cierre no divulgada
+Até janeiro||Until January||Hasta enero
+Até fevereiro||Until February||Hasta febrero
+Até março||Until March||Hasta marzo
+Até abril||Until April||Hasta abril
+Até maio||Until May||Hasta mayo
+Até junho||Until June||Hasta junio
+Até julho||Until July||Hasta julio
+Até agosto||Until August||Hasta agosto
+Até setembro||Until September||Hasta septiembre
+Até outubro||Until October||Hasta octubre
+Até novembro||Until November||Hasta noviembre
+Até dezembro||Until December||Hasta diciembre

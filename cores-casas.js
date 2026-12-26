@@ -70,6 +70,8 @@ function letra(G, f) {
     const viz = !foi && v.lat && DATA.venues.filter(o => o.lat && o.name !== v.name).sort((a, b) => dist2(a, v) - dist2(b, v)).map(o => comFoto.find(e => e.v === o.name && vale(e))).find(Boolean);
     if (foi || viz) T.push({ id: 'casa:' + slug(v.name), casa: v.name, f: arquivo(foi || viz), abre: true });
   });
+  /* mostras de fora de São Paulo, para a página do artista */
+  require('./brasil.js').mostras().filter(e => e.img && !(e.fim && e.fim < HOJE)).forEach(e => T.push({ id: e.id, casa: e.v, f: path.join(__dirname, e.img), abre: false }));
   const lidas = {};
   for (const t of T) { if (!lidas[t.f]) { const d = await sharp(t.f).resize(72, 72, { fit: 'fill' }).removeAlpha().raw().toBuffer(); lidas[t.f] = grupos(d, 3); } t.G = lidas[t.f]; t.F = candidatos(t.G); }
   const dadas = [], sai = {};

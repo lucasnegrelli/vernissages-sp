@@ -23,7 +23,7 @@ function dicUI(L) {
 }
 /* endereço de página interna ganha o prefixo da língua; imagem, script e página só em português ficam como estão */
 function troca(h, L) {
-  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas)\/.*)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
+  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|artistas)\/.*)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
   const m = /^(?:https:\/\/vernissagessp\.com\.br)?\/?([^?#]*)([?#].*)?$/.exec(h);
   if (!m || (/^[a-z]+:/i.test(h) && h.indexOf(SITE) !== 0) || h[0] === '#') return h;
   if (m[1] === '' || TEM.has(decodeURI(m[1]))) return SITE + '/' + L + '/' + m[1] + (m[2] || '');
@@ -46,8 +46,8 @@ function traduz(html, L, t, rel) {
 function descricao(d, html, t, rel, L) {
   const p = (/<p class="d">([^<]+)/.exec(html) || [])[1], q = (/<p class="q">([^<]+)/.exec(html) || [])[1];
   if (/^m\//.test(rel)) return corta(dec(/<title>([^<]*)/.exec(html)[1]).replace(/ \| Vernissages SP$/, '') + ', São Paulo. ' + (q ? t(dec(q).trim()) + '. ' : '') + (p ? t(dec(p)) : ''));
-  const a = /^(?:([\s\S]+?[.!?]) )?([^.]+) em São Paulo: (\d+) exposiç(?:ão|ões)(?: em ([\s\S]+?))?(?:\. Histórico[\s\S]*|…)$/.exec(d);
-  if (a && /^a\//.test(rel)) return corta((a[1] ? t(a[1]) + ' ' : '') + a[2] + (L === 'en' ? ': works, career and exhibitions in São Paulo' : ': obras, trayectoria y exposiciones en São Paulo') + (a[4] ? ', ' + a[4] : '') + '.');
+  /* página de artista: o texto do português pode vir cortado, então a frase das cidades é refeita */
+  if (/^a\//.test(rel)) { const a = /^(?:([\s\S]+?[.!?]) )?([^:]+): obras, trajetória e exposições em ([\s\S]+?)(?:\.|…)$/.exec(d); return a ? corta((a[1] ? t(a[1]) + ' ' : '') + a[2] + (L === 'en' ? ': works, career and exhibitions in ' : ': obras, trayectoria y exposiciones en ') + a[3] + '.') : t(d); }
   const c = /^([\s\S]*?São Paulo\. )Em cartaz: ([\s\S]*)$/.exec(d);
   if (c) return corta(c[1] + t('Em cartaz') + ': ' + c[2]);
   return t(d);

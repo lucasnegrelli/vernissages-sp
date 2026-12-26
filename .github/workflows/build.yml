@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'traduzir.js'
       - 'nacional.js'
+      - 'brasil.js'
       - 'i18n/**'
       - 'cores-casas.js'
       - 'casas-info.js'
@@ -83,6 +84,10 @@ jobs:
       - name: Artistas das galerias
         run: node artistas-casas.js || echo "::warning::artistas das galerias falhou, segue com a lista anterior"
 
+      # Mostras das outras cidades (vernissages-br): entram na página de cada artista, que é uma só para o Brasil.
+      - name: Mostras do resto do Brasil
+        run: node brasil.js
+
       - name: Gerar acervo, paginas e sitemap
         run: node gerar.js
 
@@ -105,7 +110,7 @@ jobs:
           # inglês e espanhol, por dicionário, sem IA. Se falhar, ficam as versões anteriores
           traduz() { node traduzir.js || echo "::warning::tradução falhou, seguem as páginas anteriores em inglês e espanhol"; node nacional.js || echo "::warning::páginas do nacional falharam, seguem as anteriores"; }
           traduz
-          juntar() { mkdir -p en es; git add -A br img/og acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/links-mortos.json radar/resumo.json; }
+          juntar() { mkdir -p en es; git add -A br img/br img/og acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/links-mortos.json radar/brasil.json radar/resumo.json; }
           juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."

@@ -134,7 +134,7 @@ const difDias = (a, b) => Math.round((new Date(b + 'T12:00:00Z') - new Date(a + 
 
 function estado(e) {
   if (e.ini > HOJE) return { k: 'soon', txt: 'ABRE EM BREVE' };
-  if (e.fim && e.fim < HOJE) return { k: 'off', txt: 'ENCERRADA' };
+  if ((e.fim || e.sai) && (e.fim || e.sai) < HOJE) return { k: 'off', txt: 'ENCERRADA' };
   return { k: 'on', txt: 'EM CARTAZ' };
 }
 /* "fecha em 12 dias", "abre amanhã", "encerrada" */
@@ -154,7 +154,7 @@ const cart = (id, spec, ...l) => { const c = cartao(id, { logo: 'Vernissages SP'
 /* obras para os cartões gerais: destaques já escolhidos à mão e ainda em cartaz; trocam uma vez por semana */
 let vitrine = [];
 /* foto leve (miniaturas.js), se já existir; a original segue no og:image */
-const leveUrl = (e, d) => { const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
+const leveUrl = (e, d) => { if (e && e.src) return e.src + (d === 'p' ? '-p.webp' : '.webp'); /* mostra de fora de São Paulo (brasil.js) */ const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
 const imgUrl = e => e && e.img ? `${SITE}/${String(e.img).replace(/^\//, '')}` : '';
 
 /* uma linha de mostra (acervo, páginas de artista e de espaço) */
@@ -188,12 +188,13 @@ const icones = (x, cls) => (x.site ? `<a class="${cls}" href="${esc(x.site)}" ta
 /* título sem o " — Artista", que vai na linha de baixo */
 const titCurto = e => e.t.split(' — ')[0];
 const quemMostra = e => { const a = artistasDe(e).filter(n => !titCurto(e).includes(n) && !/^coletiva$/i.test(n)); return a.length > 5 ? a.slice(0, 5).join(', ') + ` e mais ${a.length - 5}` : a.join(', ') || e.t.split(' — ').slice(1).filter(x => !/^(coletiva|individual)$/i.test(x)).join(', '); };
-const trilhoMostras = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${SITE}/m/${e.id}.html">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(titCurto(e))}</b>${quemMostra(e) ? `<em>${esc(quemMostra(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
+const linkMostra = e => e.url || `${SITE}/m/${e.id}.html`;
+const trilhoMostras = l => `<div class="cz-r">${l.map(([e, sub]) => `<a href="${linkMostra(e)}">${e.img ? rc(leveUrl(e, 'p')) : ''}<b>${esc(titCurto(e))}</b>${quemMostra(e) ? `<em>${esc(quemMostra(e))}</em>` : ''}<span>${esc(sub)}</span></a>`).join('')}</div>`;
 /* em cartaz primeiro, com foto primeiro, depois as que já fecharam */
 /* texto curto que termina em fim de frase, sem reticências quando dá */
 const frases = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n + 1), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf('.') === n ? n : -1); return i > 60 ? c.slice(0, i + 1) : corta(s, n); };
 const vaiAo = l => [...l].sort((a, b) => (estado(a).k === 'off') - (estado(b).k === 'off') || !a.img - !b.img || (b.ini || '').localeCompare(a.ini || ''));
-const quandoCurto = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : estado(e).k === 'off' ? anoGuia(e) : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
+const quandoCurto = e => e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : estado(e).k === 'off' ? anoGuia(e) : e.ql ? e.ql : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
 const secao = (t, c) => `<section class="cz-g"><h2>${t}</h2>${c}</section>`;
 const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Boolean).map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   return h.length ? `<dl>${h.map(([d, x]) => `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''; };
@@ -358,7 +359,7 @@ ${oferta('Gente na porta', 'Quem está decidindo o que ver já está aqui.', ['S
 function obraDe(k, acervo, fora) {
   const at = acervo.artistas[k]; if (!at) return null;
   const c = ((INFO_ART[k] || {}).cenas || [])[0]; if (c) return { img: `${SITE}/${c.img}-p.webp`, t: c.t };
-  const m = acervo.expos.filter(e => e.img && at.mostras.includes(e.id) && artistasDe(e).length === 1 && !(fora && fora.has(e.img))).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0];
+  const m = acervo.expos.filter(e => e.img && at.mostras.includes(e.id) && artistasDe(e).length === 1 && !e.col && !(fora && fora.has(e.img))).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0];
   return m ? { img: leveUrl(m, 'p'), t: titCurto(m) } : null;
 }
 const filaArtistas = l => `<div class="cz-r cz-o">${l.map(x => `<a href="${SITE}/a/${x.k}.html">${rc(x.o.img)}<b>${esc(x.n)}</b><span>${esc(x.o.t)}</span></a>`).join('')}</div>`;
@@ -390,25 +391,29 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 
 /* página do artista: mesma casca da casa (nome de margem a margem que vira o logo), começa branca, a cor vem da obra e o fim é preto.
    Primeiro onde ver, depois a mostra em cartaz, quem é, uma obra por tela, trajetória e coleções. Nada de vizinhança: isso é da casa. */
+/* na página do artista a casa vem com a cidade, porque ele circula */
+const casaDe = m => m.cid ? `<a href="${m.urlCid}">${esc(m.v)}</a>` : linkCasa(m.v), cidadeDe = m => m.cid || 'São Paulo', comCidade = m => casaDe(m) + (m.v.includes(cidadeDe(m)) ? '' : ', ' + esc(cidadeDe(m)));
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
-  const espacos = [...new Set(ms.map(m => m.v))];
-  const desc = corta(((INFO_ART[k] || {}).texto ? INFO_ART[k].texto + ' ' : '') + `${at.nome} em São Paulo: ${ms.length} ${ms.length === 1 ? 'exposição' : 'exposições'}${espacos.length ? ' em ' + espacos.slice(0, 3).join(', ') : ''}. Histórico de mostras, datas e galerias.`, 165);
+  const cidades = [...new Set(ms.map(cidadeDe))];
+  const desc = corta(((INFO_ART[k] || {}).texto ? INFO_ART[k].texto + ' ' : '') + `${at.nome}: obras, trajetória e exposições em ${cidades.slice(0, 4).join(', ') || 'São Paulo'}.`, 165);
   const agora = ms.filter(m => estado(m).k !== 'off');
 
   /* galeria que publica o nome na própria lista de artistas (artistas-casas.json); sedes da mesma galeria contam uma vez */
   const vistas = new Set(), gal = Object.entries(ARTISTAS_CASA).filter(([, c]) => c.n.some(n => slug(n) === k) && !vistas.has(c.u) && vistas.add(c.u)).map(([n]) => n);
   const foi = ms.filter(m => estado(m).k === 'off');
   /* foto grande só de individual: na coletiva a obra da foto pode ser de outra pessoa */
-  const so = m => m.img && artistasDe(m).length === 1, agoraF = agora.filter(so), agoraT = agora.filter(m => !so(m));
+  const so = m => m.img && artistasDe(m).length === 1 && !m.col, agoraF = agora.filter(so), agoraT = agora.filter(m => !so(m));
   const p = { ...(INFO_ART[k] || {}), ...(PORTFOLIOS[k] || {}) }, completo = p.plano === 'completo', cheio = p.plano;
-  const galerias = [...new Set([...(p.gal || []), ...gal])], M = m => `${SITE}/m/${m.id}.html`;
-  const onde = agora.length ? agora.map(m => `<p><b>${linkCasa(m.v)}</b>${endLink(m.v, m.addr)}<span>${quandoCurto(m)}</span></p>`).join('') : '<p>Sem mostra em cartaz na agenda agora.</p>';
+  const galerias = [...new Set([...(p.gal || []), ...gal])], M = linkMostra;
+  const onde = agora.length ? agora.map(m => `<p><b>${comCidade(m)}</b>${m.addr ? endLink(m.v, m.addr + (m.cid ? ', ' + m.cid : '')) : ''}<span>${quandoCurto(m)}</span></p>`).join('') : '<p>Sem mostra em cartaz na agenda agora.</p>';
   const lado = [p.nasc && ['Nasceu em', esc(p.nasc)], p.vive && ['Vive em', esc(p.vive)], galerias.length && [galerias.length > 1 ? 'Galerias' : 'Galeria', galerias.map(linkCasa).join('<br>')]].filter(Boolean);
   const contato = icones({ site: p.site, ig: String(p.ig || '').replace('@', '') }, '') + (p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '');
-  const texto = m => `<a href="${M(m)}"><h2 style="--l:${Math.max(...titCurto(m).split(/\s+/).map(x => x.length))}">${esc(titCurto(m))}</h2></a><span class="q">${linkCasa(m.v)}<br>${quandoCurto(m)}</span>${m.d ? `<p class="x">${esc(frases(m.d, 240))}</p>` : ''}${so(m) && m.cred ? `<small class="c">${esc(m.cred)}</small>` : ''}`;
-  const cor = m => CORES[m.id] ? ` data-f="${CORES[m.id].f}" data-t="${CORES[m.id].t}"` : ' data-f="#FFFFFF" data-t="#0A0A0A"';
+  const texto = m => `<a href="${M(m)}"><h2 style="--l:${Math.max(...titCurto(m).split(/\s+/).map(x => x.length))}">${esc(titCurto(m))}</h2></a><span class="q">${comCidade(m)}<br>${quandoCurto(m)}</span>${m.d ? `<p class="x">${esc(frases(m.d, 240))}</p>` : ''}${so(m) && m.cred ? `<small class="c">${esc(m.cred)}</small>` : ''}`;
+  /* na página do artista a letra é sempre preta ou branca, a que ler melhor sobre a cor da obra */
+  const pb = f => { const l = [1, 3, 5].map(k => parseInt(f.slice(k, k + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), y = .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; return 1.05 / (y + .05) > (y + .05) / .053 ? '#FFFFFF' : '#0A0A0A'; };
+  const cor = m => CORES[m.id] ? ` data-f="${CORES[m.id].f}" data-t="${pb(CORES[m.id].f)}"` : ' data-f="#FFFFFF" data-t="#0A0A0A"';
   const cena = (m, i) => `<section class="cz-c${i % 2 ? ' d' : ''}"${cor(m)}><a class="f" href="${M(m)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(m, 'g')) : rc(leveUrl(m, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(m)}</div></section>`;
   /* sem nada em cartaz com foto, a última individual abre a página */
   const passada = agoraF.length ? null : foi.find(so), cenas = passada ? [passada] : agoraF, resto = foi.filter(m => m !== passada);
@@ -418,8 +423,6 @@ function paginaArtista(k, at, porId) {
   /* a parede: todas as obras na mesma altura, lado a lado, cada uma com a sua legenda. A primeira é a mostra em cartaz com a frase
      que resume o artista; as outras são obras. Quem muda de cor é o fundo todo, sem bloco nem emenda. */
   const tambem = obrasP.length ? agora.filter(m => m !== cenas[0]) : agoraT;
-  /* na página do artista a letra é sempre preta ou branca, a que ler melhor sobre a cor da obra */
-  const pb = f => { const l = [1, 3, 5].map(k => parseInt(f.slice(k, k + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), y = .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; return 1.05 / (y + .05) > (y + .05) / .053 ? '#FFFFFF' : '#0A0A0A'; };
   const passos = obrasP.length ? [
     ...(cenas[0] ? [{ m: cenas[0], ...(p.abre ? { src: `${SITE}/${p.abre.img}.webp`, w: p.abre.w, h: p.abre.h, cr: p.abre.cred } : { src: leveUrl(cenas[0], 'g') }), alt: titCurto(cenas[0]), f: (CORES[cenas[0].id] || {}).f || '#FFFFFF', c: pb((CORES[cenas[0].id] || {}).f || '#FFFFFF') }] : []),
     ...obrasP.map(o => ({ o, src: `${SITE}/${o.img}.webp`, alt: `${o.t}, de ${at.nome}`, f: o.f, c: pb(o.f), w: o.w, h: o.h }))] : [];
@@ -446,7 +449,7 @@ ${obras.length ? `<div class="pf" data-f="#FFFFFF" data-t="#0A0A0A">${series.map
 <div class="az-p"${cenas.length || obrasP.length ? ' data-f="#0A0A0A" data-t="#FFFFFF"' : ''}>
 ${historia ? `<section class="az-g"><h2 class="sc">Quem é</h2><div>${quem}${fatos}</div></section>` : p.texto ? '' : fatos}
 ${tambem.length ? `<section class="az-t"><h2 class="sc">${agoraF.length ? 'Também em cartaz' : 'Em cartaz em'}</h2><div class="cz-n">${tambem.map(m => `<div>${texto(m)}</div>`).join('')}</div></section>` : ''}
-${resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(vaiAo(resto).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${anoGuia(m)}`]))) : ''}
+${resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(vaiAo(resto).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${m.cid && !m.v.includes(m.cid) ? m.cid + ', ' : ''}${anoGuia(m)}`]))) : ''}
 ${(p.cv || []).length ? `<section class="az-v"><h2 class="sc">Trajetória</h2><ol>${p.cv.map(([a, t, o]) => `<li><span>${esc(a)}</span><b>${noGuia(t)}</b><i>${lugar(o || '')}</i></li>`).join('')}</ol></section>` : ''}
 ${(p.colecoes || []).length ? `<section class="az-c"><h2 class="sc">Está nas coleções</h2><p>${p.colecoes.map(x => `<span>${lugar(x)}</span>`).join('')}</p></section>` : ''}
 ${naGaleria}
@@ -458,10 +461,12 @@ ${(p.fontes || []).length && !cheio ? `<p class="az-f">Fontes: ${p.fontes.map(([
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Person', name: at.nome,
     url: `${SITE}/a/${k}.html`, jobTitle: 'Artista visual', ...(p.texto ? { description: p.texto } : {}),
-    ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, startDate: m.ini, url: `${SITE}/m/${m.id}.html` })) } : {})
+    ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, ...(m.ini ? { startDate: m.ini } : {}), url: M(m), location: { '@type': 'Place', name: m.v, address: { '@type': 'PostalAddress', addressLocality: cidadeDe(m), addressCountry: 'BR' } } })) } : {})
   };
 
-  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: cart('a/' + k, { nome: at.nome }, ...agoraF, ...ms.filter(so)), scripts: `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
+  /* só o nome numa coletiva é pouco para o Google: a página existe, mas só entra na busca quando tiver obra, texto ou mais de uma mostra. Artista que já tinha página em São Paulo continua como estava */
+  const magra = ms.every(m => m.cid) && ms.length < 2 && !ms.some(so) && !p.texto && !obras.length && !galerias.length;
+  return pagina({ titulo: `${at.nome}: obras e exposições | Vernissages`, noindex: magra, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: cart('a/' + k, { nome: at.nome, logo: 'Vernissages' }, ...agoraF, ...ms.filter(so)), scripts: `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */
@@ -534,16 +539,16 @@ function paginaArtistas(artistas, acervo) {
   const grupos = {};
   ks.forEach(k => (grupos[letra(k)] = grupos[letra(k)] || []).push(k));
   const letras = Object.keys(grupos).sort((a, b) => a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)), id = l => 'l-' + (l === '#' ? 'num' : l);
-  const porId = Object.fromEntries(acervo.expos.map(e => [e.id, e])), agora = new Set(emCartaz(acervo).map(e => e.id));
+  const porId = Object.fromEntries(acervo.expos.map(e => [e.id, e])), agora = new Set(acervo.expos.filter(e => e.cid ? estado(e).k === 'on' : false).concat(emCartaz(acervo)).map(e => e.id));
   const on = k => artistas[k].mostras.some(m => agora.has(m)), nOn = ks.filter(on).length;
   /* obra que aparece ao passar o mouse: só de individual, para não mostrar trabalho de outra pessoa */
-  const obra = k => { const m = artistas[k].mostras.map(x => porId[x]).filter(x => x && x.img && artistasDe(x).length === 1).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0]; return m ? leveUrl(m, 'p') : ''; };
-  const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc(artistas[k].nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
+  const obra = k => { const m = artistas[k].mostras.map(x => porId[x]).filter(x => x && x.img && !x.col && artistasDe(x).length === 1).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0]; return m ? leveUrl(m, 'p') : ''; };
+  const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc([artistas[k].nome, ...new Set(artistas[k].mostras.map(m => porId[m]).filter(Boolean).map(cidadeDe))].join(' | ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
 
   const corpo = `<div class="at" id="at">
 <h1 class="g"><span class="at-v" id="vest">Artistas</span></h1>
 <div class="at-f"><div class="at-m" id="ord"><button type="button" data-o="todos" aria-pressed="true">Todos <span>${ks.length}</span></button><button type="button" data-o="on" aria-pressed="false">Em cartaz agora <span>${nOn}</span></button></div>
-<input class="busca" id="q" type="search" placeholder="Buscar artista" aria-label="Buscar artista" autocomplete="off"></div>
+<input class="busca" id="q" type="search" placeholder="Buscar artista ou cidade" aria-label="Buscar artista ou cidade" autocomplete="off"></div>
 <nav class="at-z" id="az" aria-label="Ir para a letra">${letras.map(l => `<a href="#${id(l)}">${l}</a>`).join('')}</nav>
 <p class="vh" id="cont" aria-live="polite"></p>
 ${letras.map(l => `<section id="${id(l)}"><h2>${l}</h2><ul>
@@ -576,9 +581,9 @@ raiz.addEventListener('pointerover',ap2);raiz.addEventListener('focusin',ap2);
 </script>` + OBRA_MOUSE;
 
   return pagina({
-    titulo: 'Artistas com exposições em São Paulo | Vernissages SP',
-    desc: `Índice de ${ks.length} artistas com mostras em galerias e museus de São Paulo, com histórico de exposições.`,
-    foto: cart('artistas', { nome: 'Artistas', vez: 2 }, ...vitrine), canonical: `${SITE}/artistas.html`, corpo, wide: true, scripts, ogTipo: 'website'
+    titulo: 'Artistas em exposição no Brasil | Vernissages',
+    desc: `${ks.length} artistas com mostras em galerias e museus do Brasil: onde ver agora e por onde cada um já passou.`,
+    foto: cart('artistas', { nome: 'Artistas', vez: 2, logo: 'Vernissages' }, ...vitrine), canonical: `${SITE}/artistas.html`, corpo, wide: true, scripts, ogTipo: 'website'
   });
 }
 
@@ -999,10 +1004,14 @@ function main() {
   { const s = new Date(HOJE + 'T12:00:00Z'); s.setUTCDate(s.getUTCDate() - (s.getUTCDay() + 6) % 7); const seg = s.toISOString().slice(0, 10);
     vitrine = (DATA.destaques || []).filter(d => d.d <= seg).map(d => emCartaz(acervo).find(e => `${e.t}|${e.v}` === d.k)).filter(e => e && e.img).slice(0, 24); cart('home', { vez: 0, nome: 'Vernissages SP', caixa: 'alta', obra: 1 }, ...vitrine); }
   acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo, DATA.venues)));
-  Object.keys(acervo.artistas).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, acervo.artistas[k], porId)));
+  /* artista tem uma página só, com o Brasil inteiro. Ela é montada aqui e mora em vernissages.com.br/artistas/ (nacional.js) */
+  const todos = Object.fromEntries(Object.entries(acervo.artistas).map(([k, a]) => [k, { nome: a.nome, mostras: [...a.mostras] }])), fora = require('./brasil.js').mostras(), nacional = { ...acervo, artistas: todos, expos: [...acervo.expos, ...fora] };
+  fora.forEach(e => { porId[e.id] = e; artistasDe(e).forEach(n => { const k = slug(n); (todos[k] = todos[k] || { nome: n, mostras: [] }).mostras.push(e.id); }); });
+  const porIdBR = { ...porId }; Object.defineProperty(porIdBR, '#artistas', { value: todos }); Object.defineProperty(porIdBR, '#expos', { value: nacional.expos });
+  Object.keys(todos).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, todos[k], porIdBR)));
 
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
-  fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(acervo.artistas, acervo));
+  fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(todos, nacional));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'para-artistas.html'), paginaParaArtistas(acervo));
   fs.writeFileSync(path.join(RAIZ, 'para-galerias.html'), paginaParaGalerias(acervo, DATA.venues));
@@ -1021,16 +1030,15 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'acervo.json'), JSON.stringify(acervo, null, 1));
 
-  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/artistas.html`, `${SITE}/robo.html`]
+  const urls = [`${SITE}/`, `${SITE}/exposicoes-em-cartaz.html`, `${SITE}/arquivo.html`, `${SITE}/robo.html`]
     .concat(DATA.venues.filter(v => casaCheia(v, acervo)).map(v => `${SITE}/casa/${slug(v.name)}.html`))
-    .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`))
-    .concat(Object.keys(acervo.artistas).map(k => `${SITE}/a/${k}.html`));
+    .concat(acervo.expos.map(e => `${SITE}/m/${e.id}.html`));
   fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map(u => `<url><loc>${u}</loc><lastmod>${HOJE}</lastmod></url>`).join('\n') + `\n</urlset>\n`);
   fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
-  console.log(`acervo: ${acervo.expos.length} mostras (${res.novas} novas, ${res.atualizadas} atualizadas) · ${Object.keys(acervo.artistas).length} artistas · ${urls.length} URLs no sitemap`);
+  console.log(`acervo: ${acervo.expos.length} mostras (${res.novas} novas, ${res.atualizadas} atualizadas) · ${Object.keys(todos).length} artistas (${Object.keys(acervo.artistas).length} em São Paulo) · ${urls.length} URLs no sitemap`);
 }
 
 main();

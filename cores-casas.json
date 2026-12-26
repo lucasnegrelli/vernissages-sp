@@ -730,5 +730,549 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
+ },
+ "br--daquilo-que-nos-escapa--mon": {
+  "f": "#b3b3b3",
+  "t": "#0a0a0a"
+ },
+ "br--o-verso-da-pagina-contem-o-outro-lado--mon": {
+  "f": "#767676",
+  "t": "#000000"
+ },
+ "br--quem-sabe-o-tempo--ibere": {
+  "f": "#dbc9b1",
+  "t": "#0a0a0a"
+ },
+ "br--omnia-mutantur-nihil-interit--bolsa": {
+  "f": "#888375",
+  "t": "#0a0a0a"
+ },
+ "br--ling-apresenta-raphaela-melsohn--ling": {
+  "f": "#cfd8f8",
+  "t": "#0a0a0a"
+ },
+ "br--sabatina--athena": {
+  "f": "#bca98d",
+  "t": "#0a0a0a"
+ },
+ "br--vivencias-do-morro--mar": {
+  "f": "#5f5f5f",
+  "t": "#ffffff"
+ },
+ "br--quem-e-quem--anita": {
+  "f": "#d9c7cc",
+  "t": "#0a0a0a"
+ },
+ "br--sentimento-aberto--murilo": {
+  "f": "#d2dfeb",
+  "t": "#0a0a0a"
+ },
+ "br--urbe-tectonica--mupa": {
+  "f": "#f9ebdf",
+  "t": "#0a0a0a"
+ },
+ "br--corpo-estirado--rv": {
+  "f": "#ba9795",
+  "t": "#0a0a0a"
+ },
+ "br--a-linha-de-niemeyer--caixape": {
+  "f": "#695c73",
+  "t": "#ffffff"
+ },
+ "br--ecotono--plural": {
+  "f": "#484848",
+  "t": "#ffffff"
+ },
+ "br--brincar-com-fogo--bnb": {
+  "f": "#dddddd",
+  "t": "#0a0a0a"
+ },
+ "br--tarsila-onde-nascem-as-imagens--fama": {
+  "f": "#d3bea8",
+  "t": "#0a0a0a"
+ },
+ "br--exorama--gentil": {
+  "f": "#6c5430",
+  "t": "#ffffff"
+ },
+ "br--entre-o-moderno-e-o-contemporaneo--mamrio": {
+  "f": "#1b2d3f",
+  "t": "#ffffff"
+ },
+ "br--guardar-colecao-marcia-e-luiz-chrysostomo--casarm": {
+  "f": "#cac7b5",
+  "t": "#6c431e"
+ },
+ "br--fernanda-gomes--carpintaria": {
+  "f": "#985723",
+  "t": "#ffffff"
+ },
+ "br--espiral-da-voz--bolsa": {
+  "f": "#7c5b00",
+  "t": "#ffffff"
+ },
+ "br--caderno-de-memorias--palacio": {
+  "f": "#c0cb93",
+  "t": "#0a0a0a"
+ },
+ "br--hassis-um-olhar-em-movimento--mpsc": {
+  "f": "#402e00",
+  "t": "#ffffff"
+ },
+ "br--entre-janelas-e-espelhos--mff": {
+  "f": "#ac7e2f",
+  "t": "#0a0a0a"
+ },
+ "br--abstracao-como-linguagem--pinakoce": {
+  "f": "#656c98",
+  "t": "#ffffff"
+ },
+ "br--presente-oculto--albu": {
+  "f": "#70261e",
+  "t": "#ffffff"
+ },
+ "br--fotografia-agnes-varda-cinema--ibere": {
+  "f": "#8e4700",
+  "t": "#ffffff"
+ },
+ "br--em-nome-proprio-autoras--collaco": {
+  "f": "#7c3837",
+  "t": "#ffffff"
+ },
+ "br--camuflagens--macpr": {
+  "f": "#e9b86d",
+  "t": "#0a0a0a"
+ },
+ "br--visto-a-armadura-e-ainda-assim-amo-leve--masc": {
+  "f": "#eeb67e",
+  "t": "#0a0a0a"
+ },
+ "br--how-do-i-feel-today--janete": {
+  "f": "#efde82",
+  "t": "#0a0a0a"
+ },
+ "br--ricardo-brennand-colecionador-de-tudo--nabuco": {
+  "f": "#674200",
+  "t": "#ffffff"
+ },
+ "br--gordon-parks-a-america-sou-eu--ccbbrj": {
+  "f": "#900000",
+  "t": "#ffffff"
+ },
+ "br--contraplano--inhotim": {
+  "f": "#4b4714",
+  "t": "#ffffff"
+ },
+ "br--dupla-cura--inhotim": {
+  "f": "#e1c39d",
+  "t": "#0a0a0a"
+ },
+ "br--a-poetica-do-residuo--mon": {
+  "f": "#be6b68",
+  "t": "#0a0a0a"
+ },
+ "br--o-olho-o-arco-o-mundo--marcozero": {
+  "f": "#a2bcf7",
+  "t": "#0a0a0a"
+ },
+ "br--ecos--mercedes": {
+  "f": "#16887f",
+  "t": "#0a0a0a"
+ },
+ "br--aberto-6--burle": {
+  "f": "#806746",
+  "t": "#ffffff"
+ },
+ "br--a-agonia-e-o-extase-do-sagrado-e-do-profano--ybakatu": {
+  "f": "#52397f",
+  "t": "#ffa9a2"
+ },
+ "br--victor-meirelles-fragmentos--vm": {
+  "f": "#8dcaff",
+  "t": "#0a0a0a"
+ },
+ "br--tatil--mun": {
+  "f": "#741b2e",
+  "t": "#ffffff"
+ },
+ "br--murmuro-e-caminho-no-deserto--cerrado": {
+  "f": "#d5615e",
+  "t": "#0a0a0a"
+ },
+ "br--transect-arqueologia-do-eu-e-ecologias-da-memoria--legado": {
+  "f": "#b84735",
+  "t": "#ffffff"
+ },
+ "br--felina--mabba": {
+  "f": "#b13f6d",
+  "t": "#ffffff"
+ },
+ "br--foto-sintese--macba": {
+  "f": "#fcb259",
+  "t": "#0a0a0a"
+ },
+ "br--ouro-madeira-velhos-flores-criancinhas-e-cachorros--multiplo": {
+  "f": "#997409",
+  "t": "#0a0a0a"
+ },
+ "br--impressoes-sobre-a-paisagem--paco": {
+  "f": "#4bb5ef",
+  "t": "#5e272b"
+ },
+ "br--quando-um-rio-e-tributario-de-si-mesmo--badesc": {
+  "f": "#98a5ea",
+  "t": "#0a0a0a"
+ },
+ "br--sinfonia-para-7--pinace": {
+  "f": "#83e857",
+  "t": "#2c5e18"
+ },
+ "br--amigo-oculto--gentil": {
+  "f": "#8d90b4",
+  "t": "#470e02"
+ },
+ "br--a-construcao-da-forma--fiat": {
+  "f": "#df4b21",
+  "t": "#0a0a0a"
+ },
+ "br--nos-somos-o-tempo-que-passa--soma": {
+  "f": "#0d4dc6",
+  "t": "#ffffff"
+ },
+ "br--corpo-cor-e-vertigem--darze": {
+  "f": "#e39a77",
+  "t": "#5c2a19"
+ },
+ "br--colecao-irmaos-alves--mepe": {
+  "f": "#b58d2e",
+  "t": "#0a0a0a"
+ },
+ "br--ovacoes-murmurios-e-silencios--pinace": {
+  "f": "#bd5d00",
+  "t": "#000000"
+ },
+ "br--povo-por-vir--feq": {
+  "f": "#76c6de",
+  "t": "#801b09"
+ },
+ "br--subterraneas-entre-a-rua-e-a-imagem--funesc": {
+  "f": "#a67136",
+  "t": "#0a0a0a"
+ },
+ "br--folego--paco": {
+  "f": "#1f4854",
+  "t": "#d2b67c"
+ },
+ "br--revelacoes--mon": {
+  "f": "#d8efb3",
+  "t": "#4e1813"
+ },
+ "br--poesia-vanguarda-e-opiniao--ibere": {
+  "f": "#d8a80e",
+  "t": "#7e0006"
+ },
+ "br--acervo-em-movimento-aquisicoes-2023-2026--margs": {
+  "f": "#892407",
+  "t": "#ffffff"
+ },
+ "br--filosofia-da-cor--macba": {
+  "f": "#103853",
+  "t": "#d29f3e"
+ },
+ "br--a-danca-matematica-das-cores--amparo": {
+  "f": "#c89602",
+  "t": "#0a0a0a"
+ },
+ "br--voce-e-eu-e-os-outros--pinace": {
+  "f": "#215893",
+  "t": "#ffffff"
+ },
+ "br--the-promise-of-the-possible--movimento": {
+  "f": "#aceeff",
+  "t": "#0062a2"
+ },
+ "br--investigacoes-de-um-cao--portas": {
+  "f": "#56cdfe",
+  "t": "#911500"
+ },
+ "br--pais-brasa-planeta-fogo--amanha": {
+  "f": "#681202",
+  "t": "#ffffff"
+ },
+ "br--se-desse-um-toque--quarta": {
+  "f": "#fe8069",
+  "t": "#0a0a0a"
+ },
+ "br--jolly-chimp--minas": {
+  "f": "#1b366b",
+  "t": "#cda558"
+ },
+ "br--adupe-novas-aquisicoes-2023-2026--macba": {
+  "f": "#a21f00",
+  "t": "#ebce99"
+ },
+ "br--the-shareable-wave-marulho--pivo": {
+  "f": "#8a5fc4",
+  "t": "#ffffff"
+ },
+ "br--onde-o-ceu-e-o-mar-se-tocam--garrido": {
+  "f": "#a5a73d",
+  "t": "#5a1a0e"
+ },
+ "br--meme-no-br-sil-da-memeficacao--ccbbrj": {
+  "f": "#fe97e7",
+  "t": "#8e0000"
+ },
+ "br--mmxxv-50-anos-de-fotografia--mff": {
+  "f": "#4be9cc",
+  "t": "#4d4d84"
+ },
+ "br--elogio-ao-amor--fiat": {
+  "f": "#5b1a17",
+  "t": "#ffffff"
+ },
+ "br--fractais-no-cosmos--ccmq": {
+  "f": "#e4a642",
+  "t": "#682a31"
+ },
+ "br--meu-brasil-interior--caixadf": {
+  "f": "#fa3f5d",
+  "t": "#030f48"
+ },
+ "br--cafi-um-olhar-brasileiro--caixape": {
+  "f": "#cd7946",
+  "t": "#0a0a0a"
+ },
+ "br--degas-borges--irb": {
+  "f": "#ad896c",
+  "t": "#0a0a0a"
+ },
+ "br--nossa-vida-bantu--mar": {
+  "f": "#c28337",
+  "t": "#0a0a0a"
+ },
+ "br--puro-torpor-de-um-transe-de-sol--nararj": {
+  "f": "#efb428",
+  "t": "#930000"
+ },
+ "br--festas-sambas-e-outros-carnavais--pontal": {
+  "f": "#003f7e",
+  "t": "#cdb457"
+ },
+ "br--a-linha-e-o-tempo--paco": {
+  "f": "#875d2f",
+  "t": "#ffffff"
+ },
+ "br--a-natureza-do-olhar--paco": {
+  "f": "#e51b00",
+  "t": "#ffffff"
+ },
+ "br--lalangue--paco": {
+  "f": "#d8b981",
+  "t": "#0a0a0a"
+ },
+ "br--tororoma--inhotim": {
+  "f": "#f65c01",
+  "t": "#450100"
+ },
+ "br--re-visitacoes--mon": {
+  "f": "#feaeaf",
+  "t": "#5f4400"
+ },
+ "br--infancias--fgv": {
+  "f": "#5d8b4b",
+  "t": "#000328"
+ },
+ "br--um-peito-so-nunca-e-demais--quarta": {
+  "f": "#cdb9de",
+  "t": "#723532"
+ },
+ "br--simpoiesis--mao": {
+  "f": "#c6751b",
+  "t": "#0a0a0a"
+ },
+ "br--pedra-papel-e-tesouro--cerrado": {
+  "f": "#bd000f",
+  "t": "#ffffff"
+ },
+ "br--sementes-de-sonhos--oa": {
+  "f": "#5d6f1a",
+  "t": "#ffffff"
+ },
+ "br--respiracao-da-terra--hugo": {
+  "f": "#fed759",
+  "t": "#705309"
+ },
+ "br--guilherme-kid--mar": {
+  "f": "#cd69b3",
+  "t": "#0a0a0a"
+ },
+ "br--tainan-cabral--mar": {
+  "f": "#fecff3",
+  "t": "#426238"
+ },
+ "br--yokai-parade-seres-sobrenaturais-do-japao--ccbbrj": {
+  "f": "#356a31",
+  "t": "#fee193"
+ },
+ "br--rio-e-tambem-posso-chorar--danielian": {
+  "f": "#dc8a4b",
+  "t": "#620000"
+ },
+ "br--art-deco--mon": {
+  "f": "#220c99",
+  "t": "#d78c9a"
+ },
+ "br--coreografias-do-corpo--simoes": {
+  "f": "#3f5da7",
+  "t": "#ffffff"
+ },
+ "br--panoramica--margs": {
+  "f": "#3b4685",
+  "t": "#e1c18a"
+ },
+ "br--lodo-borbulha--athena": {
+  "f": "#09153e",
+  "t": "#e65a53"
+ },
+ "br--bandalidas--danielian": {
+  "f": "#fbdbc3",
+  "t": "#5f3218"
+ },
+ "br--um-desastre-tres-ou-quatro-versoes--justica": {
+  "f": "#cd993f",
+  "t": "#0a0a0a"
+ },
+ "br--feitico-e-conspiracao-para-sonhar-outros-planos-de-paz--solar": {
+  "f": "#9a662c",
+  "t": "#ffffff"
+ },
+ "br--tcha-tcha-tcha--cerradodf": {
+  "f": "#4c9a39",
+  "t": "#390001"
+ },
+ "br--sem-concessoes--caixaba": {
+  "f": "#bc6746",
+  "t": "#0a0a0a"
+ },
+ "br--pinturas-intervencao--mauc": {
+  "f": "#a87a97",
+  "t": "#001338"
+ },
+ "br--o-feitico-das-imagens-200-anos-da-fotografia--misce": {
+  "f": "#000042",
+  "t": "#5082da"
+ },
+ "br--20-agora--matias": {
+  "f": "#99f9de",
+  "t": "#924f24"
+ },
+ "br--planejadinho--faop": {
+  "f": "#d8913d",
+  "t": "#0a0a0a"
+ },
+ "br--sou-o-lugar-onde-estou--faop": {
+  "f": "#343dcb",
+  "t": "#e1c3ff"
+ },
+ "br--tens-o-teu-libano-e-tenho-o-meu--fama": {
+  "f": "#6198b7",
+  "t": "#0a0a0a"
+ },
+ "br--cipo--mar": {
+  "f": "#dbf760",
+  "t": "#b42c67"
+ },
+ "br--veio-a-escuta-do-sertao--pontal": {
+  "f": "#f1e56a",
+  "t": "#844f13"
+ },
+ "br--carnaval-como-metodo--mamrio": {
+  "f": "#318b3a",
+  "t": "#0a0a0a"
+ },
+ "br--corpos-territorios-cuidados-e-bem-viver-indigena--ccbbdf": {
+  "f": "#f8f3a6",
+  "t": "#7b4824"
+ },
+ "br--as-delicias--referencia": {
+  "f": "#3d1e40",
+  "t": "#cea61b"
+ },
+ "br--cartografias-provisorias--macpr": {
+  "f": "#2187d1",
+  "t": "#0a0a0a"
+ },
+ "br--mamafrica--mabdf": {
+  "f": "#ff992e",
+  "t": "#1f3b77"
+ },
+ "br--memorias-imagens-e-arquiteturas-da-permanencia--ccufg": {
+  "f": "#1e63d1",
+  "t": "#ffffff"
+ },
+ "br--la-donna-la-diversita-il-tempo--mon": {
+  "f": "#5ad172",
+  "t": "#811b00"
+ },
+ "br--arte-como-metodo--caixarj": {
+  "f": "#e5cd8a",
+  "t": "#a30a00"
+ },
+ "br--sussurro-da-terra--republica": {
+  "f": "#bb006b",
+  "t": "#ccf3b4"
+ },
+ "br--raio-ultraviolento--ccmq": {
+  "f": "#8d382f",
+  "t": "#ffffff"
+ },
+ "br--raizes-a-natureza-soberana--masc": {
+  "f": "#a85303",
+  "t": "#ffffff"
+ },
+ "br--a-maca--plural": {
+  "f": "#b36916",
+  "t": "#0a0a0a"
+ },
+ "br--minhas-percepcoes-projeto-atravessando-mundos--fundaj": {
+  "f": "#a14f31",
+  "t": "#ffffff"
+ },
+ "br--linhas-imaginarias--theo": {
+  "f": "#d1c979",
+  "t": "#713e1c"
+ },
+ "br--viva-mauricio--ccbbbh": {
+  "f": "#8c4a5e",
+  "t": "#ffffff"
+ },
+ "br--vik-muniz-a-olho-nu--ccbbdf": {
+  "f": "#4d2527",
+  "t": "#ffffff"
+ },
+ "br--trago-um-mar-de-incertezas--cassia": {
+  "f": "#b83039",
+  "t": "#ffffff"
+ },
+ "br--3-obas-de-xango--caixaba": {
+  "f": "#fe3d33",
+  "t": "#3a0000"
+ },
+ "br--o-reinado-do-riso--caixaba": {
+  "f": "#005e42",
+  "t": "#fbc878"
+ },
+ "br--pluralidades-insulares--mar": {
+  "f": "#70b08a",
+  "t": "#6b0300"
+ },
+ "br--uma-pequena-luz-aqui--albu": {
+  "f": "#9984ca",
+  "t": "#48001a"
+ },
+ "br--deslocados-tempos--parque": {
+  "f": "#7f851d",
+  "t": "#0a0a0a"
  }
 }
