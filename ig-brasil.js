@@ -6,11 +6,11 @@ const fs = require('fs');
 const A = 'https://graph.facebook.com/v23.0', T = process.env.IG_LEITURA_TOKEN, I = process.env.IG_LEITURA_ID;
 const TETO = 88, MAX2 = +process.env.SEGUNDA || 0;
 const cid = {}, fila = [];
-for (const l of fs.readFileSync('ig-brasil.txt', 'utf8').split(/\r?\n/)) { const [c, ...h] = l.trim().split(/\s+/); for (const x of h) if (!cid[x]) { cid[x] = c; fila.push(x); } }
+for (const l of fs.readFileSync(process.env.LISTA || 'ig-brasil.txt', 'utf8').split(/\r?\n/)) { const [c, ...h] = l.trim().split(/\s+/); for (const x of h) if (!cid[x]) { cid[x] = c; fila.push(x); } }
 const out = {}, marc = {}; let uso = 0, parar = '';
 const ARTE = /galeria|gallery|museu|museum|arte contempor|artes visuais|exposi|centro cultural|espaço (de arte|cultural|independente)|instituto|pinacoteca|ateli/i;
 async function ler(h) {
-  const f = `business_discovery.username(${h}){username,name,website,biography,followers_count,media_count,media.limit(14){caption,media_type,media_url,permalink,timestamp,children{media_type,media_url}}}`;
+  const f = `business_discovery.username(${h}){username,name,website,biography,followers_count,media_count,media.limit(${+process.env.POSTS || 14}){caption,media_type,media_url,permalink,timestamp,children{media_type,media_url}}}`;
   const r = await fetch(`${A}/${I}?fields=${encodeURIComponent(f)}`, { headers: { Authorization: 'Bearer ' + T }, signal: AbortSignal.timeout(30000) });
   for (const k of ['x-app-usage', 'x-business-use-case-usage']) { const v = r.headers.get(k); if (v) for (const n of v.matchAll(/"(?:call_count|total_cputime|total_time)":(\d+)/g)) uso = Math.max(k === 'x-app-usage' ? 0 : uso, +n[1]); }
   const j = await r.json().catch(() => ({}));

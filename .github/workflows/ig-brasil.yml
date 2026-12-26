@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       script:
-        description: sonda ou leitura
+        description: sonda, leitura ou fotos (casas de ig-fotos.txt, 40 posts cada)
         type: choice
-        options: [sonda, leitura]
+        options: [sonda, leitura, fotos]
         default: leitura
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
           IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
           IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
           QUAL: ${{ inputs.script }}
-        run: if [ "$QUAL" = sonda ]; then node ig-sonda.js; else node ig-brasil.js; fi
+        run: if [ "$QUAL" = sonda ]; then node ig-sonda.js; elif [ "$QUAL" = fotos ]; then LISTA=ig-fotos.txt POSTS=40 node ig-brasil.js; else node ig-brasil.js; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ig-brasil, path: ig-brasil-saida.json, retention-days: 7, if-no-files-found: ignore }
