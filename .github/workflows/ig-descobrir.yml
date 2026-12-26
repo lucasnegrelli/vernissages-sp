@@ -1,0 +1,39 @@
+name: Buscador de casas no Instagram
+
+# Sem IA. Anda pela lista ig-descobrir.txt um pedaço por vez, longe do horário dos robôs da manhã, que usam o mesmo limite da Meta.
+on:
+  schedule:
+    - cron: '17 17 * * *'
+    - cron: '47 19 * * *'
+    - cron: '17 22 * * *'
+    - cron: '17 1 * * *'
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-descobrir
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node ig-descobrir.test.js
+      - env:
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
+        run: node ig-descobrir.js
+      - name: Guardar o que achou
+        run: |
+          git config user.name vernissages-bot
+          git config user.email actions@github.com
+          git add radar/ig-casas.json radar/ig-mostras-brasil.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Buscador: casas e mostras do Brasil no Instagram [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1

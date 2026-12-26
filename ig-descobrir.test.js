@@ -1,0 +1,11 @@
+'use strict';
+const a = require('assert'), { fins, mostras } = require('./ig-descobrir.js'), f = (t, d = '2026-12-18') => (fins(t, d)[0] || {}).f;
+a.equal(f('Em cartaz até 28 de fevereiro, com visitação de terça a domingo'), '2027-02-28');
+a.equal(f('Visitação de 12/12/2026 a 07/03/2027'), '2027-03-07');
+a.equal(f('A mostra segue aberta até o dia 30 de Janeiro'), '2027-01-30');
+a.equal(f('Exposição de 7 nov – 9 jan 2027'), '2027-01-09');
+a.equal(f('Estaremos em recesso de 23 de dezembro a 4 de janeiro'), undefined);
+a.equal(f('Inscrições para a oficina até 10 de janeiro'), undefined);
+const x = { name: 'Casa', media: { data: [{ timestamp: '2026-12-18T10', permalink: 'p', caption: 'Exposição em cartaz até 28 de fevereiro' }, { timestamp: '2026-06-01T10', permalink: 'q', caption: 'Exposição em cartaz até 28 de julho' }] } };
+a.deepEqual(mostras('casa', 'recife', x, '2026-12-26').map(m => [m.fim, m.u]), [['2027-02-28', 'p']]);
+console.log('ig-descobrir: ok');
