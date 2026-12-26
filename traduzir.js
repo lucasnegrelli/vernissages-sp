@@ -2,7 +2,7 @@
    regras em i18n/motor.js, frases em i18n/ui.txt, textos de mostras, casas e artistas em i18n/textos.json.
    Texto novo sem tradução fica em português até alguém escrever. `node traduzir.js --falta` lista o que falta. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const RAIZ = __dirname, SITE = 'https://vernissagessp.com.br', MOTOR = require('./i18n/motor.js');
+const RAIZ = __dirname, SITE = 'https://vernissagessp.com.br', MOTOR = require('./i18n/motor.js'), CARTOES = require('./cartoes.js').feito;
 const TEXTOS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/textos.json'), 'utf8'));
 const UI = fs.readFileSync(path.join(RAIZ, 'i18n/ui.txt'), 'utf8').split(/\r?\n/).filter(l => l && l[0] !== '#').map(l => l.split('||'));
 UI.forEach(l => { if (l.length !== 3) throw new Error('i18n/ui.txt, linha fora do formato: ' + l.join('||').slice(0, 80)); });
@@ -100,6 +100,7 @@ function main() {
       if (nd === des) falta['DESC ' + rel + ' ' + des] = 1;
       h = h.replace('<html lang="pt-BR">', `<html lang="${LOC[L]}">`);
       const cab = h.indexOf('</head>'); let head = h.slice(0, cab), corpo = h.slice(cab);
+      head = head.replace(/img\/og\/([a-z-]+)\.jpg\?v=\w+/g, (a, id) => CARTOES[L + '/' + id] ? `img/og/${L}/${id}.jpg?v=${CARTOES[L + '/' + id]}` : a);
       head = head.replace(/<title>[^<]*/, () => '<title>' + cod(nt)).replace(/(<meta (?:property="og:title") content=")[^"]*/, (_, a) => a + codA(nt)).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, (_, a) => a + codA(nd))
         .replace(`<link rel="canonical" href="${SITE}/`, `<link rel="canonical" href="${SITE}/${L}/`).replace(`<meta property="og:url" content="${SITE}/`, `<meta property="og:url" content="${SITE}/${L}/`).replace('content="pt_BR"', `content="${L === 'en' ? 'en_US' : 'es_ES'}"`)
         .replace(`<style>${CSS}</style>`, () => `<link rel="stylesheet" href="/${L}/base.css?${hash(CSS)}">\n${tela}`)

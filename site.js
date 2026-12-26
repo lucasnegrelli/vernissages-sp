@@ -532,7 +532,7 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo,
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="${ogTipo || 'article'}">
-<meta property="og:image" content="${foto || SITE + '/og-image.png'}">
+<meta property="og:image" content="${foto || SITE + '/img/og/home.jpg'}">${!foto || foto.includes('/img/og/') ? '\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : ''}
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">

@@ -6,6 +6,7 @@ on:
       - 'dados.js'
       - 'gerar.js'
       - 'site.js'
+      - 'cartoes.js'
       - 'index.html'
       - 'traduzir.js'
       - 'i18n/**'
@@ -86,6 +87,12 @@ jobs:
           mkdir -p .render && cd .render && echo '{"name":"render","private":true}' > package.json && npm i sharp >/dev/null 2>&1 && cd ..
           node cores-casas.js && node gerar.js || echo "::warning::cores das casas falhou, segue com as anteriores"
 
+      # Imagem da prévia do link (WhatsApp), uma por página. Só desenha o que falta ou mudou. Sem IA.
+      - name: Cartões de prévia
+        run: |
+          (cd .render && npm i puppeteer-core >/dev/null 2>&1)
+          node cartoes.js && node gerar.js || echo "::warning::cartões de prévia falharam, seguem os anteriores"
+
       - name: Commitar o que mudou
         run: |
           git config user.name "vernissages-bot"
@@ -93,7 +100,7 @@ jobs:
           # inglês e espanhol, por dicionário, sem IA. Se falhar, ficam as versões anteriores
           traduz() { node traduzir.js || echo "::warning::tradução falhou, seguem as páginas anteriores em inglês e espanhol"; }
           traduz
-          juntar() { mkdir -p en es; git add -A acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/resumo.json; }
+          juntar() { mkdir -p en es; git add -A img/og acervo.json arquivo.html artistas.html editais.html robo.html para-artistas.html para-galerias.html 404.html exposicoes-em-cartaz.html llms.txt fim-de-semana.html monta-meu-sabado.html temporada.css sitemap.xml robots.txt m a casa en es cores-casas.json artistas-casas.json radar/editais.json radar/editais-sites.json radar/editais-apoio.json radar/editais-resartis.json radar/editais-mapas.json radar/resumo.json; }
           juntar
           if git diff --staged --quiet; then
             echo "Nada mudou no acervo."

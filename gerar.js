@@ -148,6 +148,11 @@ function situacao(e) {
 const { horarioTxt, estadoCasa } = require('./horarios.js');
 /* foto que aparece quando o link é compartilhado: a obra, não o cartaz genérico do site */
 const fotoOg = (...l) => { for (const e of l) { const n = e && e.img && 'img/o/' + path.basename(e.img) + '.jpg'; if (n && fs.existsSync(path.join(__dirname, n))) return `${SITE}/${encodeURI(n)}`; } return ''; };
+const { cartao, cartaoDe, gravar: gravarCartoes } = require('./cartoes.js');
+/* cartão da página (cartoes.js); enquanto não foi desenhado, vale a foto */
+const cart = (id, spec, ...l) => { const c = cartao(id, { logo: 'Vernissages SP', ...spec, fotos: [...new Set(l.filter(e => e && e.img && fs.existsSync(path.join(__dirname, e.img))).map(e => e.img))].slice(0, spec.vez == null ? 6 : 24) }); return c ? `${SITE}/${c}` : fotoOg(...l); };
+/* obras para os cartões gerais: destaques já escolhidos à mão e ainda em cartaz; trocam uma vez por semana */
+let vitrine = [];
 /* foto leve (miniaturas.js), se já existir; a original segue no og:image */
 const leveUrl = (e, d) => { const m = /^\/?img\/([^\/]+)$/.exec(String(e.img || '')); return m && fs.existsSync(path.join(RAIZ, 'img', d, m[1] + '.webp')) ? `${SITE}/img/${d}/${m[1]}.webp` : imgUrl(e); };
 const imgUrl = e => e && e.img ? `${SITE}/${String(e.img).replace(/^\//, '')}` : '';
@@ -260,7 +265,7 @@ ${atoDaCasa(e, outras, acervo, casas)}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true, foto: fotoOg(e)
+    desc, canonical: `${SITE}/m/${e.id}.html`, corpo, jsonld, wide: true, foto: cart('m/' + e.id, { nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
   });
 }
 
@@ -346,7 +351,7 @@ ${oferta('Gente na porta', 'Quem está decidindo o que ver já está aqui.', ['S
 <section class="pa-c"><h2>Perguntas</h2><dl class="pa-l"><div><dt>Quanto custa?</dt><dd>Depende do tamanho do acervo e de quais partes você quer. Dá para começar por uma só.</dd></div><div><dt>Quanto trabalho dá para a minha equipe?</dt><dd>Uma conversa no começo e alguém para tirar dúvida quando aparecer obra sem ficha. O resto é com a gente.</dd></div><div><dt>Quem vê os meus preços?</dt><dd>Só quem você der a senha. O guia mostra o que a galeria já divulga.</dd></div><div><dt>Sou obrigado a usar IA?</dt><dd>Não. A busca e o site funcionam sem ela.</dd></div><div><dt>Já tenho site ou programa de acervo. Serve?</dt><dd>Serve. Se está bom, fica. A gente cuida só do que falta.</dd></div><div><dt>Cliente aparece antes na agenda?</dt><dd>Não. A agenda não se compra, e a regra vale para todo mundo.</dd></div><div><dt>E se eu quiser sair?</dt><dd>Leva tudo: fotos, fichas e planilhas.</dd></div><div><dt>Tem coisa errada na minha página</dt><dd>Ache a galeria na <a href="${SITE}/#espacos">lista de espaços</a> e mande a correção. É de graça e não precisa contratar nada.</dd></div></dl></section>
 <section class="pf-p"><h2>Qual foi a última que você quase vendeu?</h2><p><a href="${SITE}/para-galerias.html#galeria">Contar pra gente</a></p></section>
 </div>`;
-  return pagina({ titulo: 'Para galerias: acervo, sistema e site | Vernissages SP', desc: 'Foto, ficha e preço de cada obra na mão, na hora em que alguém pergunta. Acervo arrumado, busca, conexão com IA e site para galerias de arte.', canonical: `${SITE}/para-galerias.html`, corpo, scripts: FILA_JS, wide: true, ogTipo: 'website' });
+  return pagina({ titulo: 'Para galerias: acervo, sistema e site | Vernissages SP', desc: 'Foto, ficha e preço de cada obra na mão, na hora em que alguém pergunta. Acervo arrumado, busca, conexão com IA e site para galerias de arte.', foto: cart('para-galerias', { nome: 'Alguém quase comprou.', sub: ['Para galerias'] , vez: 1 }, ...vitrine), canonical: `${SITE}/para-galerias.html`, corpo, scripts: FILA_JS, wide: true, ogTipo: 'website' });
 }
 
 /* uma obra que represente o artista: primeiro as da página dele, depois a foto de uma individual. Coletiva não serve, a obra pode ser de outra pessoa */
@@ -380,7 +385,7 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 <section class="pf-p"><h2>Bora montar a sua?</h2><p><a href="${SITE}/para-artistas.html#portfolio">Quero minha página</a></p></section>
 </div>`;
   const scripts = FILA_JS;
-  return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.', canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
+  return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no guia de exposições de São Paulo. Versão grátis e versão completa.', foto: cart('para-artistas', { nome: 'A mostra acaba. A página fica.', sub: ['Para artistas'] , vez: 0 }, ...vitrine), canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
 }
 
 /* página do artista: mesma casca da casa (nome de margem a margem que vira o logo), começa branca, a cor vem da obra e o fim é preto.
@@ -456,7 +461,7 @@ ${(p.fontes || []).length && !cheio ? `<p class="az-f">Fontes: ${p.fontes.map(([
     ...(ms.length ? { performerIn: ms.slice(0, 20).map(m => ({ '@type': 'ExhibitionEvent', name: m.t, startDate: m.ini, url: `${SITE}/m/${m.id}.html` })) } : {})
   };
 
-  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: fotoOg(...ms.filter(so)), scripts: `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
+  return pagina({ titulo: `${at.nome} — exposições em São Paulo | Vernissages SP`, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: cart('a/' + k, { nome: at.nome }, ...agoraF, ...ms.filter(so)), scripts: `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */
@@ -509,7 +514,7 @@ ap();
   return pagina({
     titulo: 'Acervo de exposições em São Paulo | Vernissages SP',
     desc: `Arquivo histórico com ${expos.length} exposições de galerias e museus de São Paulo: título, artistas, espaço, bairro e período.`,
-    canonical: `${SITE}/arquivo.html`, corpo, wide: true, scripts, ogTipo: 'website'
+    foto: cart('acervo', { nome: 'Acervo', vez: 1 }, ...vitrine), canonical: `${SITE}/arquivo.html`, corpo, wide: true, scripts, ogTipo: 'website'
   });
 }
 
@@ -565,7 +570,7 @@ ap();
   return pagina({
     titulo: 'Artistas com exposições em São Paulo | Vernissages SP',
     desc: `Índice de ${ks.length} artistas com mostras em galerias e museus de São Paulo, com histórico de exposições.`,
-    canonical: `${SITE}/artistas.html`, corpo, wide: true, scripts, ogTipo: 'website'
+    foto: cart('artistas', { nome: 'Artistas', vez: 2 }, ...vitrine), canonical: `${SITE}/artistas.html`, corpo, wide: true, scripts, ogTipo: 'website'
   });
 }
 
@@ -784,7 +789,7 @@ ap();
   return pagina({
     titulo: 'Editais, residências e chamadas para artistas em São Paulo | Vernissages SP',
     desc: `${abertos.length} editais, residências, prêmios e chamadas abertos para artistas visuais, curadores e coletivos, do prazo mais curto ao mais longo. Quem pode se inscrever e link oficial.`,
-    canonical: `${SITE}/editais.html`, corpo, wide: true, scripts, ogTipo: 'website'
+    foto: cart('editais', { nome: 'Editais', sub: ['Prazos abertos para artistas'], preto: 1 }), canonical: `${SITE}/editais.html`, corpo, wide: true, scripts, ogTipo: 'website'
   });
 }
 
@@ -807,7 +812,7 @@ ${bloco('Abrem em breve', soon)}`;
   return pagina({
     titulo: 'Exposições em cartaz em São Paulo hoje | Vernissages SP',
     desc: `${on.length} exposições em cartaz em ${casas} museus, galerias e centros culturais de São Paulo: datas, endereço e artistas. Atualizado em ${dataLonga(HOJE)}.`,
-    canonical: `${SITE}/exposicoes-em-cartaz.html`, corpo, wide: true, ogTipo: 'website',
+    foto: cart('em-cartaz', { nome: 'Em cartaz', vez: 3 }, ...vitrine), canonical: `${SITE}/exposicoes-em-cartaz.html`, corpo, wide: true, ogTipo: 'website',
     jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Exposições em cartaz em São Paulo', numberOfItems: on.length,
       itemListElement: [...logo, ...resto].map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.t, url: `${SITE}/m/${e.id}.html` })) }
   });
@@ -909,7 +914,7 @@ ${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe 
 <p class="cz-f"><span>Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a>${v.tipo === 'galeria' ? `</span><a href="${SITE}/para-galerias.html">O que a gente faz para galerias</a>` : '</span>'}</p>
 </div>
 </div>`;
-  return pagina({ foto: fotoOg(...on, ...foi), titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>${soNome.length ? OBRA_MOUSE : ''}` });
+  return pagina({ foto: cart('casa/' + slug(v.name), { nome: v.name, caixa: 'alta', sub: [v.b] }, ...on, ...foi), titulo: `${v.name}: exposições em cartaz, horário e endereço | Vernissages SP`, desc: corta(`${v.name}, ${v.b}, São Paulo. ${on.length ? 'Em cartaz: ' + on.map(e => e.t).join('; ') + '.' : ''} Endereço, horário e histórico de exposições.`, 165), canonical: `${SITE}/casa/${slug(v.name)}.html`, corpo, wide: true, noindex: !casaCheia(v, acervo), jsonld: Object.assign({ '@context': 'https://schema.org', '@type': v.tipo === 'galeria' ? 'ArtGallery' : 'Place', name: v.name, url: `${SITE}/casa/${slug(v.name)}.html`, address: { '@type': 'PostalAddress', streetAddress: String(v.addr).replace(' ~', ''), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' } }, v.lat ? { geo: { '@type': 'GeoCoordinates', latitude: v.lat, longitude: v.lng } } : {}, conta ? { description: conta } : {}, q.tel ? { telephone: '+55 ' + q.tel } : {}, v.site || v.ig ? { sameAs: [v.site, v.ig && 'https://www.instagram.com/' + v.ig].filter(Boolean) } : {}), scripts: `<script src="${SITE}/horarios.js"></script><script src="${SITE}/casa.js"></script>${soNome.length ? OBRA_MOUSE : ''}` });
 }
 
 /* ---------- sobre o nosso robô ----------
@@ -941,7 +946,7 @@ ${FONTES_EDITAIS.ig.length ? faixa('Editais no Instagram', lista(FONTES_EDITAIS.
   return pagina({
     titulo: 'Sobre o nosso robô | Vernissages SP',
     desc: 'O que o robô do Vernissages SP lê nos sites de museus e galerias, como liberar o acesso, corrigir uma informação ou pedir para sair.',
-    canonical: `${SITE}/robo.html`, corpo, wide: true, ogTipo: 'website'
+    foto: cart('robo', { nome: 'Sobre o nosso robô', preto: 1 }), canonical: `${SITE}/robo.html`, corpo, wide: true, ogTipo: 'website'
   });
 }
 
@@ -981,6 +986,8 @@ function main() {
   Object.defineProperty(porId, '#artistas', { value: acervo.artistas }); Object.defineProperty(porId, '#expos', { value: acervo.expos });
 
   acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
+  { const s = new Date(HOJE + 'T12:00:00Z'); s.setUTCDate(s.getUTCDate() - (s.getUTCDay() + 6) % 7); const seg = s.toISOString().slice(0, 10);
+    vitrine = (DATA.destaques || []).filter(d => d.d <= seg).map(d => emCartaz(acervo).find(e => `${e.t}|${e.v}` === d.k)).filter(e => e && e.img).slice(0, 24); cart('home', { vez: 0, nome: 'Vernissages SP', caixa: 'alta', obra: 1 }, ...vitrine); }
   acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo, DATA.venues)));
   Object.keys(acervo.artistas).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, acervo.artistas[k], porId)));
 
@@ -995,6 +1002,10 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
   fs.mkdirSync(path.join(RAIZ, 'casa'), { recursive: true });
   DATA.venues.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', slug(v.name) + '.html'), paginaCasa(v, acervo, DATA.venues)));
+  /* páginas gerais com o nome na língua da página (traduzir.js troca o endereço da imagem) */
+  for (const [l, t] of [['en', { acervo: 'Archive', artistas: 'Artists', 'em-cartaz': 'On view', editais: ['Open calls', 'Deadlines open to artists'], robo: 'Our bot', 'para-galerias': 'Someone almost bought it.', 'para-artistas': 'The show ends. The page stays.' }], ['es', { acervo: 'Archivo', artistas: 'Artistas', 'em-cartaz': 'En cartel', editais: ['Convocatorias', 'Plazos abiertos para artistas'], robo: 'Nuestro robot', 'para-galerias': 'Alguien casi compró.', 'para-artistas': 'La muestra termina. La página queda.' }]])
+    for (const [id, n] of Object.entries(t)) { const base = cartaoDe(id); if (base) cartao(l + '/' + id, { ...base, nome: [].concat(n)[0], ...(base.sub ? { sub: Array.isArray(n) ? [n[1]] : [] } : {}) }); }
+  gravarCartoes();
   delete acervo.atuais;
   fs.writeFileSync(path.join(RAIZ, 'fim-de-semana.html'), paginaRedireciona());
   fs.writeFileSync(path.join(RAIZ, 'monta-meu-sabado.html'), paginaRedireciona());
