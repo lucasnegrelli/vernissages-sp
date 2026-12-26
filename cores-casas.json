@@ -391,10 +391,6 @@
   "f": "#e6c290",
   "t": "#0a0a0a"
  },
- "casa:museu-afro-brasil-emanoel-araujo": {
-  "f": "#016041",
-  "t": "#ebce96"
- },
  "casa:oca-pavilhao-lucas-nogueira-garcez": {
   "f": "#ffd991",
   "t": "#28664c"
@@ -706,5 +702,33 @@
  "casa:casa-da-imagem": {
   "f": "#b25348",
   "t": "#ffffff"
+ },
+ "afriquia-o-artista-como-colecionador--museu-afro-brasil-emanoel-araujo": {
+  "f": "#be240d",
+  "t": "#ffffff"
+ },
+ "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo": {
+  "f": "#c6ae82",
+  "t": "#0a0a0a"
+ },
+ "nos-jovens--pinacoteca-contemporanea": {
+  "f": "#f03c07",
+  "t": "#0a0a0a"
+ },
+ "da-xilogravura-a-impressao-3d--galeria-tato": {
+  "f": "#acb375",
+  "t": "#003f61"
+ },
+ "emanoel-araujo-ventos-do-benim--museu-afro-brasil-emanoel-araujo": {
+  "f": "#054a74",
+  "t": "#ffffff"
+ },
+ "encantario-ibejis-salve-as-criancas--museu-afro-brasil-emanoel-araujo": {
+  "f": "#d4691b",
+  "t": "#0a0a0a"
+ },
+ "nzo-memorias-afro-brasileiras--museu-afro-brasil-emanoel-araujo": {
+  "f": "#760800",
+  "t": "#f99169"
  }
 }
