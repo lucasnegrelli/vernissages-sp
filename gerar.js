@@ -541,7 +541,7 @@ function paginaArtistas(artistas, acervo) {
   const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc(artistas[k].nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
 
   const corpo = `<div class="at" id="at">
-<h1 class="g">Artistas</h1>
+<h1 class="g"><span class="at-v" id="vest">Artistas</span></h1>
 <div class="at-f"><div class="at-m" id="ord"><button type="button" data-o="todos" aria-pressed="true">Todos <span>${ks.length}</span></button><button type="button" data-o="on" aria-pressed="false">Em cartaz agora <span>${nOn}</span></button></div>
 <input class="busca" id="q" type="search" placeholder="Buscar artista" aria-label="Buscar artista" autocomplete="off"></div>
 <nav class="at-z" id="az" aria-label="Ir para a letra">${letras.map(l => `<a href="#${id(l)}">${l}</a>`).join('')}</nav>
@@ -564,6 +564,14 @@ function ap(){
 document.getElementById('q').addEventListener('input',function(){q=this.value.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();ap();});
 document.getElementById('ord').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;so=b.dataset.o==='on';[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',String(c===b))});ap();});
 ap();
+/* o título veste uma obra em cartaz, outra a cada dia; a letra da vez, que fica presa na tela, veste a do artista apontado.
+   Obra clara demais apagaria a letra, então fica o preto */
+var V=document.getElementById('vest'),vez=0;
+function veste(V,u,ok){var im=new Image(),id=++vez;im.onload=function(){if(id!==vez)return;var c=document.createElement('canvas'),x=c.getContext('2d'),s=0,d;c.width=12;c.height=4;x.drawImage(im,0,im.height*.4,im.width,im.width/4,0,0,12,4);try{d=x.getImageData(0,0,12,4).data}catch(e){return}for(var i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;if(s/48>165)return ok&&ok();V.style.backgroundImage='url("'+u+'")';V.classList.add('on');};im.src=u;}
+var com=[].slice.call(raiz.querySelectorAll('li.on a[data-o]')),k=com.length?Math.floor(Date.now()/864e5)*7%com.length:0,t=0;
+function prox(){if(t++<8&&com.length)veste(V,com[(k+t*5)%com.length].dataset.o,prox);}prox();
+function ap2(e){var a=e.target.closest('a[data-o]');if(a)veste(a.closest('section').querySelector('h2'),a.dataset.o,function(){a.closest('section').querySelector('h2').classList.remove('on');});}
+raiz.addEventListener('pointerover',ap2);raiz.addEventListener('focusin',ap2);
 })();
 </script>` + OBRA_MOUSE;
 
@@ -597,7 +605,7 @@ function carregarRadar() {
       (j.itens || []).forEach(x => {
         if (!x || !x.t || !x.link) return;
         /* ruído: chamada já fechada, conversa, palestra e resultado não são oportunidade aberta */
-        if (/inscri[çc][õo]es\s+(fechadas|encerradas)|\bencerrad[ao]s?\b|\bresultado\b|bate-papo|\bconversa\b|palestra|jardin|\bgarden|webinar|\bart fair\b|for galleries|\bexhibitors?\b|light festival|\bbooth\b|lan[çc]amento de livro/i.test(x.t)) return;
+        if (/inscri[çc][õo]es\s+(fechadas|encerradas)|\bencerrad[ao]s?\b|\bresultado\b|bate-papo|\bconversa\b|palestra|jardin|\bgarden|webinar|\bart fair\b|for galleries|\bexhibitors?\b|light festival|\bbooth\b|lan[çc]amento de livro|\bprecisa (daquela for[çc]a|de ajuda)\b|temos na equipe|one swipe away/i.test(x.t)) return;
         /* perfil de listas no Instagram: sem prazo é propaganda ou resposta a dúvida, não chamada */
         if (via === 'instagram' && !x.prazo && x.onde === 'exterior') return;
         /* residência só de teatro não é para o leitor daqui */
