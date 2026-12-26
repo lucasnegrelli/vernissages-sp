@@ -14,9 +14,16 @@ function mostras() {
   const nomes = a => String(a || '').split(',').flatMap(x => x.replace(/ e outr[oa]s$/, '').split(' e ')).map(x => x.trim()).filter(x => x && !/^(coletiva|vários artistas|outr[oa]s|acervo d.+|coleção .+|arte nas coleções .+)$/i.test(x)).join(', ');
   return D.mostras.filter(m => K[m.v]).map(m => { const k = K[m.v], f = m.img && `img/br/${m.img}.webp`;
     return { id: `br--${slug(m.t)}--${m.v}`, t: m.t, a: nomes(m.a || m.ar), col: !m.a || / e outr[oa]s$|coletiva|acervo|cole[cç]/i.test(m.a), v: k.n, addr: k.end || '', ini: m.ini || '', fim: m.fim || null, sai: m.sai || '', d: '', cred: m.cr || '', img: f && fs.existsSync(path.join(R, f)) ? f : '', src: m.img ? `${BR}/img/${m.img}` : '',
-      ql: m.longa ? 'Longa duração' : !m.fim ? 'Término não divulgado' : m.mes ? 'Até ' + MES[+m.fim.slice(5, 7) - 1] : '', cid: C[k.c] || '', url: `${BR}/${k.c}/#mostra-${slug(m.t)}`, urlCid: `${BR}/${k.c}/` }; });
+      ql: m.longa ? 'Longa duração' : !m.fim ? 'Término não divulgado' : m.mes ? 'Até ' + MES[+m.fim.slice(5, 7) - 1] : '', casa: `${k.c}--${slug(k.n)}`, cid: C[k.c] || '', url: (m.fim || m.sai) && (m.fim || m.sai) < new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10) && m.u ? m.u : `${BR}/${k.c}/#mostra-${slug(m.t)}`, urlCid: `${BR}/${k.c}/` }; });
 }
-module.exports = { mostras };
+/* as casas de fora, no formato das de São Paulo: gerar.js monta a página, nacional.js põe em vernissages.com.br/<cidade>/<casa>/ */
+function casas() {
+  let D; try { D = JSON.parse(fs.readFileSync(ARQ, 'utf8')); } catch (e) { return []; }
+  const C = Object.fromEntries(D.cidades.map(c => [c.s, c]));
+  return D.casas.filter(k => C[k.c]).map(k => { const cid = k.cid || C[k.c].n, p = String(k.end || '').split(', ').filter(x => x !== cid), u = p.length > 1 && !/\d|^(sala|loja|casa|lote|trecho|bloco|andar)/i.test(p[p.length - 1]) ? p.pop() : '', ig = (String(k.site || '').match(/instagram\.com\/([\w.]+)/) || [])[1] || '';
+    return { name: k.n, addr: p.join(', '), b: u, lat: (k.ll || [])[0], lng: (k.ll || [])[1], site: ig ? '' : k.site || '', ig, tipo: k.gal ? 'galeria' : '', br: { id: `${k.c}--${slug(k.n)}`, c: k.c, cid, uf: C[k.c].uf, url: `${BR}/${k.c}/` } }; });
+}
+module.exports = { mostras, casas };
 if (require.main === module) (async () => {
   const P = process.env.BR_PASTA, pega = async u => { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status + ' ' + u); return Buffer.from(await r.arrayBuffer()); };
   const txt = String(P ? fs.readFileSync(path.join(P, 'dados.json')) : await pega(RAW)), D = JSON.parse(txt); if (!(D.casas.length > 50 && D.mostras.length > 20)) throw new Error('lista curta demais, fica a anterior');
