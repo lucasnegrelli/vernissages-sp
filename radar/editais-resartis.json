@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-26",
+ "gerado": "2026-12-27",
  "aviso": "Listado pelo Res Artis; a página da chamada leva ao programa. Confirme prazo e requisitos nela.",
  "itens": [
   {
@@ -92,25 +92,6 @@
     "hospedagem",
     "ateliê",
     "tutoria"
-   ]
-  },
-  {
-   "t": "OPEN CALL I MÉXICO CITY Art Week Season Residency l March-April 2027",
-   "fonte": "Res Artis · Mexico",
-   "link": "https://resartis.org/open-call/open-call-winter-season-2027-mexico-city/",
-   "pub": "",
-   "prazo": "2026-12-28",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em Mexico. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-23",
-   "via": "plataforma",
-   "custo": "taxa",
-   "taxaTxt": "a partir de 30.000 USD",
-   "cita": [
-    "hospedagem",
-    "ateliê",
-    "exposição"
    ]
   },
   {
@@ -1002,6 +983,476 @@
     "ateliê",
     "tutoria",
     "exposição"
+   ]
+  },
+  {
+   "t": "OPEN CALL I MÉXICO CITY Art Week Season Residency l March-April 2027",
+   "fonte": "Res Artis · Mexico",
+   "link": "https://resartis.org/open-call/open-call-winter-season-2027-mexico-city/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Mexico. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 30.000 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Watershed Studio's Open Call! Now taking application for January 2026 to December 2027.!!",
+   "fonte": "Res Artis · Ireland",
+   "link": "https://resartis.org/open-call/watershed-studios-open-call-now-taking-application-for-january-2026-to-december-2027/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Ireland. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "OPEN CALL: self-guided – all artists – ART14 Residency",
+   "fonte": "Res Artis · United States",
+   "link": "https://resartis.org/open-call/open-call-self-guided-all-artists-art14-residency/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em United States. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 400 USD, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Wonderwood — Co-Creators, Residents & Worldbuilders",
+   "fonte": "Res Artis · Taiwan",
+   "link": "https://resartis.org/open-call/wonderwood-co-creators-residents-worldbuilders/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Taiwan. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Artist-in-Residence 2027",
+   "fonte": "Res Artis · Netherlands",
+   "link": "https://resartis.org/open-call/artist-in-residence-2027/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Netherlands. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 500 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "April Residency at Casa Figueira 2027",
+   "fonte": "Res Artis · Brazil",
+   "link": "https://resartis.org/open-call/april-residency-at-casa-figueira-2027/",
+   "pub": "",
+   "prazo": "2027-01-01",
+   "cat": "residencia",
+   "onde": "brasil",
+   "resumo": "Residência artística em Brazil. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 1.500 USD, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "La Baldi Residency",
+   "fonte": "Res Artis · Italy",
+   "link": "https://resartis.org/open-call/la-baldi-residency-4/",
+   "pub": "",
+   "prazo": "2027-01-02",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Italy. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 1.000 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Making, Research and Experimentation -Textile Residencies at Studio H Canada – February 2027",
+   "fonte": "Res Artis · Canada",
+   "link": "https://resartis.org/open-call/february-2027-making-research-and-experimentation-textile-residencies-at-studio-h-canada/",
+   "pub": "",
+   "prazo": "2027-01-02",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Canada. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 2.200 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "tutoria",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Spring Retreat 2027 – ARiR Guiniguada, Gran Canaria",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/spring-retreat-2027-arir-guiniguada-gran-canaria/",
+   "pub": "",
+   "prazo": "2027-01-03",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 230 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Parenting Artist Residency 2027",
+   "fonte": "Res Artis · Ireland",
+   "link": "https://resartis.org/open-call/parenting-artist-residency-2027/",
+   "pub": "",
+   "prazo": "2027-01-03",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Ireland. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "parcial",
+   "taxaTxt": "financiada em parte, confira o valor",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "G.A.S. International Research and Creative Residency Open Call 2027–28",
+   "fonte": "Res Artis · Nigeria",
+   "link": "https://resartis.org/open-call/g-a-s-international-research-and-creative-residency-open-call-2027-28/",
+   "pub": "",
+   "prazo": "2027-01-03",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Nigeria. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 4.750 GBP, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Last-minute: Belgrade Artist in Residence, January 2027",
+   "fonte": "Res Artis · Serbia",
+   "link": "https://resartis.org/open-call/last-minute-belgrade-artist-in-residence-january-2027/",
+   "pub": "",
+   "prazo": "2027-01-03",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Serbia. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "tutoria"
+   ]
+  },
+  {
+   "t": "Ilhabela Island, Brazil, 2027 MULTIDISCIPLINARY RESIDENCE –",
+   "fonte": "Res Artis · Brazil",
+   "link": "https://resartis.org/open-call/2026-2027-multidisciplinary-residence-ilhabela-island-brazil/",
+   "pub": "",
+   "prazo": "2027-01-04",
+   "cat": "residencia",
+   "onde": "brasil",
+   "resumo": "Residência artística em Brazil. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 1.980 USD",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições",
+    "tutoria"
+   ]
+  },
+  {
+   "t": "AMAZONIA – multidisciplinary residence in the Amazon",
+   "fonte": "Res Artis · Brazil",
+   "link": "https://resartis.org/open-call/amazonia-multidisciplinary-residence-in-the-amazon/",
+   "pub": "",
+   "prazo": "2027-01-04",
+   "cat": "residencia",
+   "onde": "brasil",
+   "resumo": "Residência artística em Brazil. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 2.590 USD, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Belgrade Art Studio Residency",
+   "fonte": "Res Artis · Serbia",
+   "link": "https://resartis.org/open-call/belgrade-art-studio-residency-52/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Serbia. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "apoio",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Rural Creative Coliving in Northern Portugal in 2027 (year-round application)",
+   "fonte": "Res Artis · Portugal",
+   "link": "https://resartis.org/open-call/rural-creative-coliving-in-northern-portugal-year-round-application/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Portugal. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Call for Summer Retreat 2027 – ARiR Guiniguada, Gran Canaria",
+   "fonte": "Res Artis · Spain",
+   "link": "https://resartis.org/open-call/early-bird-call-for-summer-retreat-2027-arir-guiniguada-gran-canaria/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Spain. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 230 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Summer 2027 Residency – FULL FELLOWSHIP AWARD",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/summer-2027-residency-full-fellowship-award/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Inspiration and reinvigoration in the Moroccan Sahara",
+   "fonte": "Res Artis · Morocco",
+   "link": "https://resartis.org/open-call/inspiration-and-reinvigoration-in-the-moroccan-sahara/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Morocco. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Fall 2027 Residency on Hornby Island, Canada!",
+   "fonte": "Res Artis · Canada",
+   "link": "https://resartis.org/open-call/fall-2027-residency-opportunity-on-hornby-island-canada/",
+   "pub": "",
+   "prazo": "2027-01-05",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Canada. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "apoio",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "exposição"
+   ]
+  },
+  {
+   "t": "Nawat Fes",
+   "fonte": "Res Artis · Morocco",
+   "link": "https://resartis.org/open-call/nawat-fes-2/",
+   "pub": "",
+   "prazo": "2027-01-07",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Morocco. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "apoio",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Nature art residency Thassos island, Greece",
+   "fonte": "Res Artis · Greece",
+   "link": "https://resartis.org/open-call/nature-art-residency-thassos-island-greece-3/",
+   "pub": "",
+   "prazo": "2027-01-07",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Greece. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 1.350 EUR",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Back to Basics – Intensive residency program in Finland, Summer 2027",
+   "fonte": "Res Artis · Finland",
+   "link": "https://resartis.org/open-call/back-to-basics-intensive-residency-program-in-finland-summer-2027/",
+   "pub": "",
+   "prazo": "2027-01-07",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Finland. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "The Civita Institute Creative Residency Fellowship, Civita di Bagnoregio, Italy, March, 2027",
+   "fonte": "Res Artis · Italy",
+   "link": "https://resartis.org/open-call/the-civita-institute-creative-residency-fellowship-civita-di-bagnoregio-italy-march-2027/",
+   "pub": "",
+   "prazo": "2027-01-08",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Italy. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "taxa",
+   "taxaTxt": "a partir de 2.600 USD, menciona bolsa",
+   "cita": [
+    "hospedagem",
+    "ateliê",
+    "refeições"
+   ]
+  },
+  {
+   "t": "Invisible Cartographies AiR — Belgrade, Serbia (2 funded residencies for neurodivergent artists, 2027)",
+   "fonte": "Res Artis · Serbia",
+   "link": "https://resartis.org/open-call/invisible-cartographies-air-belgrade-serbia-2-funded-residencies-for-neurodivergent-artists-2027/",
+   "pub": "",
+   "prazo": "2027-01-08",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Serbia. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-27",
+   "via": "plataforma",
+   "custo": "parcial",
+   "taxaTxt": "financiada em parte, confira o valor",
+   "cita": [
+    "hospedagem",
+    "ateliê"
    ]
   }
  ]
