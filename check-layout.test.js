@@ -18,7 +18,7 @@ var fn = html.match(/function renderSemana\(\)\{[\s\S]*?\n\}\n/);
 exige(fn, "renderSemana nao encontrada");
 var corpo = fn ? fn[0] : "";
 exige(/comImg\s*=\s*wk\.filter\(e=>e\.img&&String\(e\.img\)\.trim\(\)\)/.test(corpo), "renderSemana precisa filtrar so mostras COM imagem (comImg)");
-exige(/if\(!comImg\.length\)\{sec\.hidden=true;return;\}/.test(corpo), "sem mostra com imagem a secao tem que sumir (sec.hidden=true)");
+exige(/if\(comImg\.length<2\)\{sec\.hidden=true;return;\}/.test(corpo), "com menos de duas aberturas com imagem a secao tem que sumir (sec.hidden=true)");
 exige(!/class="im sem"|'sem'/.test(corpo), "proibido cartao de reserva (.im.sem) em renderSemana");
 exige(/onerror="semFoto\(this,semanaSemImg\)"/.test(corpo), "imagem quebrada tem que remover o cartao (semanaSemImg)");
 exige(/function semanaSemImg\(img\)\{/.test(html), "falta a funcao semanaSemImg");

@@ -10,6 +10,8 @@ Editais||Open calls||Convocatorias
 Edital||Open call||Convocatoria
 Divulgue||Submit||Difunde
 Cidades||Cities||Ciudades
+Para galerias||For galleries||Para galerías
+Para artistas||For artists||Para artistas
 Serviços||Services||Servicios
 Menu||Menu||Menú
 Exposições em São Paulo, todo dia.||Exhibitions in São Paulo, every day.||Exposiciones en São Paulo, todos los días.

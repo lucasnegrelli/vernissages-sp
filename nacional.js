@@ -24,7 +24,8 @@ function sobe(h, L, p) {
   /* o menu é o mesmo dos dois sites; aqui só muda o nome do topo e, em página de cidade, a cidade do primeiro item */
   h = troca(h, /<a class="logo"[^>]*>[^<]*<\/a>/, `<a class="logo" href="${casa}">Vernissages</a>`, 'o topo');
   const cd = /<link rel="canonical" href="https:\/\/vernissagessp\.com\.br\/(?:en\/|es\/)?(?:m|casa)\/([a-z-]+?)--/.exec(h), cn = p === 'casa' && cd && cidadeDe(cd[1]);
-  h = troca(h, /<a data-cidade href="[^"]*"( aria-current="page")?>[^<]*<\/a>/, cn ? `<a data-cidade data-aqui href="${BR}/${cd[1]}/" aria-current="true">${cn}</a>` : `<a data-cidade href="${SP}/${L}">São Paulo</a>`, 'a cidade no menu');
+  if (!/<a data-cidade href=/.test(h)) throw new Error('nacional.js: a página mudou, não achei a cidade no menu');
+  h = h.replace(/<a data-cidade href="[^"]*"( aria-current="page")?>[^<]*<\/a>/, cn ? `<a data-cidade data-aqui href="${BR}/${cd[1]}/" aria-current="true">${cn}</a>` : `<a data-cidade href="${SP}/${L}">São Paulo</a>`);
   h = troca(h, SP + '/menu.css', BR + '/menu.css', 'o estilo do menu'); h = troca(h, SP + '/menu.js', BR + '/menu.js', 'o script do menu');
   h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><p>${t.pe}</p><nav>${CID.map(([n, u]) => `<a href="${cidade(u)}">${n}</a>`).join('')}</nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
