@@ -39,6 +39,10 @@
   "f": "#c3b8ab",
   "t": "#0a0a0a"
  },
+ "do-alto-da-pedra--simoes-de-assis": {
+  "f": "#ca8dba",
+  "t": "#003355"
+ },
  "casa:galeria-luis-maluf": {
   "f": "#824d2c",
   "t": "#ffffff"
@@ -245,10 +249,6 @@
  },
  "longitudes-johanna-calle--galeria-marilia-razuk": {
   "f": "#b3a89b",
-  "t": "#0a0a0a"
- },
- "casa:galeria-mario-cohen": {
-  "f": "#3ca282",
   "t": "#0a0a0a"
  },
  "casa:galeria-jacques-ardies": {
@@ -543,6 +543,10 @@
   "f": "#dfa962",
   "t": "#0a0a0a"
  },
+ "recortes-da-vestimenta-no-brasil--fundacao-maria-luisa-e-oscar-americano": {
+  "f": "#592400",
+  "t": "#ffffff"
+ },
  "casa:galeria-carbono": {
   "f": "#046992",
   "t": "#ffffff"
@@ -734,6 +738,10 @@
  "sou-o-outro-do-outro--casa-bradesco": {
   "f": "#4f2700",
   "t": "#ffffff"
+ },
+ "liberdade-bairro-plural--museu-do-ipiranga": {
+  "f": "#af9682",
+  "t": "#0a0a0a"
  },
  "br--nossa-vida-bantu--mar": {
   "f": "#c28337",
@@ -1467,81 +1475,21 @@
   "f": "#61a4e2",
   "t": "#0a0a0a"
  },
- "liberdade-bairro-plural--museu-do-ipiranga": {
-  "f": "#af9682",
-  "t": "#0a0a0a"
- },
- "do-alto-da-pedra--simoes-de-assis": {
-  "f": "#ca8dba",
-  "t": "#003355"
- },
- "br--entre-a-favela-o-inferno-e-o-ceu--bhering": {
-  "f": "#a9a9a9",
-  "t": "#0a0a0a"
- },
- "br--pequena-biblioteca-de-procedimentos--mapa": {
-  "f": "#737062",
-  "t": "#ffffff"
- },
- "br--zoravia-bettiol-colecionadora-de-desenhos-e-gravuras--zoravia": {
-  "f": "#91896a",
-  "t": "#0a0a0a"
- },
  "br--arquetipos-afroindigena--mun": {
   "f": "#cc3d32",
-  "t": "#ffffff"
- },
- "br--batalha--sesctere": {
-  "f": "#82334d",
-  "t": "#ffffff"
- },
- "br--embruxados-e-desterrados--berlin": {
-  "f": "#754d5f",
-  "t": "#ffffff"
- },
- "br--entre-mundos-brasil-e-suecia-200-anos-de-travessias--bn": {
-  "f": "#6b7a47",
-  "t": "#ffffff"
- },
- "recortes-da-vestimenta-no-brasil--fundacao-maria-luisa-e-oscar-americano": {
-  "f": "#592400",
-  "t": "#ffffff"
- },
- "br--vocabulario--casavidroscs": {
-  "f": "#af757e",
-  "t": "#0a0a0a"
- },
- "br--hassis-brincante--hassis": {
-  "f": "#ab3f46",
-  "t": "#ffffff"
- },
- "br--quintana--unimedpoa": {
-  "f": "#efb08a",
-  "t": "#0a0a0a"
- },
- "br--restos-das-alegorias-do-carnaval-cabecas-vao-rolar--camera": {
-  "f": "#76b5e8",
-  "t": "#632826"
- },
- "br--o-papo-e-pop--iblha": {
-  "f": "#823123",
   "t": "#ffffff"
  },
  "br--movimento-de-aquisicao-de-obras-para-museus-brasileiros--inconf": {
   "f": "#be8e56",
   "t": "#0a0a0a"
  },
- "br--grandes-formatos--sescni": {
-  "f": "#f8b847",
-  "t": "#0a0a0a"
- },
  "br--sem-distancia-entre-nos--cafe": {
   "f": "#c98950",
   "t": "#0a0a0a"
  },
- "br--linha-do-tempo--seve": {
-  "f": "#e3afda",
-  "t": "#6f3910"
+ "br--vocabulario--casavidroscs": {
+  "f": "#af757e",
+  "t": "#0a0a0a"
  },
  "br--corpo-territorio--pinarp": {
   "f": "#e87821",
@@ -1555,8 +1503,68 @@
   "f": "#a6d179",
   "t": "#554b00"
  },
+ "br--grandes-formatos--sescni": {
+  "f": "#f8b847",
+  "t": "#0a0a0a"
+ },
+ "br--batalha--sesctere": {
+  "f": "#82334d",
+  "t": "#ffffff"
+ },
+ "br--linha-do-tempo--seve": {
+  "f": "#e3afda",
+  "t": "#6f3910"
+ },
+ "br--o-papo-e-pop--iblha": {
+  "f": "#823123",
+  "t": "#ffffff"
+ },
+ "br--entre-mundos-brasil-e-suecia-200-anos-de-travessias--bn": {
+  "f": "#6b7a47",
+  "t": "#ffffff"
+ },
  "br--sussurros-da-terra--republica": {
   "f": "#00586a",
   "t": "#e5ca8c"
+ },
+ "br--entre-a-favela-o-inferno-e-o-ceu--bhering": {
+  "f": "#a9a9a9",
+  "t": "#0a0a0a"
+ },
+ "br--hassis-brincante--hassis": {
+  "f": "#ab3f46",
+  "t": "#ffffff"
+ },
+ "br--pequena-biblioteca-de-procedimentos--mapa": {
+  "f": "#737062",
+  "t": "#ffffff"
+ },
+ "br--quintana--unimedpoa": {
+  "f": "#efb08a",
+  "t": "#0a0a0a"
+ },
+ "br--zoravia-bettiol-colecionadora-de-desenhos-e-gravuras--zoravia": {
+  "f": "#91896a",
+  "t": "#0a0a0a"
+ },
+ "br--embruxados-e-desterrados--berlin": {
+  "f": "#754d5f",
+  "t": "#ffffff"
+ },
+ "br--restos-das-alegorias-do-carnaval-cabecas-vao-rolar--camera": {
+  "f": "#76b5e8",
+  "t": "#632826"
+ },
+ "casa:ewbank-e-co": {
+  "f": "#e99b9c",
+  "t": "#134600"
+ },
+ "carandiru--galeria-mario-cohen": {
+  "f": "#945600",
+  "t": "#ffffff"
+ },
+ "espelho-d-agua--casa-atelie-tomie-ohtake": {
+  "f": "#949e81",
+  "t": "#0a0a0a"
  }
 }

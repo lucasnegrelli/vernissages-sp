@@ -5819,6 +5819,63 @@
    "ig": "",
    "visto": "2026-12-28",
    "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "carandiru--galeria-mario-cohen",
+   "t": "Carandiru",
+   "a": "",
+   "v": "Galeria Mario Cohen",
+   "ini": "2026-12-10",
+   "fim": "2027-02-12",
+   "d": "Fotografias, documentos e bastidores do filme de Hector Babenco, no mesmo prédio em que o cineasta teve sua produtora nos anos 1990.",
+   "img": "img/carandiru-galeria-mario-cohen.jpg",
+   "cred": "Foto: Edouard Fraipont",
+   "bairro": "Jardim Europa",
+   "zona": "Oeste",
+   "addr": "R. Capitão Francisco Padilha, 69",
+   "tipo": "galeria",
+   "site": "https://galeriamariocohen.com.br",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "espelho-d-agua--casa-atelie-tomie-ohtake",
+   "t": "Espelho d’Água",
+   "a": "Papelaria",
+   "v": "Casa-ateliê Tomie Ohtake",
+   "ini": "2026-11-28",
+   "fim": "2027-02-28",
+   "d": "Boias de cisne, flamingo e unicórnio cobertas de papel, uma a uma, flutuam na piscina da casa. Obra de Fabiola e Cristian Pentagna.",
+   "img": "img/espelho-dagua-papelaria-casa-atelie-tomie-ohtake.jpg",
+   "cred": "Foto: Ruy Teixeira",
+   "bairro": "Campo Belo",
+   "zona": "Sul",
+   "addr": "R. Antônio de Macedo Soares, 1800",
+   "tipo": "institucional",
+   "site": "https://www.institutotomieohtake.org.br",
+   "ig": "institutotomieohtake",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "singularidade--ewbank-e-co",
+   "t": "Singularidade",
+   "a": "",
+   "v": "Ewbank&Co",
+   "ini": "2026-12-10",
+   "fim": "2027-03-01",
+   "d": "Coletiva com Acidum Project, Caligrapixo, Clara Leff, Edu Cardoso, Igor Rodrigues, Micaela Puig, René Machado e Sônia Menna Barreto. Curadoria de Roberto Bertani.",
+   "img": "",
+   "cred": "",
+   "bairro": "Cerqueira César",
+   "zona": "Oeste",
+   "addr": "R. Barão de Capanema, 199",
+   "tipo": "galeria",
+   "site": "https://ewbankco.com",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
   }
  ],
  "artistas": {
@@ -8654,6 +8711,12 @@
    "mostras": [
     "sou-o-outro-do-outro--casa-bradesco"
    ]
+  },
+  "papelaria": {
+   "nome": "Papelaria",
+   "mostras": [
+    "espelho-d-agua--casa-atelie-tomie-ohtake"
+   ]
   }
  },
  "venues": {
@@ -10226,6 +10289,16 @@
    "site": "https://museudoipiranga.org.br",
    "ig": "",
    "info": "Museu da Universidade de São Paulo no prédio de 1895, no Parque da Independência, com exposições de história e imagem."
+  },
+  "ewbank-e-co": {
+   "name": "Ewbank&Co",
+   "addr": "R. Barão de Capanema, 199",
+   "b": "Cerqueira César",
+   "z": "Oeste",
+   "tipo": "galeria",
+   "site": "https://ewbankco.com",
+   "ig": "",
+   "info": "Galeria nos Jardins, com pintura, gravura e escultura de artistas contemporâneos."
   }
  },
  "atualizado": "2026-12-28"
