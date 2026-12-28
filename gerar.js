@@ -259,20 +259,20 @@ function paginaExpo(e, acervo, casas) {
   const nota = B && !e.ini ? (st.k === 'off' || e.fim ? '' : /^Longa/.test(e.ql) ? '' : 'Encerramento não divulgado') : e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
   const corpo = `
-<article class="mx${X ? ' xx' : img ? '' : ' so'}">
+<article class="mx${X || img ? ' xx' : ' so'}">
 <h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => linkArt(arts[0], e.id, '', m)) : esc(t)}</h1>
 ${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
 <div class="mx-g">
-${X ? carrossel(X.f, titCurto(e)) : img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
+${X ? carrossel(X.f, titCurto(e)) : img ? `<div class="ca u"><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="${leveUrl(e, 'g')}" alt="${esc(titCurto(e))}" fetchpriority="high"></button></div>` : ''}
 <div class="mx-t">
 <p class="q">${quando}<small>${esc(nota)}</small></p>
 ${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${linkArt(X.art[0], e.id)}. <span>${esc(X.art[1])}</span></p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
 <div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
 <p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
-${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X ? `<p class="cr">${esc(X.cred)}</p>` : ''}</div>
+${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X || img && e.cred ? `<p class="cr">${esc(X ? X.cred : e.cred)}</p>` : ''}</div>
 </div>
 </div>
-${deles.length && !X ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
+${deles.length && !X && !img ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
 ${atoDaCasa(e, outras, acervo, casas)}
 </article>`;
 
@@ -296,7 +296,7 @@ ${atoDaCasa(e, outras, acervo, casas)}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, scripts: X ? CARRO_JS + ZOOM_JS : '', noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
+    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, scripts: X ? CARRO_JS + ZOOM_JS : img ? ZOOM_JS : '', noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
   });
 }
 
@@ -472,16 +472,19 @@ function paginaArtista(k, at, porId) {
   const colegas = minhaGal ? ARTISTAS_CASA[minhaGal].n.map(n => ({ n, k: slug(n) })).filter(x => x.k !== k).map(x => ({ ...x, o: obraDe(x.k, { artistas: porId['#artistas'] || {}, expos: porId['#expos'] || [] }) })).filter(x => x.o) : [];
   const giro = colegas.length ? [...k].reduce((a, c) => a + c.charCodeAt(0), 0) % colegas.length : 0;
   const naGaleria = colegas.length > 2 ? `<section class="cz-g"><h2>Na mesma casa<br><span class="dn">${linkCasa(minhaGal)}</span></h2>${filaArtistas([...colegas.slice(giro), ...colegas.slice(0, giro)].slice(0, 10))}</section>` : '';
+  const linha = m => `<li><a class="f" href="${M(m)}" tabindex="-1" aria-hidden="true">${so(m) ? `<img src="${leveUrl(m, 'p')}" srcset="${leveUrl(m, 'p')} 1x, ${leveUrl(m, 'g')} 2x" alt="" loading="lazy">` : ''}</a><div><a href="${M(m)}"><h2>${esc(titCurto(m))}</h2></a>${m.d ? `<p>${esc(frases(m.d, 200))}</p>` : ''}</div><p class="o"><b>${casaDe(m)}</b><span>${esc(cidadeDe(m))}</span><span>${quandoCurto(m)}</span></p></li>`;
+  const cidAgora = [...new Set(agora.map(cidadeDe))], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
+  const anda = historia ? '' : `<section class="az-w">${p.texto ? '' : `<p class="ab">${agora.length ? `Em cartaz em ${esc(junta(cidAgora))}.` : `Já mostrou em ${esc(junta(cidades))}.`}</p>`}<ol>${[...agora.sort((a, b) => so(b) - so(a)), ...foi].map(linha).join('')}</ol></section>`;
   const corpo = `<div class="cz az">
 <h1 class="nc" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
-<div class="cz-s">${!cenas.length && agora.length ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}${AVISOS ? `<p><a href="#avise" data-k="${k}">Avise-me da próxima mostra</a></p>` : ''}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
-${historia || cenas.map(cena).join('\n')}
-${p.texto && !historia ? `<section class="az-q" data-f="#FFFFFF" data-t="#0A0A0A"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
+<div class="cz-s">${!historia ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}${AVISOS ? `<p><a href="#avise" data-k="${k}">Avise-me da próxima mostra</a></p>` : ''}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
+${historia}${p.texto && !historia ? `<section class="az-q"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
+${anda}
 ${obras.length ? `<div class="pf" data-f="#FFFFFF" data-t="#0A0A0A">${series.map(x => `<section class="pf-s"><h2>${esc(x || 'Obras')}</h2>${filasObra(obras.filter(o => (o.serie || '') === x))}</section>`).join('\n')}</div>` : ''}
-<div class="az-p"${cenas.length || obrasP.length ? ' data-f="#0A0A0A" data-t="#FFFFFF"' : ''}>
+<div class="az-p"${historia ? ' data-f="#0A0A0A" data-t="#FFFFFF"' : ''}>
 ${historia ? `<section class="az-g"><h2 class="sc">Quem é</h2><div>${quem}${fatos}</div></section>` : p.texto ? '' : fatos}
-${tambem.length ? `<section class="az-t"><h2 class="sc">${agoraF.length ? 'Também em cartaz' : 'Em cartaz em'}</h2><div class="cz-n">${tambem.map(m => `<div>${texto(m)}</div>`).join('')}</div></section>` : ''}
-${resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(vaiAo(resto).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${m.cid && !m.v.includes(m.cid) ? m.cid + ', ' : ''}${anoGuia(m)}`]))) : ''}
+${historia && tambem.length ? `<section class="az-t"><h2 class="sc">${agoraF.length ? 'Também em cartaz' : 'Em cartaz em'}</h2><div class="cz-n">${tambem.map(m => `<div>${texto(m)}</div>`).join('')}</div></section>` : ''}
+${historia && resto.length && !(p.cv || []).length ? secao('Já mostrou em', trilhoMostras(vaiAo(resto).map(m => [so(m) ? m : { ...m, img: '' }, `${m.v}, ${m.cid && !m.v.includes(m.cid) ? m.cid + ', ' : ''}${anoGuia(m)}`]))) : ''}
 ${(p.cv || []).length ? `<section class="az-v"><h2 class="sc">Trajetória</h2><ol>${p.cv.map(([a, t, o]) => `<li><span>${esc(a)}</span><b>${noGuia(t)}</b><i>${lugar(o || '')}</i></li>`).join('')}</ol></section>` : ''}
 ${(p.colecoes || []).length ? `<section class="az-c"><h2 class="sc">Está nas coleções</h2><p>${p.colecoes.map(x => `<span>${lugar(x)}</span>`).join('')}</p></section>` : ''}
 ${naGaleria}
@@ -952,10 +955,9 @@ ${horas.length ? `<dl>${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpper
 ${on.length ? '' : '<p class="so">Sem mostra em cartaz na agenda agora.</p>'}
 </div>
 ${foto.length ? '' : `<div class="cz-u${semFoto.length ? '' : ' um'}">${semFoto.length ? `<div class="cz-n so">${semFoto.map(e => `<div>${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}</div>`).join('')}</div>` : ''}${quemE}</div>`}
-${foto.map(cena).join('\n')}
+${foto.length === 1 ? `<section class="cz-c u"${dc(foto[0].id)}><div class="tx">${conta ? `<p class="ab${conta.length > 210 ? ' l' : ''}">${esc(conta)}</p>${irma}` : ''}${fatos.length ? `<dl>${fatos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="em">${texto(foto[0])}${!conta && foto[0].d ? `<p class="x">${esc(corta(foto[0].d, 240))}</p>` : ''}</div></div><a class="f" href="${url(foto[0])}" tabindex="-1" aria-hidden="true">${rc(leveUrl(foto[0], 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${foto[0].cred ? `<small class="c">${esc(foto[0].cred)}</small>` : ''}</a></section>` : quemE + foto.map(cena).join('\n')}
 ${foto.length ? '<div data-f="#0A0A0A" data-t="#FFFFFF">' : ''}
 ${semFoto.length && foto.length ? `<div class="cz-n">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
-${foto.length ? quemE : ''}
 ${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2><div>${foi.some(e => e.img) ? trilho(foi.filter(e => e.img).slice(0, 12).map(e => [e, anoGuia(e)])) : ''}${foi.some(e => !e.img) ? `<ul class="cz-l">${foi.filter(e => !e.img).slice(0, 12).map(e => `<li><a href="${url(e)}"><b>${esc(tit(e))}</b></a>${quemMostra(e) ? `<span>${esc(quemMostra(e))}</span>` : ''}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><div>${mostraObra.length ? filaArtistas(mostraObra) : ''}${soNome.length ? `<ul class="cz-a${soNome.length > 45 ? ' m' : ''}">${soNome.map(n => `<li>${lkArt(n, 0, 0, true)}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
