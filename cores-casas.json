@@ -251,6 +251,10 @@
   "f": "#b3a89b",
   "t": "#0a0a0a"
  },
+ "carandiru--galeria-mario-cohen": {
+  "f": "#945600",
+  "t": "#ffffff"
+ },
  "casa:galeria-jacques-ardies": {
   "f": "#5d8cd1",
   "t": "#0a0a0a"
@@ -378,6 +382,10 @@
  "lost-in-translation-encontros-e-desencontros-vik-muniz--casa-atelie-tomie-ohtake": {
   "f": "#74dbfe",
   "t": "#a30016"
+ },
+ "espelho-d-agua--casa-atelie-tomie-ohtake": {
+  "f": "#949e81",
+  "t": "#0a0a0a"
  },
  "rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia": {
   "f": "#953e8c",
@@ -619,10 +627,6 @@
   "f": "#f03c07",
   "t": "#0a0a0a"
  },
- "casa:quadra-galeria": {
-  "f": "#404040",
-  "t": "#ffffff"
- },
  "casa:vila-itororo": {
   "f": "#854e04",
   "t": "#ffffff"
@@ -678,10 +682,6 @@
  "cosmo-chao--sesc-avenida-paulista": {
   "f": "#fed8b1",
   "t": "#0a0a0a"
- },
- "casa:sesc-ipiranga": {
-  "f": "#4470a7",
-  "t": "#ffffff"
  },
  "as-sete-voltas-do-tamanduatei--sesc-parque-dom-pedro-ii": {
   "f": "#a50d0f",
@@ -742,6 +742,10 @@
  "liberdade-bairro-plural--museu-do-ipiranga": {
   "f": "#af9682",
   "t": "#0a0a0a"
+ },
+ "casa:ewbank-e-co": {
+  "f": "#e99b9c",
+  "t": "#134600"
  },
  "br--nossa-vida-bantu--mar": {
   "f": "#c28337",
@@ -1555,16 +1559,108 @@
   "f": "#76b5e8",
   "t": "#632826"
  },
- "casa:ewbank-e-co": {
-  "f": "#e99b9c",
-  "t": "#134600"
- },
- "carandiru--galeria-mario-cohen": {
-  "f": "#945600",
+ "margem-de-dentro-nao-vi-o-bastante-do-que-pensei-ter-visto-demais--sesc-ipiranga": {
+  "f": "#3e3e3e",
   "t": "#ffffff"
  },
- "espelho-d-agua--casa-atelie-tomie-ohtake": {
-  "f": "#949e81",
+ "jokerman-marcelo-pacheco--quadra-galeria": {
+  "f": "#eacd6c",
   "t": "#0a0a0a"
+ },
+ "nos-arte-e-ciencia-por-mulheres--sesc-casa-verde": {
+  "f": "#eae6fd",
+  "t": "#0a0a0a"
+ },
+ "br--das-paisagens-dessas-que-vem-aos-labios--cora": {
+  "f": "#b4d0cd",
+  "t": "#0a0a0a"
+ },
+ "br--coa-road-movie--ling": {
+  "f": "#392e50",
+  "t": "#92a4d6"
+ },
+ "br--trama-capixaba--cais": {
+  "f": "#fec8a4",
+  "t": "#0a0a0a"
+ },
+ "br--raiz-de-ferro--inima": {
+  "f": "#f5d0cc",
+  "t": "#70332a"
+ },
+ "br--arte-para-2026--mep": {
+  "f": "#b06e54",
+  "t": "#0a0a0a"
+ },
+ "br--expedicao-amazonia--ccba": {
+  "f": "#22a9d4",
+  "t": "#0a0a0a"
+ },
+ "br--arraias-nadando-no-ceu--dragao": {
+  "f": "#4b8ebf",
+  "t": "#360017"
+ },
+ "br--hugo-franca-e-max-lamb--fgv": {
+  "f": "#425d00",
+  "t": "#fecb87"
+ },
+ "br--acervo-da-laje-narrativas-da-beleza--caixaba": {
+  "f": "#4078b2",
+  "t": "#ffffff"
+ },
+ "br--corda-bamba--inima": {
+  "f": "#854919",
+  "t": "#ffffff"
+ },
+ "br--praticas-do-misterio--dragao": {
+  "f": "#470000",
+  "t": "#ffffff"
+ },
+ "br--preto-real--msandes": {
+  "f": "#f35c34",
+  "t": "#3d0c08"
+ },
+ "br--entre-a-memoria-e-a-materia--pinasantos": {
+  "f": "#479d7e",
+  "t": "#001b4a"
+ },
+ "br--biombo--decurators": {
+  "f": "#3965a2",
+  "t": "#ffffff"
+ },
+ "br--memorias-da-utopia--mabdf": {
+  "f": "#2a4881",
+  "t": "#f3b48f"
+ },
+ "br--estirao-de-legua--ferrao": {
+  "f": "#d63962",
+  "t": "#000000"
+ },
+ "br--lembrar-e-pratico--brde": {
+  "f": "#24aea4",
+  "t": "#012868"
+ },
+ "br--mandala-geometria-da-harmonia--pinasantos": {
+  "f": "#012e8e",
+  "t": "#f7c03a"
+ },
+ "br--minha-escrita-e-o-desenho--ccvm": {
+  "f": "#efa424",
+  "t": "#071040"
+ },
+ "br--ix-salao-dorian-gray-de-arte-potiguar--pinarn": {
+  "f": "#0562ab",
+  "t": "#ffffff"
+ },
+ "br--a-consagracao-da-primeira-decada--pinasantos": {
+  "f": "#fee9b2",
+  "t": "#0065af"
+ },
+ "br--eu-sou-porque-somos--cais": {
+  "f": "#e3848d",
+  "t": "#511f09"
+ },
+ "br--insurgencias-indigenas-arte-memoria-e-resistencia--cais": {
+  "f": "#5a37ec",
+  "t": "#43ffce"
  }
 }
