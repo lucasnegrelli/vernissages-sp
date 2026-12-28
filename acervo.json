@@ -5762,6 +5762,63 @@
    "ig": "",
    "visto": "2026-12-28",
    "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "do-alto-da-pedra--simoes-de-assis",
+   "t": "Do alto da pedra",
+   "a": "Sergio Lucena",
+   "v": "Simões de Assis",
+   "ini": "2026-11-18",
+   "fim": "2027-01-16",
+   "d": "Pinturas em que o horizonte vira campo de cor. Partem da lembrança de subir numa pedra na fazenda do avô, na Paraíba, e olhar a Caatinga. Texto de Galciani Neves.",
+   "img": "img/do-alto-da-pedra-sergio-lucena-simoes-de-assis.jpg",
+   "cred": "Divulgação Simões de Assis",
+   "bairro": "Jardim Paulista",
+   "zona": "Oeste",
+   "addr": "Al. Lorena, 2050A",
+   "tipo": "galeria",
+   "site": "https://simoesdeassis.com",
+   "ig": "simoesdeassis",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "recortes-da-vestimenta-no-brasil--fundacao-maria-luisa-e-oscar-americano",
+   "t": "Recortes da Vestimenta no Brasil",
+   "a": "",
+   "v": "Fundação Maria Luisa e Oscar Americano",
+   "ini": "2026-10-24",
+   "fim": "2027-03-01",
+   "d": "Cerca de 170 peças originais, de dez coleções, mostram o que a roupa diz sobre quem a veste, dos povos originários ao prêt-à-porter. Curadoria de Celso Lima.",
+   "img": "img/recortes-da-vestimenta-oscar-americano.jpg",
+   "cred": "Divulgação Fundação Maria Luisa e Oscar Americano",
+   "bairro": "Morumbi",
+   "zona": "Oeste",
+   "addr": "Av. Morumbi, 4077",
+   "tipo": "institucional",
+   "site": "https://fundacaooscaramericano.org.br",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "liberdade-bairro-plural--museu-do-ipiranga",
+   "t": "Liberdade: bairro plural",
+   "a": "",
+   "v": "Museu do Ipiranga",
+   "ini": "2026-07-07",
+   "fim": "2027-01-31",
+   "d": "A história do bairro da Liberdade além do que se conhece dele, com os vários grupos que viveram ali em mais de dois séculos.",
+   "img": "img/liberdade-bairro-plural-museu-do-ipiranga.jpg",
+   "cred": "Divulgação Museu do Ipiranga",
+   "bairro": "Ipiranga",
+   "zona": "Sul",
+   "addr": "R. dos Patriotas, 100",
+   "tipo": "institucional",
+   "site": "https://museudoipiranga.org.br",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
   }
  ],
  "artistas": {
@@ -7919,7 +7976,8 @@
   "sergio-lucena": {
    "nome": "Sergio Lucena",
    "mostras": [
-    "do-alto-da-pedra-sergio-lucena--simoes-de-assis"
+    "do-alto-da-pedra-sergio-lucena--simoes-de-assis",
+    "do-alto-da-pedra--simoes-de-assis"
    ]
   },
   "isabelle-passos": {
@@ -10158,6 +10216,16 @@
    "site": "https://casabradesco.com.br",
    "ig": "",
    "info": "Espaço de exposições do Bradesco dentro da Cidade Matarazzo, na Bela Vista."
+  },
+  "museu-do-ipiranga": {
+   "name": "Museu do Ipiranga",
+   "addr": "R. dos Patriotas, 100",
+   "b": "Ipiranga",
+   "z": "Sul",
+   "tipo": "institucional",
+   "site": "https://museudoipiranga.org.br",
+   "ig": "",
+   "info": "Museu da Universidade de São Paulo no prédio de 1895, no Parque da Independência, com exposições de história e imagem."
   }
  },
  "atualizado": "2026-12-28"

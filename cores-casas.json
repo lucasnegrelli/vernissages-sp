@@ -39,10 +39,6 @@
   "f": "#c3b8ab",
   "t": "#0a0a0a"
  },
- "casa:simoes-de-assis": {
-  "f": "#715c4e",
-  "t": "#ffffff"
- },
  "casa:galeria-luis-maluf": {
   "f": "#824d2c",
   "t": "#ffffff"
@@ -1470,5 +1466,97 @@
  "br--lagrimas-de-sao-pedro--caixapa": {
   "f": "#61a4e2",
   "t": "#0a0a0a"
+ },
+ "liberdade-bairro-plural--museu-do-ipiranga": {
+  "f": "#af9682",
+  "t": "#0a0a0a"
+ },
+ "do-alto-da-pedra--simoes-de-assis": {
+  "f": "#ca8dba",
+  "t": "#003355"
+ },
+ "br--entre-a-favela-o-inferno-e-o-ceu--bhering": {
+  "f": "#a9a9a9",
+  "t": "#0a0a0a"
+ },
+ "br--pequena-biblioteca-de-procedimentos--mapa": {
+  "f": "#737062",
+  "t": "#ffffff"
+ },
+ "br--zoravia-bettiol-colecionadora-de-desenhos-e-gravuras--zoravia": {
+  "f": "#91896a",
+  "t": "#0a0a0a"
+ },
+ "br--arquetipos-afroindigena--mun": {
+  "f": "#cc3d32",
+  "t": "#ffffff"
+ },
+ "br--batalha--sesctere": {
+  "f": "#82334d",
+  "t": "#ffffff"
+ },
+ "br--embruxados-e-desterrados--berlin": {
+  "f": "#754d5f",
+  "t": "#ffffff"
+ },
+ "br--entre-mundos-brasil-e-suecia-200-anos-de-travessias--bn": {
+  "f": "#6b7a47",
+  "t": "#ffffff"
+ },
+ "recortes-da-vestimenta-no-brasil--fundacao-maria-luisa-e-oscar-americano": {
+  "f": "#592400",
+  "t": "#ffffff"
+ },
+ "br--vocabulario--casavidroscs": {
+  "f": "#af757e",
+  "t": "#0a0a0a"
+ },
+ "br--hassis-brincante--hassis": {
+  "f": "#ab3f46",
+  "t": "#ffffff"
+ },
+ "br--quintana--unimedpoa": {
+  "f": "#efb08a",
+  "t": "#0a0a0a"
+ },
+ "br--restos-das-alegorias-do-carnaval-cabecas-vao-rolar--camera": {
+  "f": "#76b5e8",
+  "t": "#632826"
+ },
+ "br--o-papo-e-pop--iblha": {
+  "f": "#823123",
+  "t": "#ffffff"
+ },
+ "br--movimento-de-aquisicao-de-obras-para-museus-brasileiros--inconf": {
+  "f": "#be8e56",
+  "t": "#0a0a0a"
+ },
+ "br--grandes-formatos--sescni": {
+  "f": "#f8b847",
+  "t": "#0a0a0a"
+ },
+ "br--sem-distancia-entre-nos--cafe": {
+  "f": "#c98950",
+  "t": "#0a0a0a"
+ },
+ "br--linha-do-tempo--seve": {
+  "f": "#e3afda",
+  "t": "#6f3910"
+ },
+ "br--corpo-territorio--pinarp": {
+  "f": "#e87821",
+  "t": "#580000"
+ },
+ "br--estrutura-do-imaginario--foroni": {
+  "f": "#b2403c",
+  "t": "#ffffff"
+ },
+ "br--todos-os-dias-oferto-ao-solo-os-restos-de-mim--sescara": {
+  "f": "#a6d179",
+  "t": "#554b00"
+ },
+ "br--sussurros-da-terra--republica": {
+  "f": "#00586a",
+  "t": "#e5ca8c"
  }
 }
