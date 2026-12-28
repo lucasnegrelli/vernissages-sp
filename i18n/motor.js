@@ -8,7 +8,7 @@
   var D = '(\\d{1,2})º? de (' + PT.join('|') + ')(?: de (\\d{4}))?', S = '(domingo|segunda|terça|quarta|quinta|sexta|sábado|feriados?)', H = '(\\d{1,2})h(\\d\\d)?', C = '(\\d{1,2}) (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)(?: (\\d{2,4}))?';
   var k = en ? 0 : 1, cab = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   function data(d, m, a) { m = MES[PT.indexOf(m)]; return en ? d + ' ' + m + (a ? ' ' + a : '') : d + ' de ' + m + (a ? ' de ' + a : ''); }
-  function curta(d, m, a) { return d + ' ' + CUR['jan fev mar abr mai jun jul ago set out nov dez'.split(' ').indexOf(m)] + (a ? ' ' + a : ''); }
+  function curta(d, m, a) { return d + ' ' + CUR['jan fev mar abr mai jun jul ago set out nov dez'.split(' ').indexOf(m.toLowerCase())] + (a ? ' ' + a : ''); }
   function hora(h, m) { h = +h; if (!en) return h + (m ? ':' + m : ''); return (h % 12 || 12) + (m ? ':' + m : '') + (h < 12 || h === 24 ? 'am' : 'pm'); }
   function dia(s) { return SEM[s.toLowerCase()][k]; }
   var num = function (n) { return en ? n.replace(',', '.') : n; };

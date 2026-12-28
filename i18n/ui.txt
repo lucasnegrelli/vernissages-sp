@@ -693,3 +693,37 @@ O que está errado e como é o certo||What is wrong and what it should be||Qué 
 Fotos de obra, com crédito na descrição (até 6)||Photos of the work, with credit in the description (up to 6)||Fotos de obra, con crédito en la descripción (hasta 6)
 Nada é publicado sem conferir.||Nothing is published before we check it.||Nada se publica sin verificar.
 Seu e-mail||Your email||Tu correo
+Uma página com o seu nome.||A page with your name on it.||Una página con tu nombre.
+Obras, texto, currículo e onde ver, num endereço só seu. Para começar, é grátis.||Works, text, CV and where to see you, at an address of your own. It’s free to start.||Obras, texto, currículum y dónde verte, en una dirección tuya. Para empezar, es gratis.
+Para que serve.||What it’s for.||Para qué sirve.
+Todo edital pede portfólio.||Every open call wants a portfolio.||Toda convocatoria pide portafolio.
+O seu pode ser um link. Obras com título, ano, técnica e medida, texto e currículo, prontos antes de a inscrição abrir.||Yours can be a link. Works with title, year, medium and size, text and CV, ready before entries open.||El tuyo puede ser un enlace. Obras con título, año, técnica y medida, texto y currículum, listos antes de que abra la inscripción.
+Quem viu a obra procura o nome.||People see the work, then look up the name.||Quien vio la obra busca el nombre.
+Que ache você. A página mostra as suas obras, conta quem você é e diz onde o trabalho está em cartaz, com endereço e data de saída.||Make sure they find you. The page shows your work, says who you are and where it is on view, with address and closing date.||Que te encuentre a ti. La página muestra tus obras, cuenta quién eres y dice dónde está el trabajo en cartel, con dirección y fecha de cierre.
+A mostra dura dois meses.||A show lasts two months.||La muestra dura dos meses.
+O trabalho continua na página depois que ela fecha, com o que já passou e o que vem.||The work stays on the page after it closes, with what has been and what’s next.||El trabajo sigue en la página después del cierre, con lo que ya pasó y lo que viene.
+A venda é sua, inteira.||The sale is all yours.||La venta es toda tuya.
+A gente não cobra comissão. Quem se interessa pela obra fala direto com você, ou com a sua galeria.||We take no commission. Anyone interested in the work talks straight to you, or to your gallery.||No cobramos comisión. Quien se interesa por la obra habla directo contigo, o con tu galería.
+Grátis ou completa.||Free or full.||Gratis o completa.
+Como a gente faz.||How we do it.||Cómo lo hacemos.
+Perguntas.||Questions.||Preguntas.
+Pago para aparecer antes?||Can I pay to appear first?||¿Puedo pagar para aparecer antes?
+Não. Ninguém paga para entrar na agenda, nem para aparecer antes dos outros. Com página ou sem página, a regra é igual para todo mundo.||No. Nobody pays to be in the calendar or to appear before anyone else. Page or no page, the rule is the same for everyone.||No. Nadie paga por entrar en la agenda ni por aparecer antes que otros. Con página o sin página, la regla es igual para todos.
+Mande o que você tem.||Send what you have.||Manda lo que tienes.
+Uma foto boa e uma frase já servem para começar.||One good photo and one sentence are enough to start.||Una buena foto y una frase bastan para empezar.
+Cadê aquela azul?||Where’s that blue one?||¿Dónde está esa azul?
+O cliente pergunta na frente da parede. Com foto, ficha e preço de cada obra no celular, você responde ali mesmo.||The client asks, standing in front of the wall. With the image, details and price of every work on your phone, you answer on the spot.||El cliente pregunta frente a la pared. Con foto, ficha y precio de cada obra en el móvil, respondes ahí mismo.
+Quero conversar||Let’s talk||Quiero conversar
+O que a gente faz.||What we do.||Lo que hacemos.
+Toda obra com foto, ficha e preço, num lugar só. Você entrega do jeito que está: pasta, HD, conversa de WhatsApp, planilha antiga. A gente trabalha numa cópia, junta, tira o repetido e confere com você.||Every work with image, details and price, in one place. You hand it over as it is: folders, hard drive, WhatsApp chats, old spreadsheets. We work on a copy, bring it together, remove duplicates and check it with you.||Cada obra con foto, ficha y precio, en un solo lugar. Lo entregas como está: carpetas, disco duro, chats de WhatsApp, planillas viejas. Trabajamos en una copia, juntamos, quitamos lo repetido y lo revisamos contigo.
+“Pinturas de até 80 cm, até dez mil.” “Monta um orçamento com estas três.” Liga no Claude, no ChatGPT e em outras IAs que aceitam MCP. A IA só lê, não altera nem apaga nada.||“Paintings up to 80 cm, under ten thousand.” “Put together a quote with these three.” It connects to Claude, ChatGPT and other AIs that support MCP. The AI only reads; it never changes or deletes anything.||“Pinturas de hasta 80 cm, hasta diez mil.” “Arma un presupuesto con estas tres.” Se conecta a Claude, ChatGPT y otras IA que aceptan MCP. La IA solo lee, no altera ni borra nada.
+O mesmo acervo, no seu domínio, com obra grande, página de cada artista e contato fácil de achar. Você escolhe o que aparece e se o preço aparece.||The same inventory, on your domain, with large images, a page for each artist and contact details that are easy to find. You choose what shows, and whether prices do.||El mismo acervo, en tu dominio, con obra grande, página de cada artista y contacto fácil de encontrar. Tú eliges qué aparece y si el precio aparece.
+Como começa.||How it starts.||Cómo empieza.
+Conte como está hoje.||Tell us how things are today.||Cuéntanos cómo está hoy.
+A gente responde com o que dá para resolver primeiro.||We’ll reply with what can be fixed first.||Respondemos con lo que se puede resolver primero.
+~(\d+) chamadas abertas para artistas\.||$1 open calls for artists.||$1 convocatorias abiertas para artistas.
+Na ordem do prazo, com o link de quem abriu. Todo dia a gente confere se a página ainda está no ar.||By deadline, with a link to whoever opened them. Every day we check that the page is still up.||Por fecha de cierre, con el enlace de quien convoca. Cada día verificamos que la página siga en línea.
+Nunca expôs? Comece por aqui.||Never shown? Start here.||¿Nunca expusiste? Empieza por aquí.
+No Brasil.||In Brazil.||En Brasil.
+Fora do Brasil.||Outside Brazil.||Fuera de Brasil.
+Aqui o artista paga.||Here the artist pays.||Aquí paga el artista.
