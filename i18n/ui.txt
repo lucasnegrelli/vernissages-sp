@@ -755,3 +755,5 @@ Represento essa obra||I represent this work||Represento esta obra
 Nada com esse nome. Tente a cidade, o país ou o tipo.||Nothing by that name. Try the city, country or type.||Nada con ese nombre. Prueba con la ciudad, el país o el tipo.
 Nome e sobrenome||First and last name||Nombre y apellido
 Nome da galeria||Gallery name||Nombre de la galería
+Foto da coletiva||Photo of the group show||Foto de la colectiva
+~Foto da coletiva (.+)||Photo of the group show $1||Foto de la colectiva $1
