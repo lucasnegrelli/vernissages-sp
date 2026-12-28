@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?cd7960d6">
-<script src="/es/tela.js?3183df7d"></script>
+<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?652826ec">
+<script src="/es/tela.js?10f46e02"></script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
 <script defer src="https://vernissagessp.com.br/menu.js"></script>
@@ -72,7 +72,7 @@
 <script>
 (function(){
 var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
-function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; d.querySelector('p').innerHTML=b[i].parentNode.querySelector('figcaption').innerHTML; }
+function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; var f=b[i].parentNode.querySelector('figcaption'); d.querySelector('p').innerHTML=f?f.innerHTML:''; [].forEach.call(d.querySelectorAll('[data-n]'),function(s){s.hidden=b.length<2}); }
 function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
 d.innerHTML='<img alt=""><p></p><div><button type="button" data-n="-1" aria-label="Obra anterior">←</button><button type="button" data-n="1" aria-label="Próxima obra">→</button><button type="button" aria-label="Fechar">×</button></div>'; document.body.appendChild(d);
 d.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t&&t.dataset.n)vai(i+Number(t.dataset.n)); else d.close(); });
