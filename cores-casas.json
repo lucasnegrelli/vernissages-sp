@@ -19,6 +19,14 @@
   "f": "#0d45a2",
   "t": "#80cfea"
  },
+ "glitch-giulia-puntel--sardenberg": {
+  "f": "#82c48f",
+  "t": "#0a0a0a"
+ },
+ "balcao-de-mulheres-pinky-wainer--sardenberg": {
+  "f": "#ac8178",
+  "t": "#0a0a0a"
+ },
  "casa:casa-triangulo": {
   "f": "#9c2f25",
   "t": "#ffffff"
@@ -347,10 +355,6 @@
   "f": "#febe2a",
   "t": "#704000"
  },
- "casa:centro-cultural-sao-paulo-ccsp": {
-  "f": "#cea476",
-  "t": "#0a0a0a"
- },
  "diafana-gretta-sarfaty--museu-judaico-de-sao-paulo": {
   "f": "#af8550",
   "t": "#0a0a0a"
@@ -599,16 +603,8 @@
   "f": "#9e8572",
   "t": "#0a0a0a"
  },
- "casa:mits-galeria": {
-  "f": "#3a6070",
-  "t": "#ffffff"
- },
  "casa:mube": {
   "f": "#f85446",
-  "t": "#0a0a0a"
- },
- "casa:museu-de-arte-sacra-de-sao-paulo": {
-  "f": "#9ab8dc",
   "t": "#0a0a0a"
  },
  "origens-michael-naify--museu-lasar-segall": {
@@ -655,16 +651,16 @@
   "f": "#8c745b",
   "t": "#000000"
  },
+ "trocas-e-olhares-2--sesc-santana": {
+  "f": "#192f03",
+  "t": "#ba9163"
+ },
  "memorias-uchinanchu--sesc-casa-verde": {
   "f": "#4a9bfa",
   "t": "#0a0a0a"
  },
  "nos-arte-e-ciencia-por-mulheres--sesc-casa-verde": {
   "f": "#eae6fd",
-  "t": "#0a0a0a"
- },
- "casa:sesc-santo-amaro": {
-  "f": "#fac37b",
   "t": "#0a0a0a"
  },
  "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo": {
@@ -1367,6 +1363,10 @@
   "f": "#302611",
   "t": "#ffffff"
  },
+ "br--arte-em-movimento--missc": {
+  "f": "#9e794b",
+  "t": "#0a0a0a"
+ },
  "br--entre-o-instante-e-a-eternidade--mhsc": {
   "f": "#dbcb37",
   "t": "#0a4f86"
@@ -1659,24 +1659,152 @@
   "f": "#76b5e8",
   "t": "#632826"
  },
- "glitch-giulia-puntel--sardenberg": {
-  "f": "#82c48f",
-  "t": "#0a0a0a"
- },
- "trocas-e-olhares-2--sesc-santana": {
-  "f": "#192f03",
-  "t": "#ba9163"
- },
- "balcao-de-mulheres-pinky-wainer--sardenberg": {
-  "f": "#ac8178",
-  "t": "#0a0a0a"
- },
  "br--a-forca-do-dialogo-nuno-ramos-e-marcos-amaro--fama": {
   "f": "#443f1e",
   "t": "#dfa77f"
  },
- "br--arte-em-movimento--missc": {
-  "f": "#9e794b",
+ "1-1--mits-galeria": {
+  "f": "#651515",
+  "t": "#ffffff"
+ },
+ "rua-substantivo-feminino--sesc-santo-amaro": {
+  "f": "#a15883",
+  "t": "#ffffff"
+ },
+ "personagens-em-cena--museu-de-arte-sacra-de-sao-paulo": {
+  "f": "#98d1e6",
+  "t": "#5a1c21"
+ },
+ "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp": {
+  "f": "#fec18c",
+  "t": "#a60000"
+ },
+ "br--corpo-e-m-desenho--ccufmg": {
+  "f": "#2d2d2d",
+  "t": "#ffffff"
+ },
+ "br--fotografia-s-contemporanea-s-entre-tempos--masc": {
+  "f": "#9a9a9a",
   "t": "#0a0a0a"
+ },
+ "br--lauro-laurita-do-escurinho-da-noite-ao-brilho-dos-palcos--mapa": {
+  "f": "#bcbcbc",
+  "t": "#0a0a0a"
+ },
+ "br--paisagens-inventadas--gerdau": {
+  "f": "#aebadc",
+  "t": "#0a0a0a"
+ },
+ "br--fluxos--ccba": {
+  "f": "#806e6d",
+  "t": "#ffffff"
+ },
+ "br--55-anos-de-luz--mispr": {
+  "f": "#243f67",
+  "t": "#ffffff"
+ },
+ "br--livre-pra-caralho--dragao": {
+  "f": "#fdd97d",
+  "t": "#0a0a0a"
+ },
+ "br--palafitas-emocionais--pmm": {
+  "f": "#d09179",
+  "t": "#0a0a0a"
+ },
+ "br--praticas-investigativas-em-arte--ccufmg": {
+  "f": "#c9a372",
+  "t": "#0a0a0a"
+ },
+ "br--4-bienal-black-brazil-art--sertaope": {
+  "f": "#527ea0",
+  "t": "#0a0a0a"
+ },
+ "br--arquivo-vivo-a-pintura-dos-vaga-lumes--dragao": {
+  "f": "#9c7c5e",
+  "t": "#0a0a0a"
+ },
+ "br--na-prensa--atal": {
+  "f": "#aa8011",
+  "t": "#0a0a0a"
+ },
+ "coisas-que-brilham-no-escuro-e-ou-my-secret-life-leandersson--galeria-tato": {
+  "f": "#510f06",
+  "t": "#ffffff"
+ },
+ "br--lar-limiar-do-habitar--mon": {
+  "f": "#7e853f",
+  "t": "#0a0a0a"
+ },
+ "br--museu-das-confidencias--inconf": {
+  "f": "#b4e1fd",
+  "t": "#0a0a0a"
+ },
+ "br--poeticas-no-tempo--muma": {
+  "f": "#3c687c",
+  "t": "#ffffff"
+ },
+ "br--gestos-populares--rampa": {
+  "f": "#04677d",
+  "t": "#ffffff"
+ },
+ "br--questoes-comuns--futrica": {
+  "f": "#a04530",
+  "t": "#d7f1b2"
+ },
+ "br--hassis-do-circo-a-celebracao-centenaria--vm": {
+  "f": "#d43e11",
+  "t": "#ffffff"
+ },
+ "br--pra-cada-injustica-um-oxe--dragao": {
+  "f": "#43546e",
+  "t": "#eccd92"
+ },
+ "br--caju-a-natureza-de-ciro-fernandes--sescfri": {
+  "f": "#267e00",
+  "t": "#ffffff"
+ },
+ "revista-raca-brasil-30-anos--museu-afro-brasil-emanoel-araujo": {
+  "f": "#586fb4",
+  "t": "#ffffff"
+ },
+ "br--ar-livre-artes-visuais--eav": {
+  "f": "#82b420",
+  "t": "#670b31"
+ },
+ "br--entre-frequencias--laura": {
+  "f": "#6e31c0",
+  "t": "#78eda9"
+ },
+ "br--chao-de-concreto-ceu-de-urucum--particular": {
+  "f": "#cc4d01",
+  "t": "#000000"
+ },
+ "br--cartografias-da-memoria-corpo-agua-e-territorio--mag": {
+  "f": "#d9b087",
+  "t": "#623518"
+ },
+ "br--a-natureza-de-marcos-sa-correa--gavea": {
+  "f": "#729c2c",
+  "t": "#490000"
+ },
+ "br--todo-lugar-tem-dentro--ccmq": {
+  "f": "#5a3918",
+  "t": "#e4af6e"
+ },
+ "br--sete-vezes-guignard--mineiro": {
+  "f": "#f08e5f",
+  "t": "#0a0a0a"
+ },
+ "br--entrecampos--vale": {
+  "f": "#39acfe",
+  "t": "#012554"
+ },
+ "br--rever-imagem-e-reflexao--cora": {
+  "f": "#c45436",
+  "t": "#000000"
+ },
+ "br--bem-dizer--camera7": {
+  "f": "#753f00",
+  "t": "#ffffff"
  }
 }
