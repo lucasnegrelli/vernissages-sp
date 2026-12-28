@@ -5724,6 +5724,44 @@
    "ig": "a7magaleria",
    "visto": "2026-12-28",
    "primeiroRegistro": "2026-12-23"
+  },
+  {
+   "id": "house-of-avaf--centro-cultural-sesi-itaquera",
+   "t": "House of AVAF",
+   "a": "assume vivid astro focus",
+   "v": "Centro Cultural Sesi Itaquera",
+   "ini": "2026-09-20",
+   "fim": "2027-02-14",
+   "d": "Labirinto inspirado em jogos de cartas, com curadoria de Lia Vissotto, na mostra que abriu o centro cultural.",
+   "img": "img/house-of-avaf-centro-cultural-sesi-itaquera.jpg",
+   "cred": "Cortesia Casa Triângulo",
+   "bairro": "Itaquera",
+   "zona": "Leste",
+   "addr": "Av. Miguel Ignácio Curi, 2438",
+   "tipo": "institucional",
+   "site": "https://www.sesisp.org.br/cultura/centros-culturais-sesi",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "sou-o-outro-do-outro--casa-bradesco",
+   "t": "Sou o Outro do Outro",
+   "a": "Es Devlin",
+   "v": "Casa Bradesco",
+   "ini": "2026-03-15",
+   "fim": "2027-01-10",
+   "d": "Seis instalações da artista britânica, entre elas um labirinto de espelhos e uma biblioteca, com curadoria de Marcello Dantas. Terça a domingo, das 12h às 20h, com ingresso pago.",
+   "img": "img/sou-o-outro-do-outro-casa-bradesco.jpg",
+   "cred": "Foto: Nelson Kon. Divulgação Casa Bradesco",
+   "bairro": "Bela Vista",
+   "zona": "Centro",
+   "addr": "Al. Rio Claro, 190",
+   "tipo": "institucional",
+   "site": "https://casabradesco.com.br",
+   "ig": "",
+   "visto": "2026-12-28",
+   "primeiroRegistro": "2026-12-28"
   }
  ],
  "artistas": {
@@ -8546,6 +8584,18 @@
    "mostras": [
     "galeno-o-misterio-do-simples--caixa-cultural-sao-paulo"
    ]
+  },
+  "assume-vivid-astro-focus": {
+   "nome": "assume vivid astro focus",
+   "mostras": [
+    "house-of-avaf--centro-cultural-sesi-itaquera"
+   ]
+  },
+  "es-devlin": {
+   "nome": "Es Devlin",
+   "mostras": [
+    "sou-o-outro-do-outro--casa-bradesco"
+   ]
   }
  },
  "venues": {
@@ -10088,6 +10138,26 @@
    "site": "https://www.caixacultural.gov.br",
    "ig": "",
    "info": "Centro cultural da Caixa na Praça da Sé."
+  },
+  "centro-cultural-sesi-itaquera": {
+   "name": "Centro Cultural Sesi Itaquera",
+   "addr": "Av. Miguel Ignácio Curi, 2438",
+   "b": "Itaquera",
+   "z": "Leste",
+   "tipo": "institucional",
+   "site": "https://www.sesisp.org.br/cultura/centros-culturais-sesi",
+   "ig": "",
+   "info": "Centro cultural do Sesi na Zona Leste, aberto em setembro de 2026, com teatro e galeria de exposições."
+  },
+  "casa-bradesco": {
+   "name": "Casa Bradesco",
+   "addr": "Al. Rio Claro, 190",
+   "b": "Bela Vista",
+   "z": "Centro",
+   "tipo": "institucional",
+   "site": "https://casabradesco.com.br",
+   "ig": "",
+   "info": "Espaço de exposições do Bradesco dentro da Cidade Matarazzo, na Bela Vista."
   }
  },
  "atualizado": "2026-12-28"
