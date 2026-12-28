@@ -1447,28 +1447,28 @@
   "f": "#f5e5ef",
   "t": "#0a0a0a"
  },
+ "br--dinheiro-vivo--leoromano": {
+  "f": "#be9a5a",
+  "t": "#561d00"
+ },
  "br--octavio-araujo-centenario--oto": {
   "f": "#cbcbcb",
   "t": "#0a0a0a"
- },
- "br--ancestralidade-em-matriz-orixas--mepe": {
-  "f": "#615142",
-  "t": "#ffffff"
  },
  "br--foto-central-territorio-da-fotografia-no-df-e-entorno--cal": {
   "f": "#865747",
   "t": "#ffffff"
  },
- "br--lagrimas-de-sao-pedro--caixapa": {
-  "f": "#61a4e2",
-  "t": "#0a0a0a"
- },
  "br--entre-mares-rios-e-florestas-oficios-quilombolas-no-para-e-no-maranhao--folclore": {
   "f": "#8c1736",
   "t": "#fbb16b"
  },
- "br--dinheiro-vivo--leoromano": {
-  "f": "#be9a5a",
-  "t": "#561d00"
+ "br--ancestralidade-em-matriz-orixas--mepe": {
+  "f": "#615142",
+  "t": "#ffffff"
+ },
+ "br--lagrimas-de-sao-pedro--caixapa": {
+  "f": "#61a4e2",
+  "t": "#0a0a0a"
  }
 }
