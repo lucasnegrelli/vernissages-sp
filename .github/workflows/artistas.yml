@@ -1,0 +1,40 @@
+name: Radar dos artistas
+
+# Sem IA e sem custo. Todo dia lê, pela API oficial da Meta, as legendas das casas onde os artistas expõem e acha o @ de cada um.
+# Segunda também confere nascimento e site na base aberta Wikidata. Nome repetido vai para radar/artistas-conferir.json, não para o site.
+on:
+  schedule:
+    - cron: '27 15 * * *'
+    - cron: '37 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artistas
+
+jobs:
+  procurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node radar-artistas.test.js && node ig-artistas.test.js
+      - name: Base aberta
+        run: if [ "$(date -u +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then node radar-artistas.js || echo "::warning::base aberta falhou, fica a anterior"; fi
+      - name: Instagram dos artistas
+        env:
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
+        run: node ig-artistas.js
+      - name: Guardar o que achou
+        run: |
+          git config user.name vernissages-bot
+          git config user.email actions@github.com
+          git add artistas-base.json radar/artistas-conferir.json radar/artistas-ig.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Radar dos artistas: nascimento, site e Instagram [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 7; done; exit 1

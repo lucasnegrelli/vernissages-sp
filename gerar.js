@@ -258,6 +258,9 @@ function paginaExpo(e, acervo, casas) {
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
   const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && t.includes(arts[0]);   // mostra com o nome do artista: não repete embaixo
+  /* etiqueta de parede: de onde é e quando nasceu quem expõe sozinho */
+  const q1 = arts.length === 1 ? { ...(BASE_ART[slug(arts[0])] || {}), ...(INFO_ART[slug(arts[0])] || {}) } : {}, elo1 = icones({ site: q1.site, ig: String(q1.ig || '').replace('@', '') }, ''), onde1 = q1.nasc && (q1.rotulo !== 0) ? esc(q1.nasc) : '';
+  const deOnde = onde1 || elo1 ? `<p class="mx-o">${onde1}${elo1 ? `<span class="i">${elo1}</span>` : ''}</p>` : '';
   const perto = pertoDaMostra(e, outras, acervo, casas), naColuna = !X && img && String(e.d || '').length < 260;
   const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? (e.fim ? `Encerrada em ${dataLonga(e.fim)}` : 'Encerrada') : B && /^(Longa|Até)/.test(e.ql) ? e.ql : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
   const nota = B && !e.ini ? (st.k === 'off' || e.fim ? '' : /^Longa/.test(e.ql) ? '' : 'Encerramento não divulgado') : e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
@@ -265,7 +268,7 @@ function paginaExpo(e, acervo, casas) {
   const corpo = `
 <article class="mx${X || img ? ' xx' : ' so'}">
 <h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => linkArt(arts[0], e.id, '', m)) : esc(t)}</h1>
-${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
+${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}${deOnde}
 <div class="mx-g">
 ${X ? carrossel(X.f, titCurto(e)) : img ? `<div class="ca u"><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="${leveUrl(e, 'g')}" alt="${esc(titCurto(e))}" fetchpriority="high"></button></div>` : ''}
 <div class="mx-t">
@@ -307,6 +310,13 @@ ${atoDaCasa(e, outras, acervo, casas, naColuna ? [] : perto)}
 /* ---------- páginas de artista ---------- */
 /* ---------- portfólio do artista: grátis (bio curta, até 3 obras) e completo (portfolios.json) ---------- */
 const PORTFOLIOS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'portfolios.json'), 'utf8')); } catch (e) { return {}; } })();
+/* nascimento, site e Instagram que os robôs radar-artistas.js e ig-artistas.js trazem. A ficha escrita à mão manda sempre. */
+const BASE_ART = (() => {
+  const le = f => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')); } catch (e) { return {}; } }, b = le('artistas-base.json'), ig = le('radar/artistas-ig.json').achados || {}, o = {};
+  for (const [k, v] of Object.entries({ ...b.auto, ...b.ok })) o[k] = { ...(v.ano && { nasc: [v.lugar, v.ano + (v.morte ? '\u2060–\u2060' + v.morte : '')].filter(Boolean).join(', '), rotulo: v.lugar ? 1 : 0 }), ...(v.site && !v.fora && { site: v.site }), ...(v.ig && { ig: v.ig }) };
+  for (const k in ig) o[k] = { ...o[k], ig: ig[k].ig };
+  return o;
+})();
 const INFO_ART = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'artistas-info.json'), 'utf8')); } catch (e) { return {}; } })();
 const OBRAS_GRATIS = 3, OBRAS_COMPLETO = 30;
 const legObra = o => `<figcaption><b>${esc(o.t)}</b>${[o.ano, o.tec, o.dim, o.onde].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}${o.venda ? '<span>Disponível</span>' : ''}</figcaption>`;
@@ -421,6 +431,8 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 /* botão "Avise-me": só ligar depois que o Avisos.gs estiver autorizado e publicado no Google do Vernissages */
 const AVISOS = false;
 const casaDe = m => m.cid ? `<a href="${SITE}/casa/${m.casa}.html">${esc(m.v)}</a>` : linkCasa(m.v), cidadeDe = m => m.cid || 'São Paulo', comCidade = m => casaDe(m) + (m.v.includes(cidadeDe(m)) ? '' : ', ' + esc(cidadeDe(m)));
+/* "em São Paulo e no Rio de Janeiro", "no Rio de Janeiro e em São Paulo" */
+const emNo = c => { const no = x => x === 'Rio de Janeiro'; return esc((no(c[0]) ? 'no ' : 'em ') + junta(c.map((x, i) => !i || no(x) === no(c[i - 1]) ? x : (no(x) ? 'no ' : 'em ') + x))); };
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
@@ -433,7 +445,7 @@ function paginaArtista(k, at, porId) {
   const foi = ms.filter(m => estado(m).k === 'off');
   /* foto grande só de individual: na coletiva a obra da foto pode ser de outra pessoa */
   const so = m => m.img && artistasDe(m).length === 1 && !m.col, agoraF = agora.filter(so), agoraT = agora.filter(m => !so(m));
-  const p = { ...(INFO_ART[k] || {}), ...(PORTFOLIOS[k] || {}) }, completo = p.plano === 'completo', cheio = p.plano;
+  const p = { ...(BASE_ART[k] || {}), ...(INFO_ART[k] || {}), ...(PORTFOLIOS[k] || {}) }, completo = p.plano === 'completo', cheio = p.plano;
   const galerias = [...new Set([...(p.gal || []), ...gal])], M = linkMostra;
   const onde = agora.length ? agora.map(m => `<p><b>${comCidade(m)}</b>${m.addr ? endLink(m.v, m.addr, m.cid) : ''}<span>${quandoCurto(m)}</span></p>`).join('') : '<p>Sem mostra em cartaz na agenda agora.</p>';
   const lado = [p.nasc && ['Nasceu em', esc(p.nasc)], p.vive && ['Vive em', esc(p.vive)], galerias.length && [galerias.length > 1 ? 'Galerias' : 'Galeria', galerias.map(linkCasa).join('<br>')]].filter(Boolean);
@@ -470,9 +482,9 @@ function paginaArtista(k, at, porId) {
   const naGaleria = colegas.length > 2 ? `<section class="cz-g"><h2>Na mesma casa<br><span class="dn">${linkCasa(minhaGal)}</span></h2>${filaArtistas([...colegas.slice(giro), ...colegas.slice(0, giro)].slice(0, 10))}</section>` : '';
   const linha = m => `<li><a class="f" href="${M(m)}" tabindex="-1" aria-hidden="true">${so(m) ? `<img src="${leveUrl(m, 'p')}" srcset="${leveUrl(m, 'p')} 1x, ${leveUrl(m, 'g')} 2x" alt="" loading="lazy">` : ''}</a><div><a href="${M(m)}"><h2>${esc(titCurto(m))}</h2></a>${m.d ? `<p>${esc(frases(m.d, 200))}</p>` : ''}</div><p class="o"><b>${casaDe(m)}</b><span>${esc(cidadeDe(m))}</span><span>${quandoCurto(m)}</span></p></li>`;
   const cidAgora = [...new Set(agora.map(cidadeDe))], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
-  const anda = historia ? '' : `<section class="az-w">${p.texto ? '' : `<p class="ab">${agora.length ? `Em cartaz em ${esc(junta(cidAgora))}.` : `Já mostrou em ${esc(junta(cidades))}.`}</p>`}<ol>${[...agora.sort((a, b) => so(b) - so(a)), ...foi].map(linha).join('')}</ol></section>`;
+  const anda = historia ? '' : `<section class="az-w">${p.texto ? '' : `<p class="ab">${agora.length ? `Em cartaz ${emNo(cidAgora)}.` : `Já mostrou ${emNo(cidades)}.`}</p>`}<ol>${[...agora.sort((a, b) => so(b) - so(a)), ...foi].map(linha).join('')}</ol></section>`;
   const corpo = `<div class="cz az">
-<h1 class="nc" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
+<h1 class="nc${/[gjpqyç]/.test(at.nome) ? ' ds' : ''}" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
 <div class="cz-s">${!historia ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}${AVISOS ? `<p><a href="#avise" data-k="${k}">Avise-me da próxima mostra</a></p>` : ''}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
 ${historia}${p.texto && !historia ? `<section class="az-q"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
 ${anda}
