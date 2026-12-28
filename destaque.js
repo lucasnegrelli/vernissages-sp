@@ -302,6 +302,9 @@ function escolher(D, hoje, flyers) {
   (D.venues || []).forEach(v => { venuePorNome[v.name] = v; });
 
   const jaUsadas = new Set(destaques.filter(d => d.d !== hoje).map(d => d.k));
+  /* mostra em duas casas (junto): foi destaque por uma, foi pelas duas */
+  const juntas = new Set((D.expos || []).filter(e => e.junto && jaUsadas.has(chave(e))).map(e => e.junto));
+  (D.expos || []).forEach(e => { if (juntas.has(e.junto)) jaUsadas.add(chave(e)); });
   const focoChave = D.foco && D.foco.t ? chave(D.foco) : null;
 
   /* Venue literal, igual ao E20 do check.js e a TRAVA 3 do renderFoco().

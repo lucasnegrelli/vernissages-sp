@@ -757,3 +757,7 @@ Nome e sobrenome||First and last name||Nombre y apellido
 Nome da galeria||Gallery name||Nombre de la galería
 Foto da coletiva||Photo of the group show||Foto de la colectiva
 ~Foto da coletiva (.+)||Photo of the group show $1||Foto de la colectiva $1
+Em cartaz nas duas casas||On view at both venues||En cartel en los dos espacios
+~Dá para ver as duas no mesmo passeio: são (.+) em linha reta\.||You can see both in one outing: they are $1 apart in a straight line.||Se pueden ver las dos en el mismo paseo: hay $1 en línea recta.
+Ver a rota||See the route||Ver la ruta
+São dois endereços para a mesma mostra.||Two addresses, one show.||Dos direcciones para la misma muestra.

@@ -336,8 +336,8 @@ const EXPOS = [
 {t:"Coisas que brilham no escuro e/ou My Secret Life — Leandersson",a:"Leandersson",v:"Galeria Tato",ini:"2026-12-12",fim:"2027-01-16",d:"Individual com obras de 2020 a 2026, dentro do Dark Room, programação da galeria voltada à arte erótica.",img:"img/coisas-que-brilham-no-escuro-leandersson-galeria-tato.jpg",cred:"Cortesia Galeria Tato"},
 {t:"Da Xilogravura à Impressão 3D",a:"",v:"Galeria Tato",ini:"2026-12-12",fim:"2027-01-16",d:"Coletiva de 11 artistas que participaram da Clínica para Artistas 26, com curadoria de Rejane Cintrão.",img:"img/da-xilogravura-a-impressao-3d-galeria-tato.jpg",cred:"Divulgação Galeria Tato"},
 {t:"Mundos em Construção",a:"",v:"MuBE",ini:"2026-12-19",fim:"2027-03-28",d:"Coletiva com curadoria de Guilherme Wisnik, que tem Carmela Gross entre os participantes.",img:"",cred:""},
-{t:"Zona Serigráfica",a:"Cristiano Kana",v:"A7MA Galeria",ini:"2026-11-28",fim:null,d:"Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",img:"img/zona-serigrafica-prozak-a7ma-galeria.webp",cred:"Prozak, serigrafia, 2012. Impressão Fullhouse. Cortesia A7MA Galeria"},
-{t:"Zona Serigráfica",a:"Cristiano Kana",v:"Choque Cultural",ini:"2026-11-28",fim:null,d:"Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a A7MA. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",img:"img/zona-serigrafica-choque-cultural.jpg",cred:"Cortesia Choque Cultural"},
+{t:"Zona Serigráfica",a:"Cristiano Kana",v:"Choque Cultural",ini:"2026-11-28",fim:null,junto:"zona-serigrafica",d:"Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",img:"img/zona-serigrafica-choque-cultural.jpg",cred:"Cortesia Choque Cultural"},
+{t:"Zona Serigráfica",a:"Cristiano Kana",v:"A7MA Galeria",ini:"2026-11-28",fim:null,junto:"zona-serigrafica",d:"Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",img:"img/zona-serigrafica-choque-cultural.jpg",cred:"Cortesia Choque Cultural"},
 {t:"Rosa Magalhães: Esplendor Caleidoscópico",a:"Rosa Magalhães",v:"Sesc Pompeia",ini:"2026-11-12",fim:"2027-03-07",d:"Croquis, aquarelas, alegorias e fantasias da carnavalesca Rosa Magalhães.",img:"img/rosa-magalhaes-esplendor-caleidoscopico-sesc-pompeia.jpg",cred:"Divulgação Sesc São Paulo",vista:true},
 {t:"Trocas e Olhares 2",a:"",v:"Sesc Santana",ini:"2026-10-08",fim:"2027-01-25",d:"Recorte do Acervo Sesc de Arte com obras que passaram pelas Bienais Naïfs do Brasil.",img:"img/trocas-e-olhares-2-sesc-santana.jpg",cred:"Obra do Acervo Sesc de Arte. Divulgação Sesc Santana, via Musea"},
 {t:"RUA: Substantivo feminino",a:"",v:"Sesc Santo Amaro",ini:"2026-08-08",fim:"2027-02-28",d:"Exposição em diversos espaços da unidade. Visitação de terça a sexta, das 10h30 às 21h; sábados, domingos e feriados, das 11h às 18h.",img:"img/rua-substantivo-feminino-sesc-santo-amaro.jpg",cred:"Bianca Habib. Foto Prata Design"},
@@ -435,7 +435,7 @@ publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço
   t: "Zona Serigráfica",
   v: "Choque Cultural",
   quem: "Cristiano Kana",
-  txt: "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a A7MA. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado. Abertura em 28 de novembro.",
+  txt: "Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",
   link: "http://choquecultural.com.br",
   publi: false
 };
