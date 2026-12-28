@@ -13,8 +13,10 @@ const lembra = (h, n) => { const u = h.toLowerCase().replace(/[^a-z0-9]/g, ''), 
 /* o perfil é dessa pessoa? nome e sobrenome têm que estar no nome do perfil; nome de uma palavra só tem que ser igual */
 const confere = (nome, perfil) => { const p = partes(nome), q = partes(perfil || ''); return p.length > 1 ? q.includes(p[0]) && q.includes(p[p.length - 1]) : p.length === 1 && q.length === 1 && q[0] === p[0]; };
 const marcados = c => [...new Set((String(c).match(/@[A-Za-z0-9._]{3,30}/g) || []).map(x => x.slice(1).replace(/\.+$/, '').toLowerCase()))];
+/* a Meta entrega a legenda sem o símbolo @: "@nuno.ramos" chega "nuno.ramos". Vale a palavra toda em minúscula que lembra o nome e não é só o próprio nome ou sobrenome escrito no texto */
+const citados = (c, n) => [...new Set((String(c).match(/(?<![\w#.])[a-z0-9_][a-z0-9._]{3,29}(?![\wÀ-ÿ])/g) || []).map(x => x.replace(/\.+$/, '')))].filter(x => lembra(x, n) && !partes(n).includes(x.replace(/[^a-z0-9]/g, '')) && !/\.(com|br|org|art)$/.test(x));
 const CASA = /galeria|gallery|museu|museum|instituto|institute|est[uú]dio de|editora|escrit[oó]rio|produtora|centro cultural|funda[cç][aã]o/i;
-module.exports = { lembra, confere, marcados };
+module.exports = { lembra, confere, marcados, citados };
 if (require.main !== module) return;
 
 /* casa -> artistas em cartaz nela */
@@ -52,6 +54,7 @@ function pares() {
     const vis = {}; for (const m of ((x.media || {}).data || [])) for (const a of marcados(m.caption)) if (!vis[a]) vis[a] = m.permalink;
     posts += ((x.media || {}).data || []).length; arrobas += Object.keys(vis).length;
     for (const n of P[h]) { const k = slug(n); if (est.achados[k]) continue;
+      for (const m of ((x.media || {}).data || [])) for (const a of citados(m.caption, n)) if (!vis[a]) { vis[a] = m.permalink; arrobas++; }
       for (const a of Object.keys(vis).filter(a => a !== h.toLowerCase() && lembra(a, n)).slice(0, 4)) {
         if (dias((est.perfis[a] || {}).d) < 60) { if (!est.perfis[a].n) continue; } else { const p = await perfil(a, 'username,name'); if (parar) break; est.perfis[a] = { d: hoje, ...(p && { n: p.name || '' }) }; }
         const nome = est.perfis[a].n; if (nome && !CASA.test(nome) && confere(n, nome)) { est.achados[k] = { n, ig: a, de: vis[a], d: hoje }; novos++; break; }
