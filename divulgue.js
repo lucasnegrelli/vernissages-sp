@@ -193,4 +193,6 @@
     if (a.dataset.casa) { el('v').value = a.dataset.casa; el('end').value = a.dataset.end || ''; }
     modo(false); dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0;
   });
+  /* aberto em outra aba; as home de cidade têm o formulário delas */
+  if (location.hash === '#divulgue' && window.HTMLDialogElement && !document.getElementById('modalBg')) { monta(); modo(false); dlg.showModal(); dlg.focus({ preventScroll: true }); }
 })();
