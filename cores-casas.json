@@ -627,6 +627,10 @@
   "f": "#f03c07",
   "t": "#0a0a0a"
  },
+ "jokerman-marcelo-pacheco--quadra-galeria": {
+  "f": "#eacd6c",
+  "t": "#0a0a0a"
+ },
  "casa:vila-itororo": {
   "f": "#854e04",
   "t": "#ffffff"
@@ -659,6 +663,10 @@
   "f": "#4a9bfa",
   "t": "#0a0a0a"
  },
+ "nos-arte-e-ciencia-por-mulheres--sesc-casa-verde": {
+  "f": "#eae6fd",
+  "t": "#0a0a0a"
+ },
  "casa:sesc-santo-amaro": {
   "f": "#fac37b",
   "t": "#0a0a0a"
@@ -682,6 +690,10 @@
  "cosmo-chao--sesc-avenida-paulista": {
   "f": "#fed8b1",
   "t": "#0a0a0a"
+ },
+ "margem-de-dentro-nao-vi-o-bastante-do-que-pensei-ter-visto-demais--sesc-ipiranga": {
+  "f": "#3e3e3e",
+  "t": "#ffffff"
  },
  "as-sete-voltas-do-tamanduatei--sesc-parque-dom-pedro-ii": {
   "f": "#a50d0f",
@@ -915,6 +927,10 @@
   "f": "#cfd8f8",
   "t": "#0a0a0a"
  },
+ "br--coa-road-movie--ling": {
+  "f": "#392e50",
+  "t": "#92a4d6"
+ },
  "br--panoramica--margs": {
   "f": "#3b4685",
   "t": "#e1c18a"
@@ -1031,6 +1047,10 @@
   "f": "#5d8b4b",
   "t": "#000328"
  },
+ "br--hugo-franca-e-max-lamb--fgv": {
+  "f": "#425d00",
+  "t": "#fecb87"
+ },
  "br--sussurro-da-terra--republica": {
   "f": "#bb006b",
   "t": "#ccf3b4"
@@ -1131,6 +1151,10 @@
   "f": "#fa3f5d",
   "t": "#030f48"
  },
+ "br--memorias-da-utopia--mabdf": {
+  "f": "#2a4881",
+  "t": "#f3b48f"
+ },
  "br--mamafrica--mabdf": {
   "f": "#ff992e",
   "t": "#1f3b77"
@@ -1170,6 +1194,10 @@
  "br--foto-sintese--macba": {
   "f": "#fcb259",
   "t": "#0a0a0a"
+ },
+ "br--acervo-da-laje-narrativas-da-beleza--caixaba": {
+  "f": "#4078b2",
+  "t": "#ffffff"
  },
  "br--3-obas-de-xango--caixaba": {
   "f": "#fe3d33",
@@ -1387,6 +1415,10 @@
   "f": "#007784",
   "t": "#ffffff"
  },
+ "br--raiz-de-ferro--inima": {
+  "f": "#f5d0cc",
+  "t": "#70332a"
+ },
  "br--4-bienal-black-brazil-art--mamam": {
   "f": "#6c3c1b",
   "t": "#ffffff"
@@ -1394,6 +1426,26 @@
  "br--miragem--funesc": {
   "f": "#f1d5aa",
   "t": "#0a0a0a"
+ },
+ "br--arte-para-2026--mep": {
+  "f": "#b06e54",
+  "t": "#0a0a0a"
+ },
+ "br--expedicao-amazonia--ccba": {
+  "f": "#22a9d4",
+  "t": "#0a0a0a"
+ },
+ "br--minha-escrita-e-o-desenho--ccvm": {
+  "f": "#efa424",
+  "t": "#071040"
+ },
+ "br--preto-real--msandes": {
+  "f": "#f35c34",
+  "t": "#3d0c08"
+ },
+ "br--ix-salao-dorian-gray-de-arte-potiguar--pinarn": {
+  "f": "#0562ab",
+  "t": "#ffffff"
  },
  "br--mato-ou-morro--guizzo": {
   "f": "#fdce96",
@@ -1414,6 +1466,18 @@
  "br--o-que-se-abre-por-dentro--mmgv": {
   "f": "#999763",
   "t": "#0a0a0a"
+ },
+ "br--a-consagracao-da-primeira-decada--pinasantos": {
+  "f": "#fee9b2",
+  "t": "#0065af"
+ },
+ "br--mandala-geometria-da-harmonia--pinasantos": {
+  "f": "#012e8e",
+  "t": "#f7c03a"
+ },
+ "br--entre-a-memoria-e-a-materia--pinasantos": {
+  "f": "#479d7e",
+  "t": "#001b4a"
  },
  "br--paisagem-mero-artificio--casavidro": {
   "f": "#975f3f",
@@ -1447,12 +1511,44 @@
   "f": "#cb738d",
   "t": "#001b4a"
  },
+ "br--biombo--decurators": {
+  "f": "#3965a2",
+  "t": "#ffffff"
+ },
+ "br--corda-bamba--inima": {
+  "f": "#854919",
+  "t": "#ffffff"
+ },
+ "br--eu-sou-porque-somos--cais": {
+  "f": "#e3848d",
+  "t": "#511f09"
+ },
+ "br--insurgencias-indigenas-arte-memoria-e-resistencia--cais": {
+  "f": "#5a37ec",
+  "t": "#43ffce"
+ },
+ "br--trama-capixaba--cais": {
+  "f": "#fec8a4",
+  "t": "#0a0a0a"
+ },
  "br--visoes-cotidianas-do-brasil-moderno--caixace": {
   "f": "#6057a0",
   "t": "#ffffff"
  },
  "br--terra-de-vento-agua-e-sal--dragao": {
   "f": "#f5e5ef",
+  "t": "#0a0a0a"
+ },
+ "br--arraias-nadando-no-ceu--dragao": {
+  "f": "#4b8ebf",
+  "t": "#360017"
+ },
+ "br--praticas-do-misterio--dragao": {
+  "f": "#470000",
+  "t": "#ffffff"
+ },
+ "br--das-paisagens-dessas-que-vem-aos-labios--cora": {
+  "f": "#b4d0cd",
   "t": "#0a0a0a"
  },
  "br--dinheiro-vivo--leoromano": {
@@ -1474,6 +1570,10 @@
  "br--ancestralidade-em-matriz-orixas--mepe": {
   "f": "#615142",
   "t": "#ffffff"
+ },
+ "br--estirao-de-legua--ferrao": {
+  "f": "#d63962",
+  "t": "#000000"
  },
  "br--lagrimas-de-sao-pedro--caixapa": {
   "f": "#61a4e2",
@@ -1519,6 +1619,10 @@
   "f": "#e3afda",
   "t": "#6f3910"
  },
+ "br--lembrar-e-pratico--brde": {
+  "f": "#24aea4",
+  "t": "#012868"
+ },
  "br--o-papo-e-pop--iblha": {
   "f": "#823123",
   "t": "#ffffff"
@@ -1559,108 +1663,8 @@
   "f": "#76b5e8",
   "t": "#632826"
  },
- "margem-de-dentro-nao-vi-o-bastante-do-que-pensei-ter-visto-demais--sesc-ipiranga": {
-  "f": "#3e3e3e",
-  "t": "#ffffff"
- },
- "jokerman-marcelo-pacheco--quadra-galeria": {
-  "f": "#eacd6c",
+ "br--arte-em-movimento--missc": {
+  "f": "#9e794b",
   "t": "#0a0a0a"
- },
- "nos-arte-e-ciencia-por-mulheres--sesc-casa-verde": {
-  "f": "#eae6fd",
-  "t": "#0a0a0a"
- },
- "br--das-paisagens-dessas-que-vem-aos-labios--cora": {
-  "f": "#b4d0cd",
-  "t": "#0a0a0a"
- },
- "br--coa-road-movie--ling": {
-  "f": "#392e50",
-  "t": "#92a4d6"
- },
- "br--trama-capixaba--cais": {
-  "f": "#fec8a4",
-  "t": "#0a0a0a"
- },
- "br--raiz-de-ferro--inima": {
-  "f": "#f5d0cc",
-  "t": "#70332a"
- },
- "br--arte-para-2026--mep": {
-  "f": "#b06e54",
-  "t": "#0a0a0a"
- },
- "br--expedicao-amazonia--ccba": {
-  "f": "#22a9d4",
-  "t": "#0a0a0a"
- },
- "br--arraias-nadando-no-ceu--dragao": {
-  "f": "#4b8ebf",
-  "t": "#360017"
- },
- "br--hugo-franca-e-max-lamb--fgv": {
-  "f": "#425d00",
-  "t": "#fecb87"
- },
- "br--acervo-da-laje-narrativas-da-beleza--caixaba": {
-  "f": "#4078b2",
-  "t": "#ffffff"
- },
- "br--corda-bamba--inima": {
-  "f": "#854919",
-  "t": "#ffffff"
- },
- "br--praticas-do-misterio--dragao": {
-  "f": "#470000",
-  "t": "#ffffff"
- },
- "br--preto-real--msandes": {
-  "f": "#f35c34",
-  "t": "#3d0c08"
- },
- "br--entre-a-memoria-e-a-materia--pinasantos": {
-  "f": "#479d7e",
-  "t": "#001b4a"
- },
- "br--biombo--decurators": {
-  "f": "#3965a2",
-  "t": "#ffffff"
- },
- "br--memorias-da-utopia--mabdf": {
-  "f": "#2a4881",
-  "t": "#f3b48f"
- },
- "br--estirao-de-legua--ferrao": {
-  "f": "#d63962",
-  "t": "#000000"
- },
- "br--lembrar-e-pratico--brde": {
-  "f": "#24aea4",
-  "t": "#012868"
- },
- "br--mandala-geometria-da-harmonia--pinasantos": {
-  "f": "#012e8e",
-  "t": "#f7c03a"
- },
- "br--minha-escrita-e-o-desenho--ccvm": {
-  "f": "#efa424",
-  "t": "#071040"
- },
- "br--ix-salao-dorian-gray-de-arte-potiguar--pinarn": {
-  "f": "#0562ab",
-  "t": "#ffffff"
- },
- "br--a-consagracao-da-primeira-decada--pinasantos": {
-  "f": "#fee9b2",
-  "t": "#0065af"
- },
- "br--eu-sou-porque-somos--cais": {
-  "f": "#e3848d",
-  "t": "#511f09"
- },
- "br--insurgencias-indigenas-arte-memoria-e-resistencia--cais": {
-  "f": "#5a37ec",
-  "t": "#43ffce"
  }
 }

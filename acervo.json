@@ -5068,8 +5068,8 @@
    "ini": "2026-10-08",
    "fim": "2027-01-25",
    "d": "Recorte do Acervo Sesc de Arte com obras que passaram pelas Bienais Naïfs do Brasil.",
-   "img": "",
-   "cred": "",
+   "img": "img/trocas-e-olhares-2-sesc-santana.jpg",
+   "cred": "Obra do Acervo Sesc de Arte. Divulgação Sesc Santana, via Musea",
    "bairro": "Santana",
    "zona": "Norte",
    "addr": "Av. Luiz Dumont Villares, 579",
@@ -5876,6 +5876,42 @@
    "ig": "",
    "visto": "2026-12-28",
    "primeiroRegistro": "2026-12-28"
+  },
+  {
+   "id": "glitch-giulia-puntel--sardenberg",
+   "t": "Glitch — Giulia Puntel",
+   "a": "Giulia Puntel",
+   "v": "Sardenberg",
+   "ini": "2026-11-28",
+   "fim": "2027-01-16",
+   "d": "Terceira individual da artista na galeria. Pinturas que partem da falha, do ruído e da imagem interrompida.",
+   "img": "img/glitch-giulia-puntel-sardenberg.jpg",
+   "cred": "Giulia Puntel. Divulgação Sardenberg",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "Tv. Dona Paula, 134",
+   "tipo": "galeria",
+   "site": "https://sardenberg.co",
+   "ig": "",
+   "visto": "2026-12-28"
+  },
+  {
+   "id": "balcao-de-mulheres-pinky-wainer--sardenberg",
+   "t": "Balcão de Mulheres — Pinky Wainer",
+   "a": "Pinky Wainer",
+   "v": "Sardenberg",
+   "ini": "2026-11-28",
+   "fim": "2027-01-16",
+   "d": "Continuação da mostra da artista no Museu Judaico. O nome vem do mezanino da antiga sinagoga, onde ficavam as mulheres.",
+   "img": "img/balcao-de-mulheres-pinky-wainer-sardenberg.jpg",
+   "cred": "Pinky Wainer. Divulgação Sardenberg",
+   "bairro": "Higienópolis",
+   "zona": "Centro",
+   "addr": "Tv. Dona Paula, 134",
+   "tipo": "galeria",
+   "site": "https://sardenberg.co",
+   "ig": "",
+   "visto": "2026-12-28"
   }
  ],
  "artistas": {
@@ -8649,7 +8685,8 @@
   "pinky-wainer": {
    "nome": "Pinky Wainer",
    "mostras": [
-    "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo"
+    "lingua-mae-pinky-wainer--museu-judaico-de-sao-paulo",
+    "balcao-de-mulheres-pinky-wainer--sardenberg"
    ]
   },
   "andrea-tavares": {
@@ -8716,6 +8753,12 @@
    "nome": "Papelaria",
    "mostras": [
     "espelho-d-agua--casa-atelie-tomie-ohtake"
+   ]
+  },
+  "giulia-puntel": {
+   "nome": "Giulia Puntel",
+   "mostras": [
+    "glitch-giulia-puntel--sardenberg"
    ]
   }
  },
@@ -10299,6 +10342,16 @@
    "site": "https://ewbankco.com",
    "ig": "",
    "info": "Galeria nos Jardins, com pintura, gravura e escultura de artistas contemporâneos."
+  },
+  "sardenberg": {
+   "name": "Sardenberg",
+   "addr": "Tv. Dona Paula, 134",
+   "b": "Higienópolis",
+   "z": "Centro",
+   "tipo": "galeria",
+   "site": "https://sardenberg.co",
+   "ig": "",
+   "info": "Galeria de arte contemporânea numa travessa de Higienópolis."
   }
  },
  "atualizado": "2026-12-28"
