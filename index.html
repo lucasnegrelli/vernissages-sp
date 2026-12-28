@@ -1575,6 +1575,7 @@ function fichaArtista(name){
   abreModal('<h3>'+esc(name)+'</h3><div class="sub">'+shows.length+' mostra'+(shows.length===1?'':'s')+' na agenda atual</div><div class="links">'+links+'</div>'+
     shows.map(e=>'<div class="exline" style="cursor:pointer" data-act="ficha" data-id="'+e.k+'"><b>'+esc(tituloLimpo(e))+'</b><span class="w">'+esc(e.ven.name)+' · '+esc(e.ven.b)+' · '+esc(datasE(e))+'</span></div>').join(''));
 }
+addEventListener('load',()=>{if(location.hash==='#divulgue')abreForm()});
 function abreForm(){
   const C=D.contato||{};
   abreModal('<h3>Divulgue sua vernissage</h3><div class="sub">Preencha e escolha como enviar. Nada é publicado sem checagem.</div>'+
