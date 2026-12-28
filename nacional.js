@@ -55,7 +55,7 @@ ${og}
 `;
 }
 async function responde(u) {
-  for (let i = 0; i < 3; i++) try { const r = await fetch(u, { signal: AbortSignal.timeout(12000) }), x = r.ok ? await r.text() : ''; if (x.includes(`<link rel="canonical" href="${u}">`) && x.includes('class="topo"')) return true; if (r.status === 404) return false; } catch (e) { /* tenta de novo */ }
+  for (let i = 0; i < 3; i++) try { const r = await fetch(u, { signal: AbortSignal.timeout(12000) }), x = r.ok ? await r.text() : ''; if (x.includes(`<link rel="canonical" href="${u}">`) && /class="topo[ "]/.test(x)) return true; if (r.status === 404) return false; } catch (e) { /* tenta de novo */ }
   return false;
 }
 /* css igual nas 700 páginas: vai uma vez só, num arquivo */
