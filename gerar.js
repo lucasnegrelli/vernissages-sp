@@ -717,6 +717,8 @@ function paginaEditais(editais) {
     }
     return s.replace(/R\$ /g, 'R$\u00a0').replace(/ [—–] /g, ', ');
   };
+  /* a mesma lista, em dados, para a home do vernissages.com.br (nacional.js leva para br/): nunca aponta para link que já saiu daqui */
+  try { fs.writeFileSync(path.join(RAIZ, 'radar', 'abertos.json'), JSON.stringify(abertos.map(x => ({ t: limpaT(x.t), u: x.link, p: x.prazo, on: /viagem/i.test(x.cidade) ? 'Internacional' : x.cidade || x.org || '', br: x.onde === 'exterior' ? 0 : 1, g: x.conf && /gratuita/i.test(x.taxa) ? 1 : 0 })))); } catch (_) {}
   /* Duas peças, duas hierarquias. O leitor é de São Paulo: o que é do Brasil ganha card grande, com resumo (é onde ele
      age primeiro); o exterior vira um índice compacto, por prazo, que se varre em segundos. Encerrado não entra. */
   const etiqueta = x => x.custo === 'taxa' ? `<div class="cd-et taxa"><i></i><b>Com taxa</b> ${esc(x.taxaTxt)}</div>`

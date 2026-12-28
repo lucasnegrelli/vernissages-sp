@@ -8,7 +8,10 @@ Artistas||Artists||Artistas
 Artista||Artist||Artista
 Editais||Open calls||Convocatorias
 Edital||Open call||Convocatoria
-Divulgue||Submit||Publica
+Divulgue||Submit||Difunde
+Cidades||Cities||Ciudades
+Serviços||Services||Servicios
+Menu||Menu||Menú
 Exposições em São Paulo, todo dia.||Exhibitions in São Paulo, every day.||Exposiciones en São Paulo, todos los días.
 Datas conforme divulgação das casas. Confirme antes de sair.||Dates as announced by each venue. Check before you go.||Fechas según cada espacio. Confirma antes de salir.
 Fontes e robô||Sources and bot||Fuentes y robot

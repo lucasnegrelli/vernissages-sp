@@ -16,19 +16,16 @@ const TX = {
   'es/': { ini: 'Vernissages, inicio', nav: ['Ciudades', 'Artistas', 'Convocatorias', 'Para galerías', 'Para artistas', 'Difunde'], pe: 'Exposiciones por Brasil, ciudad por ciudad.', data: 'Fechas según cada espacio. Confirma antes de salir.', robo: 'Fuentes y robot', foi: 'Esta página cambió de dirección' }
 };
 const CID = [['São Paulo', SP + '/'], ['Rio de Janeiro', 'rio-de-janeiro'], ['Belo Horizonte', 'belo-horizonte'], ['Curitiba', 'curitiba'], ['Porto Alegre', 'porto-alegre'], ['Salvador', 'salvador'], ['Recife', 'recife'], ['Brasília', 'brasilia'], ['Fortaleza', 'fortaleza'], ['Florianópolis', 'florianopolis']];
+let nomes; const cidadeDe = s => { if (!nomes) try { nomes = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 'radar', 'brasil.json'), 'utf8')).cidades.map(c => [c.s, c.n])); } catch (e) { nomes = {}; } return nomes[s]; };
 const troca = (h, a, b, nome) => { const n = h.replace(a, typeof b === 'function' ? b : () => b); if (n === h) throw new Error('nacional.js: a página mudou, não achei ' + nome); return n; };
 
 function sobe(h, L, p) {
   const t = TX[L], casa = L ? `${BR}/${L}` : BR + '/', cidade = u => /^http/.test(u) ? u + L : `${BR}/${u}/`;
-  const ling = (/<span class="lg[^"]*"[\s\S]*?<\/span>/.exec(h) || [''])[0];
-  h = troca(h, /<header class="topo">[\s\S]*?<\/header>/, `<header class="topo">
-<a class="logo" href="${casa}">Vernissages</a>
-<nav aria-label="Principal">
-<a href="${casa}#cidades">${t.nav[0]}</a>
-${MENU.map((q, i) => `<a href="${BR}/${L}${q}/"${q === p ? ' aria-current="page"' : ''}>${t.nav[i + 1]}</a>`).join('\n')}
-<a class="cta" data-act="form" href="${SP}/${L}#divulgue">${t.nav[5]}</a>
-</nav>
-${ling}</header>`, 'o topo');
+  /* o menu é o mesmo dos dois sites; aqui só muda o nome do topo e, em página de cidade, a cidade do primeiro item */
+  h = troca(h, /<a class="logo"[^>]*>[^<]*<\/a>/, `<a class="logo" href="${casa}">Vernissages</a>`, 'o topo');
+  const cd = /<link rel="canonical" href="https:\/\/vernissagessp\.com\.br\/(?:en\/|es\/)?(?:m|casa)\/([a-z-]+?)--/.exec(h), cn = p === 'casa' && cd && cidadeDe(cd[1]);
+  h = troca(h, /<a data-cidade href="[^"]*"( aria-current="page")?>[^<]*<\/a>/, cn ? `<a data-cidade data-aqui href="${BR}/${cd[1]}/" aria-current="true">${cn}</a>` : `<a data-cidade href="${SP}/${L}">São Paulo</a>`, 'a cidade no menu');
+  h = troca(h, SP + '/menu.css', BR + '/menu.css', 'o estilo do menu'); h = troca(h, SP + '/menu.js', BR + '/menu.js', 'o script do menu');
   h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><p>${t.pe}</p><nav>${CID.map(([n, u]) => `<a href="${cidade(u)}">${n}</a>`).join('')}</nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
   /* endereços: as três páginas sobem; o resto (mostra, casa, artista, robô) segue em São Paulo */
@@ -41,8 +38,6 @@ ${ling}</header>`, 'o topo');
   h = h.replace(/<link rel="icon"[^>]*>(?=<link rel="icon")/, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="${BR}/icone.svg" type="image/svg+xml">`);
   /* o logo lê a cor da obra num canvas; imagem de outro endereço só deixa com crossorigin */
   h = h.replace(/<img (?![^>]*crossorigin)(?=[^>]*src="https:\/\/vernissagessp)/g, '<img crossorigin="anonymous" ');
-  /* no celular cabem três: Artistas, Editais e Para galerias. Para artistas está no pé da lista de artistas e na home */
-  h = troca(h, '</head>', `<style>@media(max-width:800px){.topo nav a[href*="/para-artistas/"]{display:none}html[lang=es] .topo nav a:nth-child(2){display:inline}html[lang=es] .topo nav{gap:8px!important}.topo nav a{font-size:13px}html[lang=es] .topo nav a{font-size:12px}}</style>\n</head>`, 'o fim da cabeça');
   h = troca(h, '<script data-goatcounter', `<script>window.goatcounter={path:function(p){return '/br'+p}}</script>\n<script data-goatcounter`, 'a contagem de visitas');
   const sobra = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').match(/.{30}Vernissages SP.{20}/); if (sobra) console.log(`::warning::${L}${p} ainda diz: ${sobra[0]}`);
   return h;
@@ -67,6 +62,8 @@ const enxuga = (h, css) => h.replace(`<style>${css}</style>`, () => `<link rel="
 module.exports = { sobe, atalho };
 if (require.main === module) (async () => {
   let n = 0, a = 0;
+  /* editais abertos, em dados, para a home do nacional */
+  try { fs.mkdirSync(path.join(__dirname, 'br'), { recursive: true }); for (const f of ['menu.css', 'menu.js']) fs.copyFileSync(path.join(__dirname, f), path.join(__dirname, 'br', f)); fs.copyFileSync(path.join(__dirname, 'radar', 'abertos.json'), path.join(__dirname, 'br', 'abertos.json')); } catch (e) { console.log('::warning::sem a lista de editais abertos'); }
   for (const L of ['', 'en/', 'es/']) for (const p of PAGS) {
     const f = path.join(__dirname, L, p + '.html'), h = fs.readFileSync(f, 'utf8'); if (/<body data-mudou/.test(h)) continue;
     const d = path.join(__dirname, 'br', L); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, p + '.html'), sobe(h, L, p)); n++;

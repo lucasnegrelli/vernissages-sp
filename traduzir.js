@@ -23,7 +23,7 @@ function dicUI(L) {
 }
 /* endereço de página interna ganha o prefixo da língua; imagem, script e página só em português ficam como estão */
 function troca(h, L) {
-  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|artistas)\/.*)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
+  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|artistas)\/.*|#cidades)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
   const m = /^(?:https:\/\/vernissagessp\.com\.br)?\/?([^?#]*)([?#].*)?$/.exec(h);
   if (!m || (/^[a-z]+:/i.test(h) && h.indexOf(SITE) !== 0) || h[0] === '#') return h;
   if (m[1] === '' || TEM.has(decodeURI(m[1]))) return SITE + '/' + L + '/' + m[1] + (m[2] || '');

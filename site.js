@@ -472,7 +472,7 @@ const NOME_JS = `
 
 const RC_JS = `
 /* língua, no celular: tocar na atual abre as outras */
-(function(){var g=document.querySelector('.lg.ab');if(!g)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lg.ab a[aria-current]');if(a)e.preventDefault();g.classList.toggle('on',!!a&&innerWidth<=800&&!g.classList.contains('on'))})})();
+
 (function(){
 ${RC_JS_RECORTE}
 var A={};
@@ -516,9 +516,8 @@ VSPrc();
 /* html de uma miniatura recortada */
 const rc = (url, extra) => `<div class="rc${extra ? ' ' + extra : ''}" data-u="${esc(url)}"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div>`;
 
-const NAV = [
-  ['/', 'Agenda'], ['/arquivo.html', 'Acervo'], ['https://vernissages.com.br/artistas/', 'Artistas'], ['https://vernissages.com.br/editais/', 'Editais']
-];
+/* menu geral, igual ao do vernissages.com.br (menu.css e menu.js); as seções da cidade ficam na home dela */
+const BRS = 'https://vernissages.com.br', NAV = [[SITE + '/', 'São Paulo'], [BRS + '/#cidades', 'Cidades'], [BRS + '/artistas/', 'Artistas'], [BRS + '/editais/', 'Editais']], NAV2 = [[BRS + '/para-galerias/', 'Para galerias'], [BRS + '/para-artistas/', 'Para artistas']];
 
 /* páginas que existem em inglês e espanhol (traduzir.js gera /en/ e /es/) */
 const traduzida = rel => rel === '/' || /^\/((m|a|casa)\/.+|arquivo|artistas|editais|para-artistas|para-galerias|robo|exposicoes-em-cartaz)\.html$/.test(rel);
@@ -529,7 +528,7 @@ function linguas(rel, topo) {
 const alternativas = rel => traduzida(rel) ? [['pt-BR', ''], ['en', '/en'], ['es', '/es'], ['x-default', '']].map(([l, p]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${p}${rel}">`).join('') : '';
 function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo, noindex, foto }) {
   const rel = String(canonical || '').replace(SITE, '') || '/';
-  const ativo = href => rel === href || (href === '/artistas.html' && (/^\/(a\/|para-artistas|portfolio)/.test(rel)));
+  const ativo = (h, i) => i === 0 ? /^\/(m\/|casa\/|arquivo|exposicoes)/.test(rel) : new RegExp('^/' + (h.split('/')[3] || '-') + '(\\.html|/)').test(rel) || (/artistas\/$/.test(h) && !/para-/.test(h) && /^\/a\//.test(rel)), item = (l, s) => l.map(([h, t], i) => `<a${s && !i ? ' data-cidade' : ''} href="${h}"${ativo(h, s ? i : 9) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -551,22 +550,19 @@ function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo,
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="${SITE}/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<style>${CSS}</style>
+<link rel="stylesheet" href="${SITE}/menu.css"><style>${CSS}</style>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="${SITE}/medir.js"></script>
+<script defer src="${SITE}/menu.js"></script>
 <script defer src="${SITE}/logo.js"></script>
 <script defer src="${SITE}/envio.js"></script>
 <script defer src="${SITE}/divulgue.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</scr` + `ipt>` : ''}
 </head>
 <body>
-<header class="topo">
-<a class="logo" href="${SITE}/">Vernissages SP</a>
-<nav aria-label="Principal">
-${NAV.map(([h, t]) => `<a href="${h[0] === '/' ? SITE : ''}${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('\n')}
-<a class="cta" data-act="form" href="${SITE}/#divulgue">Divulgue</a>
-</nav>
-${linguas(rel, 1)}</header>
+<header class="topo mg">
+<div class="m1"><a class="logo" href="${SITE}/">Vernissages SP</a><nav aria-label="Agenda">${item(NAV, 1)}</nav></div>
+<div class="m2"><nav aria-label="Serviços">${item(NAV2)}<a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav>${linguas(rel, 1).trim()}</div><button type="button" class="mb">Menu</button></header>
 <main class="wrap${wide ? ' wide' : ''}">
 ${corpo}
 <footer>

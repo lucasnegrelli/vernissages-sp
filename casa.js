@@ -18,7 +18,7 @@
       dentro.innerHTML = h1.innerHTML; nm.style.fontSize = f + 'px';
       [].forEach.call(h1.children, function (s) { w = Math.max(w, s.getBoundingClientRect().width); });
       var X = r.left, T = r.top + scrollY, cap = h1._cap, alto = (n - 1) * .8 * f + (cap[1] - cap[0]) * f;
-      var cabe = nav.getBoundingClientRect().left - X - 16, k = Math.min(cabe / w, (n === 1 ? parseFloat(getComputedStyle(logo).fontSize) * .73 : hb * .62) / alto, .9);
+      var bt = barra.querySelector('.mb'), cabe = (nav.offsetWidth ? nav : bt || nav).getBoundingClientRect().left - X - 16, k = Math.min(cabe / w, (n === 1 ? parseFloat(getComputedStyle(logo).fontSize) * .73 : hb * .62) / alto, .9);
       /* conta pela tinta: o alto da letra fica parado sob a barra enquanto encolhe */
       var Y = T + cap[0] * f, D1 = Math.max(1, alto * (1 - k)), D2 = Math.max(1, Y - (hb - alto * k) / 2);
       g = { X: X, Y: Y, c: cap[0] * f, k: k, D1: D1, D: D1 + D2, sobe: D2 };
