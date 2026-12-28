@@ -211,7 +211,7 @@ const atoDaCasa = (e, outras, acervo, casas, perto) => {
   return `<section class="mc">
 <h2 style="--l:${Math.max(4, e.v.length)}">${nome}</h2>
 <div class="mc-i"><p>${rot || esc(f.txt || '')}</p>${pg ? `<a class="mc-v" href="${pg}">Ver a casa</a>` : ''}</div>
-${outras.length ? trilhoMostras(outras.map(x => [x, quandoCurto(x)])) : ''}
+${outras.length ? trilhoMostras(outras.map(x => [x, quandoCurto(x)])).replace('class="cz-r"', () => `class="cz-r${outras.length === 1 && outras[0].img ? ' um' : ''}"`) : ''}
 ${pertinho(perto, 'l')}
 </section>`;
 };
@@ -244,6 +244,37 @@ diz();
 })();
 </script>`;
 /* e.cid: mostra de fora de São Paulo (brasil.js), mesma página; o site ou o post da casa fica no ícone */
+/* a coluna do texto fecha com a foto, sem buraco: o título cresce até a largura da coluna, e a foto encurta quando há pouco a dizer.
+   As outras mostras da casa vão de margem a margem. Sem script, valem os tamanhos do CSS */
+const CABE_JS = `<script>
+(function(){
+var A=document.querySelector('.mx.xx'),R=document.querySelector('.mc .cz-r');if(A&&A.querySelector('.mx-x'))A=null;
+var Z=document.querySelector('.mx.so h1');
+/* artigo e preposição não ficam sozinhos numa linha */
+[].forEach.call(document.querySelectorAll('.mx h1'),function(h){var w=document.createTreeWalker(h,4),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(^|\\s)([a-zà-ú]{1,3}) (?=\\S)/g,'$1$2\u00a0')});
+function solto(){Z.style.fontSize='';if(innerWidth<801)return;var W=Z.clientWidth,f=Math.min(W*.155,innerHeight*.3);Z.style.whiteSpace='nowrap';for(;f>60;f-=3){Z.style.fontSize=f+'px';if(Z.scrollWidth<=W+1)break}Z.style.whiteSpace='';if(f<Math.min(W*.075,110))Z.style.fontSize=''}
+function coluna(){
+  var h=A.querySelector('h1'),t=A.querySelector('.mx-t'),ca=A.querySelector('.ca');[h,A,ca].forEach(function(x){x.removeAttribute('style')});if(innerWidth<801)return;
+  var H=innerHeight-62,W=h.clientWidth,topo=A.getBoundingClientRect().top,max=Math.min(innerHeight*.25,W*.4,230);
+  A.style.minHeight='0';ca.style.height='0';ca.style.minHeight='0';
+  function alto(){return t.getBoundingClientRect().bottom-topo}
+  var f=max;for(;f>30;f-=2){h.style.fontSize=f+'px';if(h.scrollWidth<=W+1&&alto()<=H)break}
+  /* 40px de respiro entre o título e o resto; menos que isso a foto fica rasa demais */
+  var L=Math.min(H,Math.max(alto()+40,ca.clientWidth*.56));A.style.minHeight='';ca.style.height=L+'px';
+}
+function fileira(){
+  var l=[].slice.call(R.children),im=[],fixo=0,g=parseFloat(getComputedStyle(R).columnGap)||20,W=R.parentNode.clientWidth-2*parseFloat(getComputedStyle(R.parentNode).paddingLeft);
+  l.forEach(function(a){var r=a.querySelector('.rc');if(r)r.style.width=r.style.height=''});if(innerWidth<801||l.length===1)return;
+  l.forEach(function(a){var r=a.querySelector('.rc');if(r)im.push([r,parseFloat(getComputedStyle(r).getPropertyValue('--ar'))||.8]);else fixo+=a.offsetWidth});
+  if(!im.length)return;var s=im.reduce(function(n,x){return n+x[1]},0),larg=W-fixo-g*(l.length-1),h=im[0][0].clientHeight;if(s*h>=larg)return;
+  var alt=Math.min(larg/s,innerHeight*.6);im.forEach(function(x){x[0].style.width=Math.floor(larg*x[1]/s)+'px';x[0].style.height=alt+'px'});
+}
+function f(){if(A)coluna();if(Z)solto();if(R)fileira()}
+f();addEventListener('resize',f);
+/* a proporção de cada foto só se sabe quando ela chega */
+if(R)R.addEventListener('load',function(){setTimeout(fileira,60)},true);document.fonts&&document.fonts.ready.then(f);
+})();
+</script>`;
 function paginaExpo(e, acervo, casas) {
   const B = !!e.cid, k = B && casas.find(x => x.br.id === e.casa) || {}, CID = B ? k.br.cid : 'São Paulo', addr = B ? k.addr : e.addr, bairro = B ? k.b : e.bairro, arq = 'm/' + (B ? e.arq : e.id);
   const noIg = /instagram\.com/.test(e.fonte || ''), elos = B ? { site: noIg ? k.site : e.fonte || k.site, igUrl: noIg ? e.fonte : k.ig ? 'https://instagram.com/' + k.ig : '' } : null;
@@ -303,7 +334,7 @@ ${atoDaCasa(e, outras, acervo, casas, naColuna ? [] : perto)}
 
   return pagina({
     titulo: `${corta(e.t, 58)} — ${e.v} | Vernissages SP`,
-    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, scripts: X ? CARRO_JS + ZOOM_JS : img ? ZOOM_JS : '', noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
+    desc, canonical: `${SITE}/${arq}.html`, corpo, jsonld, wide: true, scripts: CABE_JS + (X ? CARRO_JS + ZOOM_JS : img ? ZOOM_JS : ''), noindex: B && !img && !arts.length, foto: cart(arq, { ...(B ? { logo: 'Vernissages' } : {}), nome: titCurto(e), sub: [xara || titCurto(e).includes(arts[0]) ? '' : arts.length > 3 ? '' : arts.join(', '), e.v].filter(Boolean) }, e)
   });
 }
 
