@@ -67,6 +67,8 @@ if (require.main === module) (async () => {
     const d = path.join(__dirname, 'br', L); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, p + '.html'), sobe(h, L, p)); n++;
     if (!process.argv.includes('--sem-atalho') && await responde(`${BR}/${L}${p}/`)) { fs.writeFileSync(f, atalho(h, L, p)); a++; }
   }
+  /* nomes.json sai com os endereços de São Paulo; aqui cada um vira o endereço certo */
+  { const f = path.join(__dirname, 'br', 'nomes.json'), t = fs.readFileSync(f, 'utf8').replace(/https:\/\/vernissagessp\.com\.br\/a\/([a-z0-9-]+)\.html/g, `${BR}/artistas/$1/`).replace(/https:\/\/vernissagessp\.com\.br\/m\/([a-z0-9-]+?)--([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, `${BR}/$1/$2/$3/`).replace(/https:\/\/vernissagessp\.com\.br\/casa\/([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, `${BR}/$1/$2/`); fs.writeFileSync(f, t); }
   /* artistas */
   const R = __dirname, sem = process.argv.includes('--sem-atalho'), LS = ['', 'en/', 'es/'], daqui = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(R, 'acervo.json'), 'utf8')).artistas));
   let mapa = ''; if (!sem) try { const r = await fetch(BR + '/sitemap.xml', { signal: AbortSignal.timeout(20000) }); mapa = r.ok ? await r.text() : ''; } catch (e) { /* sem sitemap, sem atalho */ }

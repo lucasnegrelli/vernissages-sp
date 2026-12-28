@@ -157,7 +157,7 @@
   });
   /* conversa sobre o serviço para galerias (links para #galeria) */
   var dg;
-  function abreG() {
+  function abreG(nome) {
     if (!dlg) monta();
     if (!dg) {
       dg = document.createElement('dialog'); dg.className = 'dv'; dg.setAttribute('autofocus', ''); dg.tabIndex = -1; dg.setAttribute('aria-labelledby', 'dg-t');
@@ -178,12 +178,12 @@
       dg.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dg, 'galeria', 'Para galerias: ' + q('g').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente responde por onde você deixou contato.'); };
       dg.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
     }
-    dg.showModal(); dg.focus({ preventScroll: true }); dg.scrollTop = 0;
+    if (nome) dg.querySelector('[name=g]').value = nome; dg.showModal(); dg.focus({ preventScroll: true }); dg.scrollTop = 0;
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#galeria"]');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
-    ev.preventDefault(); abreG();
+    ev.preventDefault(); abreG(a.dataset.artista);
   });
   if (location.hash === '#galeria' && window.HTMLDialogElement) abreG();
   document.addEventListener('click', function (ev) {

@@ -367,6 +367,26 @@ w.addEventListener('click',function(e){if(moveu){e.preventDefault();moveu=false}
 /* ---------- para galerias ----------
    O serviço para galerias. Só entra aqui o que já dá para fazer; o que falta aparece como "estamos fazendo".
    Sem preço, sem cliente citado, sem número que não seja do próprio guia. */
+/* "ache o seu nome": a pessoa digita e vê o que a gente já tem dela. Lista em nomes.json; #eu=nome-da-pessoa já abre preenchido, para o convite */
+const ACHE = (tipo, rotulo, frases) => `<div class="ac" id="ac" data-t="${tipo}"><label for="ac-q">${rotulo}</label><input id="ac-q" type="search" placeholder="${tipo === 'a' ? 'Nome e sobrenome' : 'Nome da galeria'}" autocomplete="off" spellcheck="false"><div class="ac-r" aria-live="polite"></div><ul hidden>${frases.map(f => `<li>${f}</li>`).join('')}</ul></div>`;
+const ACHE_JS = `<script>
+(function(){
+var c=document.getElementById('ac');if(!c)return;var i=c.querySelector('input'),r=c.querySelector('.ac-r'),T=[].map.call(c.querySelectorAll('ul li'),function(x){return x.textContent}),art=c.dataset.t==='a',L=(location.pathname.match(/^\\/(en|es)\\//)||['',''])[1],N,pede;
+function liso(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function el(t,cl,x){var e=document.createElement(t);if(cl)e.className=cl;if(x)e.textContent=x;return e}
+function ir(u){return L?u.replace(/^(https:\\/\\/[^\\/]+\\/)/,'$1'+L+'/'):u}
+function botao(txt,nome){var a=el('a','',txt);a.href=art?'#portfolio':'#galeria';if(nome)a.dataset.artista=nome;return a}
+function mostra(){
+  var q=liso(i.value);r.textContent='';if(!N||q.length<3)return;
+  var ps=q.split(' '),l=N.filter(function(x){return ps.every(function(p){return(' '+x.b).indexOf(' '+p)>-1})}).sort(function(a,b){return(b.b===q)-(a.b===q)||b[3]-a[3]}).slice(0,3);
+  l.forEach(function(x){var d=el('div');d.appendChild(el('b','',x[0]));if(x[2])d.appendChild(el('span','',x[2]));d.appendChild(el('span','',x[3]?x[3]+' '+T[x[3]>1?1:0]:T[2]));var p=el('p'),a=el('a','',T[3]);a.href=ir(x[1]);p.appendChild(a);p.appendChild(botao(art&&/\\d.*–/.test(x[2])?T[7]:T[4],x[0]));d.appendChild(p);r.appendChild(d)});
+  if(!l.length){var d=el('div');d.appendChild(el('span','',T[5]));var p=el('p');p.appendChild(botao(T[6],i.value.trim()));d.appendChild(p);r.appendChild(d)}
+}
+function carrega(){if(pede)return;pede=1;fetch('/nomes.json').then(function(x){return x.json()}).then(function(j){N=j[c.dataset.t];N.forEach(function(x){x.b=liso(x[0])});mostra()}).catch(function(){pede=0})}
+i.addEventListener('focus',carrega);i.addEventListener('input',function(){carrega();mostra()});
+var m=location.hash.match(/^#eu=([a-z0-9-]{3,80})$/);if(m){i.value=m[1].replace(/-/g,' ');carrega()}
+})();
+</script>`;
 function paginaParaGalerias(acervo, casas) {
   const atuais = new Set(acervo.atuais || []), n = casas.length;
   /* a A7MA fica fora desta fila: é gente próxima do projeto e ninguém pode ler como caso de cliente sem autorização dela */
@@ -376,7 +396,7 @@ function paginaParaGalerias(acervo, casas) {
   const fala = (q, t) => `<div><h3>${q}</h3><p>${t}</p></div>`;
   const oferta = (nome, ganho, ps, pede, nota) => `<div><h3>${nome}</h3><div><p class="g">${ganho}</p>${ps.map(t => `<p>${t}</p>`).join('')}${pede ? `<ul>${pede.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${nota ? `<p>${nota}</p>` : ''}</div></div>`;
   const corpo = `<div class="nv">
-<section class="g12 nv-1"><h1>Cadê aquela azul?</h1><div class="nv-x"><p>O cliente pergunta na frente da parede. Com foto, ficha e preço de cada obra no celular, você responde ali mesmo.</p><a class="nv-k" href="${BR}/para-galerias/#galeria">Quero conversar</a></div></section>
+<section class="g12 nv-1"><h1>Cadê aquela azul?</h1><div class="nv-x"><p>O cliente pergunta na frente da parede. Com foto, ficha e preço de cada obra no celular, você responde ali mesmo.</p>${ACHE('g', 'Sua galeria já está aqui? Digite o nome.', ['mostra em cartaz', 'mostras em cartaz', 'Sem mostra em cartaz agora', 'Abrir a página', 'Trabalho aqui', 'Essa a gente ainda não tem. Entrar é de graça.', 'Quero minha galeria aqui'])}</div></section>
 ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de galerias no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>
 <p class="nv-n">${n} casas já têm página no guia, de graça. Estar aqui não quer dizer que a casa é cliente.</p>` : ''}
 <section><h2>O que a gente faz.</h2><div class="nv-l"><div class="g12"><h3>Acervo arrumado</h3><p>Toda obra com foto, ficha e preço, num lugar só. Você entrega do jeito que está: pasta, HD, conversa de WhatsApp, planilha antiga. A gente trabalha numa cópia, junta, tira o repetido e confere com você.</p></div>
@@ -389,7 +409,7 @@ ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de galerias
 <section><h2>Perguntas.</h2><dl class="nv-q"><div><dt>Quanto custa?</dt><dd>Depende do tamanho do acervo e de quais partes você quer. Dá para começar por uma só.</dd></div><div><dt>Quanto trabalho dá para a minha equipe?</dt><dd>Uma conversa no começo e alguém para tirar dúvida quando aparecer obra sem ficha. O resto é com a gente.</dd></div><div><dt>Quem vê os meus preços?</dt><dd>Só quem você der a senha. O guia mostra o que a galeria já divulga.</dd></div><div><dt>Já tenho site ou programa de acervo. Serve?</dt><dd>Serve. Se está bom, fica. A gente cuida só do que falta.</dd></div><div><dt>Cliente aparece antes na agenda?</dt><dd>Não. A agenda não se compra, e a regra vale para todo mundo.</dd></div><div><dt>E se eu quiser sair?</dt><dd>Leva tudo: fotos, fichas e planilhas.</dd></div></dl></section>
 <section class="g12 nv-1 nv-f"><h2>Conte como está hoje.</h2><div class="nv-x"><p>A gente responde com o que dá para resolver primeiro.</p><a class="nv-k" href="${BR}/para-galerias/#galeria">Quero conversar</a></div></section>
 </div>`;
-  return pagina({ titulo: 'Para galerias: acervo, sistema e site | Vernissages SP', desc: 'Foto, ficha e preço de cada obra na mão, na hora em que alguém pergunta. Acervo arrumado, busca, conexão com IA e site para galerias de arte.', foto: cart('para-galerias', { nome: 'Cadê aquela azul?', sub: ['Para galerias'] , vez: 1 }, ...vitrine), canonical: `${SITE}/para-galerias.html`, corpo, scripts: FILA_JS, wide: true, ogTipo: 'website' });
+  return pagina({ titulo: 'Para galerias: acervo, sistema e site | Vernissages SP', desc: 'Foto, ficha e preço de cada obra na mão, na hora em que alguém pergunta. Acervo arrumado, busca, conexão com IA e site para galerias de arte.', foto: cart('para-galerias', { nome: 'Cadê aquela azul?', sub: ['Para galerias'] , vez: 1 }, ...vitrine), canonical: `${SITE}/para-galerias.html`, corpo, scripts: FILA_JS + ACHE_JS, wide: true, ogTipo: 'website' });
 }
 
 /* uma obra que represente o artista: primeiro as da página dele, depois a foto de uma individual. Coletiva não serve, a obra pode ser de outra pessoa */
@@ -403,12 +423,12 @@ const filaArtistas = l => `<div class="cz-r cz-o">${l.map(x => `<a href="${urlAr
 
 function paginaParaArtistas(acervo) {
   const nArt = Object.keys(acervo.artistas).length, nCartaz = emCartaz(acervo).filter(e => estado(e).k === 'on').length;
-  const lin = [['Suas mostras na agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Texto sobre você', 'Uma frase', 'Completo, escrito com você'], ['Obras além das que estão em mostra', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, por série`], ['Ficha da obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Currículo', 'O que já é público', 'O que você quiser mostrar'], ['Seu site, Instagram e e-mail', 'Não', 'No alto da página'], ['Comissão se a obra vender', 'Nenhuma', 'Nenhuma']];
+  const lin = [['Suas mostras na agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Texto sobre você', 'Uma frase', 'Completo, escrito com você'], ['Obras além das que estão em mostra', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, por série`], ['Ficha da obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Currículo', 'O que já é público', 'O que você quiser mostrar'], ['Seu site e Instagram', 'No alto da página', 'No alto da página'], ['Seu e-mail', 'Não', 'No alto da página'], ['Comissão se a obra vender', 'Nenhuma', 'Nenhuma']];
   /* páginas de verdade passando sozinhas, uma obra de cada; o botão abre a que está na tela */
   const fila = VITRINE.map(([k, i]) => ({ k, n: (acervo.artistas[k] || {}).nome, o: ((INFO_ART[k] || {}).cenas || [])[i] })).filter(x => x.n && x.o);
   const slide = x => `<a href="${urlArt(x.k)}" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
   const corpo = `<div class="nv">
-<section class="g12 nv-1"><h1>Uma página com o seu nome.</h1><div class="nv-x"><p>Obras, texto, currículo e onde ver, num endereço só seu. Para começar, é grátis.</p><a class="nv-k" href="${BR}/para-artistas/#portfolio">Quero minha página</a></div></section>
+<section class="g12 nv-1"><h1>Uma página com o seu nome.</h1><div class="nv-x"><p>Obras, texto, currículo e onde ver, num endereço só seu. Para começar, é grátis.</p>${ACHE('a', 'Você já está aqui? Digite o seu nome.', ['mostra na agenda', 'mostras na agenda', 'Na agenda', 'Ver o que já tem', 'Sou eu, quero completar', 'Ainda não temos esse nome. Dá para começar agora.', 'Quero minha página', 'Represento essa obra'])}</div></section>
 ${fila.length ? `<section class="pa-g" id="paG" aria-label="Páginas de artistas no guia"><div class="pa-w">${fila.map(slide).join('')}</div></section>` : ''}
 <section><h2>Para que serve.</h2><div class="nv-l"><div class="g12"><h3>Todo edital pede portfólio.</h3><p>O seu pode ser um link. Obras com título, ano, técnica e medida, texto e currículo, prontos antes de a inscrição abrir.</p></div>
 <div class="g12"><h3>Quem viu a obra procura o nome.</h3><p>Que ache você. A página mostra as suas obras, conta quem você é e diz onde o trabalho está em cartaz, com endereço e data de saída.</p></div>
@@ -421,7 +441,7 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 <section><h2>Perguntas.</h2><dl class="nv-q"><div><dt>Nunca expus. Posso ter uma?</dt><dd>Por enquanto a página é de quem já mostrou o trabalho em algum lugar. Vale ateliê aberto, feira e coletiva entre amigos. Ainda não rolou? <a href="${BR}/editais/">Comece por estes editais</a>, que a gente ajuda.</dd></div><div><dt>Pago para aparecer antes?</dt><dd>Não. Ninguém paga para entrar na agenda, nem para aparecer antes dos outros. Com página ou sem página, a regra é igual para todo mundo.</dd></div><div><dt>As fotos continuam minhas?</dt><dd>Sempre. Você autoriza só o Vernissages, e o crédito sai como você mandar.</dd></div><div><dt>Tenho galeria. Tem problema?</dt><dd>Nenhum. Ela aparece com link e, se preferir, o contato é o dela.</dd></div><div><dt>Dá para mudar depois?</dt><dd>Dá. Trocar obra, corrigir texto ou tirar tudo do ar, quando quiser.</dd></div><div><dt>Quem fez as páginas que aparecem aqui?</dt><dd>A gente, com informação pública e foto de divulgação, sempre com crédito e link. Se o artista quiser trocar ou tirar, é só falar.</dd></div></dl></section>
 <section class="g12 nv-1 nv-f"><h2>Mande o que você tem.</h2><div class="nv-x"><p>Uma foto boa e uma frase já servem para começar.</p><a class="nv-k" href="${BR}/para-artistas/#portfolio">Quero minha página</a></div></section>
 </div>`;
-  const scripts = FILA_JS;
+  const scripts = FILA_JS + ACHE_JS;
   return pagina({ titulo: 'Portfólio para artistas | Vernissages SP', desc: 'Tenha uma página com suas obras, bio e currículo no Vernissages. Versão grátis e versão completa.', foto: cart('para-artistas', { nome: 'Uma página com o seu nome.', sub: ['Para artistas'] , vez: 0 }, ...vitrine), canonical: `${SITE}/para-artistas.html`, corpo, scripts, wide: true, ogTipo: 'website' });
 }
 
@@ -746,7 +766,7 @@ function paginaEditais(editais) {
   const descOk = x => !!x.d && x.d.length > 50 && !/Pular para|Menu |javascript|navegador|Digite aqui|cookies|\| EN|Seu navegador|leva ao programa/i.test(x.d) && !x.d.trim().toLowerCase().startsWith(String(x.t).trim().toLowerCase().slice(0, 25));
   const quandoCurto = x => x.prazo ? `${+x.prazo.slice(8)} ${MES[+x.prazo.slice(5, 7) - 1]}${x.prazo.slice(0, 4) !== HOJE.slice(0, 4) ? ' ' + x.prazo.slice(2, 4) : ''}` : 'Sem data';
   const faltam = x => !x.prazo ? 'ver no site' : x.st.n === 0 ? 'último dia' : x.st.n === 1 ? 'falta 1 dia' : 'faltam ' + x.st.n + ' dias';
-  const dados = (x, g, extra, cls) => `class="${cls}${x.prazo && x.st.n <= 7 ? ' urg' : ''}${extra ? ' mais' : ''}" id="${slug(x)}" data-c="${x.cat}" data-o="${x.onde}" data-g="${g}" data-p="${x.prazo ? 1 : 0}" data-v="${x.conf ? 1 : 0}" data-n="${x.prazo ? x.st.n : ''}" data-k="${custoK(x)}" data-b="${esc([x.t, x.org, CAT_EDITAL[x.cat], ONDE_EDITAL[x.onde], x.d].join(' ').toLowerCase())}"`;
+  const dados = (x, g, extra, cls) => `class="${cls}${x.prazo && x.st.n <= 7 ? ' urg' : ''}${extra ? ' mais' : ''}" id="${slug(x)}" data-c="${x.cat}" data-o="${x.onde}" data-g="${g}" data-p="${x.prazo ? 1 : 0}" data-v="${x.conf ? 1 : 0}" data-n="${x.prazo ? x.st.n : ''}" data-k="${custoK(x)}" data-b="${esc([x.t, x.org, CAT_EDITAL[x.cat], PLURAL_EDITAL[x.cat], ONDE_EDITAL[x.onde], lugarE(x), x.d].join(' ').toLowerCase())}"`;
   const emIngles = x => { const t = String(x.t); return !/[ãçõáéíóúâêô]/i.test(t) && (t.match(/\b(the|of|and|for|in|with|residency|open call|program|artist|artists|call)\b/gi) || []).length >= 2; };
   const orgDe = x => x.org ? String(x.org).split(' · ').pop().replace(/\s*\(.*$/, '') : '';
   const botoes = x => `<a class="cd-ab" href="${esc(x.link)}" target="_blank" rel="noopener">Abrir</a>${x.prazo ? `<a class="e2ics" href="${ics(x)}" download="prazo-${slug(x)}.ics">Lembrete</a>` : ''}`;
@@ -761,32 +781,33 @@ function paginaEditais(editais) {
   const lugarE = x => { if (x.cidade) return x.cidade; const o = PAIS[orgDe(x)]; if (o) return o; if (x.onde !== 'exterior') return /Instagram/.test(x.org) || !orgDe(x) ? ONDE_EDITAL[x.onde] : orgDe(x).replace(/^FAAP MAB$/, 'São Paulo, SP'); const p = paisDe(x); if (!p) semLugar.push(x.t + ' ' + x.link); return p || 'Ver na chamada'; };
   const semLugar = [];
   const lembrete = x => x.prazo ? `<a class="e2ics" href="${ics(x)}" download="prazo-${slug(x)}.ics" aria-label="Lembrete no calendário: ${esc(limpaT(x.t))}">Lembrete</a>` : '';
-  const item = g => (x, extra) => { const br = g === 'br' || g === 'pe'; return `<li ${dados(x, g, extra, 'ei')}>
+  const item = g => (x, extra) => { const br = g === 'br'; return `<li ${dados(x, g, extra, 'ei')}${x.comeco ? ' data-s="1"' : ''}>
 <div class="ei-p"><b>${quandoCurto(x)}</b><span>${faltam(x)}</span></div>
 <div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${br && x.comeco ? `<p class="co">${esc(x.comeco)}</p>` : ''}${br && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
 <div class="ei-l">${esc(CAT_EDITAL[x.cat])}<span>${esc(lugarE(x))}</span></div>
-<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}${g === 'pe' ? `<a href="${BR}/editais/#ajuda" data-edital="${esc(limpaT(x.t))}">Quero ajuda</a>` : ''}</div>
+<div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}</div>
 </li>`; };
 
   /* quem cobra do artista não disputa espaço com edital: vai para o fim, numa lista à parte */
   const ordena = (a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || (b.conf - a.conf);
   const vivos = todos.filter(x => x.st.n >= 0 || !x.prazo).sort(ordena);
   const comecar = vivos.filter(x => x.comeco && !pago(x));
-  const noBrasil = vivos.filter(x => !pago(x) && x.onde !== 'exterior' && !x.comeco);
+  const noBrasil = vivos.filter(x => !pago(x) && x.onde !== 'exterior');
   const noExterior = vivos.filter(x => !pago(x) && x.onde === 'exterior');
   const cobram = vivos.filter(pago);
   const secao = (g, titulo, lista, fn, lim) => !lista.length ? '' :
-    `<section class="e2g" data-g="${g}"><h2>${titulo}</h2><ul class="e2 e2-${g}${g === 'br' || g === 'pe' ? ' e2b' : ''}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
+    `<section class="e2g${g === 'br' ? ' on' : ''}" id="l-${g}" data-g="${g}"><h2>${titulo}</h2><ul class="e2 e2-${g}${g === 'br' ? ' e2b' : ''}">\n${lista.map((x, i) => fn(x, i >= lim)).join('\n')}\n</ul>${lista.length > lim ? `<button type="button" class="vmais" data-t="${lista.length}">Ver todos (${lista.length})</button>` : ''}</section>\n`;
   /* a primeira inscrição: o que separar quando o currículo ainda não tem exposição, e quem ajuda */
-  const primeira = `<section class="e1" id="primeira"><h2>Sua primeira inscrição</h2><div class="e1-g">
+  const primeira = `<section class="e1" id="primeira"><h2>Antes de se inscrever.</h2><div class="e1-g">
 <div><h3>Currículo sem exposição</h3><p>Escreva o que você já fez: curso, ateliê, feira, mural, zine, capa de disco. Quem está começando tem currículo curto mesmo.</p></div>
 <div><h3>As fotos contam mais</h3><p>De cinco a oito trabalhos que conversem entre si. Obra inteira, luz de dia, fundo limpo. Em cada uma, título, ano, técnica e medida.</p></div>
 <div><h3>O texto é seu</h3><p>O que você faz, com o quê e por quê, em dez linhas. Leia em voz alta. Onde travar, corte.</p></div>
-</div><div class="e1-a"><p>Travou? Diga qual é o edital e mande o que você tem. A gente olha com você e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.</p><a class="ok" href="${BR}/editais/#ajuda">Quero ajuda</a></div></section>
+</div><div class="e1-b g12"><div><h3>Travou na inscrição?</h3><p>Diga qual é o edital e mande o que você tem. A gente olha e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.</p><a class="nv-k" href="${BR}/editais/#ajuda">Quero ajuda</a></div><div><h3>Falta portfólio?</h3><p>Uma página com o seu nome, com obras, texto e currículo. Dá para mandar o link na inscrição.</p><a class="nv-k" href="${BR}/para-artistas/">Ver como funciona</a></div></div></section>
 `;
-  const corpoLista = secao('pe', 'Nunca expôs? Comece por aqui.', comecar, item('pe'), 6) + primeira + secao('br', 'No Brasil.', noBrasil, item('br'), 12) +
+  const corpoLista = secao('br', 'No Brasil.', noBrasil, item('br'), 40) +
     secao('ex', 'Fora do Brasil.', noExterior, item('ex'), 12) +
-    secao('tx', 'Aqui o artista paga.', cobram, item('tx'), 8);
+    secao('tx', 'Aqui o artista paga.', cobram, item('tx'), 12) + primeira;
+  const abas = [['br', 'No Brasil', noBrasil.length], ['ex', 'Fora do Brasil', noExterior.length], ['pe', 'Para quem nunca expôs', comecar.length], ['tx', 'Com taxa', cobram.length]].filter(a => a[2]);
   if (semLugar.length) console.log('editais sem lugar:\n  ' + semLugar.join('\n  '));
 
   const css = `<style>
@@ -805,22 +826,25 @@ ul.e2 li.mais{display:none}.e2g.aberto li.mais,body.filtrando li.mais{display:gr
 .e1-a{display:flex;align-items:center;justify-content:space-between;gap:24px clamp(24px,3.4vw,64px);margin-top:clamp(34px,3.4vw,60px)}.e1-a p{max-width:44em}.e1-a .ok{flex:none;padding:17px 26px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;letter-spacing:-.02em}body.filtrando .e1{display:none}
 .vmais{display:block;margin:clamp(40px,4vw,70px) 0 0;padding:15px 22px;background:var(--ink);color:var(--paper);font-weight:700;font-size:18px}body.filtrando .vmais{display:none}
 .en{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px clamp(20px,2.4vw,40px);margin-top:clamp(80px,10vw,170px)}.en h2{display:block;margin:0;font-weight:500;text-transform:none;font-size:clamp(26px,2.6vw,42px);line-height:1.1;letter-spacing:-.025em}.en p{margin:0;max-width:38em;font-size:clamp(17px,1.25vw,20px);line-height:1.45;text-wrap:pretty}.en p+p{margin-top:1em}.en a{text-decoration:underline;text-underline-offset:3px}
+/* a lista vem primeiro: uma aba por vez; na busca, todas */
+.ed-n{margin:0;padding:22px 0;border-top:1px solid var(--ink);font-size:var(--nx);line-height:1.3;letter-spacing:-.014em;text-transform:none}.nv .ed-1.ed-1{margin-top:clamp(8px,1.6vw,28px)}.ed-1 .busca{width:100%;margin:20px 0 0;border:0;background:#F1F1F1;padding:13px 14px;font-size:17px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-transform:none}.ed-1 .busca::placeholder{color:#6A6A6A}
+.ed-a{display:flex;flex-wrap:wrap;gap:4px clamp(20px,2.2vw,36px);margin:clamp(34px,3.6vw,60px) 0 18px}.ed-a button{border:0;background:none;padding:6px 0;color:#6E6E6E;font:inherit;font-weight:600;font-size:var(--nx);line-height:1.2;letter-spacing:-.02em;text-transform:none;cursor:pointer}.ed-a button:hover,.ed-a [aria-pressed=true]{color:var(--ink)}.ed-a [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.28em}.ed-a sup{font-size:.55em;font-weight:500;margin-left:.3em;vertical-align:.62em;line-height:0}.filtrando .ed-a button{color:#6E6E6E;text-decoration:none}
+.e2g{display:none}.e2g.on{display:block}.e2g.e2g.e2g{margin-top:0}.e2g.e2g>h2{display:none}.filtrando .e2g.e2g>h2{display:block;margin:44px 0 16px;font-size:var(--nx);font-weight:600;letter-spacing:-.02em}
+.e1-b{margin-top:clamp(44px,5vw,88px);border-top:1px solid var(--ink);padding-top:22px}.e1-b.g12>:first-child{grid-column:1/7}.e1-b p{max-width:32em}.e1-b .nv-k{margin-top:14px;font-size:17px}
 /* régua nova: título grande, coluna 8, um fio por chamada */
 .e2g.e2g>h2,.e1.e1 h2{font-weight:800;font-size:var(--nt);line-height:.98;letter-spacing:-.038em;text-wrap:balance;max-width:11em}.e2g.e2g,.e1.e1{margin-top:var(--np)}ul.e2.e2{gap:0}
 li.ei.ei{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 20px;padding:18px 0 22px;border-top:1px solid var(--ink);font-size:16px;line-height:1.4;letter-spacing:0}
 li.ei .ei-t{grid-column:1/8;grid-row:1/3}li.ei .ei-p{grid-column:8/10;grid-row:1}li.ei .ei-l{grid-column:10/13;grid-row:1}li.ei .ei-c{grid-column:10/13;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 20px;margin:4px 0 0}li.ei .ei-c a{margin:0}
 .ei-p.ei-p b{font-weight:700}.ei-p.ei-p span,.ei-l.ei-l span{display:block;margin:0}.e2 .ei-t.ei-t>a{font-size:var(--nx);line-height:1.18;letter-spacing:-.02em}.ei-t.ei-t p{margin-top:8px;font-size:16px;line-height:1.42;max-width:62ch}
-.ef.ef{margin-top:clamp(36px,4vw,64px)}
 @media(max-width:800px){.eh{grid-template-columns:minmax(0,1fr)}.ef .busca{order:0;width:100%}.ef>div{gap:2px 20px}li.ei{grid-template-columns:minmax(0,1fr);gap:5px}.e2b .ei-p span{display:inline;margin-left:.6em}.ei-l span{display:inline;margin-left:.6em}.e2b .ei-t a{font-size:28px}.e2-ex .ei-t a,.e2-tx .ei-t a{font-size:20px;line-height:1.15;letter-spacing:-.03em}.e2-ex li.ei,.e2-tx li.ei{padding:15px 0;grid-template-columns:minmax(0,1fr)}.ei-c{display:flex;gap:20px}.e2-ex .ei-c,.e2-tx .ei-c{justify-content:flex-start;gap:20px}.e2-ex .ei-c a,.e2-tx .ei-c a{margin:0}.ei-t p{margin-top:8px}.en,.e1-g{grid-template-columns:minmax(0,1fr)}.e1-a{display:block}.e1-a .ok{display:block;margin-top:22px;text-align:center}.e2-pe .ei-c{display:flex;flex-wrap:wrap;gap:4px 20px}li.ei.ei{display:block;padding:16px 0 20px}li.ei .ei-p{margin-top:12px}li.ei .ei-p span,li.ei .ei-l span{display:inline!important;margin-left:.5em!important}li.ei .ei-c{margin-top:6px}ul.e2 li.ei.mais{display:none}.e2g.aberto li.ei.mais,body.filtrando li.ei.mais{display:block}}
 </style>`;
 
   const corpo = `${css}
-<div class="nv"><section class="g12 nv-1"><h1>${abertos.length} chamadas abertas para artistas.</h1><div class="nv-x"><p>Na ordem do prazo, com o link de quem abriu. Todo dia a gente confere se a página ainda está no ar.</p></div></section></div>
-<div class="ef">
-<input class="busca" id="q" type="search" placeholder="Buscar edital ou organizador" autocomplete="off">
-<div id="fc"><button type="button" class="chip on" data-c="all">Todos</button>${Object.keys(CAT_EDITAL).map(c => `<button type="button" class="chip" data-c="${c}">${PLURAL_EDITAL[c]}</button>`).join('')}</div>
-</div>
+<div class="nv"><section class="g12 nv-1 ed-1"><h1>${abertos.length} chamadas abertas para artistas.</h1><div class="nv-x"><p>Na ordem do prazo, com o link de quem abriu.</p><input class="busca" id="q" type="search" placeholder="Buscar edital, cidade ou tipo" aria-label="Buscar edital, cidade ou tipo" autocomplete="off"></div></section></div>
+<div class="ed-a" id="fc">${abas.map(([k, t, n], i) => `<button type="button" data-g="${k}" aria-pressed="${!i}">${t}<sup>${n}</sup></button>`).join('')}</div>
 <div class="cont" id="cont" aria-live="polite"></div>
+<p class="ed-n" id="nada" hidden>Nada com esse nome. Tente a cidade, o país ou o tipo.</p>
+<noscript><style>.e2g.e2g{display:block}ul.e2 li.mais{display:grid}</style></noscript>
 ${todos.length ? corpoLista : '<p class="txt">Nenhuma oportunidade aberta no momento.</p>'}
 
 <section class="en" id="outras"><h2>De onde vem</h2><div>
@@ -829,23 +853,22 @@ ${todos.length ? corpoLista : '<p class="txt">Nenhuma oportunidade aberta no mom
 
   const scripts = `<script>
 (function(){
-var st={c:'all',q:''},lis=[].slice.call(document.querySelectorAll('ul.e2 li'));
+var aba='br',q='',S=[].slice.call(document.querySelectorAll('.e2g')),lis=[].slice.call(document.querySelectorAll('ul.e2 li')),B=[].slice.call(document.querySelectorAll('#fc button')),cont=document.getElementById('cont');
+function limpo(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+lis.forEach(function(li){li.b=limpo(li.dataset.b)});
 function ap(){
-  var n=0,filtrando=st.c!=='all'||st.q;
-  document.body.classList.toggle('filtrando',!!filtrando);
-  lis.forEach(function(li){
-    var d=li.dataset,ok=(st.c==='all'||d.c===st.c)&&(!st.q||d.b.indexOf(st.q)>-1);
-    li.style.display=ok?'':'none';if(ok)n++;
-  });
-  [].forEach.call(document.querySelectorAll('section.e2g'),function(s){var v=[].some.call(s.querySelectorAll('li'),function(li){return li.style.display!=='none'});s.style.display=v?'':'none';});
-  document.getElementById('cont').innerHTML=n+(n===1?' chamada aberta':' chamadas abertas');
+  var n=0,ps=q.split(/\s+/).filter(Boolean);document.body.classList.toggle('filtrando',!!q);
+  lis.forEach(function(li){var ok=q?ps.every(function(p){return li.b.indexOf(p)>-1}):aba==='pe'?!!li.dataset.s:li.dataset.g===aba;li.style.display=ok?'':'none';if(ok)n++});
+  S.forEach(function(s){s.classList.toggle('on',q?[].some.call(s.querySelectorAll('li'),function(li){return li.style.display!=='none'}):s.dataset.g===(aba==='pe'?'br':aba))});
+  B.forEach(function(b){b.setAttribute('aria-pressed',!q&&b.dataset.g===aba)});
+  document.getElementById('nada').hidden=!!n;cont.innerHTML=n+(n===1?' chamada aberta':' chamadas abertas');
 }
-document.getElementById('fc').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st.c=b.dataset.c;ap();});
-document.getElementById('q').addEventListener('input',function(){st.q=this.value.toLowerCase().trim();ap();});
-[].forEach.call(document.querySelectorAll('.vmais'),function(b){b.addEventListener('click',function(){var s=b.closest('section');var a=s.classList.toggle('aberto');b.textContent=a?'Ver menos':'Ver todos ('+b.dataset.t+')';});});
-function abreAlvo(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.classList.contains('mais')){t.closest('section').classList.add('aberto');t.scrollIntoView();}}
-window.addEventListener('hashchange',abreAlvo);abreAlvo();
-ap();
+document.getElementById('fc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;aba=b.dataset.g;q='';document.getElementById('q').value='';ap()});
+document.getElementById('q').addEventListener('input',function(){q=limpo(this.value.toLowerCase().trim());ap()});
+[].forEach.call(document.querySelectorAll('.vmais'),function(b){b.addEventListener('click',function(){var s=b.closest('section');var a=s.classList.toggle('aberto');b.textContent=a?'Ver menos':'Ver todos ('+b.dataset.t+')'})});
+/* link direto para uma chamada abre a aba dela */
+function abreAlvo(){var t=location.hash&&document.getElementById(location.hash.slice(1));if(!t||!t.matches('li.ei'))return;aba=t.dataset.g;q='';ap();if(t.classList.contains('mais'))t.closest('section').classList.add('aberto');t.scrollIntoView()}
+window.addEventListener('hashchange',abreAlvo);ap();abreAlvo();
 })();
 </script>`;
 
@@ -1067,6 +1090,11 @@ function main() {
   /* lista que o aviso por e-mail consulta: mostras em cartaz e futuras de cada artista */
   { const ag = {}; Object.keys(todos).forEach(k => { ag[k] = { n: todos[k].nome, m: todos[k].mostras.map(i => porId[i]).filter(e => e && estado(e).k !== 'off').map(e => ({ id: e.id, t: titCurto(e), v: e.v, c: cidadeDe(e), ini: e.ini || '', fim: e.fim || '', u: linkMostra(e) })) }; });
     fs.mkdirSync(path.join(RAIZ, 'br'), { recursive: true }); fs.writeFileSync(path.join(RAIZ, 'br', 'agenda.json'), JSON.stringify(ag)); }
+  /* nomes para "ache o seu nome": artistas e casas do Brasil todo, com o endereço da página de cada um */
+  { const no = n => /^(coletiva|outros|varios|vários|artistas)$/i.test(n), hoje1 = e => e && estado(e).k === 'on', at = new Set(acervo.atuais);
+    const a = Object.entries(todos).filter(([, x]) => !no(x.nome)).map(([k, x]) => [x.nome, urlArt(k), (BASE_ART[k] || {}).nasc || (INFO_ART[k] || {}).nasc || '', x.mostras.length]);
+    const g = [...DATA.venues.map(v => [v.name, `${SITE}/casa/${slug(v.name)}.html`, 'São Paulo', acervo.expos.filter(e => e.v === v.name && at.has(e.id) && hoje1(e)).length]), ...require('./brasil.js').casas().map(v => [v.name, `${SITE}/casa/${v.br.id}.html`, v.br.cid, fora.filter(e => e.casa === v.br.id && hoje1(e)).length])];
+    fs.writeFileSync(path.join(RAIZ, 'br', 'nomes.json'), JSON.stringify({ a, g })); }
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(acervo.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(todos, nacional));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
