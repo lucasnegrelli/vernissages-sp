@@ -655,10 +655,6 @@
   "f": "#8c745b",
   "t": "#000000"
  },
- "casa:sesc-santana": {
-  "f": "#769a9e",
-  "t": "#0a0a0a"
- },
  "memorias-uchinanchu--sesc-casa-verde": {
   "f": "#4a9bfa",
   "t": "#0a0a0a"
@@ -1662,6 +1658,22 @@
  "br--restos-das-alegorias-do-carnaval-cabecas-vao-rolar--camera": {
   "f": "#76b5e8",
   "t": "#632826"
+ },
+ "glitch-giulia-puntel--sardenberg": {
+  "f": "#82c48f",
+  "t": "#0a0a0a"
+ },
+ "trocas-e-olhares-2--sesc-santana": {
+  "f": "#192f03",
+  "t": "#ba9163"
+ },
+ "balcao-de-mulheres-pinky-wainer--sardenberg": {
+  "f": "#ac8178",
+  "t": "#0a0a0a"
+ },
+ "br--a-forca-do-dialogo-nuno-ramos-e-marcos-amaro--fama": {
+  "f": "#443f1e",
+  "t": "#dfa77f"
  },
  "br--arte-em-movimento--missc": {
   "f": "#9e794b",
