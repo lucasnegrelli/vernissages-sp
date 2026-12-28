@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acervo de exposições em São Paulo | Vernissages SP</title>
-<meta name="description" content="Arquivo histórico com 315 exposições de galerias e museus de São Paulo: título, artistas, espaço, bairro e período.">
+<meta name="description" content="Arquivo histórico com 314 exposições de galerias e museus de São Paulo: título, artistas, espaço, bairro e período.">
 <link rel="canonical" href="https://vernissagessp.com.br/arquivo.html">
 <link rel="alternate" hreflang="pt-BR" href="https://vernissagessp.com.br/arquivo.html">
 <link rel="alternate" hreflang="en" href="https://vernissagessp.com.br/en/arquivo.html">
 <link rel="alternate" hreflang="es" href="https://vernissagessp.com.br/es/arquivo.html">
 <link rel="alternate" hreflang="x-default" href="https://vernissagessp.com.br/arquivo.html">
 <meta property="og:title" content="Acervo de exposições em São Paulo | Vernissages SP">
-<meta property="og:description" content="Arquivo histórico com 315 exposições de galerias e museus de São Paulo: título, artistas, espaço, bairro e período.">
+<meta property="og:description" content="Arquivo histórico com 314 exposições de galerias e museus de São Paulo: título, artistas, espaço, bairro e período.">
 <meta property="og:url" content="https://vernissagessp.com.br/arquivo.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vernissagessp.com.br/img/og/acervo.jpg?v=a9af851a">
@@ -786,20 +786,12 @@ select.sel{border:0;font-size:15px;font-weight:500;letter-spacing:-.01em;text-tr
 <div class="l3"><a href="https://vernissagessp.com.br/casa/galeria-vermelho.html">Galeria Vermelho</a><br>Até 30 de janeiro de 2027</div>
 </div>
 </li>
-<li class="on" data-s="on" data-y="2026" data-v="choque-cultural" data-b="zona serigráfica cristiano kana choque cultural jardim paulista">
-<a class="thl" href="https://vernissagessp.com.br/m/zona-serigrafica--choque-cultural.html"><div class="rc th" data-u="https://vernissagessp.com.br/img/p/zona-serigrafica-choque-cultural.jpg.webp"><img src="https://vernissagessp.com.br/img/p/zona-serigrafica-choque-cultural.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div></a>
+<li class="on" data-s="on" data-y="2026" data-v="choque-cultural a7ma-galeria" data-b="zona serigráfica cristiano kana choque cultural × a7ma galeria jardim paulista e vila madalena">
+<a class="thl" href="https://vernissagessp.com.br/m/zona-serigrafica.html"><div class="rc th" data-u="https://vernissagessp.com.br/img/p/zona-serigrafica-choque-cultural.jpg.webp"><img src="https://vernissagessp.com.br/img/p/zona-serigrafica-choque-cultural.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div></a>
 <div class="tx">
-<a class="t" href="https://vernissagessp.com.br/m/zona-serigrafica--choque-cultural.html">Zona Serigráfica</a>
+<a class="t" href="https://vernissagessp.com.br/m/zona-serigrafica.html">Zona Serigráfica</a>
 <div class="l2">Cristiano Kana</div>
-<div class="l3"><a href="https://vernissagessp.com.br/casa/choque-cultural.html">Choque Cultural</a><br>Em cartaz</div>
-</div>
-</li>
-<li class="on" data-s="on" data-y="2026" data-v="a7ma-galeria" data-b="zona serigráfica cristiano kana a7ma galeria vila madalena">
-<a class="thl" href="https://vernissagessp.com.br/m/zona-serigrafica--a7ma-galeria.html"><div class="rc th" data-u="https://vernissagessp.com.br/img/p/zona-serigrafica-prozak-a7ma-galeria.webp.webp"><img src="https://vernissagessp.com.br/img/p/zona-serigrafica-prozak-a7ma-galeria.webp.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div></a>
-<div class="tx">
-<a class="t" href="https://vernissagessp.com.br/m/zona-serigrafica--a7ma-galeria.html">Zona Serigráfica</a>
-<div class="l2">Cristiano Kana</div>
-<div class="l3"><a href="https://vernissagessp.com.br/casa/a7ma-galeria.html">A7MA Galeria</a><br>Em cartaz</div>
+<div class="l3"><a href="https://vernissagessp.com.br/casa/choque-cultural.html">Choque Cultural</a> × <a href="https://vernissagessp.com.br/casa/a7ma-galeria.html">A7MA Galeria</a><br>Em cartaz</div>
 </div>
 </li>
 <li class="on" data-s="on" data-y="2026" data-v="casa-atelie-tomie-ohtake" data-b="espelho d’água papelaria casa-ateliê tomie ohtake campo belo">
@@ -3303,7 +3295,7 @@ function ap(mais){
   var n=0;lim=mais===true?lim+48:48;
   lis.forEach(function(li){
     /* sem busca, só o que já passou; buscando ou escolhendo um espaço, tudo */
-    var ok=(st.q||st.v!=='all'||li.dataset.s==='off')&&(st.y==='all'||li.dataset.y===st.y)&&(st.v==='all'||li.dataset.v===st.v)&&(!st.q||li.dataset.b.indexOf(st.q)>-1);
+    var ok=(st.q||st.v!=='all'||li.dataset.s==='off')&&(st.y==='all'||li.dataset.y===st.y)&&(st.v==='all'||li.dataset.v.split(' ').indexOf(st.v)>-1)&&(!st.q||li.dataset.b.indexOf(st.q)>-1);
     if(ok)n++;li.style.display=ok&&n<=lim?'':'none';
   });
   document.getElementById('mais').hidden=n<=lim;

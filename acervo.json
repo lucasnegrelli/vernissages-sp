@@ -5029,7 +5029,7 @@
    "v": "Choque Cultural",
    "ini": "2026-11-28",
    "fim": null,
-   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a A7MA. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
+   "d": "Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",
    "img": "img/zona-serigrafica-choque-cultural.jpg",
    "cred": "Cortesia Choque Cultural",
    "bairro": "Jardim Paulista",
@@ -5039,7 +5039,8 @@
    "site": "http://choquecultural.com.br",
    "ig": "choquecultural",
    "visto": "2026-12-28",
-   "primeiroRegistro": "2026-12-23"
+   "primeiroRegistro": "2026-12-23",
+   "junto": "zona-serigrafica"
   },
   {
    "id": "rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia",
@@ -5713,9 +5714,9 @@
    "v": "A7MA Galeria",
    "ini": "2026-11-28",
    "fim": null,
-   "d": "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a Choque Cultural. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado.",
-   "img": "img/zona-serigrafica-prozak-a7ma-galeria.webp",
-   "cred": "Prozak, serigrafia, 2012. Impressão Fullhouse. Cortesia A7MA Galeria",
+   "d": "Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",
+   "img": "img/zona-serigrafica-choque-cultural.jpg",
+   "cred": "Cortesia Choque Cultural",
    "bairro": "Vila Madalena",
    "zona": "Oeste",
    "addr": "R. Medeiros de Albuquerque, 250",
@@ -5723,7 +5724,8 @@
    "site": "https://a7ma.com.br",
    "ig": "a7magaleria",
    "visto": "2026-12-28",
-   "primeiroRegistro": "2026-12-23"
+   "primeiroRegistro": "2026-12-23",
+   "junto": "zona-serigrafica"
   },
   {
    "id": "house-of-avaf--centro-cultural-sesi-itaquera",
