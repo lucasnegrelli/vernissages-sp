@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissages.com.br/menu.css"><link rel="stylesheet" href="https://vernissages.com.br/artistas/base.css?475b9cb3">
+<link rel="stylesheet" href="https://vernissages.com.br/menu.css"><link rel="stylesheet" href="https://vernissages.com.br/artistas/base.css?0fcef998">
 <script>window.goatcounter={path:function(p){return '/br'+p}}</script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
@@ -57,7 +57,7 @@
 <section class="mc">
 <h2 style="--l:23"><a href="https://vernissages.com.br/belo-horizonte/museu-minas-gerais-vale/">Museu Minas Gerais Vale</a></h2>
 <div class="mc-i"><p>Outras exposições na casa</p><a class="mc-v" href="https://vernissages.com.br/belo-horizonte/museu-minas-gerais-vale/">Ver a casa</a></div>
-<div class="cz-r"><a href="https://vernissages.com.br/belo-horizonte/museu-minas-gerais-vale/o-que-se-abre-por-dentro/"><div class="rc" data-u="https://vernissages.com.br/img/o-que-se-abre-por-dentro-mmgv-p.webp"><img src="https://vernissages.com.br/img/o-que-se-abre-por-dentro-mmgv-p.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>O que se abre por dentro</b><em>Thatiane Mendes, Pedro Milagres, Sarah Coeli</em><span>Até 9 de dezembro de 2027</span></a></div>
+<div class="cz-r um"><a href="https://vernissages.com.br/belo-horizonte/museu-minas-gerais-vale/o-que-se-abre-por-dentro/"><div class="rc" data-u="https://vernissages.com.br/img/o-que-se-abre-por-dentro-mmgv-p.webp"><img src="https://vernissages.com.br/img/o-que-se-abre-por-dentro-mmgv-p.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>O que se abre por dentro</b><em>Thatiane Mendes, Pedro Milagres, Sarah Coeli</em><span>Até 9 de dezembro de 2027</span></a></div>
 
 </section>
 </article>
@@ -337,6 +337,34 @@ VSPrc();
 })();
 </script>
 <script>
+(function(){
+var A=document.querySelector('.mx.xx'),R=document.querySelector('.mc .cz-r');if(A&&A.querySelector('.mx-x'))A=null;
+var Z=document.querySelector('.mx.so h1');
+/* artigo e preposição não ficam sozinhos numa linha */
+[].forEach.call(document.querySelectorAll('.mx h1'),function(h){var w=document.createTreeWalker(h,4),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/(^|\s)([a-zà-ú]{1,3}) (?=\S)/g,'$1$2 ')});
+function solto(){Z.style.fontSize='';if(innerWidth<801)return;var W=Z.clientWidth,f=Math.min(W*.155,innerHeight*.3);Z.style.whiteSpace='nowrap';for(;f>60;f-=3){Z.style.fontSize=f+'px';if(Z.scrollWidth<=W+1)break}Z.style.whiteSpace='';if(f<Math.min(W*.075,110))Z.style.fontSize=''}
+function coluna(){
+  var h=A.querySelector('h1'),t=A.querySelector('.mx-t'),ca=A.querySelector('.ca');[h,A,ca].forEach(function(x){x.removeAttribute('style')});if(innerWidth<801)return;
+  var H=innerHeight-62,W=h.clientWidth,topo=A.getBoundingClientRect().top,max=Math.min(innerHeight*.25,W*.4,230);
+  A.style.minHeight='0';ca.style.height='0';ca.style.minHeight='0';
+  function alto(){return t.getBoundingClientRect().bottom-topo}
+  var f=max;for(;f>30;f-=2){h.style.fontSize=f+'px';if(h.scrollWidth<=W+1&&alto()<=H)break}
+  /* 40px de respiro entre o título e o resto; menos que isso a foto fica rasa demais */
+  var L=Math.min(H,Math.max(alto()+40,ca.clientWidth*.56));A.style.minHeight='';ca.style.height=L+'px';
+}
+function fileira(){
+  var l=[].slice.call(R.children),im=[],fixo=0,g=parseFloat(getComputedStyle(R).columnGap)||20,W=R.parentNode.clientWidth-2*parseFloat(getComputedStyle(R.parentNode).paddingLeft);
+  l.forEach(function(a){var r=a.querySelector('.rc');if(r)r.style.width=r.style.height=''});if(innerWidth<801||l.length===1)return;
+  l.forEach(function(a){var r=a.querySelector('.rc');if(r)im.push([r,parseFloat(getComputedStyle(r).getPropertyValue('--ar'))||.8]);else fixo+=a.offsetWidth});
+  if(!im.length)return;var s=im.reduce(function(n,x){return n+x[1]},0),larg=W-fixo-g*(l.length-1),h=im[0][0].clientHeight;if(s*h>=larg)return;
+  var alt=Math.min(larg/s,innerHeight*.6);im.forEach(function(x){x[0].style.width=Math.floor(larg*x[1]/s)+'px';x[0].style.height=alt+'px'});
+}
+function f(){if(A)coluna();if(Z)solto();if(R)fileira()}
+f();addEventListener('resize',f);
+/* a proporção de cada foto só se sabe quando ela chega */
+if(R)R.addEventListener('load',function(){setTimeout(fileira,60)},true);document.fonts&&document.fonts.ready.then(f);
+})();
+</script><script>
 (function(){
 /* foto pequena não estica: o quadro encolhe até 1,2 vez o tamanho dela */
 var u=document.querySelector('.ca.u img'); function cabe(){ if(u.naturalWidth&&innerWidth>800){ u.style.maxWidth=u.naturalWidth*1.2+'px'; u.style.maxHeight=u.naturalHeight*1.2+'px'; } } if(u){ if(u.complete)cabe(); else u.addEventListener('load',cabe); }
