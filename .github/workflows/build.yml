@@ -6,6 +6,8 @@ on:
       - 'dados.js'
       - 'gerar.js'
       - 'site.js'
+      - 'menu.css'
+      - 'menu.js'
       - 'cartoes.js'
       - 'index.html'
       - 'traduzir.js'
