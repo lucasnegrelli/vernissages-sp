@@ -24,28 +24,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissages.com.br/artistas/base.css?c9d248d0">
+<link rel="stylesheet" href="https://vernissages.com.br/menu.css"><link rel="stylesheet" href="https://vernissages.com.br/artistas/base.css?c9d248d0">
 <script>window.goatcounter={path:function(p){return '/br'+p}}</script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
+<script defer src="https://vernissages.com.br/menu.js"></script>
 <script defer src="https://vernissagessp.com.br/logo.js"></script>
 <script defer src="https://vernissagessp.com.br/envio.js"></script>
 <script defer src="https://vernissagessp.com.br/divulgue.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ArtGallery","name":"Galeria Movimento","url":"https://vernissages.com.br/rio-de-janeiro/galeria-movimento/","address":{"@type":"PostalAddress","streetAddress":"Rua dos Oitis, 15","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},"geo":{"@type":"GeoCoordinates","latitude":-22.97438,"longitude":-43.22849},"sameAs":["https://www.instagram.com/galeriamovimento"]}</script>
-<style>@media(max-width:800px){.topo nav a[href*="/para-artistas/"]{display:none}html[lang=es] .topo nav a:nth-child(2){display:inline}html[lang=es] .topo nav{gap:8px!important}.topo nav a{font-size:13px}html[lang=es] .topo nav a{font-size:12px}}</style>
 </head>
 <body>
-<header class="topo">
-<a class="logo" href="https://vernissages.com.br/">Vernissages</a>
-<nav aria-label="Principal">
-<a href="https://vernissages.com.br/#cidades">Cidades</a>
-<a href="https://vernissages.com.br/artistas/">Artistas</a>
-<a href="https://vernissages.com.br/editais/">Editais</a>
-<a href="https://vernissages.com.br/para-galerias/">Para galerias</a>
-<a href="https://vernissages.com.br/para-artistas/">Para artistas</a>
-<a class="cta" data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a>
-</nav>
-<span class="lg ab" role="group" aria-label="Língua"><a href="https://vernissages.com.br/rio-de-janeiro/galeria-movimento/" hreflang="pt-BR" lang="pt" title="Português" aria-current="true">PT</a><a href="https://vernissages.com.br/en/rio-de-janeiro/galeria-movimento/" hreflang="en" lang="en" title="English">EN</a><a href="https://vernissages.com.br/es/rio-de-janeiro/galeria-movimento/" hreflang="es" lang="es" title="Español">ES</a></span></header>
+<header class="topo mg">
+<div class="m1"><a class="logo" href="https://vernissages.com.br/">Vernissages</a><nav aria-label="Agenda"><a data-cidade data-aqui href="https://vernissages.com.br/rio-de-janeiro/" aria-current="true">Rio de Janeiro</a><a href="https://vernissages.com.br/#cidades">Cidades</a><a href="https://vernissages.com.br/artistas/">Artistas</a><a href="https://vernissages.com.br/editais/">Editais</a></nav></div>
+<div class="m2"><nav aria-label="Serviços"><a href="https://vernissages.com.br/para-galerias/">Para galerias</a><a href="https://vernissages.com.br/para-artistas/">Para artistas</a><a data-act="form" href="https://vernissagessp.com.br/#divulgue">Divulgue</a></nav><span class="lg ab" role="group" aria-label="Língua"><a href="https://vernissages.com.br/rio-de-janeiro/galeria-movimento/" hreflang="pt-BR" lang="pt" title="Português" aria-current="true">PT</a><a href="https://vernissages.com.br/en/rio-de-janeiro/galeria-movimento/" hreflang="en" lang="en" title="English">EN</a><a href="https://vernissages.com.br/es/rio-de-janeiro/galeria-movimento/" hreflang="es" lang="es" title="Español">ES</a></span></div><button type="button" class="mb">Menu</button></header>
 <main class="wrap wide">
 <div class="cz">
 <h1 aria-label="Galeria Movimento">Galeria Movimento</h1>
@@ -115,7 +107,7 @@
 })();
 
 /* língua, no celular: tocar na atual abre as outras */
-(function(){var g=document.querySelector('.lg.ab');if(!g)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lg.ab a[aria-current]');if(a)e.preventDefault();g.classList.toggle('on',!!a&&innerWidth<=800&&!g.classList.contains('on'))})})();
+
 (function(){
 /* recorte.js — acha a caixa da obra numa foto de divulgação (09/11/2026).
 

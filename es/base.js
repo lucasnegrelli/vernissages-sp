@@ -38,7 +38,7 @@
 })();
 
 /* língua, no celular: tocar na atual abre as outras */
-(function(){var g=document.querySelector('.lg.ab');if(!g)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lg.ab a[aria-current]');if(a)e.preventDefault();g.classList.toggle('on',!!a&&innerWidth<=800&&!g.classList.contains('on'))})})();
+
 (function(){
 /* recorte.js — acha a caixa da obra numa foto de divulgação (09/11/2026).
 

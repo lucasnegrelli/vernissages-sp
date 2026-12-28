@@ -1223,6 +1223,10 @@
   "f": "#a87a97",
   "t": "#001338"
  },
+ "br--memorias-na-jangada--misce": {
+  "f": "#0076cc",
+  "t": "#ffffff"
+ },
  "br--o-feitico-das-imagens-200-anos-da-fotografia--misce": {
   "f": "#000042",
   "t": "#5082da"
@@ -1275,49 +1279,77 @@
   "f": "#005e42",
   "t": "#fbc878"
  },
- "br--nacao-ile--ccbbba": {
-  "f": "#070707",
-  "t": "#ffffff"
- },
- "br--sou-o-outro-do-outro--tncs": {
-  "f": "#95acbc",
-  "t": "#0a0a0a"
- },
- "br--miragem--funesc": {
-  "f": "#f1d5aa",
-  "t": "#0a0a0a"
- },
  "br--nosso-norte-e-o-sul--macnit": {
   "f": "#816a58",
   "t": "#ffffff"
  },
- "br--da-pele-a-terra-percursos-de-pousos-e-riscos--missc": {
-  "f": "#302611",
+ "br--guerra--macnit": {
+  "f": "#520721",
   "t": "#ffffff"
  },
- "br--projeto-parquinho--mamrio": {
-  "f": "#170100",
-  "t": "#ffffff"
- },
- "br--oriki-de-instrucao-como-falar-com-a-natureza--misce": {
-  "f": "#9daf8d",
-  "t": "#0a0a0a"
- },
- "br--4-bienal-black-brazil-art--mamam": {
-  "f": "#6c3c1b",
-  "t": "#ffffff"
- },
- "br--memorias-na-jangada--misce": {
-  "f": "#0076cc",
-  "t": "#ffffff"
+ "br--arte-e-uma-tecnica-de-sobrevivencia--macnit": {
+  "f": "#7461ea",
+  "t": "#000000"
  },
  "br--criatura-veludo-o-jogo-do-corpo-valioso--refresco": {
   "f": "#9e4745",
   "t": "#ffffff"
  },
+ "br--novos-barrocos-forma-e-cicatriz--flexa": {
+  "f": "#c7ac67",
+  "t": "#770b00"
+ },
+ "br--vestigios-da-paisagem--forte": {
+  "f": "#cf908a",
+  "t": "#0a0a0a"
+ },
+ "br--7-ervas--muhcab": {
+  "f": "#1a5e00",
+  "t": "#fdc77c"
+ },
+ "br--gestos-cotidianos--sesctijuca": {
+  "f": "#4f3c55",
+  "t": "#e7ae83"
+ },
+ "br--borda--movimento": {
+  "f": "#010085",
+  "t": "#ff574f"
+ },
+ "br--projeto-maravilha--bosque": {
+  "f": "#fe9c6c",
+  "t": "#692c20"
+ },
+ "br--36-bienal-de-sao-paulo--cais": {
+  "f": "#a76631",
+  "t": "#000000"
+ },
+ "br--da-pele-a-terra-percursos-de-pousos-e-riscos--missc": {
+  "f": "#302611",
+  "t": "#ffffff"
+ },
+ "br--entre-o-instante-e-a-eternidade--mhsc": {
+  "f": "#dbcb37",
+  "t": "#0a4f86"
+ },
+ "br--nacao-ile--ccbbba": {
+  "f": "#070707",
+  "t": "#ffffff"
+ },
+ "br--atlantico-sertao--mabba": {
+  "f": "#fda28c",
+  "t": "#004c34"
+ },
+ "br--natal-arte-2026--gravura": {
+  "f": "#64a05b",
+  "t": "#401400"
+ },
  "br--entretempos--ocre": {
   "f": "#e0aa72",
   "t": "#0a0a0a"
+ },
+ "br--ancestralidade-em-movimento--musecom": {
+  "f": "#864428",
+  "t": "#ffffff"
  },
  "br--leca-sementes--mon": {
   "f": "#4c3820",
@@ -1327,53 +1359,49 @@
   "f": "#8f6001",
   "t": "#ffffff"
  },
- "br--guerra--macnit": {
-  "f": "#520721",
-  "t": "#ffffff"
- },
- "br--vestigios-da-paisagem--forte": {
-  "f": "#cf908a",
+ "br--sou-o-outro-do-outro--tncs": {
+  "f": "#95acbc",
   "t": "#0a0a0a"
  },
- "br--projeto-maravilha--bosque": {
-  "f": "#fe9c6c",
-  "t": "#692c20"
+ "br--arte-em-grandes-formatos--inima": {
+  "f": "#f28d43",
+  "t": "#0a0a0a"
  },
- "br--paisagem-mero-artificio--casavidro": {
-  "f": "#975f3f",
+ "br--geometrias-do-olhar--inima": {
+  "f": "#007784",
   "t": "#ffffff"
  },
- "br--autorretrato--guarnierirp": {
-  "f": "#0f6dac",
+ "br--4-bienal-black-brazil-art--mamam": {
+  "f": "#6c3c1b",
   "t": "#ffffff"
  },
- "br--36-bienal-de-sao-paulo--cais": {
-  "f": "#a76631",
-  "t": "#000000"
+ "br--miragem--funesc": {
+  "f": "#f1d5aa",
+  "t": "#0a0a0a"
  },
- "br--atlantico-sertao--mabba": {
-  "f": "#fda28c",
-  "t": "#004c34"
+ "br--mato-ou-morro--guizzo": {
+  "f": "#fdce96",
+  "t": "#873415"
  },
  "br--ordenar-para-desordenar--danint": {
   "f": "#30537c",
   "t": "#ffc74d"
  },
- "br--a-luz-a-poesia-do-encontro--maccg": {
-  "f": "#01625b",
-  "t": "#ffffff"
+ "br--a-pintura-intempestiva-de-egas-francisco--convivencia": {
+  "f": "#d68f60",
+  "t": "#52201a"
  },
- "br--novos-barrocos-forma-e-cicatriz--flexa": {
-  "f": "#c7ac67",
-  "t": "#770b00"
- },
- "br--gestos-cotidianos--sesctijuca": {
-  "f": "#4f3c55",
-  "t": "#e7ae83"
+ "br--brasil-terra-indigena--mmgv": {
+  "f": "#96200c",
+  "t": "#edc56f"
  },
  "br--o-que-se-abre-por-dentro--mmgv": {
   "f": "#999763",
   "t": "#0a0a0a"
+ },
+ "br--paisagem-mero-artificio--casavidro": {
+  "f": "#975f3f",
+  "t": "#ffffff"
  },
  "br--picasso-a-construcao-de-um-genio--vao": {
   "f": "#02303c",
@@ -1383,48 +1411,20 @@
   "f": "#b27833",
   "t": "#0a0a0a"
  },
- "br--entre-o-instante-e-a-eternidade--mhsc": {
-  "f": "#dbcb37",
-  "t": "#0a4f86"
- },
- "br--arte-e-uma-tecnica-de-sobrevivencia--macnit": {
-  "f": "#7461ea",
-  "t": "#000000"
- },
- "br--ancestralidade-em-movimento--musecom": {
-  "f": "#864428",
+ "br--autorretrato--guarnierirp": {
+  "f": "#0f6dac",
   "t": "#ffffff"
  },
- "br--arte-em-grandes-formatos--inima": {
-  "f": "#f28d43",
+ "br--a-luz-a-poesia-do-encontro--maccg": {
+  "f": "#01625b",
+  "t": "#ffffff"
+ },
+ "br--projeto-parquinho--mamrio": {
+  "f": "#170100",
+  "t": "#ffffff"
+ },
+ "br--oriki-de-instrucao-como-falar-com-a-natureza--misce": {
+  "f": "#9daf8d",
   "t": "#0a0a0a"
- },
- "br--mato-ou-morro--guizzo": {
-  "f": "#fdce96",
-  "t": "#873415"
- },
- "br--a-pintura-intempestiva-de-egas-francisco--convivencia": {
-  "f": "#d68f60",
-  "t": "#52201a"
- },
- "br--borda--movimento": {
-  "f": "#010085",
-  "t": "#ff574f"
- },
- "br--natal-arte-2026--gravura": {
-  "f": "#64a05b",
-  "t": "#401400"
- },
- "br--7-ervas--muhcab": {
-  "f": "#1a5e00",
-  "t": "#fdc77c"
- },
- "br--brasil-terra-indigena--mmgv": {
-  "f": "#96200c",
-  "t": "#edc56f"
- },
- "br--geometrias-do-olhar--inima": {
-  "f": "#007784",
-  "t": "#ffffff"
  }
 }

@@ -31,7 +31,7 @@
 <link rel="preload" href="fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <script src="/en/textos.js?bec1464e"></script>
-<script src="/en/tela.js?54ea4c64"></script>
+<script src="/en/tela.js?12241371"></script>
 <script src="dados.js"></script>
 <script src="horarios.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vernissages SP","alternateName":"Vernissages São Paulo","url":"https://vernissagessp.com.br/en/","inLanguage":"en","description":"A living map of São Paulo's art scene: this week's openings, galleries, museums and listings updated daily.","publisher":{"@type":"Organization","name":"Vernissages SP","url":"https://vernissagessp.com.br/en/","logo":"https://vernissagessp.com.br/icon-512.png","sameAs":["https://instagram.com/vernissagessp"]}}</script>
@@ -466,6 +466,8 @@ footer .peq a{color:inherit}.visits{margin:0}
 </style>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="medir.js"></script>
+<link rel="stylesheet" href="menu.css">
+<script defer src="menu.js"></script>
 <script defer src="logo.js"></script>
 <script defer src="envio.js"></script>
 </head>
@@ -478,10 +480,13 @@ footer .peq a{color:inherit}.visits{margin:0}
     <a href="/en/#mapa" data-go="mapa">Map</a>
     <a href="/en/#agenda" data-go="agenda">What's on</a>
     <a href="/en/#espacos" data-go="espacos" class="opc2">Spaces</a>
-    <a href="https://vernissages.com.br/en/editais/">Open calls<span class="nbadge" id="navEditalN2" hidden></span></a>
+    <button type="button" class="mb">Menu</button>
   </nav>
 </div>
 
+<header class="mg">
+<div class="m1"><nav aria-label="What's on"><a data-cidade href="https://vernissagessp.com.br/en/" aria-current="page">São Paulo</a><a href="https://vernissages.com.br/en/#cidades">Cities</a><a href="https://vernissages.com.br/en/artistas/">Artists</a><a href="https://vernissages.com.br/en/editais/">Open calls</a></nav></div>
+<div class="m2"><nav aria-label="Services"><a href="https://vernissages.com.br/en/para-galerias/">For galleries</a><a href="https://vernissages.com.br/en/para-artistas/">For artists</a><a href="/en/#divulgue" data-act="form">Submit</a></nav><span class="lg" role="group" aria-label="Language"><a href="https://vernissagessp.com.br/" hreflang="pt-BR" lang="pt" title="Português">PT</a><a href="https://vernissagessp.com.br/en/" hreflang="en" aria-current="true" lang="en" title="English">EN</a><a href="https://vernissagessp.com.br/es/" hreflang="es" lang="es" title="Español">ES</a></span></div><button type="button" class="mb">Menu</button></header>
 <div class="wrap">
   <h1 class="marca" id="marca" aria-label="Vernissages SP"><span id="marcaTx">Vernissages SP</span></h1>
   <div class="nav">
@@ -490,15 +495,9 @@ footer .peq a{color:inherit}.visits{margin:0}
       <a href="/en/#mapa" data-go="mapa">Map</a>
       <a href="/en/#agenda" data-go="agenda">What's on</a>
       <a href="/en/#espacos" data-go="espacos">Spaces</a>
-    </nav>
-    <nav class="n-sec" aria-label="More pages">
-      <a href="https://vernissages.com.br/en/artistas/">Artists</a>
       <a href="https://vernissagessp.com.br/en/arquivo.html">Archive</a>
-      <a href="https://vernissages.com.br/en/editais/">Open calls<span class="nbadge" id="navEditalN" hidden></span></a>
     </nav>
-    <span class="sub">Galleries, openings and art in São Paulo</span>
-    <span class="lg" role="group" aria-label="Language"><a href="https://vernissagessp.com.br/" hreflang="pt-BR" lang="pt" title="Português">PT</a><a href="https://vernissagessp.com.br/en/" hreflang="en" aria-current="true" lang="en" title="English">EN</a><a href="https://vernissagessp.com.br/es/" hreflang="es" lang="es" title="Español">ES</a></span>
-    <a class="n-cta" href="/en/#divulgue" data-act="form"><span class="bt cheio">Submit your opening</span></a>
+    <span class="sub" style="margin-left:auto">Galleries, openings and art in São Paulo</span>
   </div>
 </div>
 
@@ -1418,8 +1417,9 @@ function renderSemana(){
   /* só entra no trilho mostra COM imagem: sem imagem não há cartão de reserva, a mostra simplesmente não aparece aqui */
   const comImg=wk.filter(e=>e.img&&String(e.img).trim());
   const sec=document.getElementById('semana');
-  document.querySelectorAll('[data-go="semana"]').forEach(a=>{a.style.display=comImg.length?'':'none';});
-  if(!comImg.length){sec.hidden=true;return;}
+  document.querySelectorAll('[data-go="semana"]').forEach(a=>{a.style.display=comImg.length>1?'':'none';});
+  /* uma abertura só não sustenta a seção: ela segue na agenda (pedido do Lucas, 28/12/2026) */
+  if(comImg.length<2){sec.hidden=true;return;}
   sec.hidden=false;
   wkTxt='Vernissages SP — '+tit.toLowerCase()+':\n'+wk.map(e=>'• '+dm(e.ini)+(e.ini===HOJE?' (hoje)':e.ini<HOJE?' (já abriu)':'')+' — '+e.t+' @ '+e.ven.name+' ('+e.ven.b+')').join('\n')+'\n\nAgenda completa, mapa e roteiros: https://vernissagessp.com.br/';
   document.getElementById('pino').innerHTML='<div class="cab"><h2>'+tit+'</h2><div class="acoes-sem"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(TL(wkTxt))+'">WhatsApp</a><button type="button" class="bt" data-act="copyweek">Copiar agenda</button></div></div>'+
@@ -1432,7 +1432,7 @@ function renderSemana(){
 /* imagem que falhou ao carregar: tira o cartão inteiro (nada de reserva); sem cartões, a seção some */
 function semanaSemImg(img){
   const c=img.closest('.cartao');if(c)c.remove();
-  if(!document.querySelector('#trilho .cartao')){const s=document.getElementById('semana');if(s)s.hidden=true;}
+  if(document.querySelectorAll('#trilho .cartao').length<2){const s=document.getElementById('semana');if(s)s.hidden=true;}
   if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 
@@ -1713,8 +1713,6 @@ renderSemana();
 renderTempo();
 renderImersivas();
 document.getElementById('upd').textContent=D.atualizado;
-{const poe=n=>['navEditalN','navEditalN2'].forEach(id=>{const b=document.getElementById(id);if(b&&n){b.textContent=n;b.hidden=false;}});
- poe((D.editais||[]).length);fetch('radar/resumo.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(j&&j.abertos)poe(j.abertos);}).catch(()=>{});}
 /* o mapa abre na casa com mais mostras e foto, não numa mostra qualquer */
 {const c={};expos.forEach(e=>{if(e.ven&&e.img&&typeof e.ven.lat==='number')c[e.v]=(c[e.v]||0)+1});painelV=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||(FOCO&&FOCO.v)||null;}
 aplicar();
