@@ -1718,10 +1718,7 @@ aplicar();
 iniciaMapa();
 iniciaMovimento();
 
-/* contador de visitas (Abacus, anônimo) */
-{const ABC='https://abacus.jasoncameron.dev',NS='vernissages-sp-lucas',jaVeio=LS.get('vspSeen');
- if(!jaVeio)LS.set('vspSeen','1');
- fetch(ABC+(jaVeio?'/get/':'/hit/')+NS+'/visitas').then(r=>r.json()).then(j=>{document.getElementById('vc').textContent=Number(j.value).toLocaleString('pt-BR');document.getElementById('visits').style.display='block';}).catch(()=>{});}
+/* contador de visitas: em menu.js, um por domínio */
 
 /* PWA REMOVIDO: desinstala qualquer service worker antigo e apaga os caches, sem recarregar a página. */
 if('serviceWorker' in navigator){try{navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister().catch(()=>{}))).catch(()=>{});}catch(_){}}
