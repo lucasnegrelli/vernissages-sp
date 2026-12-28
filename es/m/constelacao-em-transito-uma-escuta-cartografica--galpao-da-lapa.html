@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?652826ec">
+<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?e706ed69">
 <script src="/es/tela.js?10f46e02"></script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
@@ -58,7 +58,7 @@
 <h2 style="--l:14"><a href="https://vernissagessp.com.br/es/casa/galpao-da-lapa.html">Galpão da Lapa</a></h2>
 <div class="mc-i"><p>Alberga parte de la colección de la pareja, reunida en unos treinta años, en muestras largas hechas por curadores invitados.</p><a class="mc-v" href="https://vernissagessp.com.br/es/casa/galpao-da-lapa.html">Ver el espacio</a></div>
 
-<h3>Cerca de aquí</h3><div class="cz-r"><a href="https://vernissagessp.com.br/es/m/o-tudo-e-o-todo-andre-vargas--casa-de-cultura-do-parque.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/o-tudo-e-o-todo-casa-de-cultura-do-parque.webp.webp"><img src="https://vernissagessp.com.br/img/p/o-tudo-e-o-todo-casa-de-cultura-do-parque.webp.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>O tudo e o todo</b><em>André Vargas</em><span>Casa de Cultura do Parque, a 2,7 km</span></a><a href="https://vernissagessp.com.br/es/m/rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/rosa-magalhaes-esplendor-caleidoscopico-sesc-pompeia.jpg.webp"><img src="https://vernissagessp.com.br/img/p/rosa-magalhaes-esplendor-caleidoscopico-sesc-pompeia.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Rosa Magalhães: Esplendor Caleidoscópico</b><span>Sesc Pompeia, a 3,7 km</span></a><a href="https://vernissagessp.com.br/es/m/zona-serigrafica--a7ma-galeria.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/zona-serigrafica-prozak-a7ma-galeria.webp.webp"><img src="https://vernissagessp.com.br/img/p/zona-serigrafica-prozak-a7ma-galeria.webp.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Zona Serigráfica</b><em>Cristiano Kana</em><span>A7MA Galeria, a 4,6 km</span></a><a href="https://vernissagessp.com.br/es/m/a-ressaca-da-democracia-alexander-apostol--galeria-raquel-arnaud.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/a-ressaca-da-democracia-galeria-raquel-arnaud.jpg.webp"><img src="https://vernissagessp.com.br/img/p/a-ressaca-da-democracia-galeria-raquel-arnaud.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>A Ressaca da democracia</b><em>Alexander Apóstol</em><span>Galeria Raquel Arnaud, a 4,6 km</span></a></div>
+<div class="pt l"><h3>Cerca de aquí</h3><ul><li><a href="https://vernissagessp.com.br/es/m/o-tudo-e-o-todo-andre-vargas--casa-de-cultura-do-parque.html"><b>2,7 km</b><span>Casa de Cultura do Parque</span><span>O tudo e o todo</span></a></li><li><a href="https://vernissagessp.com.br/es/m/rosa-magalhaes-esplendor-caleidoscopico--sesc-pompeia.html"><b>3,7 km</b><span>Sesc Pompeia</span><span>Rosa Magalhães: Esplendor Caleidoscópico</span></a></li><li><a href="https://vernissagessp.com.br/es/m/zona-serigrafica--a7ma-galeria.html"><b>4,6 km</b><span>A7MA Galeria</span><span>Zona Serigráfica</span></a></li></ul></div>
 </section>
 </article>
 <footer>
@@ -71,6 +71,8 @@
 <script src="/es/base.js?c4d460ef"></script>
 <script>
 (function(){
+/* foto pequena não estica: o quadro encolhe até 1,2 vez o tamanho dela */
+var u=document.querySelector('.ca.u img'); function cabe(){ if(u.naturalWidth&&innerWidth>800){ u.style.maxWidth=u.naturalWidth*1.2+'px'; u.style.maxHeight=u.naturalHeight*1.2+'px'; } } if(u){ if(u.complete)cabe(); else u.addEventListener('load',cabe); }
 var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
 function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; var f=b[i].parentNode.querySelector('figcaption'); d.querySelector('p').innerHTML=f?f.innerHTML:''; [].forEach.call(d.querySelectorAll('[data-n]'),function(s){s.hidden=b.length<2}); }
 function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');

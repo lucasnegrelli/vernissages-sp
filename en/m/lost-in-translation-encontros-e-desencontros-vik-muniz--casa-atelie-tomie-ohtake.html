@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/en/base.css?652826ec">
+<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/en/base.css?e706ed69">
 <script src="/en/tela.js?d77bc8c7"></script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
@@ -59,7 +59,7 @@
 <h2 style="--l:24"><a href="https://vernissagessp.com.br/en/casa/casa-atelie-tomie-ohtake.html">Casa-ateliê Tomie Ohtake</a></h2>
 <div class="mc-i"><p>The house where Tomie Ohtake lived and painted, looked after by the institute that bears her name.</p><a class="mc-v" href="https://vernissagessp.com.br/en/casa/casa-atelie-tomie-ohtake.html">See the venue</a></div>
 
-<h3>Nearby</h3><div class="cz-r"><a href="https://vernissagessp.com.br/en/m/afriquia-o-artista-como-colecionador--museu-afro-brasil-emanoel-araujo.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/afriquia-o-artista-como-colecionador-museu-afro-brasil-emanoel-araujo.jpg.webp"><img src="https://vernissagessp.com.br/img/p/afriquia-o-artista-como-colecionador-museu-afro-brasil-emanoel-araujo.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Afríquia: o artista como colecionador</b><span>Museu Afro Brasil Emanoel Araujo, 3.3 km away</span></a><a href="https://vernissagessp.com.br/en/m/39-panorama-da-arte-brasileira-depois-que-tudo-foi-dito--mam-sao-paulo.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/39-panorama-mam-vista.jpg.webp"><img src="https://vernissagessp.com.br/img/p/39-panorama-mam-vista.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>39º Panorama da Arte Brasileira: Depois que tudo foi dito</b><span>MAM São Paulo, 3.6 km away</span></a><a href="https://vernissagessp.com.br/en/m/southern-conversations--galeria-marilia-razuk.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/southern-conversations-galeria-marilia-razuk.jpg.webp"><img src="https://vernissagessp.com.br/img/p/southern-conversations-galeria-marilia-razuk.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Southern Conversations</b><span>Galeria Marília Razuk, 3.7 km away</span></a><a href="https://vernissagessp.com.br/en/m/origens-michael-naify--museu-lasar-segall.html"><div class="rc" data-u="https://vernissagessp.com.br/img/p/origens-museu-lasar-segall.jpg.webp"><img src="https://vernissagessp.com.br/img/p/origens-museu-lasar-segall.jpg.webp" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div><b>Origens</b><em>Michael Naify</em><span>Museu Lasar Segall, 4.3 km away</span></a></div>
+<div class="pt l"><h3>Nearby</h3><ul><li><a href="https://vernissagessp.com.br/en/m/afriquia-o-artista-como-colecionador--museu-afro-brasil-emanoel-araujo.html"><b>3.3 km</b><span>Museu Afro Brasil Emanoel Araujo</span><span>Afríquia: o artista como colecionador</span></a></li><li><a href="https://vernissagessp.com.br/en/m/39-panorama-da-arte-brasileira-depois-que-tudo-foi-dito--mam-sao-paulo.html"><b>3.6 km</b><span>MAM São Paulo</span><span>39º Panorama da Arte Brasileira: Depois que tudo foi dito</span></a></li><li><a href="https://vernissagessp.com.br/en/m/southern-conversations--galeria-marilia-razuk.html"><b>3.7 km</b><span>Galeria Marília Razuk</span><span>Southern Conversations</span></a></li></ul></div>
 </section>
 </article>
 <footer>
@@ -84,6 +84,8 @@ diz();
 })();
 </script><script>
 (function(){
+/* foto pequena não estica: o quadro encolhe até 1,2 vez o tamanho dela */
+var u=document.querySelector('.ca.u img'); function cabe(){ if(u.naturalWidth&&innerWidth>800){ u.style.maxWidth=u.naturalWidth*1.2+'px'; u.style.maxHeight=u.naturalHeight*1.2+'px'; } } if(u){ if(u.complete)cabe(); else u.addEventListener('load',cabe); }
 var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
 function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; var f=b[i].parentNode.querySelector('figcaption'); d.querySelector('p').innerHTML=f?f.innerHTML:''; [].forEach.call(d.querySelectorAll('[data-n]'),function(s){s.hidden=b.length<2}); }
 function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
