@@ -1,0 +1,38 @@
+name: Fila de mostras sem foto
+
+# Todo dia, sem IA e sem commit: junta candidatas para as mostras sem foto dos dois sites e atualiza uma issue só.
+# Às segundas deixa um comentário com a conta, para chegar como aviso.
+on:
+  schedule:
+    - cron: '43 9 * * *'   # 6h43 em São Paulo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node fila-fotos.test.js && node fila-fotos.js lista
+      - name: Ler os perfis pela API oficial
+        continue-on-error: true
+        env:
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
+        run: LISTA=.fila-ig.txt POSTS=30 node ig-brasil.js
+      - run: node fila-fotos.js && cat .render/fila-fotos.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs'), body = fs.readFileSync('.render/fila-fotos.md', 'utf8').slice(0, 60000), n = fs.readFileSync('.render/fila-fotos.txt', 'utf8');
+            const q = { owner: context.repo.owner, repo: context.repo.repo }, title = n + ' mostras sem foto';
+            const a = await github.rest.issues.listForRepo({ ...q, labels: 'fila-fotos', state: 'open' });
+            let num; if (a.data.length) { num = a.data[0].number; await github.rest.issues.update({ ...q, issue_number: num, title, body }); }
+            else num = (await github.rest.issues.create({ ...q, title, body, labels: ['fila-fotos'] })).data.number;
+            if (new Date().getUTCDay() === 1) await github.rest.issues.createComment({ ...q, issue_number: num, body: title + ' nesta segunda. A lista acima está atualizada.' });
