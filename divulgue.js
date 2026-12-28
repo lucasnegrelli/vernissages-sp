@@ -4,7 +4,7 @@
 (function () {
   var MAIL = 'vernissagessp@gmail.com', dlg;
   var CSS = '.dv{position:fixed;inset:0;margin:auto;width:min(760px,calc(100% - 24px));max-width:none;height:max-content;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;padding:clamp(22px,4vw,46px);background:#fff;color:#0A0A0A;font:500 16px/1.4 Switzer,sans-serif}' +
-    '.dv::backdrop{background:rgba(0,0,0,.72)}html:has(.dv[open]){overflow:hidden}' +
+    '.dv:focus{outline:0}.dv::backdrop{background:rgba(0,0,0,.72)}html:has(.dv[open]){overflow:hidden}' +
     '.dv h2{display:block;margin:0 44px 0 -.03em;font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:.95;letter-spacing:-.055em;text-transform:none}' +
     '.dv .x{position:absolute;top:10px;right:10px;width:44px;height:44px;font-size:28px;line-height:1}' +
     '.dv button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}' +
@@ -29,12 +29,12 @@
   function campo(id, rot, extra, cl) { return '<label class="' + (cl || '') + '">' + rot + '<input name="' + id + '" ' + (extra || '') + '></label>'; }
   function monta() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-    dlg = document.createElement('dialog'); dlg.className = 'dv'; dlg.setAttribute('aria-labelledby', 'dv-t');
+    dlg = document.createElement('dialog'); dlg.className = 'dv'; dlg.setAttribute('autofocus', ''); dlg.tabIndex = -1; dlg.setAttribute('aria-labelledby', 'dv-t');
     dlg.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dv-t"></h2>' +
       '<div class="tp"><button type="button" data-m="n">Nova exposição</button><button type="button" data-m="c">Corrigir dados</button></div>' +
       '<form novalidate><div class="g">' + campo('v', 'Espaço ou galeria', 'autocomplete="organization"', 'w') + campo('t', 'Título da exposição', '', 'w so-n') +
       campo('a', 'Artistas', '', 'w so-n') + campo('ini', 'Abertura', 'type="date"', 'so-n') + campo('fim', 'Encerramento (se souber)', 'type="date"', 'so-n') +
-      campo('end', 'Endereço', '', 'w so-n') + campo('ig', 'Instagram (opcional)', 'placeholder="@perfil"', 'so-n') +
+      campo('end', 'Endereço, com a cidade', '', 'w so-n') + campo('ig', 'Instagram (opcional)', 'placeholder="@perfil"', 'so-n') +
       '<label class="so-n">Entrada<select name="ing"><option>Gratuita</option><option>Paga</option><option>A confirmar</option></select></label>' +
       '<label class="w"><span class="so-n">Sobre a exposição (opcional)</span><span class="so-c">O que está errado e como é o certo</span><textarea name="d"></textarea></label>' +
       FOTOS.replace('w fo', 'w fo so-n').replace('Fotos (até 6)', 'Fotos de obra, com crédito na descrição (até 6)') + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') + '</div><p class="m" role="status"></p>' +
@@ -78,7 +78,7 @@
   /* pedido de portfólio (links para #portfolio), com a mesma cara */
   var dp;
   function montaP() {
-    if (!dlg) monta(); dp = document.createElement('dialog'); dp.className = 'dv'; dp.setAttribute('aria-labelledby', 'dp-t');
+    if (!dlg) monta(); dp = document.createElement('dialog'); dp.className = 'dv'; dp.setAttribute('autofocus', ''); dp.tabIndex = -1; dp.setAttribute('aria-labelledby', 'dp-t');
     dp.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dp-t">Sua página de artista</h2><form novalidate><div class="g">' +
       campo('n', 'Nome artístico', 'autocomplete="off"', 'w') + '<label>Versão<select name="p"><option>Grátis</option><option>Completa</option></select></label>' + campo('ig', 'Instagram', 'placeholder="@perfil"') +
       campo('e', 'Uma exposição de que participou', 'placeholder="título, espaço e ano"', 'w') + '<label class="w">O seu trabalho, em uma ou duas frases<textarea name="b"></textarea></label>' +
@@ -97,7 +97,7 @@
     dp.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dp, 'artista', 'Portfólio: ' + q('n').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente olha e responde por onde você deixou contato.'); };
     dp.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
   }
-  function abreP(nome) { if (!dp) montaP(); if (nome) dp.querySelector('[name=n]').value = nome; dp.showModal(); dp.scrollTop = 0; }
+  function abreP(nome) { if (!dp) montaP(); if (nome) dp.querySelector('[name=n]').value = nome; dp.showModal(); dp.focus({ preventScroll: true }); dp.scrollTop = 0; }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#portfolio"]');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
@@ -109,7 +109,7 @@
   function abreA(edital) {
     if (!dlg) monta();
     if (!da) {
-      da = document.createElement('dialog'); da.className = 'dv'; da.setAttribute('aria-labelledby', 'da-t');
+      da = document.createElement('dialog'); da.className = 'dv'; da.setAttribute('autofocus', ''); da.tabIndex = -1; da.setAttribute('aria-labelledby', 'da-t');
       da.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="da-t">Ajuda com edital</h2><form novalidate><div class="g">' +
         campo('n', 'Seu nome', 'autocomplete="name"', 'w') + campo('e', 'Qual edital', 'placeholder="se ainda não escolheu, deixe em branco"', 'w') +
         '<label class="w">Já expôs?<select name="x"><option>Nunca</option><option>Só em coletiva</option><option>Já fiz individual</option></select></label>' +
@@ -127,7 +127,7 @@
       da.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(da, 'edital', 'Ajuda com edital: ' + (q('e').value.trim() || q('n').value.trim()), q('c').value.trim(), t, diga, 'Recebido. A gente lê e responde por onde você deixou contato.'); };
       da.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
     }
-    if (edital) da.querySelector('[name=e]').value = edital; da.showModal(); da.scrollTop = 0;
+    if (edital) da.querySelector('[name=e]').value = edital; da.showModal(); da.focus({ preventScroll: true }); da.scrollTop = 0;
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#ajuda"]');
@@ -141,7 +141,7 @@
     var a = ev.target.closest && ev.target.closest('a[href$="#avise"]'); if (!a || ev.button || !window.HTMLDialogElement) return; ev.preventDefault();
     if (!dlg) monta();
     if (!dv) {
-      dv = document.createElement('dialog'); dv.className = 'dv'; dv.setAttribute('aria-labelledby', 'dv2-t');
+      dv = document.createElement('dialog'); dv.className = 'dv'; dv.setAttribute('autofocus', ''); dv.tabIndex = -1; dv.setAttribute('aria-labelledby', 'dv2-t');
       dv.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dv2-t">Avise-me</h2><form novalidate><div class="g">' + campo('c', 'Seu e-mail', 'type="email" autocomplete="email" inputmode="email"', 'w') +
         '</div><p class="m" role="status"></p><div class="a"><button type="submit" class="ok">Quero o aviso</button></div><p class="o">Um e-mail quando entrar mostra nova. Seu endereço só serve para isso, e todo aviso tem o link para sair.</p></form>';
       document.body.appendChild(dv);
@@ -153,14 +153,14 @@
         window.VSP_ENVIO.manda({ tipo: 'avise', contato: i.value.trim(), artista: dv.dataset.k }).then(function () { b.disabled = false; i.value = ''; diga('Falta um passo: confirme no e-mail que a gente mandou.'); }, function () { b.disabled = false; diga('Não deu para enviar agora. Tente de novo mais tarde.'); });
       };
     }
-    dv.dataset.k = a.dataset.k; dv.querySelector('.m').textContent = ''; dv.showModal();
+    dv.dataset.k = a.dataset.k; dv.querySelector('.m').textContent = ''; dv.showModal(); dv.focus({ preventScroll: true });
   });
   /* conversa sobre o serviço para galerias (links para #galeria) */
   var dg;
   function abreG() {
     if (!dlg) monta();
     if (!dg) {
-      dg = document.createElement('dialog'); dg.className = 'dv'; dg.setAttribute('aria-labelledby', 'dg-t');
+      dg = document.createElement('dialog'); dg.className = 'dv'; dg.setAttribute('autofocus', ''); dg.tabIndex = -1; dg.setAttribute('aria-labelledby', 'dg-t');
       dg.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dg-t">Conta pra gente</h2><form novalidate><div class="g">' +
         campo('g', 'Galeria ou espaço', 'autocomplete="organization"', 'w') + campo('n', 'Seu nome', 'autocomplete="name"') + campo('s', 'Site ou Instagram', '') +
         '<label class="w">O que mais atrapalha hoje?<select name="q"><option>Achar obra, ficha e preço na hora</option><option>Não ter site, ou ter um site ruim</option><option>Arquivos espalhados</option><option>Perder o contato de quem se interessou</option><option>Outra coisa</option></select></label>' +
@@ -178,7 +178,7 @@
       dg.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dg, 'galeria', 'Para galerias: ' + q('g').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente responde por onde você deixou contato.'); };
       dg.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
     }
-    dg.showModal(); dg.scrollTop = 0;
+    dg.showModal(); dg.focus({ preventScroll: true }); dg.scrollTop = 0;
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href$="#galeria"]');
@@ -191,6 +191,6 @@
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
     ev.preventDefault(); if (!dlg) monta();
     if (a.dataset.casa) { el('v').value = a.dataset.casa; el('end').value = a.dataset.end || ''; }
-    modo(false); dlg.showModal(); dlg.scrollTop = 0;
+    modo(false); dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0;
   });
 })();

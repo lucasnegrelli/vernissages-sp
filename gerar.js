@@ -217,7 +217,12 @@ ${perto.length ? `<h3>Aqui perto</h3>${trilhoMostras(perto.map(x => [x.e, `${x.o
 /* mostras.json: a mostra contada por inteiro. Chave: id (SP) ou arq (fora).
    abre: a frase grande; p: dois parágrafos; art: [nome, quem é]; f: fotos, a primeira é a de abertura; cred; e: entrada; h: horário (só fora de SP) */
 const MOSTRAS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'mostras.json'), 'utf8')); } catch (e) { return {}; } })();
-const artistas_link = n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`;
+/* Página de artista só para quem tem o que mostrar: duas mostras ou mais, um texto ou obras próprias. Com uma mostra só, ela seria a página da
+   mostra com outro nome em cima; o nome leva direto à mostra (Lucas, 28/12/2026). UMA: artista -> a única mostra dele. Preenchido no main() */
+let UMA = {};
+const temPagArt = k => !UMA[k], urlArt = k => UMA[k] ? linkMostra(UMA[k]) : `${SITE}/a/${k}.html`;
+/* aqui: id da mostra desta página; o nome não vira link para a própria página */
+const linkArt = (n, aqui, attr, dentro) => { const k = slug(n); return UMA[k] && UMA[k].id === aqui ? dentro || esc(n) : `<a href="${urlArt(k)}"${attr || ''}>${dentro || esc(n)}</a>`; };
 /* carrossel: uma foto por vez, cortada para encher o quadro; o clique abre inteira. Passa sozinho até alguém mexer.
    Legenda e setas ficam embaixo, nunca sobre a obra */
 const carrossel = (l, alt) => `<div class="ca" role="region" aria-roledescription="carrossel" aria-label="Fotos da mostra"><div class="ca-t">${l.map((f, i) => `<figure><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="${SITE}/${esc(f.img)}" width="${f.w}" height="${f.h}" alt="${esc(f.l || alt)}"${f.pos ? ` style="object-position:${esc(f.pos)}"` : ''}${i ? ' loading="lazy"' : ' fetchpriority="high"'}></button><figcaption>${esc(f.l || '')}</figcaption></figure>`).join('')}</div>
@@ -255,13 +260,13 @@ function paginaExpo(e, acervo, casas) {
 
   const corpo = `
 <article class="mx${X ? ' xx' : img ? '' : ' so'}">
-<h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => `<a href="${SITE}/a/${slug(arts[0])}.html">${m}</a>`) : esc(t)}</h1>
-${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => `<a href="${SITE}/a/${slug(n)}.html">${esc(n)}</a>`).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
+<h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => linkArt(arts[0], e.id, '', m)) : esc(t)}</h1>
+${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}
 <div class="mx-g">
 ${X ? carrossel(X.f, titCurto(e)) : img ? `<figure>${rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${e.cred ? `<figcaption>${esc(e.cred)}</figcaption>` : ''}</figure>` : ''}
 <div class="mx-t">
 <p class="q">${quando}<small>${esc(nota)}</small></p>
-${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${artistas_link(X.art[0])}. <span>${esc(X.art[1])}</span></p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
+${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>`).join('')}<p>${linkArt(X.art[0], e.id)}. <span>${esc(X.art[1])}</span></p></div>` : e.d ? `<p class="d">${esc(e.d)}</p>` : ''}
 <div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
 <p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
 ${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X ? `<p class="cr">${esc(X.cred)}</p>` : ''}</div>
@@ -387,14 +392,14 @@ function obraDe(k, acervo, fora) {
   const m = acervo.expos.filter(e => e.img && at.mostras.includes(e.id) && artistasDe(e).length === 1 && !e.col && !(fora && fora.has(e.img))).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0];
   return m ? { img: leveUrl(m, 'p'), t: titCurto(m) } : null;
 }
-const filaArtistas = l => `<div class="cz-r cz-o">${l.map(x => `<a href="${SITE}/a/${x.k}.html">${rc(x.o.img)}<b>${esc(x.n)}</b><span>${esc(x.o.t)}</span></a>`).join('')}</div>`;
+const filaArtistas = l => `<div class="cz-r cz-o">${l.map(x => `<a href="${urlArt(x.k)}">${rc(x.o.img)}<b>${esc(x.n)}</b><span>${esc(x.o.t)}</span></a>`).join('')}</div>`;
 
 function paginaParaArtistas(acervo) {
   const nArt = Object.keys(acervo.artistas).length, nCartaz = emCartaz(acervo).filter(e => estado(e).k === 'on').length;
   const lin = [['Suas mostras na agenda', 'Entram sozinhas', 'Entram sozinhas'], ['Texto sobre você', 'Uma frase', 'Completo, escrito com você'], ['Obras além das que estão em mostra', `${OBRAS_GRATIS}`, `Até ${OBRAS_COMPLETO}, por série`], ['Ficha da obra', 'Título e ano', 'Título, ano, técnica e medida'], ['Currículo', 'O que já é público', 'O que você quiser mostrar'], ['Seu site, Instagram e e-mail', 'Não', 'No alto da página'], ['Comissão se a obra vender', 'Nenhuma', 'Nenhuma']];
   /* páginas de verdade passando sozinhas, uma obra de cada; o botão abre a que está na tela */
   const fila = VITRINE.map(([k, i]) => ({ k, n: (acervo.artistas[k] || {}).nome, o: ((INFO_ART[k] || {}).cenas || [])[i] })).filter(x => x.n && x.o);
-  const slide = x => `<a href="${SITE}/a/${x.k}.html" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
+  const slide = x => `<a href="${urlArt(x.k)}" style="--ar:${(x.o.w / x.o.h).toFixed(3)}"><img src="${SITE}/${x.o.img}-p.webp" srcset="${SITE}/${x.o.img}-p.webp 1x, ${SITE}/${x.o.img}.webp 2x" width="${x.o.w}" height="${x.o.h}" alt="${esc(x.o.t)}, de ${esc(x.n)}" loading="lazy" draggable="false"><b>${esc(x.n)}</b><span>Abrir a página</span></a>`;
   const corpo = `<div class="pa">
 <h1 class="pa-t">A mostra acaba.<br>A página fica.</h1>
 <div class="pa-i"><p class="ab">Você passa um ano fazendo e a exposição dura dois meses. Aqui o trabalho continua aberto, grande na tela, com o seu nome na porta.</p><p class="pa-a"><a class="ok" href="${BR}/para-artistas/#portfolio">Quero minha página</a></p></div>
@@ -570,7 +575,7 @@ function paginaArtistas(artistas, acervo) {
   const on = k => artistas[k].mostras.some(m => agora.has(m)), nOn = ks.filter(on).length;
   /* obra que aparece ao passar o mouse: só de individual, para não mostrar trabalho de outra pessoa */
   const obra = k => { const m = artistas[k].mostras.map(x => porId[x]).filter(x => x && x.img && !x.col && artistasDe(x).length === 1).sort((a, b) => (b.ini || '').localeCompare(a.ini || ''))[0]; return m ? leveUrl(m, 'p') : ''; };
-  const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc([artistas[k].nome, ...new Set(artistas[k].mostras.map(m => porId[m]).filter(Boolean).map(cidadeDe))].join(' | ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
+  const link = k => { const o = obra(k); return `<li${on(k) ? ' class="on"' : ''} data-b="${esc([artistas[k].nome, ...new Set(artistas[k].mostras.map(m => porId[m]).filter(Boolean).map(cidadeDe))].join(' | ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase())}"><a href="${urlArt(k)}"${o ? ` data-o="${esc(o)}"` : ''}>${esc(artistas[k].nome)}</a></li>`; };
 
   const corpo = `<div class="at" id="at">
 <h1 class="g"><span class="at-v" id="vest">Artistas</span></h1>
@@ -903,8 +908,8 @@ function paginaCasa(v, acervo, casas) {
   const tit = e => e.t.split(' — ')[0];
   /* nome do artista leva à página dele; se o nome já está no título da mostra, o link vira "Quem é" */
   const OUTRO = { 'jesus-rafael-soto': 'jesus-soto', 'jamac': 'jamac-jardim-miriam-arte-clube' };
-  const lkArt = (n, i, l, ver) => { const k = OUTRO[slug(n)] || slug(n), o = ver && obraDe(k, acervo); return acervo.artistas[k] ? `<a href="${SITE}/a/${k}.html"${o ? ` data-o="${esc(o.img)}"` : ''}>${esc(n)}</a>` : esc(n); };
-  const quem = e => { const t = artistasDe(e), a = t.filter(n => !tit(e).includes(n)); if (a.length > 5) return a.slice(0, 5).map(lkArt).join(', ') + ` e mais ${a.length - 5}`; if (a.length) return a.map(lkArt).join(', '); if (t.length === 1 && acervo.artistas[slug(t[0])]) return `<a href="${SITE}/a/${slug(t[0])}.html">Quem é ${esc(t[0])}</a>`; return esc(e.t.split(' — ').slice(1).join(', ')); };
+  const lkArt = (n, i, l, ver) => { const k = OUTRO[slug(n)] || slug(n), o = ver && obraDe(k, acervo); return acervo.artistas[k] ? `<a href="${urlArt(k)}"${o ? ` data-o="${esc(o.img)}"` : ''}>${esc(n)}</a>` : esc(n); };
+  const quem = e => { const t = artistasDe(e), a = t.filter(n => !tit(e).includes(n)); if (a.length > 5) return a.slice(0, 5).map(lkArt).join(', ') + ` e mais ${a.length - 5}`; if (a.length) return a.map(lkArt).join(', '); if (t.length === 1 && acervo.artistas[slug(t[0])] && temPagArt(slug(t[0]))) return `<a href="${SITE}/a/${slug(t[0])}.html">Quem é ${esc(t[0])}</a>`; return esc(e.t.split(' — ').slice(1).join(', ')); };
   /* serviço: o horário sai da tabela conferida; sem ela, da frase de horário da ficha */
   const frases = String(v.info || '').split(/(?<=[\p{L}\d)]{3})\.\s+/u).map(x => x.replace(/\.$/, '').trim()).filter(Boolean);
   const ehHora = x => /\d\s?h/.test(x) && /segunda|terça|quarta|quinta|sexta|sábado|domingo|diariamente|todos os dias/i.test(x);
@@ -1032,12 +1037,15 @@ function main() {
   acervo.atuais = DATA.expos.map(e => slug(e.t) + '--' + slug(e.v));
   { const s = new Date(HOJE + 'T12:00:00Z'); s.setUTCDate(s.getUTCDate() - (s.getUTCDay() + 6) % 7); const seg = s.toISOString().slice(0, 10);
     vitrine = (DATA.destaques || []).filter(d => d.d <= seg).map(d => emCartaz(acervo).find(e => `${e.t}|${e.v}` === d.k)).filter(e => e && e.img).slice(0, 24); cart('home', { vez: 0, nome: 'Vernissages SP', caixa: 'alta', obra: 1 }, ...vitrine); }
-  acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo, DATA.venues)));
   /* artista tem uma página só, com o Brasil inteiro. Ela é montada aqui e mora em vernissages.com.br/artistas/ (nacional.js) */
   const todos = Object.fromEntries(Object.entries(acervo.artistas).map(([k, a]) => [k, { nome: a.nome, mostras: [...a.mostras] }])), fora = require('./brasil.js').mostras(), nacional = { ...acervo, artistas: todos, expos: [...acervo.expos, ...fora] };
   fora.forEach(e => { porId[e.id] = e; artistasDe(e).forEach(n => { const k = slug(n); (todos[k] = todos[k] || { nome: n, mostras: [] }).mostras.push(e.id); }); });
+  for (const [k, a] of Object.entries(todos)) { a.mostras = [...new Set(a.mostras)]; const p = PORTFOLIOS[k] || {}, i = INFO_ART[k] || {}; if (a.mostras.length === 1 && !i.texto && !p.texto && !(p.obras || []).length && !(p.cenas || []).length) UMA[k] = porId[a.mostras[0]]; }
+  acervo.expos.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.id + '.html'), paginaExpo(e, acervo, DATA.venues)));
   const porIdBR = { ...porId }; Object.defineProperty(porIdBR, '#artistas', { value: todos }); Object.defineProperty(porIdBR, '#expos', { value: nacional.expos });
-  Object.keys(todos).forEach(k => fs.writeFileSync(path.join(RAIZ, 'a', k + '.html'), paginaArtista(k, todos[k], porIdBR)));
+  Object.keys(todos).forEach(k => { const f = path.join(RAIZ, 'a', k + '.html'); if (UMA[k]) fs.rmSync(f, { force: true }); else fs.writeFileSync(f, paginaArtista(k, todos[k], porIdBR)); });
+  /* endereços antigos de quem ficou sem página: nacional.js transforma cada um num atalho para a mostra */
+  fs.writeFileSync(path.join(RAIZ, 'radar', 'artistas-uma.json'), JSON.stringify(Object.fromEntries(Object.entries(UMA).map(([k, e]) => [k, [todos[k].nome, linkMostra(e)]]))));
 
   /* lista que o aviso por e-mail consulta: mostras em cartaz e futuras de cada artista */
   { const ag = {}; Object.keys(todos).forEach(k => { ag[k] = { n: todos[k].nome, m: todos[k].mostras.map(i => porId[i]).filter(e => e && estado(e).k !== 'off').map(e => ({ id: e.id, t: titCurto(e), v: e.v, c: cidadeDe(e), ini: e.ini || '', fim: e.fim || '', u: linkMostra(e) })) }; });
