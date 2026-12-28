@@ -29,6 +29,7 @@ jobs:
         env:
           IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
           IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
+          TUDO: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: node ig-artistas.js
       - name: Guardar o que achou
         run: |
