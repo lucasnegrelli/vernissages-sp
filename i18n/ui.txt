@@ -727,3 +727,31 @@ Nunca expôs? Comece por aqui.||Never shown? Start here.||¿Nunca expusiste? Emp
 No Brasil.||In Brazil.||En Brasil.
 Fora do Brasil.||Outside Brazil.||Fuera de Brasil.
 Aqui o artista paga.||Here the artist pays.||Aquí paga el artista.
+Com taxa||With a fee||Con tasa
+Fora do Brasil||Abroad||Fuera de Brasil
+Na ordem do prazo, com o link de quem abriu.||In deadline order, with the organiser's own link.||Por orden de plazo, con el enlace de quien convoca.
+Buscar edital, cidade ou tipo||Search by title, place or type||Buscar por título, ciudad o tipo
+Antes de se inscrever.||Before you apply.||Antes de postular.
+Travou na inscrição?||Stuck on an application?||¿Trabado con la postulación?
+Diga qual é o edital e mande o que você tem. A gente olha e aponta o que falta. Por enquanto é de graça. Aprovação ninguém promete.||Tell us which call it is and send what you have. We look at it and point out what is missing. Free for now. No one can promise you will be selected.||Di qué convocatoria es y manda lo que tienes. Lo miramos y señalamos lo que falta. Por ahora es gratis. Nadie promete que te elijan.
+Falta portfólio?||No portfolio yet?||¿Te falta portafolio?
+Uma página com o seu nome, com obras, texto e currículo. Dá para mandar o link na inscrição.||A page under your name, with works, text and CV. You can send the link with your application.||Una página con tu nombre, con obras, texto y currículum. Puedes mandar el enlace en la postulación.
+Ver como funciona||See how it works||Ver cómo funciona
+Sua galeria já está aqui? Digite o nome.||Is your gallery already here? Type its name.||¿Tu galería ya está aquí? Escribe el nombre.
+Você já está aqui? Digite o seu nome.||Are you already here? Type your name.||¿Ya estás aquí? Escribe tu nombre.
+mostra em cartaz||show on view||muestra en cartel
+Sem mostra em cartaz agora||No show on view right now||Sin muestra en cartel ahora
+Trabalho aqui||I work here||Trabajo aquí
+Essa a gente ainda não tem. Entrar é de graça.||We don't have this one yet. Joining is free.||Esa todavía no la tenemos. Entrar es gratis.
+Quero minha galeria aqui||Add my gallery||Quiero mi galería aquí
+mostra na agenda||show in the guide||muestra en la agenda
+mostras na agenda||shows in the guide||muestras en la agenda
+Na agenda||In the guide||En la agenda
+Ver o que já tem||See what's there||Ver lo que ya hay
+Sou eu, quero completar||That's me, complete it||Soy yo, quiero completarla
+Ainda não temos esse nome. Dá para começar agora.||We don't have this name yet. You can start now.||Todavía no tenemos ese nombre. Puedes empezar ahora.
+Seu site e Instagram||Your website and Instagram||Tu sitio e Instagram
+Represento essa obra||I represent this work||Represento esta obra
+Nada com esse nome. Tente a cidade, o país ou o tipo.||Nothing by that name. Try the city, country or type.||Nada con ese nombre. Prueba con la ciudad, el país o el tipo.
+Nome e sobrenome||First and last name||Nombre y apellido
+Nome da galeria||Gallery name||Nombre de la galería
