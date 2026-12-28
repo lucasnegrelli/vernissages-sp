@@ -47,3 +47,18 @@
   }
   [].forEach.call(d.querySelectorAll('.mb'), function (b) { b.addEventListener('click', abre); });
 })();
+
+/* contador de visitas (Abacus, anônimo), um para cada domínio. Cada navegador conta uma vez por domínio, em qualquer página dele;
+   o número só aparece onde houver #visits. Prévia local, robô e quem se tirou da conta (skipgc) não somam. */
+(function () {
+  var c = { 'vernissagessp.com.br': ['vernissages-sp-lucas', 'vspSeen'], 'vernissages.com.br': ['vernissages-br-lucas', 'vbrSeen'] }[location.hostname.replace(/^www\./, '')];
+  if (!c || navigator.webdriver) return;
+  var v = document.getElementById('visits'), ja = false, fora = false;
+  try { ja = !!localStorage.getItem(c[1]); fora = localStorage.getItem('skipgc') === 't'; } catch (e) { ja = true; }
+  if ((ja || fora) && !v) return;
+  fetch('https://abacus.jasoncameron.dev/' + (ja || fora ? 'get/' : 'hit/') + c[0] + '/visitas').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !(j.value > 0)) return;
+    if (!ja && !fora) try { localStorage.setItem(c[1], '1'); } catch (e) { }
+    if (v && j.value > 1) { v.querySelector('b').textContent = Number(j.value).toLocaleString(document.documentElement.lang || 'pt-BR'); v.style.display = 'block'; }
+  }).catch(function () { });
+})();
