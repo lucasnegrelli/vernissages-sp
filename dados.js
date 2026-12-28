@@ -417,11 +417,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Mir Zaynen Do! Estamos aqui! — Yael Bartana",
-  v: "Casa do Povo",
-  quem: "Yael Bartana",
-  txt: "Filme de Yael Bartana rodado no TAIB com o Coral Tradição e o Ilú Obá de Min, acompanhado de arquivos, partituras e estandartes. Terça a sábado, 14h às 19h. Abertura em 2 de dezembro, até 30 de janeiro.",
-  link: "https://casadopovo.org.br",
+  t: "Zona Serigráfica",
+  v: "Choque Cultural",
+  quem: "Cristiano Kana",
+  txt: "Gravuras da Fullhouse, ateliê de serigrafia de Cristiano Kana, em mostra simultânea com a A7MA. Curadoria de Baixo Ribeiro e Cristiano Kana. Encerramento não divulgado. Abertura em 28 de novembro.",
+  link: "http://choquecultural.com.br",
   publi: false
 };
 
@@ -436,6 +436,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-28", k:"Zona Serigráfica|Choque Cultural"},
   {d:"2026-12-27", k:"Mir Zaynen Do! Estamos aqui! — Yael Bartana|Casa do Povo"},
   {d:"2026-12-26", k:"Ensaios da Permanência|Galeria Tato"},
   {d:"2026-12-25", k:"Objeto 360 | Crônicas de Natal: entre objetos, palavras e afetos|Casa Guilherme de Almeida"},
@@ -588,5 +589,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "27/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "28/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
