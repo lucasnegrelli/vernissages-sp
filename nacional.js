@@ -20,11 +20,11 @@ let nomes; const cidadeDe = s => { if (!nomes) try { nomes = Object.fromEntries(
 const troca = (h, a, b, nome) => { const n = h.replace(a, typeof b === 'function' ? b : () => b); if (n === h) throw new Error('nacional.js: a página mudou, não achei ' + nome); return n; };
 
 function sobe(h, L, p) {
-  const t = TX[L], casa = L ? `${BR}/${L}` : BR + '/', cidade = u => /^http/.test(u) ? u + L : `${BR}/${u}/`;
+  const t = TX[L], casa = L ? `${BR}/${L}` : BR + '/';
   /* o menu é o mesmo dos dois sites; aqui só muda o nome do topo e, em página de cidade, a cidade do primeiro item */
   h = troca(h, /<a class="logo"[^>]*>[^<]*<\/a>/, `<a class="logo" href="${casa}">Vernissages</a>`, 'o topo');
   h = troca(h, SP + '/menu.css', BR + '/menu.css', 'o estilo do menu'); h = troca(h, SP + '/menu.js', BR + '/menu.js', 'o script do menu');
-  h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><p>${t.pe}</p><nav>${CID.map(([n, u]) => `<a href="${cidade(u)}">${n}</a>`).join('')}</nav></div>`, 'a primeira linha do rodapé');
+  h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><nav aria-label="Vernissages">${['artistas', 'editais', 'para-galerias', 'para-artistas'].map((u, i) => `<a href="${BR}/${L}${u}/">${t.nav[i + 1]}</a>`).join('')}<a data-act="form" href="#divulgue">${t.nav[5]}</a></nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
   /* endereços: as três páginas sobem; o resto (mostra, casa, artista, robô) segue em São Paulo */
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(editais|para-galerias|para-artistas)\.html/g, (_, l, q) => `${BR}/${l || ''}${q}/`);

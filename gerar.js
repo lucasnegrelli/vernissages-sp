@@ -199,17 +199,20 @@ const secao = (t, c) => `<section class="cz-g"><h2>${t}</h2>${c}</section>`;
 const horasDl = v => { const h = (horarioTxt(v) || '').split(/;\s*/).filter(Boolean).map(x => { const m = x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/); return m ? [m[1], m[2]] : [x, '']; });
   return h.length ? `<dl>${h.map(([d, x]) => `<dt>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''; };
 
+/* vizinhas em texto, sem foto: casa ou mostra com pouca coisa não pode ter mais obra dos outros do que dela (Lucas, 28/12/2026) */
+const pertinho = (l, cl) => l.length ? `<div class="pt${cl ? ' ' + cl : ''}"><h3>Aqui perto</h3><ul>${l.map(x => `<li><a href="${linkMostra(x.e)}"><b>${km(x.d)}</b><span>${esc(x.o.name)}</span><span>${esc(x.e.t.split(' — ')[0])}</span></a></li>`).join('')}</ul></div>` : '';
+const pertoDaMostra = (e, outras, acervo, casas) => { const v = casas.find(x => e.cid ? x.br.id === e.casa : x.name === e.v); return outras.length < 2 && v ? vizinhas(v, acervo, casas).slice(0, 3) : []; };
 /* segundo ato da página da mostra: a casa, em preto de ponta a ponta. O nome é o título e leva à página dela;
    embaixo, as outras mostras de lá ou, se não houver, quem é a casa. */
-const atoDaCasa = (e, outras, acervo, casas) => {
-  const f = !e.cid && INFO[e.v] || {}, v = casas.find(x => e.cid ? x.br.id === e.casa : x.name === e.v), pg = e.cid ? `${SITE}/casa/${e.casa}.html` : temPagina.has(e.v) ? `${SITE}/casa/${slug(e.v)}.html` : '', perto = outras.length < 2 && v ? vizinhas(v, acervo, casas) : [], abertas = outras.filter(x => estado(x).k !== 'off').length;
+const atoDaCasa = (e, outras, acervo, casas, perto) => {
+  const f = !e.cid && INFO[e.v] || {}, pg = e.cid ? `${SITE}/casa/${e.casa}.html` : temPagina.has(e.v) ? `${SITE}/casa/${slug(e.v)}.html` : '', abertas = outras.filter(x => estado(x).k !== 'off').length;
   const rot = !outras.length ? '' : abertas ? 'Outras exposições na casa' : 'Já passou por aqui';
   const nome = pg ? `<a href="${pg}">${esc(e.v)}</a>` : esc(e.v);
   return `<section class="mc">
 <h2 style="--l:${Math.max(4, e.v.length)}">${nome}</h2>
 <div class="mc-i"><p>${rot || esc(f.txt || '')}</p>${pg ? `<a class="mc-v" href="${pg}">Ver a casa</a>` : ''}</div>
 ${outras.length ? trilhoMostras(outras.map(x => [x, quandoCurto(x)])) : ''}
-${perto.length ? `<h3>Aqui perto</h3>${trilhoMostras(perto.map(x => [x.e, `${x.o.name}, a ${km(x.d)}`]))}` : ''}
+${pertinho(perto, 'l')}
 </section>`;
 };
 
@@ -255,6 +258,7 @@ function paginaExpo(e, acervo, casas) {
   const outras = vaiAo(acervo.expos.filter(x => x.v === e.v && x.id !== e.id)).slice(0, 10);
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
   const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && t.includes(arts[0]);   // mostra com o nome do artista: não repete embaixo
+  const perto = pertoDaMostra(e, outras, acervo, casas), naColuna = !X && img && String(e.d || '').length < 260;
   const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? (e.fim ? `Encerrada em ${dataLonga(e.fim)}` : 'Encerrada') : B && /^(Longa|Até)/.test(e.ql) ? e.ql : e.fim ? `Até ${dataLonga(e.fim)}` : 'Em cartaz';
   const nota = B && !e.ini ? (st.k === 'off' || e.fim ? '' : /^Longa/.test(e.ql) ? '' : 'Encerramento não divulgado') : e.ini > HOJE ? (e.fim ? `Até ${dataLonga(e.fim)}` : '') : `Abriu em ${dataLonga(e.ini)}${st.k === 'off' ? '' : `, ${sit}`}`;
 
@@ -270,10 +274,10 @@ ${X ? `<div class="mx-x"><h2>${esc(X.abre)}</h2>${X.p.map(p => `<p>${esc(p)}</p>
 <div class="mx-c"><p class="n">${B ? casaDe(e) : linkCasa(e.v)}</p>
 <p>${B ? [addr && endLink(e.v, addr, CID), bairro && esc(bairro), `<a href="${k.br.url}">${esc(CID)}</a>`].filter(Boolean).join(', ') : `${endLink(e.v, e.addr)}, ${esc(e.bairro)}`}<span class="i">${B ? icones({ site: elos.site }, '') + (elos.igUrl ? `<a href="${esc(elos.igUrl)}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">${ICO.ig}</a>` : '') : icones(e, '')}</span></p>
 ${st.k === 'off' ? '' : B ? (X && X.h ? `<dl>${X.h.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '') : horasDl(e.v)}${X && X.e && st.k !== 'off' ? `<p class="en">${esc(X.e)}</p>` : ''}${X || img && e.cred ? `<p class="cr">${esc(X ? X.cred : e.cred)}</p>` : ''}</div>
-</div>
+${naColuna ? pertinho(perto) : ''}</div>
 </div>
 ${deles.length && !X && !img ? secao(arts.length > 1 ? 'Dos mesmos artistas' : 'Do mesmo artista', trilhoMostras(deles.map(x => [x, `${x.v}, ${B && !x.v.includes(cidadeDe(x)) ? cidadeDe(x) + ', ' : ''}${anoGuia(x)}`]))) : ''}
-${atoDaCasa(e, outras, acervo, casas)}
+${atoDaCasa(e, outras, acervo, casas, naColuna ? [] : perto)}
 </article>`;
 
   const jsonld = {
@@ -316,6 +320,8 @@ const filasObra = l => {
 };
 const ZOOM_JS = `<script>
 (function(){
+/* foto pequena não estica: o quadro encolhe até 1,2 vez o tamanho dela */
+var u=document.querySelector('.ca.u img'); function cabe(){ if(u.naturalWidth&&innerWidth>800){ u.style.maxWidth=u.naturalWidth*1.2+'px'; u.style.maxHeight=u.naturalHeight*1.2+'px'; } } if(u){ if(u.complete)cabe(); else u.addEventListener('load',cabe); }
 var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
 function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; var f=b[i].parentNode.querySelector('figcaption'); d.querySelector('p').innerHTML=f?f.innerHTML:''; [].forEach.call(d.querySelectorAll('[data-n]'),function(s){s.hidden=b.length<2}); }
 function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
@@ -937,6 +943,8 @@ function paginaCasa(v, acervo, casas) {
   /* mostra que abre a página, quando a ordem por encerramento não serve (a Vermelho abria azul) */
   const ABRE = { 'Galeria Vermelho': 'Sequência ritmada' }, abre = e => ABRE[v.name] && e.t.startsWith(ABRE[v.name]) ? 0 : 1;
   const foto = on.filter(e => e.img).sort((a, b) => abre(a) - abre(b)), semFoto = on.filter(e => !e.img);
+  /* pouca obra da casa: as vizinhas viram texto; sem texto sobre a casa, elas entram na coluna ao lado da foto */
+  const leve = minhas.filter(e => e.img).length < 3, lado = foto.length === 1 && !conta;
   const texto = e => `<a href="${url(e)}"><h2 style="--l:${maior(tit(e))}">${esc(tit(e))}</h2></a>${quem(e) ? `<em>${quem(e)}</em>` : ''}<span class="q">${quando(e)}</span>`;
   const dc = id => CORES[id] ? ` data-f="${CORES[id].f}" data-t="${CORES[id].t}"` : '';
   const cena = (e, i) => `<section class="cz-c${i % 2 ? ' d' : ''}"${dc(e.id)}><a class="f" href="${url(e)}" tabindex="-1" aria-hidden="true">${i ? rc(leveUrl(e, 'g')) : rc(leveUrl(e, 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</a><div class="tx">${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}${e.cred ? `<small class="c">${esc(e.cred)}</small>` : ''}</div></section>`;
@@ -950,13 +958,13 @@ ${horas.length ? `<dl>${horas.map(([d, h]) => h ? `<dt>${esc(d.charAt(0).toUpper
 ${on.length ? '' : '<p class="so">Sem mostra em cartaz na agenda agora.</p>'}
 </div>
 ${foto.length ? '' : `<div class="cz-u${semFoto.length ? '' : ' um'}">${semFoto.length ? `<div class="cz-n so">${semFoto.map(e => `<div>${texto(e)}${e.d ? `<p class="x">${esc(corta(e.d, 240))}</p>` : ''}</div>`).join('')}</div>` : ''}${quemE}</div>`}
-${foto.length === 1 ? `<section class="cz-c u"${dc(foto[0].id)}><div class="tx">${conta ? `<p class="ab${conta.length > 210 ? ' l' : ''}">${esc(conta)}</p>${irma}` : ''}${fatos.length ? `<dl>${fatos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="em">${texto(foto[0])}${!conta && foto[0].d ? `<p class="x">${esc(corta(foto[0].d, 240))}</p>` : ''}</div></div><a class="f" href="${url(foto[0])}" tabindex="-1" aria-hidden="true">${rc(leveUrl(foto[0], 'g')).replace('loading="lazy"', 'fetchpriority="high"')}${foto[0].cred ? `<small class="c">${esc(foto[0].cred)}</small>` : ''}</a></section>` : quemE + foto.map(cena).join('\n')}
+${foto.length === 1 ? `<section class="cz-c u${lado ? ' cu' : ''}"${dc(foto[0].id)}><div class="tx">${conta ? `<p class="ab${conta.length > 210 ? ' l' : ''}">${esc(conta)}</p>${irma}` : ''}${fatos.length ? `<dl>${fatos.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}<div class="em">${texto(foto[0])}${!conta && foto[0].d ? `<p class="x">${esc(corta(foto[0].d, 240))}</p>` : ''}</div>${lado && leve ? pertinho(perto.slice(0, 3)) : ''}</div><a class="f" href="${url(foto[0])}" tabindex="-1" aria-hidden="true"><span class="qd">${rc(leveUrl(foto[0], 'g')).replace('loading="lazy"', 'fetchpriority="high"')}</span>${foto[0].cred ? `<small class="c">${esc(foto[0].cred)}</small>` : ''}</a></section>` : quemE + foto.map(cena).join('\n')}
 ${foto.length ? '<div data-f="#0A0A0A" data-t="#FFFFFF">' : ''}
 ${semFoto.length && foto.length ? `<div class="cz-n">${semFoto.map(e => `<div>${texto(e)}</div>`).join('')}</div>` : ''}
 ${foto.length ? '' : '<div data-f="#0A0A0A" data-t="#FFFFFF">'}
 ${foi.length ? `<section class="cz-g"><h2>Já passou por aqui</h2><div>${foi.some(e => e.img) ? trilho(foi.filter(e => e.img).slice(0, 12).map(e => [e, anoGuia(e)])) : ''}${foi.some(e => !e.img) ? `<ul class="cz-l">${foi.filter(e => !e.img).slice(0, 12).map(e => `<li><a href="${url(e)}"><b>${esc(tit(e))}</b></a>${quemMostra(e) ? `<span>${esc(quemMostra(e))}</span>` : ''}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
 ${nomesCasa.length > 1 ? `<section class="cz-g"><h2>Artistas</h2><div>${mostraObra.length ? filaArtistas(mostraObra) : ''}${soNome.length ? `<ul class="cz-a${soNome.length > 45 ? ' m' : ''}">${soNome.map(n => `<li>${lkArt(n, 0, 0, true)}</li>`).join('')}</ul>` : ''}</div></section>` : ''}
-${perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
+${leve ? (lado ? '' : pertinho(perto.slice(0, 3), 'l')) : perto.length ? `<section class="cz-p"><div class="h"><h2>Aqui perto</h2>${aPe ? `<a href="${aPe}" target="_blank" rel="noopener">Fazer a pé</a>` : ''}</div><div class="fx">${perto.map(x => `<a href="${url(x.e)}">${rc(leveUrl(x.e, 'p'))}<b>${km(x.d)}</b><span class="n">${esc(x.o.name)}</span><span>${esc(tit(x.e))}</span></a>`).join('')}</div></section>` : ''}
 <p class="cz-f"><span>Trabalha aqui? <a data-act="form" data-casa="${esc(v.name)}" data-end="${esc([String(v.addr || '').replace(' ~', ''), v.b, B && CID].filter(Boolean).join(', '))}" href="${SITE}/#divulgue">Corrija ou mande a próxima mostra</a>${v.tipo === 'galeria' ? `</span><a href="${BR}/para-galerias/">O que a gente faz para galerias</a>` : '</span>'}</p>
 </div>
 </div>`;
