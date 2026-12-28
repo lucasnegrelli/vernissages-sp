@@ -3,7 +3,7 @@
    Lê as legendas da casa onde o artista expõe, pega os @ marcados e só aceita o @ cujo perfil tem o mesmo nome do artista.
    Não copia foto nem texto do perfil: guarda o @ em radar/artistas-ig.json, para o ícone da página. */
 const fs = require('fs');
-const A = 'https://graph.facebook.com/v23.0', T = process.env.IG_LEITURA_TOKEN, I = process.env.IG_LEITURA_ID, TETO = +process.env.TETO || 60, SAI = 'radar/artistas-ig.json';
+const A = 'https://graph.facebook.com/v23.0', T = process.env.IG_LEITURA_TOKEN, I = process.env.IG_LEITURA_ID, TETO = +process.env.TETO || 80, SAI = 'radar/artistas-ig.json';
 const le = (f, p) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (_) { return p; } };
 const { slug } = require('./radar-artistas.js');
 const junto = s => slug(s).replace(/-/g, ''), MIUDO = /^(de|da|do|dos|das|e|di|del|van|von|la|le)$/;
@@ -33,7 +33,7 @@ function pares() {
 }
 (async () => {
   const P = pares(), est = { achados: {}, casas: {}, perfis: {}, ...le(SAI, {}) }, hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10), dias = d => (Date.parse(hoje) - Date.parse(d || '2000-01-01')) / 864e5;
-  let uso = 0, parar = '', li = 0, novos = 0, ab = 0, posts = 0, arrobas = 0; const erros = {};
+  let uso = 0, parar = '', li = 0, novos = 0, ab = 0, posts = 0, arrobas = 0, lidas = 0; const erros = {};
   if (process.argv.includes('--pares')) { const v = Object.values(P); console.log(v.length, 'casas com Instagram e artista;', new Set(v.flatMap(s => [...s])).size, 'artistas'); return; }
   async function perfil(h, campos) {
     if (parar || uso >= TETO) { parar = parar || 'uso ' + uso + '%'; return null; }
@@ -50,7 +50,7 @@ function pares() {
   const casas = Object.keys(P).filter(h => (process.env.TUDO || dias(est.casas[h]) >= 10) && [...P[h]].some(n => !est.achados[slug(n)])).sort((a, b) => (est.casas[a] || '').localeCompare(est.casas[b] || ''));
   for (const h of casas) {
     if (parar) break;
-    const x = await perfil(h, 'username,media.limit(30){caption,permalink}'); if (parar) break; est.casas[h] = hoje; if (!x) continue; ab++;
+    const x = await perfil(h, 'username,media.limit(30){caption,permalink}'); if (parar) break; est.casas[h] = hoje; lidas++; if (!x) continue; ab++;
     const vis = {}; for (const m of ((x.media || {}).data || [])) for (const a of marcados(m.caption)) if (!vis[a]) vis[a] = m.permalink;
     posts += ((x.media || {}).data || []).length; arrobas += Object.keys(vis).length;
     for (const n of P[h]) { const k = slug(n); if (est.achados[k]) continue;
@@ -62,6 +62,6 @@ function pares() {
   }
   const o = x => '{\n' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(x[k])).join(',\n') + '\n}';
   fs.writeFileSync(SAI, `{"achados":${o(est.achados)},\n"casas":${o(est.casas)},\n"perfis":${o(est.perfis)}}\n`);
-  console.log(`li ${li} perfis; ${novos} artistas novos, ${Object.keys(est.achados).length} no total; faltam ${casas.filter(h => est.casas[h] !== hoje).length} casas; uso ${uso}% ${parar}`);
+  console.log(`li ${li} perfis; ${novos} artistas novos, ${Object.keys(est.achados).length} no total; faltam ${casas.length - lidas} casas; uso ${uso}% ${parar}`);
   console.log(`abriram ${ab} casas, ${posts} posts, ${arrobas} perfis marcados`, JSON.stringify(erros));
 })();
