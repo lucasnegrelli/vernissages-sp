@@ -23,9 +23,6 @@ function sobe(h, L, p) {
   const t = TX[L], casa = L ? `${BR}/${L}` : BR + '/', cidade = u => /^http/.test(u) ? u + L : `${BR}/${u}/`;
   /* o menu é o mesmo dos dois sites; aqui só muda o nome do topo e, em página de cidade, a cidade do primeiro item */
   h = troca(h, /<a class="logo"[^>]*>[^<]*<\/a>/, `<a class="logo" href="${casa}">Vernissages</a>`, 'o topo');
-  const cd = /<link rel="canonical" href="https:\/\/vernissagessp\.com\.br\/(?:en\/|es\/)?(?:m|casa)\/([a-z-]+?)--/.exec(h), cn = p === 'casa' && cd && cidadeDe(cd[1]);
-  if (!/<a data-cidade href=/.test(h)) throw new Error('nacional.js: a página mudou, não achei a cidade no menu');
-  h = h.replace(/<a data-cidade href="[^"]*"( aria-current="page")?>[^<]*<\/a>/, cn ? `<a data-cidade data-aqui href="${BR}/${cd[1]}/" aria-current="true">${cn}</a>` : `<a data-cidade href="${SP}/${L}">São Paulo</a>`);
   h = troca(h, SP + '/menu.css', BR + '/menu.css', 'o estilo do menu'); h = troca(h, SP + '/menu.js', BR + '/menu.js', 'o script do menu');
   h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><p>${t.pe}</p><nav>${CID.map(([n, u]) => `<a href="${cidade(u)}">${n}</a>`).join('')}</nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
@@ -87,6 +84,13 @@ if (require.main === module) (async () => {
     }
   }
   fs.writeFileSync(path.join(R, 'br', 'artistas', 'base.css'), css);
+  /* artista com uma mostra só não tem página: o endereço dele, nos dois sites, leva à mostra */
+  let nu = 0; try { for (const [k, [nome, u]] of Object.entries(JSON.parse(fs.readFileSync(path.join(R, 'radar', 'artistas-uma.json'), 'utf8')))) for (const L of LS) {
+    const alvo = u.replace(/^https:\/\/vernissagessp\.com\.br\/m\/([a-z0-9-]+?)--([a-z0-9-]+?)--([a-z0-9-]+)\.html$/, (m, c, q, t) => cidadeDe(c) ? `${BR}/${L}${c}/${q}/${t}/` : m).replace(SP + '/m/', SP + '/' + L + 'm/');
+    const h = `<!DOCTYPE html>\n<html lang="${L ? L.slice(0, 2) : 'pt-BR'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${nome.replace(/&/g, '&amp;').replace(/</g, '&lt;')} | Vernissages</title><link rel="canonical" href="${alvo}"><script>location.replace(${JSON.stringify(alvo)})</script><meta http-equiv="refresh" content="0; url=${alvo}"></head><body data-mudou><p style="font:500 18px/1.4 sans-serif;padding:24px"><a href="${alvo}">${alvo.slice(8)}</a></p></body></html>\n`;
+    fs.writeFileSync(path.join(R, 'br', L, 'artistas', k + '.html'), h); if (daqui.has(k)) { fs.mkdirSync(path.join(R, L, 'a'), { recursive: true }); fs.writeFileSync(path.join(R, L, 'a', k + '.html'), h); } nu++;
+  } } catch (e) { console.log('::warning::atalhos de artista: ' + e.message); }
+  console.log(`artistas com uma mostra só: ${nu / 3} endereços levam à mostra`);
   /* casas e mostras de fora de São Paulo: nunca moram aqui, só passam para ganhar tradução.
      Vão para br/casas/<cidade>--<casa>.html e br/mostras/<cidade>--<casa>--<mostra>.html */
   let nc = 0;

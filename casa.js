@@ -18,7 +18,7 @@
       dentro.innerHTML = h1.innerHTML; nm.style.fontSize = f + 'px';
       [].forEach.call(h1.children, function (s) { w = Math.max(w, s.getBoundingClientRect().width); });
       var X = r.left, T = r.top + scrollY, cap = h1._cap, alto = (n - 1) * .8 * f + (cap[1] - cap[0]) * f;
-      var bt = barra.querySelector('.mb'), cabe = (nav.offsetWidth ? nav : bt || nav).getBoundingClientRect().left - X - 16, k = Math.min(cabe / w, (n === 1 ? parseFloat(getComputedStyle(logo).fontSize) * .73 : hb * .62) / alto, .9);
+      var bt = barra.querySelector('.mb'), m2 = barra.querySelector('.m2'), cabe = nav.offsetWidth ? m2.getBoundingClientRect().left - X - nav.offsetWidth - 72 : (bt || nav).getBoundingClientRect().left - X - 16, k = Math.min(cabe / w, (n === 1 ? parseFloat(getComputedStyle(logo).fontSize) * .73 : hb * .62) / alto, .9);
       /* conta pela tinta: o alto da letra fica parado sob a barra enquanto encolhe */
       var Y = T + cap[0] * f, D1 = Math.max(1, alto * (1 - k)), D2 = Math.max(1, Y - (hb - alto * k) / 2);
       g = { X: X, Y: Y, c: cap[0] * f, k: k, D1: D1, D: D1 + D2, sobe: D2 };
@@ -28,12 +28,14 @@
         var op = { timeline: new ScrollTimeline({ source: document.documentElement, axis: 'block' }), rangeStart: '0px', rangeEnd: g.D + 'px', fill: 'both', easing: 'linear' }, m = D1 / g.D;
         anim = [nm.animate([{ transform: pose(0) }, { transform: pose(D1), offset: m }, { transform: pose(g.D) }], op), logo.animate([{ transform: 'translateY(0px)' }, { transform: 'translateY(0px)', offset: m }, { transform: 'translateY(' + -hb + 'px)' }], op)];
       } catch (e) { anim.forEach(function (a) { a.cancel(); }); anim = []; }
+      /* o menu anda para o lado quando o nome da casa é maior que o logo */
+      nav.style.setProperty('--nx', Math.max(0, Math.round(w * k - logo.offsetWidth)) + 'px'); nav.style.transition = 'transform .25s';
       g.hb = hb; anda();
     }
     function pose(y) { var a = Math.min(1, Math.max(0, y / g.D1)), b = Math.min(1, Math.max(0, (y - g.D1) / g.sobe)); var z = 1 - (1 - g.k) * a; return 'translate(' + g.X + 'px,' + (g.Y - g.sobe * b - g.c * z) + 'px) scale(' + z + ')'; }
     function anda() {
       pediu = 0; var y = Math.max(0, scrollY), fim = y >= g.D - 1;
-      corpo.classList.toggle('cz-fx', fim); if (!fim) corpo.classList.remove('cz-vs');
+      corpo.classList.toggle('cz-fx', fim); nav.style.transform = fim ? 'translateX(var(--nx))' : ''; if (!fim) corpo.classList.remove('cz-vs');
       if (calmo) { h1.style.opacity = ''; nm.style.opacity = fim ? 1 : 0; nm.style.transform = pose(g.D); logo.style.transform = fim ? 'translateY(' + -g.hb + 'px)' : ''; }
       else if (!anim.length) { nm.style.transform = pose(y); logo.style.transform = 'translateY(' + -g.hb * Math.min(1, Math.max(0, (y - g.D1) / g.sobe)) + 'px)'; }
     }

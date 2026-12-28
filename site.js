@@ -517,7 +517,7 @@ VSPrc();
 const rc = (url, extra) => `<div class="rc${extra ? ' ' + extra : ''}" data-u="${esc(url)}"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.closest('.rc').remove()"></div>`;
 
 /* menu geral, igual ao do vernissages.com.br (menu.css e menu.js); as seções da cidade ficam na home dela */
-const BRS = 'https://vernissages.com.br', NAV = [[SITE + '/', 'São Paulo'], [BRS + '/#cidades', 'Cidades'], [BRS + '/artistas/', 'Artistas'], [BRS + '/editais/', 'Editais']], NAV2 = [[BRS + '/para-galerias/', 'Para galerias'], [BRS + '/para-artistas/', 'Para artistas']];
+const BRS = 'https://vernissages.com.br', NAV = [[BRS + '/#cidades', 'Cidades'], [BRS + '/artistas/', 'Artistas'], [BRS + '/editais/', 'Editais']], NAV2 = [[BRS + '/para-galerias/', 'Para galerias'], [BRS + '/para-artistas/', 'Para artistas']];
 
 /* páginas que existem em inglês e espanhol (traduzir.js gera /en/ e /es/) */
 const traduzida = rel => rel === '/' || /^\/((m|a|casa)\/.+|arquivo|artistas|editais|para-artistas|para-galerias|robo|exposicoes-em-cartaz)\.html$/.test(rel);
@@ -528,7 +528,7 @@ function linguas(rel, topo) {
 const alternativas = rel => traduzida(rel) ? [['pt-BR', ''], ['en', '/en'], ['es', '/es'], ['x-default', '']].map(([l, p]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${p}${rel}">`).join('') : '';
 function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo, noindex, foto }) {
   const rel = String(canonical || '').replace(SITE, '') || '/';
-  const ativo = (h, i) => i === 0 ? /^\/(m\/|casa\/|arquivo|exposicoes)/.test(rel) : new RegExp('^/' + (h.split('/')[3] || '-') + '(\\.html|/)').test(rel) || (/artistas\/$/.test(h) && !/para-/.test(h) && /^\/a\//.test(rel)), item = (l, s) => l.map(([h, t], i) => `<a${s && !i ? ' data-cidade' : ''} href="${h}"${ativo(h, s ? i : 9) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+  const ativo = h => new RegExp('^/' + (h.split('/')[3] || '-') + '(\\.html|/)').test(rel) || (/artistas\/$/.test(h) && !/para-/.test(h) && /^\/a\//.test(rel)), item = (l, s) => l.map(([h, t], i) => `<a${s && !i ? ' data-cids' : ''} href="${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>

@@ -1,29 +1,49 @@
-/* Menu geral dos dois sites (menu.css). No celular, o botão Menu abre a lista em tela cheia, montada a partir do próprio topo.
-   No nacional, o primeiro item é a última cidade em que a pessoa esteve: quem veio de São Paulo volta para São Paulo com um clique.
-   Guarda só o nome e o endereço da cidade, no aparelho da pessoa. */
+/* Menu geral dos dois sites (menu.css).
+   Computador: o mouse em Cidades abre a lista de todas, com quantas mostras cada uma tem; descendo a página, a barra encolhe.
+   Celular: o botão Menu abre a lista em tela cheia, montada a partir do próprio topo. */
 (function () {
   var mg = document.querySelector('.mg'); if (!mg) return;
-  var L = /^(en|es)/.exec(document.documentElement.lang), l = L ? L[1] : 'pt', px = L ? l + '/' : '', SP = 'https://vernissagessp.com.br/', BR = /(^|\.)vernissages\.com\.br$|^localhost$/.test(location.hostname);
-  var c = mg.querySelector('[data-cidade]'), de = ''; try { de = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
-  if (BR && c) try {
-    if (c.hasAttribute('data-aqui')) localStorage.setItem('vCidade', c.textContent.trim() + '|' + c.getAttribute('href'));
-    else {
-      if (de === 'vernissagessp.com.br') localStorage.setItem('vCidade', 'São Paulo|' + SP);
-      var g = (localStorage.getItem('vCidade') || '').split('|'); if (g[1]) { c.textContent = g[0]; c.setAttribute('href', g[1] === SP ? SP + px : g[1]); }
-    }
-  } catch (e) {}
-  var D, TX = { pt: 'Fechar', en: 'Close', es: 'Cerrar' };
-  function clona(q) { return [].map.call(mg.querySelectorAll(q), function (a) { var x = a.cloneNode(true); x.removeAttribute('class'); return x; }); }
+  var d = document, L = /^(en|es)/.exec(d.documentElement.lang), l = L ? L[1] : 'pt', px = L ? l + '/' : '', BR = 'https://vernissages.com.br/', nac = /(^|\.)vernissages\.com\.br$/.test(location.hostname);
+  var TX = { pt: 'Fechar', en: 'Close', es: 'Cerrar' }, lista = null, pede = null;
+  function carrega() { return pede || (pede = fetch((nac ? '/' : BR) + 'cidades.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { lista = x; return x; }).catch(function () { pede = null; return null; })); }
+  function links() { return lista.map(function (c) { var a = d.createElement('a'), n = d.createElement('small'); a.href = c.f ? c.f + px : BR + c.s + '/'; a.textContent = c.n; n.textContent = c.q; a.appendChild(n); if (location.href.indexOf(a.href) === 0 && (!c.f || !px || location.pathname.indexOf('/' + px) === 0)) a.setAttribute('aria-current', 'true'); return a; }); }
+
+  /* computador: painel de cidades */
+  var P = null, t = 0, dono = null;
+  function abreC(a) {
+    clearTimeout(t); t = setTimeout(function () { carrega().then(function (x) { if (!x) return;
+      if (!P) { P = d.createElement('div'); P.className = 'cids'; P.id = 'cids'; links().forEach(function (n) { P.appendChild(n); }); d.body.appendChild(P); P.addEventListener('mouseenter', function () { clearTimeout(t); }); P.addEventListener('mouseleave', fechaC); P.addEventListener('focusout', function (e) { if (!P.contains(e.relatedTarget) && e.relatedTarget !== dono) some(); }); }
+      dono = a; P.style.top = Math.round(a.closest('.mg,.barra-fixa').getBoundingClientRect().bottom) + 'px'; void P.offsetWidth; P.classList.add('on'); a.setAttribute('aria-expanded', 'true'); }); }, P && P.classList.contains('on') ? 0 : 90);
+  }
+  function some() { clearTimeout(t); if (P) P.classList.remove('on'); if (dono) dono.setAttribute('aria-expanded', 'false'); }
+  function fechaC() { clearTimeout(t); t = setTimeout(some, 180); }
+  [].forEach.call(d.querySelectorAll('[data-cids]'), function (a) {
+    a.setAttribute('aria-expanded', 'false'); var toque = false;
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') abreC(a); }); a.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') fechaC(); });
+    a.addEventListener('pointerdown', function (e) { toque = e.pointerType !== 'mouse'; });
+    a.addEventListener('click', function (e) { if (toque && innerWidth > 960) { e.preventDefault(); if (P && P.classList.contains('on')) some(); else abreC(a); } });
+    a.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); abreC(a); setTimeout(function () { if (P) P.querySelector('a').focus(); }, 260); } });
+  });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && P && P.classList.contains('on')) { var x = dono; some(); if (x) x.focus(); } });
+  d.addEventListener('pointerdown', function (e) { if (P && P.classList.contains('on') && !P.contains(e.target) && !(dono && dono.contains(e.target))) some(); });
+  var y0 = 0; addEventListener('scroll', function () { var y = Math.max(0, scrollY); if (Math.abs(y - y0) < 6) return; mg.classList.toggle('desce', y > y0 && y > 160); if (P && P.classList.contains('on')) some(); y0 = y; }, { passive: true });
+  if (window.requestIdleCallback) requestIdleCallback(carrega, { timeout: 4000 }); else setTimeout(carrega, 2000);
+
+  /* celular: tela cheia */
+  var D;
+  function clona(q) { return [].map.call(mg.querySelectorAll(q), function (a) { var x = a.cloneNode(true); x.removeAttribute('class'); x.removeAttribute('aria-expanded'); return x; }); }
   function abre() {
     if (!D) {
-      D = document.createElement('dialog'); D.className = 'mn'; D.setAttribute('aria-label', 'Menu'); D.setAttribute('data-lenis-prevent', '');
-      var x = document.createElement('button'), a = document.createElement('div'), b = document.createElement('div'), li = mg.querySelector('.lg'); x.type = 'button'; x.className = 'mx'; x.textContent = TX[l]; a.className = 'g'; b.className = 'p';
-      clona('.m1 nav a').forEach(function (n) { a.appendChild(n); }); clona('.m2 nav a').forEach(function (n) { b.appendChild(n); });
+      D = d.createElement('dialog'); D.className = 'mn'; D.setAttribute('aria-label', 'Menu'); D.setAttribute('data-lenis-prevent', '');
+      var x = d.createElement('button'), a = d.createElement('div'), b = d.createElement('div'), li = mg.querySelector('.lg'); x.type = 'button'; x.className = 'mx'; x.textContent = TX[l]; a.className = 'g'; b.className = 'p';
+      clona('.m1 nav a').forEach(function (n) { a.appendChild(n); if (!n.hasAttribute('data-cids')) return; var c = null;
+        n.addEventListener('click', function (e) { if (!lista) return; e.preventDefault(); e.stopPropagation(); if (!c) { c = d.createElement('div'); c.className = 'c'; links().forEach(function (k) { c.appendChild(k); }); n.after(c); } else c.hidden = !c.hidden; }); });
+      clona('.m2 nav a').forEach(function (n) { b.appendChild(n); });
       if (li) { li = li.cloneNode(true); li.className = 'lg'; b.appendChild(li); }
-      D.appendChild(x); D.appendChild(a); D.appendChild(b); document.body.appendChild(D);
+      D.appendChild(x); D.appendChild(a); D.appendChild(b); d.body.appendChild(D);
       D.addEventListener('click', function (e) { if (e.target.closest('a,button')) D.close(); });
     }
     D.showModal();
   }
-  [].forEach.call(document.querySelectorAll('.mb'), function (b) { b.addEventListener('click', abre); });
+  [].forEach.call(d.querySelectorAll('.mb'), function (b) { b.addEventListener('click', abre); });
 })();

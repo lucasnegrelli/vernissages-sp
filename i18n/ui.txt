@@ -385,6 +385,8 @@ Artista(s)||Artist(s)||Artista(s)
 Separe por vírgula||Separate with commas||Separa con comas
 Encerramento||Closing||Cierre
 Endereço||Address||Dirección
+Endereço, com a cidade||Address, including the city||Dirección, con la ciudad
+Nesta página||On this page||En esta página
 Rua, número, bairro||Street, number, neighbourhood||Calle, número, barrio
 Gratuita||Free||Gratuita
 Paga||Paid||De pago
@@ -679,3 +681,15 @@ Até setembro||Until September||Hasta septiembre
 Até outubro||Until October||Hasta octubre
 Até novembro||Until November||Hasta noviembre
 Até dezembro||Until December||Hasta diciembre
+Divulgue sua exposição||Submit your exhibition||Difunde tu exposición
+Corrija os dados||Correct the details||Corrige los datos
+Nova exposição||New exhibition||Nueva exposición
+Corrigir dados||Correct details||Corregir datos
+Espaço ou galeria||Venue or gallery||Espacio o galería
+Encerramento (se souber)||Closing date (if known)||Cierre (si lo sabes)
+Instagram (opcional)||Instagram (optional)||Instagram (opcional)
+Sobre a exposição (opcional)||About the exhibition (optional)||Sobre la exposición (opcional)
+O que está errado e como é o certo||What is wrong and what it should be||Qué está mal y cómo es lo correcto
+Fotos de obra, com crédito na descrição (até 6)||Photos of the work, with credit in the description (up to 6)||Fotos de obra, con crédito en la descripción (hasta 6)
+Nada é publicado sem conferir.||Nothing is published before we check it.||Nada se publica sin verificar.
+Seu e-mail||Your email||Tu correo
