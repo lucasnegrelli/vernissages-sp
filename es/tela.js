@@ -50,6 +50,7 @@
   r(S, function (m) { return cx(m[0], dia(m[1])); });
   r(H + '(?: às | a | - |–)' + H, function (m) { return q(hora(m[1], m[2]) + ' to ' + hora(m[3], m[4]), hora(m[1], m[2]) + ' a ' + hora(m[3], m[4]) + ' h'); });
   r('(.+), a (\\d+(?:,\\d+)?) (k?m)', function (m) { return m[1] + q(', ', ', a ') + num(m[2]) + ' ' + m[3] + q(' away', ''); });
+  r('(Em cartaz|Já mostrou) (?:em|no) ([^.]+)\\.', function (m) { return (/^Em/.test(m[1]) ? q('On view in ', 'En cartel en ') : q('Has shown in ', 'Ya mostró en ')) + m[2].replace(/(^|, | e )(?:no|em) /g, '$1').replace(/ e (?=[^,]+$)/, q(' and ', ' y ')) + '.'; });
   r('(\\d+(?:,\\d+)?) (k?m)(?: de você)?', function (m) { return num(m[1]) + ' ' + m[2] + (/você/.test(m[0]) ? q(' from you', ' de ti') : ''); });
   r('(.*?),? ?e mais (\\d+)', function (m) { return (m[1] ? m[1] + ' ' : '') + q('and ' + m[2] + ' more', 'y ' + m[2] + ' más'); });
   r('ver (?:em|na|no) (.+)', function (m) { return q('View at ', 'Ver en ') + m[1]; });
