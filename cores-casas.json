@@ -1664,20 +1664,20 @@
   "t": "#dfa77f"
  },
  "1-1--mits-galeria": {
-  "f": "#651515",
+  "f": "#731618",
   "t": "#ffffff"
  },
  "rua-substantivo-feminino--sesc-santo-amaro": {
-  "f": "#a15883",
+  "f": "#a45985",
   "t": "#ffffff"
  },
- "personagens-em-cena--museu-de-arte-sacra-de-sao-paulo": {
-  "f": "#98d1e6",
-  "t": "#5a1c21"
- },
  "35-programa-de-exposicoes-do-ccsp--centro-cultural-sao-paulo-ccsp": {
-  "f": "#fec18c",
-  "t": "#a60000"
+  "f": "#d2a47b",
+  "t": "#750806"
+ },
+ "claudio-pastro-uma-ponte-entre-dois-mundos--museu-de-arte-sacra-de-sao-paulo": {
+  "f": "#e0be7a",
+  "t": "#0a0a0a"
  },
  "br--corpo-e-m-desenho--ccufmg": {
   "f": "#2d2d2d",
@@ -1712,7 +1712,7 @@
   "t": "#0a0a0a"
  },
  "br--praticas-investigativas-em-arte--ccufmg": {
-  "f": "#c9a372",
+  "f": "#d6af7e",
   "t": "#0a0a0a"
  },
  "br--4-bienal-black-brazil-art--sertaope": {
@@ -1764,8 +1764,12 @@
   "t": "#ffffff"
  },
  "revista-raca-brasil-30-anos--museu-afro-brasil-emanoel-araujo": {
-  "f": "#586fb4",
+  "f": "#586fb3",
   "t": "#ffffff"
+ },
+ "personagens-em-cena--museu-de-arte-sacra-de-sao-paulo": {
+  "f": "#97d0e4",
+  "t": "#5b1c22"
  },
  "br--ar-livre-artes-visuais--eav": {
   "f": "#82b420",
@@ -1780,8 +1784,12 @@
   "t": "#000000"
  },
  "br--cartografias-da-memoria-corpo-agua-e-territorio--mag": {
-  "f": "#d9b087",
-  "t": "#623518"
+  "f": "#6d4927",
+  "t": "#ffffff"
+ },
+ "igreja-dos-remedios-reconstruindo-memorias--museu-de-arte-sacra-de-sao-paulo": {
+  "f": "#c089e2",
+  "t": "#0a0a0a"
  },
  "br--a-natureza-de-marcos-sa-correa--gavea": {
   "f": "#729c2c",
