@@ -432,7 +432,7 @@ ${lin.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td
 const AVISOS = false;
 const casaDe = m => m.cid ? `<a href="${SITE}/casa/${m.casa}.html">${esc(m.v)}</a>` : linkCasa(m.v), cidadeDe = m => m.cid || 'São Paulo', comCidade = m => casaDe(m) + (m.v.includes(cidadeDe(m)) ? '' : ', ' + esc(cidadeDe(m)));
 /* "em São Paulo e no Rio de Janeiro", "no Rio de Janeiro e em São Paulo" */
-const emNo = c => { const no = x => x === 'Rio de Janeiro'; return esc((no(c[0]) ? 'no ' : 'em ') + junta(c.map((x, i) => !i || no(x) === no(c[i - 1]) ? x : (no(x) ? 'no ' : 'em ') + x))); };
+const emNo = c => { const no = x => x === 'Rio de Janeiro', l = c.map((x, i) => !i || no(x) === no(c[i - 1]) ? x : (no(x) ? 'no ' : 'em ') + x); return esc((no(c[0]) ? 'no ' : 'em ') + (l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0])); };
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
