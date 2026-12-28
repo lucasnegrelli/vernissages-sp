@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissages.com.br/menu.css"><link rel="stylesheet" href="https://vernissagessp.com.br/es/base.css?c9d248d0">
+<link rel="stylesheet" href="https://vernissages.com.br/menu.css"><link rel="stylesheet" href="https://vernissagessp.com.br/es/base.css?cd7960d6">
 <script src="https://vernissagessp.com.br/es/tela.js?3183df7d"></script>
 <script>window.goatcounter={path:function(p){return '/br'+p}}</script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -41,11 +41,11 @@
 <div class="m2"><nav aria-label="Servicios"><a href="https://vernissages.com.br/es/para-galerias/">Para galerías</a><a href="https://vernissages.com.br/es/para-artistas/">Para artistas</a><a data-act="form" href="https://vernissagessp.com.br/es/#divulgue">Difunde</a></nav><span class="lg ab" role="group" aria-label="Idioma"><a href="https://vernissages.com.br/rio-de-janeiro/sesc-tijuca/gestos-cotidianos/" hreflang="pt-BR" lang="pt" title="Português">PT</a><a href="https://vernissages.com.br/en/rio-de-janeiro/sesc-tijuca/gestos-cotidianos/" hreflang="en" lang="en" title="English">EN</a><a href="https://vernissages.com.br/es/rio-de-janeiro/sesc-tijuca/gestos-cotidianos/" hreflang="es" aria-current="true" lang="es" title="Español">ES</a></span></div><button type="button" class="mb">Menú</button></header>
 <main class="wrap wide">
 
-<article class="mx">
+<article class="mx xx">
 <h1>Gestos cotidianos</h1>
 <p class="mx-a">Renato Bezerra de Mello</p>
 <div class="mx-g">
-<figure><div class="rc" data-u="https://vernissages.com.br/img/gestos-cotidianos-sesctijuca.webp"><img src="https://vernissages.com.br/img/gestos-cotidianos-sesctijuca.webp" alt="" fetchpriority="high" onerror="this.closest('.rc').remove()"></div></figure>
+<div class="ca u"><button type="button" class="pf-z" aria-label="Ver la foto entera"><img src="https://vernissages.com.br/img/gestos-cotidianos-sesctijuca.webp" alt="Gestos cotidianos" fetchpriority="high"></button></div>
 <div class="mx-t">
 <p class="q">Hasta el 3 de enero de 2027<small>Inaugurada el 3 de octubre de 2026, cierra en 6 días</small></p>
 
@@ -70,6 +70,17 @@
 </footer>
 </main>
 <script src="https://vernissagessp.com.br/es/base.js?c4d460ef"></script>
-
+<script>
+(function(){
+var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
+function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; d.querySelector('p').innerHTML=b[i].parentNode.querySelector('figcaption').innerHTML; }
+function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
+d.innerHTML='<img alt=""><p></p><div><button type="button" data-n="-1" aria-label="Obra anterior">←</button><button type="button" data-n="1" aria-label="Próxima obra">→</button><button type="button" aria-label="Fechar">×</button></div>'; document.body.appendChild(d);
+d.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t&&t.dataset.n)vai(i+Number(t.dataset.n)); else d.close(); });
+d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')vai(i+1); if(e.key==='ArrowLeft')vai(i-1); });
+var x=0; d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true}); d.addEventListener('touchend',function(e){var k=e.changedTouches[0].clientX-x; if(Math.abs(k)>50)vai(i+(k<0?1:-1));}); }
+b.forEach(function(q,n){ q.addEventListener('click',function(){ if(!d)monta(); vai(n); d.showModal(); }); });
+})();
+</script>
 </body>
 </html>

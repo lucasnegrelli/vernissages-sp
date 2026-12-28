@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" href="https://vernissagessp.com.br/fontes/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?c9d248d0">
+<link rel="stylesheet" href="https://vernissagessp.com.br/menu.css"><link rel="stylesheet" href="/es/base.css?cd7960d6">
 <script src="/es/tela.js?3183df7d"></script>
 <script data-goatcounter="https://vernissages.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://vernissagessp.com.br/medir.js"></script>
@@ -40,17 +40,17 @@
 <div class="m2"><nav aria-label="Servicios"><a href="https://vernissages.com.br/es/para-galerias/">Para galerías</a><a href="https://vernissages.com.br/es/para-artistas/">Para artistas</a><a data-act="form" href="https://vernissagessp.com.br/es/#divulgue">Difunde</a></nav><span class="lg ab" role="group" aria-label="Idioma"><a href="https://vernissagessp.com.br/m/fluxos-janet-vollebregt--galeria-luis-maluf.html" hreflang="pt-BR" lang="pt" title="Português">PT</a><a href="https://vernissagessp.com.br/en/m/fluxos-janet-vollebregt--galeria-luis-maluf.html" hreflang="en" lang="en" title="English">EN</a><a href="https://vernissagessp.com.br/es/m/fluxos-janet-vollebregt--galeria-luis-maluf.html" hreflang="es" aria-current="true" lang="es" title="Español">ES</a></span></div><button type="button" class="mb">Menú</button></header>
 <main class="wrap wide">
 
-<article class="mx">
+<article class="mx xx">
 <h1>Fluxos</h1>
 <p class="mx-a">Janet Vollebregt</p>
 <div class="mx-g">
-<figure><div class="rc" data-u="https://vernissagessp.com.br/img/fluxos-janet-vollebregt-galeria-luis-maluf.jpg"><img src="https://vernissagessp.com.br/img/fluxos-janet-vollebregt-galeria-luis-maluf.jpg" alt="" fetchpriority="high" onerror="this.closest('.rc').remove()"></div><figcaption>Cortesía Galeria Luis Maluf</figcaption></figure>
+<div class="ca u"><button type="button" class="pf-z" aria-label="Ver la foto entera"><img src="https://vernissagessp.com.br/img/fluxos-janet-vollebregt-galeria-luis-maluf.jpg" alt="Fluxos" fetchpriority="high"></button></div>
 <div class="mx-t">
 <p class="q">Cerrada el 8 de agosto de 2026<small>Inaugurada el 16 de mayo de 2026</small></p>
 <p class="d">Individual de la artista neerlandesa-brasileña.</p>
 <div class="mx-c"><p class="n"><a href="https://vernissagessp.com.br/es/casa/galeria-luis-maluf.html">Galeria Luis Maluf</a></p>
 <p><a class="end" href="https://www.google.com/maps/dir/?api=1&amp;destination=Galeria%20Luis%20Maluf%2C%20R.%20Peixoto%20Gomide%2C%201887%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener" title="Cómo llegar">R. Peixoto Gomide, 1887</a>, Jardim Paulista<span class="i"></span></p>
-</div>
+<p class="cr">Cortesía Galeria Luis Maluf</p></div>
 </div>
 </div>
 
@@ -69,6 +69,17 @@
 </footer>
 </main>
 <script src="/es/base.js?c4d460ef"></script>
-
+<script>
+(function(){
+var b=[].slice.call(document.querySelectorAll('.pf-z')),d,i=0; if(!b.length||!window.HTMLDialogElement)return;
+function vai(n){ i=(n+b.length)%b.length; var im=b[i].querySelector('img'); d.querySelector('img').src=im.src; d.querySelector('img').alt=im.alt; d.querySelector('p').innerHTML=b[i].parentNode.querySelector('figcaption').innerHTML; }
+function monta(){ d=document.createElement('dialog'); d.className='pf-d'; d.setAttribute('aria-label','Obra ampliada');
+d.innerHTML='<img alt=""><p></p><div><button type="button" data-n="-1" aria-label="Obra anterior">←</button><button type="button" data-n="1" aria-label="Próxima obra">→</button><button type="button" aria-label="Fechar">×</button></div>'; document.body.appendChild(d);
+d.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t&&t.dataset.n)vai(i+Number(t.dataset.n)); else d.close(); });
+d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')vai(i+1); if(e.key==='ArrowLeft')vai(i-1); });
+var x=0; d.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true}); d.addEventListener('touchend',function(e){var k=e.changedTouches[0].clientX-x; if(Math.abs(k)>50)vai(i+(k<0?1:-1));}); }
+b.forEach(function(q,n){ q.addEventListener('click',function(){ if(!d)monta(); vai(n); d.showModal(); }); });
+})();
+</script>
 </body>
 </html>
