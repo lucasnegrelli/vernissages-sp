@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-28_story-01-semana.png-01",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "story",
   "quando": "2026-12-28T09:15:00-03:00",
   "imagens": [
@@ -11,5 +11,9 @@
   "collab": [],
   "collabExtra": [],
   "erro": "POST 17841458210575691/media: {\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"AXQ-B5CuzlhT7E914yl1bWh\"}",
-  "tentativas": 2
+  "tentativas": 2,
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "18074394443619146",
+  "postadoEm": "2026-12-28T12:17:56.871Z"
 }
