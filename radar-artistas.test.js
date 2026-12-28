@@ -1,0 +1,10 @@
+'use strict';
+const a = require('assert'), { separa } = require('./radar-artistas.js');
+const L = (l, i, o) => ({ l, i: 'http://www.wikidata.org/entity/' + i, oc: 'painter', n: '1960-01-01T00:00:00Z', np: '9', ...o });
+const N = { 'nuno-ramos': 'Nuno Ramos', 'pedro-romero': 'Pedro Romero', 'ana-lima': 'Ana Lima', 'luiz-gonzaga': 'Luiz Gonzaga', 'ze': 'Zé', 'x-y': 'X Y' }, vazio = { ok: {}, nao: {} };
+const r = separa(N, [L('Nuno Ramos', 'Q1', { prova: '9', lg: 'São Paulo' }), L('Pedro Romero', 'Q2', { n: '1756-01-01T00:00:00Z', prova: '1' }), L('Ana Lima', 'Q3', { prova: '1' }), L('Ana Lima', 'Q4', {}), L('Luiz Gonzaga', 'Q5', { oc: 'recording artist', prova: '1' }), L('Zé', 'Q6', {}), L('X Y', 'Q7', { prova: '1', np: '7' })], vazio);
+a.deepStrictEqual(r.auto, { 'nuno-ramos': { q: 'Q1', ano: '1960', lugar: 'São Paulo' } }, 'só entra sozinho quem é único e tem registro');
+a.deepStrictEqual(r.conferir.map(x => x.k).sort(), ['ana-lima', 'pedro-romero', 'x-y', 'ze']);
+a.strictEqual(Object.keys(separa(N, [L('Nuno Ramos', 'Q1', { prova: '1' })], { ok: {}, nao: { 'nuno-ramos': 1 } }).auto).length, 0, 'reprovado não volta');
+a.strictEqual(separa(N, [L('Nuno Ramos', 'Q1', { prova: '1' }), L('Nuno Ramos', 'Q1', { prova: '1', n: '1961-01-01T00:00:00Z' })], vazio).conferir[0].porque, 'duas datas de nascimento');
+console.log('radar-artistas: ok');
