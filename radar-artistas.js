@@ -28,7 +28,10 @@ function separa(nomes, linhas, base) {
   return { auto, conferir };
 }
 /* todos os nomes: os que têm página e os de uma mostra só */
-function nomes() { const N = {}, a = le('acervo.json', {}).artistas || {}, u = le('radar/artistas-uma.json', {}); for (const k in a) N[k] = a[k].nome; for (const k in u) if (!N[k]) N[k] = u[k][0]; return N; }
+function nomes() { const N = {}, a = le('acervo.json', {}).artistas || {}, u = le('radar/artistas-uma.json', {}); for (const k in a) N[k] = a[k].nome; for (const k in u) if (!N[k]) N[k] = u[k][0];
+  /* no GitHub a lista de uma mostra só é gerada na montagem e não fica guardada: os nomes saem do cadastro das mostras */
+  for (const m of le('radar/brasil.json', { mostras: [] }).mostras) for (const n of String(m.a || '').split(/,| e /).map(x => x.trim())) if (n.length > 4 && n.length < 45 && !N[slug(n)]) N[slug(n)] = n;
+  return N; }
 module.exports = { separa, slug, nomes };
 if (require.main !== module) return;
 
