@@ -85,3 +85,32 @@
   a.addEventListener('focus', function () { if (a.matches(':focus-visible')) liga(0); }); a.addEventListener('blur', desliga);
   if (matchMedia('(hover:none)').matches && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (l) { if (!l[0].isIntersecting) return; io.disconnect(); setTimeout(function () { liga(0); setTimeout(desliga, 3200); }, 250); }, { threshold: .9 }); io.observe(a); }
 })();
+
+/* rolagem com peso em todas as páginas dos dois sites: regra do Lucas, nunca tirar. Só na roda do mouse; no toque e no trackpad fica a do aparelho.
+   A página de cidade já tem a dela (Lenis), então aqui não entra. */
+(function () {
+  if (window.Lenis || matchMedia('(prefers-reduced-motion:reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var d = document, h = d.documentElement, al = 0, at = 0, rod = 0, ult = 0;
+  function poe(y) { scrollTo({ top: y, behavior: 'instant' }); }
+  function anda(z) {
+    if (!rod) return; if (Math.abs(scrollY - Math.round(at)) > 5) { rod = 0; return; } /* outra coisa rolou a página */
+    var t = Math.max(0, Math.min(50, z - ult)); ult = Math.max(ult, z); at += (al - at) * (1 - Math.exp(-t / 115)); if (Math.abs(al - at) < .6) at = al; poe(at);
+    if (at !== al) requestAnimationFrame(anda); else rod = 0;
+  }
+  function vai(y) { al = Math.max(0, Math.min(h.scrollHeight - innerHeight, y)); if (!rod) { rod = 1; at = scrollY; ult = performance.now(); requestAnimationFrame(anda); } }
+  function para() { rod = 0; }
+  /* lista ou janela que rola por conta própria continua rolando sozinha */
+  function dentro(e) { for (var x = e.target; x && x !== d.body && x !== h; x = x.parentElement) { if (x.scrollHeight > x.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return true; } return false; }
+  addEventListener('wheel', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var q = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY; if (!rod && Math.abs(q) < 50) return;
+    if (d.querySelector('dialog[open]') || getComputedStyle(d.body).overflowY === 'hidden' || getComputedStyle(h).overflowY === 'hidden' || dentro(e)) { para(); return; }
+    e.preventDefault(); vai((rod ? al : scrollY) + q);
+  }, { passive: false });
+  addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || a.target || a.hash.length < 2 || a.pathname !== location.pathname || a.host !== location.host) return;
+    var q; try { q = d.getElementById(decodeURIComponent(a.hash.slice(1))); } catch (_) { return; } if (!q || !q.getClientRects().length) return;
+    e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); para(); vai(q.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(q).scrollMarginTop) || 0));
+  });
+  addEventListener('keydown', para); addEventListener('mousedown', para);
+})();
