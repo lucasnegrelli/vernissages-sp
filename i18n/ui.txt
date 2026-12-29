@@ -869,3 +869,13 @@ Anterior||Previous||Anterior
 Próxima||Next||Siguiente
 obras||works||obras
 obra||work||obra
+O que está em cartaz e o que já passou.||What is on now and what has already been.||Lo que está en cartel y lo que ya pasó.
+Buscar título, artista, espaço ou cidade||Search title, artist, venue or city||Buscar título, artista, espacio o ciudad
+Todas as cidades||All cities||Todas las ciudades
+Todos os anos||All years||Todos los años
+Nada com esse nome.||Nothing by that name.||Nada con ese nombre.
+Já passou||Past||Ya pasó
+Cidade||City||Ciudad
+Ver mais||See more||Ver más
+mostras||shows||muestras
+mostra||show||muestra

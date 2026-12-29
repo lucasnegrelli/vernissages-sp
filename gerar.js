@@ -645,6 +645,37 @@ ap();
   });
 }
 
+/* ---------- acervo do Brasil: tudo que entrou na agenda, de todas as cidades. Mora em vernissages.com.br/acervo/ ---------- */
+function paginaAcervo(expos) {
+  const ord = [...expos].sort((a, b) => !!b.img - !!a.img || (b.ini || b.fim || '').localeCompare(a.ini || a.fim || ''));
+  const cont = {}; ord.forEach(m => { cont[cidadeDe(m)] = (cont[cidadeDe(m)] || 0) + 1; });
+  const cids = Object.keys(cont).sort((a, b) => a.localeCompare(b, 'pt')), anos = [...new Set(ord.map(anoGuia))].filter(Boolean).sort().reverse(), foi = ord.filter(m => estado(m).k === 'off').length;
+  const it = m => { const k = estado(m).k; return `<li data-s="${k === 'off' ? 'off' : 'on'}" data-y="${anoGuia(m)}" data-c="${slug(cidadeDe(m))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + cidadeDe(m)).toLowerCase())}">
+${m.img ? `<a class="thl" href="${linkMostra(m)}" tabindex="-1" aria-hidden="true">${rc(leveUrl(m, 'p'), 'th')}</a>` : ''}
+<div class="tx"><a class="t" href="${linkMostra(m)}">${esc(titCurto(m))}</a>${quemMostra(m) ? `<div class="l2">${esc(quemMostra(m))}</div>` : ''}<div class="l3">${comCidade(m)}<br><span>${quandoCurto(m)}</span></div></div></li>`; };
+  const corpo = `
+<h1 class="g">Acervo</h1>
+<p class="lede"><span>${ord.length} exposições</span>, <span>${cids.length} cidades</span>. <span>O que está em cartaz e o que já passou.</span></p>
+<input class="busca" id="q" type="search" placeholder="Buscar título, artista, espaço ou cidade" aria-label="Buscar título, artista, espaço ou cidade" autocomplete="off">
+<div class="chips" id="fs"><button type="button" class="chip on" data-s="all">Tudo</button><button type="button" class="chip" data-s="on">Em cartaz</button>${foi ? '<button type="button" class="chip" data-s="off">Já passou</button>' : ''}<select class="sel" id="fc" aria-label="Cidade"><option value="all">Todas as cidades</option>${cids.map(c => `<option value="${slug(c)}">${esc(c)}</option>`).join('')}</select>${anos.length > 1 ? `<select class="sel" id="fa" aria-label="Ano"><option value="all">Todos os anos</option>${anos.map(a => `<option value="${a}">${a}</option>`).join('')}</select>` : ''}</div>
+<div class="cont" id="cont" aria-live="polite"><b></b> <span>mostras</span><span hidden>mostra</span><span hidden>Nada com esse nome.</span></div>
+<ul class="lista">
+${ord.map(it).join('\n')}
+</ul>
+<button type="button" class="mais" id="mais" hidden>Ver mais</button>`;
+  const scripts = `<script>(function(){
+var st={s:'all',c:'all',y:'all',q:''},lim=48,D=document,$=function(i){return D.getElementById(i)},sem=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()};
+var L=[].map.call(D.querySelectorAll('ul.lista li'),function(li){return{e:li,d:li.dataset,b:sem(li.dataset.b)}}),ct=$('cont').children;
+/* sem filtro nenhum, uma cidade não toma a frente: São Paulo tem muito mais mostras, então as cidades se revezam */
+var mix=(function(){var g={},o=[],r=[];L.forEach(function(x){if(!g[x.d.c]){g[x.d.c]=[];o.push(x.d.c)}g[x.d.c].push(x)});for(var i=0;r.length<L.length;i++)o.forEach(function(c){if(g[c][i])r.push(g[c][i])});return r})(),ul=D.querySelector('ul.lista');mix.forEach(function(x){ul.appendChild(x.e)});
+function ap(m){lim=m===true?lim+48:48;var n=0,p=sem(st.q.trim()).split(/\\s+/).filter(Boolean);
+mix.forEach(function(x){var ok=(st.s==='all'||x.d.s===st.s)&&(st.c==='all'||x.d.c===st.c)&&(st.y==='all'||x.d.y===st.y)&&p.every(function(k){return x.b.indexOf(k)>-1});if(ok)n++;x.e.style.display=ok&&n<=lim?'':'none'});
+$('mais').hidden=n<=lim;ct[0].textContent=n||'';ct[1].hidden=n<2;ct[2].hidden=n!==1;ct[3].hidden=n>0}
+$('fs').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st.s=b.dataset.s;ap()});
+$('fc').onchange=function(){st.c=this.value;ap()};if($('fa'))$('fa').onchange=function(){st.y=this.value;ap()};$('q').oninput=function(){st.q=this.value;ap()};$('mais').onclick=function(){ap(true)};ap()})();</script>`;
+  return pagina({ titulo: 'Acervo de exposições no Brasil | Vernissages SP', desc: `${ord.length} exposições em galerias e museus de ${cids.length} cidades do Brasil: título, artista, espaço, cidade e período.`, foto: cart('acervo-brasil', { nome: 'Acervo', vez: 1 }, ...vitrine), canonical: `${SITE}/acervo.html`, corpo, wide: true, scripts, ogTipo: 'website' });
+}
+
 /* ---------- artistas: busca, índice A-Z e ordem por número de mostras ---------- */
 const OBRA_MOUSE = `<script>(function(){var raiz=document.querySelector('#at,.cz-a');if(!raiz)return;
 /* a obra acompanha o mouse, sempre do lado que tem espaço */
@@ -1163,6 +1194,7 @@ function main() {
     const g = [...DATA.venues.map(v => [v.name, `${SITE}/casa/${slug(v.name)}.html`, 'São Paulo', acervo.expos.filter(e => e.v === v.name && at.has(e.id) && hoje1(e)).length]), ...require('./brasil.js').casas().map(v => [v.name, `${SITE}/casa/${v.br.id}.html`, v.br.cid, fora.filter(e => e.casa === v.br.id && hoje1(e)).length])];
     fs.writeFileSync(path.join(RAIZ, 'br', 'nomes.json'), JSON.stringify({ a, g })); }
   fs.writeFileSync(path.join(RAIZ, 'arquivo.html'), paginaArquivo(unir(acervo.expos)));
+  fs.writeFileSync(path.join(RAIZ, 'acervo.html'), paginaAcervo(nacional.expos));
   fs.writeFileSync(path.join(RAIZ, 'artistas.html'), paginaArtistas(todos, nacional));
   fs.writeFileSync(path.join(RAIZ, 'editais.html'), paginaEditais(DATA.editais || []));
   fs.writeFileSync(path.join(RAIZ, 'para-artistas.html'), paginaParaArtistas(acervo));
