@@ -421,6 +421,8 @@ async function main() {
   if (flag('relatorio', null)) fs.writeFileSync(path.resolve(RAIZ, flag('relatorio')), L.join('\n') + '\n');
   if (!SECO && !so) fs.writeFileSync(path.join(RAIZ, 'radar/fora-sp.json'), JSON.stringify({ aviso: 'Mostras em outras cidades vistas nos sites das casas de SP. Semente dos outros Vernissages.', itens: fora.sort((a, b) => a.cidade.localeCompare(b.cidade) || a.link.localeCompare(b.link)) }, null, 1) + '\n');
   if (!SECO && (novas.length || completas.length)) {
+    /* a última linha da lista pode estar sem vírgula: sem isto o arquivo quebra */
+    if (/\}\s*$/.test(linhas[fim0 - 1])) linhas[fim0 - 1] = linhas[fim0 - 1].replace(/\s*$/, ',');
     linhas.splice(fim0, 0, ...novas.map(e => `{t:"${aspas(e.t)}",a:"${aspas(e.a)}",v:"${aspas(e.v)}",ini:"${e.ini}",fim:"${e.fim}",d:"${aspas(e.d)}",img:"${aspas(e.img)}",cred:"${aspas(e.cred)}"},`));
     fs.writeFileSync(DADOS, linhas.join('\n'));
   }
