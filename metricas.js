@@ -125,6 +125,10 @@ function formatoDe(midiaId) {
     const bons = rec.filter(m => m.alcance).map(m => ({ ...m, taxa: ((m.salvos || 0) + 2 * (m.envios || 0)) / m.alcance })).sort((x, y) => y.taxa - x.taxa).slice(0, 3);
     bons.forEach(m => resumo.push(`- mais enviado e salvo por alcance: ${m.link} (${m.salvos || 0} salvos, ${m.envios || 0} envios, alcance ${m.alcance})`));
 
+    /* quem flopou: só o que ainda está no perfil (a lista me/media não traz arquivado) */
+    const ruins = midias.map(m => dado.midias[m.id]).filter(m => require('./revisar-post.js').flopou(m));
+    resumo.push('', '### Arquivar (48 h, até 1 curtida, nenhum salvo ou envio)', '', ...(ruins.length ? ruins.map(m => `- ${m.quando.slice(0, 10)} ${m.formato || ''} ${m.link}`) : ['Nenhum.']));
+
     // ranking por formato (só feed e carrossel)
     const por = {};
     for (const m of Object.values(dado.midias)) {
