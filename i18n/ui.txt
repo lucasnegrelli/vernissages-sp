@@ -1034,13 +1034,9 @@ Falam com você, sem comissão.||They talk to you, no commission.||Hablan contig
 Suas obras, seu currículo e onde ver o seu trabalho, num link para mandar para quem quiser.||Your works, your CV and where to see them, in one link you can send to anyone.||Tus obras, tu currículum y dónde ver tu trabajo, en un enlace para mandar a quien quieras.
 Veja se você já está no site.||See if you are already on the site.||Mira si ya estás en el sitio.
 Para mandar em edital||For open calls||Para convocatorias
-Você manda o link da página, em vez de montar um PDF novo a cada inscrição.||You send the link to your page instead of building a new PDF for every application.||Mandas el enlace de tu página, en vez de armar un PDF nuevo en cada inscripción.
 Para mostrar a uma galeria||To show a gallery||Para mostrar a una galería
-Obras, currículo e contato ficam juntos. Ninguém precisa rolar o seu Instagram inteiro.||Works, CV and contact are together. Nobody has to scroll through your whole Instagram.||Obras, currículum y contacto están juntos. Nadie tiene que recorrer todo tu Instagram.
 Para vender||To sell||Para vender
-Quem se interessar por uma obra fala direto com você. A gente não cobra comissão.||Anyone interested in a work talks straight to you. We take no commission.||Quien se interese por una obra habla directo contigo. No cobramos comisión.
 Para avisar onde você expõe||To say where you are showing||Para avisar dónde expones
-Quando uma mostra sua entra na nossa agenda, ela aparece na página com data e endereço.||When a show of yours enters our listings, it appears on your page with date and address.||Cuando una muestra tuya entra en nuestra agenda, aparece en la página con fecha y dirección.
 Uma obra do lado da outra||One work next to another||Una obra al lado de la otra
 Bom para pintura, desenho e fotografia.||Good for painting, drawing and photography.||Bueno para pintura, dibujo y fotografía.
 Várias fotos da mesma obra||Several photos of the same work||Varias fotos de la misma obra
@@ -1051,7 +1047,6 @@ Três tipos de página.||Three kinds of page.||Tres tipos de página.
 Você não paga nada.||You pay nothing.||No pagas nada.
 Mostre até dez obras||Show up to ten works||Muestra hasta diez obras
 Conte quem você é e onde já expôs||Tell your story and past shows||Cuenta quién eres y dónde expusiste
-Receba contato direto, sem comissão||Get direct contact, no commission||Recibe contacto directo, sin comisión
 Mande o link com a sua obra na capa||Send a link with your work on the cover||Manda el enlace con tu obra en portada
 Troque as obras a cada seis meses||Swap the works every six months||Cambia las obras cada seis meses
 Se cancelar, ela volta para a grátis.||If you cancel, it goes back to free.||Si cancelas, vuelve a la gratuita.
@@ -1060,7 +1055,6 @@ Troque fotos e textos quando quiser||Change photos and texts anytime||Cambia fot
 Escolha um dos três tipos de página||Choose one of the three kinds of page||Elige uno de los tres tipos de página
 A gente escreve o texto com você||We write the text with you||Escribimos el texto contigo
 Tenha a página em inglês e espanhol||Have the page in English and Spanish||Ten la página en inglés y español
-Baixe as suas obras em PDF||Download your works as a PDF||Descarga tus obras en PDF
 Você paga uma vez e ela fica no ar.||You pay once and it stays online.||Pagas una vez y queda en línea.
 Tenha tudo o que a completa tem||Have everything in the full page||Ten todo lo que tiene la completa
 Não pague mensalidade||Pay no monthly fee||No pagues mensualidad
@@ -1111,3 +1105,13 @@ Veja se a sua galeria já está no site.||See if your gallery is already on the 
 Até 100 obras. Você troca fotos e textos quando quiser.||Up to 100 works. Change photos and texts anytime.||Hasta 100 obras. Cambias fotos y textos cuando quieras.
 A mesma página completa. Você paga uma vez e ela fica no ar.||The same full page. You pay once and it stays online.||La misma página completa. Pagas una vez y queda en línea.
 Até dez obras, com texto, currículo e contato.||Up to ten works, with text, CV and contact.||Hasta diez obras, con texto, currículum y contacto.
+Mande o link da página, em vez de montar um PDF a cada inscrição.||Send the link to your page instead of a new PDF for every application.||Manda el enlace de tu página, en vez de armar un PDF cada vez.
+Obras, currículo e contato no mesmo lugar.||Works, CV and contact in the same place.||Obras, currículum y contacto en un lugar.
+Quem gostou da obra fala com você, e a gente não cobra comissão.||People who like a work talk to you, and we take no commission.||Quien gusta de una obra habla contigo. No cobramos comisión.
+Suas mostras aparecem com data e endereço.||Your shows appear with date and address.||Tus muestras salen con fecha y dirección.
+Mostre seu e-mail ou WhatsApp||Show your e-mail or WhatsApp||Muestra tu correo o WhatsApp
+Receba seu portfólio montado em PDF||Get your portfolio designed as a PDF||Recibe tu portafolio armado en PDF
+Contato que aparece na página||Contact shown on your page||Contacto que aparece en la página
+E-mail, WhatsApp ou Instagram||E-mail, WhatsApp or Instagram||Correo, WhatsApp o Instagram
+Contato para a gente responder||Contact for our reply||Contacto para responderte
+não aparece||not shown||no aparece
