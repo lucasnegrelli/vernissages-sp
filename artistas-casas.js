@@ -47,7 +47,7 @@ async function le(v) {
   }
   return { u, ...best };
 }
-module.exports = { nomes, caixa };
+module.exports = { nomes, caixa, le, proib };
 if (require.main === module) (async () => {
   let velho = {}; try { velho = JSON.parse(fs.readFileSync(ARQ, 'utf8')); } catch (e) {}
   const hoje = new Date().toISOString().slice(0, 10);
