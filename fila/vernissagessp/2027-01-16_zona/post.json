@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2027-01-16_zona",
-  "status": "aprovado",
+  "status": "conferir",
   "tipo": "feed",
   "quando": "2027-01-16T12:00:00-03:00",
   "imagens": [
@@ -9,7 +9,9 @@
   ],
   "legenda": "Uma exposição só, em duas galerias ao mesmo tempo.\n\nCristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. Zona Serigráfica mostra esse trabalho na Choque Cultural @choquecultural e na A7MA @a7magaleria. A curadoria é de Baixo Ribeiro e do próprio Kana.\n\nChoque Cultural: Al. Sarutaiá, 206, Jardim Paulista.\nA7MA: R. Medeiros de Albuquerque, 250, Vila Madalena.\n\nFoto: cortesia Choque Cultural.\n\nQual dessas figuras você penduraria em casa?",
   "collab": [
-    "choquecultural"
+    "choquecultural",
+    "a7magaleria"
   ],
-  "collabExtra": []
+  "collabExtra": [],
+  "nota": "Só sai com status \"aprovado\". Antes, conferir se a Zona Serigráfica segue aberta nas duas casas."
 }

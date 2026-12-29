@@ -1,23 +1,28 @@
 [
- {
-  "dia": "2027-01-05",
-  "titulo": "Lembrete: mandar os e-mails para as casas que bloqueiam o robô",
-  "texto": "Hoje é o dia de escrever para as casas cujo site bloqueia o robô de mostras. Os textos prontos estão no computador, em SOCIAL/_previa/emails-robo-jan2027.md. Junto vão os pedidos de foto, em SOCIAL/_previa/emails-fotos-jan2027.md.\n\nAbra o Claude neste projeto e diga: vamos mandar os e-mails do robô."
- },
- {
-  "dia": "2027-01-20",
-  "titulo": "Lembrete: conferir o domínio vernissages.com",
-  "texto": "O registro de vernissages.com vencia em 19/01/2027. Vencer não libera na hora: o dono ainda tem algumas semanas para renovar. O vigia de domínio segue olhando todo dia e abre outro aviso se ele ficar livre.",
-  "dominio": "vernissages.com"
- },
- {
-  "dia": "2027-07-05",
-  "titulo": "Lembrete: renovar vernissagessp.com.br",
-  "texto": "O registro de vernissagessp.com.br vence em 01/08/2027. Renove no registro.br antes disso: se vencer, o site inteiro sai do ar."
- },
- {
-  "dia": "2028-11-24",
-  "titulo": "Lembrete: renovar vernissages.com.br",
-  "texto": "O registro de vernissages.com.br vence em 24/12/2028. Renove no registro.br antes disso."
- }
+  {
+    "dia": "2027-01-05",
+    "titulo": "Lembrete: mandar os e-mails para as casas que bloqueiam o robô",
+    "texto": "Hoje é o dia de escrever para as casas cujo site bloqueia o robô de mostras. Os textos prontos estão no computador, em SOCIAL/_previa/emails-robo-jan2027.md. Junto vão os pedidos de foto, em SOCIAL/_previa/emails-fotos-jan2027.md.\n\nAbra o Claude neste projeto e diga: vamos mandar os e-mails do robô."
+  },
+  {
+    "dia": "2027-01-14",
+    "titulo": "Zona Serigráfica: conferir se segue aberta antes do post de 16/01",
+    "texto": "O post de 16/01 está travado na fila (fila/vernissagessp/2027-01-16_zona/post.json, status \"conferir\"). Conferir no site e no Instagram da Choque Cultural e da A7MA se a mostra segue aberta. Se sim, trocar o status para \"aprovado\". Se não, tirar o post da fila."
+  },
+  {
+    "dia": "2027-01-20",
+    "titulo": "Lembrete: conferir o domínio vernissages.com",
+    "texto": "O registro de vernissages.com vencia em 19/01/2027. Vencer não libera na hora: o dono ainda tem algumas semanas para renovar. O vigia de domínio segue olhando todo dia e abre outro aviso se ele ficar livre.",
+    "dominio": "vernissages.com"
+  },
+  {
+    "dia": "2027-07-05",
+    "titulo": "Lembrete: renovar vernissagessp.com.br",
+    "texto": "O registro de vernissagessp.com.br vence em 01/08/2027. Renove no registro.br antes disso: se vencer, o site inteiro sai do ar."
+  },
+  {
+    "dia": "2028-11-24",
+    "titulo": "Lembrete: renovar vernissages.com.br",
+    "texto": "O registro de vernissages.com.br vence em 24/12/2028. Renove no registro.br antes disso."
+  }
 ]
