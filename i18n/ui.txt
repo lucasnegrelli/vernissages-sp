@@ -21,6 +21,7 @@ Site||Website||Sitio web
 Como chegar||Directions||Cómo llegar
 Fechar||Close||Cerrar
 coletiva||group show||colectiva
+Com||With||Con
 Coletiva||Group show||Colectiva
 individual||solo show||individual
 Individual||Solo show||Individual

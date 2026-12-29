@@ -317,7 +317,7 @@ function paginaExpo(e, acervo, casas) {
   const deles = vaiAo(acervo.expos.filter(x => x.id !== e.id && x.v !== e.v && !(J && x.junto === e.junto) && artistasDe(x).some(n => arts.includes(n)))).slice(0, 10);
   const t = titCurto(e), sit = situacao(e).split(' · ').pop(), resto = !arts.length && quemMostra(e), xara = arts.length === 1 && t.includes(arts[0]);   // mostra com o nome do artista: não repete embaixo
   /* etiqueta de parede: de onde é e quando nasceu quem expõe sozinho */
-  const q1 = arts.length === 1 ? { ...(BASE_ART[slug(arts[0])] || {}), ...(INFO_ART[slug(arts[0])] || {}) } : {}, elo1 = icones({ site: q1.site, ig: String(q1.ig || '').replace('@', '') }, ''), onde1 = q1.nasc && (q1.rotulo !== 0) ? esc(q1.nasc) : '';
+  const q1 = arts.length === 1 && !e.col ? { ...(BASE_ART[slug(arts[0])] || {}), ...(INFO_ART[slug(arts[0])] || {}) } : {}, elo1 = icones({ site: q1.site, ig: String(q1.ig || '').replace('@', '') }, ''), onde1 = q1.nasc && (q1.rotulo !== 0) ? esc(q1.nasc) : '';
   const deOnde = onde1 || elo1 ? `<p class="mx-o">${onde1}${elo1 ? `<span class="i">${elo1}</span>` : ''}</p>` : '';
   const perto = J ? [] : pertoDaMostra(e, outras, acervo, casas), naColuna = !X && img && String(e.d || '').length < 260;
   const quando = e.ini > HOJE ? `Abre em ${dataLonga(e.ini)}` : st.k === 'off' ? (e.fim ? `Encerrada em ${dataLonga(e.fim)}` : 'Encerrada') : B && /^(Longa|Até)/.test(e.ql) ? e.ql : e.fim ? `Até ${dataLonga(e.fim)}` : J ? 'Em cartaz nas duas casas' : 'Em cartaz';
@@ -326,7 +326,7 @@ function paginaExpo(e, acervo, casas) {
   const corpo = `
 <article class="mx${X || img ? ' xx' : ' so'}">
 <h1${t.length > 34 ? ' class="l"' : ''}>${xara ? esc(t).replace(esc(arts[0]), m => linkArt(arts[0], e.id, '', m)) : esc(t)}</h1>
-${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}${deOnde}
+${arts.length && !xara ? `<p class="mx-a${arts.length > 6 ? ' m' : ''}">${e.col ? '<span>Com</span> ' : ''}${arts.map(n => linkArt(n, e.id)).join(', ')}</p>` : resto ? `<p class="mx-a">${esc(resto)}</p>` : ''}${deOnde}
 <div class="mx-g">
 ${X ? carrossel(X.f, titCurto(e)) : img ? `<div class="ca u"><button type="button" class="pf-z" aria-label="Ver a foto inteira"><img src="${leveUrl(e, 'g')}" alt="${esc(titCurto(e))}" fetchpriority="high"></button></div>` : ''}
 <div class="mx-t">
