@@ -75,33 +75,19 @@
     return (c ? ['CORREÇÃO', l('Espaço', f('v')), l('Página', location.href.split('#')[0]), l('Corrigir', f('d')), l('Contato', f('c'))] :
       ['NOVA VERNISSAGE', l('Espaço', f('v')), l('Exposição', f('t')), l('Artistas', f('a')), l('Abertura', br(f('ini'))), l('Até', f('fim') && br(f('fim'))), l('Endereço', f('end')), l('Instagram', f('ig')), l('Entrada', f('ing')), l('Sobre', f('d')), l('Contato', f('c'))]).filter(Boolean).join('\n');
   }
-  /* pedido de portfólio (links para #portfolio), com a mesma cara */
-  var dp;
-  function montaP() {
-    if (!dlg) monta(); dp = document.createElement('dialog'); dp.className = 'dv'; dp.setAttribute('autofocus', ''); dp.tabIndex = -1; dp.setAttribute('aria-labelledby', 'dp-t');
-    dp.innerHTML = '<button type="button" class="x" aria-label="Fechar">×</button><h2 id="dp-t">Sua página de artista</h2><form novalidate><div class="g">' +
-      campo('n', 'Nome artístico', 'autocomplete="off"', 'w') + '<label>Versão<select name="p"><option>Grátis</option><option>Completa</option></select></label>' + campo('ig', 'Instagram', 'placeholder="@perfil"') +
-      campo('e', 'Uma exposição de que participou', 'placeholder="título, espaço e ano"', 'w') + '<label class="w">O seu trabalho, em uma ou duas frases<textarea name="b"></textarea></label>' +
-      campo('l', 'Link das imagens ou do seu site', 'inputmode="url" placeholder="Drive, site, PDF"', 'w') + FOTOS + campo('c', 'Seu e-mail ou WhatsApp', '', 'w') +
-      '<label class="w ck"><input type="checkbox" name="ok"><span>As obras são minhas, ou represento quem as fez, e autorizo o Vernissages a publicar as imagens na página.</span></label></div><p class="m" role="status"></p>' +
-      '<div class="a"><button type="submit" class="ok">Enviar</button><button type="button" class="cp">Copiar o texto</button></div><p class="o">Título, ano, técnica e medida de cada obra podem ir na descrição ou depois. Você vê a página antes de ela ir para o ar.</p></form>';
-    document.body.appendChild(dp);
-    var q = function (n) { return dp.querySelector('[name=' + n + ']'); }, diga = function (t) { dp.querySelector('.m').textContent = t; };
-    function txt() {
-      var falta = [['n', 'nome'], ['e', 'uma exposição'], ['c', 'seu contato'], ['ok', 'a autorização']].filter(function (r) { var i = q(r[0]), v = i.type === 'checkbox' ? !i.checked : !i.value.trim(); if (v) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return v; });
-      if (falta.length) { diga('Falta: ' + falta.map(function (r) { return r[1]; }).join(', ') + '.'); q(falta[0][0]).focus(); return ''; }
-      diga(''); return ['PORTFÓLIO DE ARTISTA'].concat([['Nome', 'n'], ['Versão', 'p'], ['Instagram', 'ig'], ['Exposição', 'e'], ['Trabalho', 'b'], ['Imagens', 'l'], ['Contato', 'c']].map(function (r) { var v = q(r[1]).value.trim(); return v ? r[0] + ': ' + v : ''; }), 'Autoriza publicar as imagens: sim').filter(Boolean).join('\n');
-    }
-    dp.querySelector('.x').onclick = function () { dp.close(); };
-    dp.addEventListener('click', function (ev) { if (ev.target === dp) { var r = dp.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dp.close(); } });
-    dp.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = txt(); if (!t) return; remete(dp, 'artista', 'Portfólio: ' + q('n').value.trim(), q('c').value.trim(), t, diga, 'Recebido. A gente olha e responde por onde você deixou contato.'); };
-    dp.querySelector('.cp').onclick = function () { var t = txt(); if (!t) return; var nao = function () { diga('Não consegui copiar. Use o botão de e-mail.'); }; if (!navigator.clipboard) return nao(); navigator.clipboard.writeText(t).then(function () { diga('Copiado. Mande para ' + MAIL + ' ou por direct.'); }, nao); };
+  /* página de artista (links para #portfolio): o formulário mora em pagina-artista.js e só carrega quando alguém pede */
+  var base = ((document.currentScript || {}).src || '').replace(/divulgue\.js.*$/, ''), vem;
+  function abreP(pl, nome) {
+    if (window.VSP_PAGINA) return window.VSP_PAGINA(pl, nome);
+    if (vem) return; vem = document.createElement('script'); vem.src = base + 'pagina-artista.js';
+    vem.onload = function () { window.VSP_PAGINA(pl, nome); };
+    vem.onerror = function () { vem.remove(); vem = null; location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Página de artista'); };
+    document.head.appendChild(vem);
   }
-  function abreP(nome) { if (!dp) montaP(); if (nome) dp.querySelector('[name=n]').value = nome; dp.showModal(); dp.focus({ preventScroll: true }); dp.scrollTop = 0; }
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href$="#portfolio"]');
+    var a = ev.target.closest && ev.target.closest('a[href$="#portfolio"]'), q = document.getElementById('ac-q');
     if (!a || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || !window.HTMLDialogElement) return;
-    ev.preventDefault(); abreP(a.dataset.artista);
+    ev.preventDefault(); abreP(a.dataset.plano, a.dataset.artista || (q && q.value.trim()));
   });
   if (location.hash === '#portfolio' && window.HTMLDialogElement) abreP();
   /* ajuda com um edital (links para #ajuda) */
