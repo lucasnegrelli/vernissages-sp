@@ -891,3 +891,101 @@ Prêmio de €500 para pintura, desenho e gravura. Inscrição de €34 por até
 €34 por até 3 obras||€34 for up to 3 works||€34 por hasta 3 obras
 Prisma Art Prize, 21ª edição||Prisma Art Prize, 21st edition||Prisma Art Prize, 21.ª edición
 Roma, Itália||Rome, Italy||Roma, Italia
+Digite o seu nome||Type your name||Escribe tu nombre
+Esse nome ainda não está aqui.||That name isn't here yet.||Ese nombre todavía no está aquí.
+Escolha o jeito de mostrar.||Choose how to show it.||Elige cómo mostrarlo.
+Parede||Wall||Pared
+Obras lado a lado. Para pintura, desenho e fotografia.||Works side by side. For painting, drawing and photography.||Obras una al lado de la otra. Para pintura, dibujo y fotografía.
+Sala||Room||Sala
+Uma obra vista de vários pontos. Para instalação e escultura.||One work seen from several angles. For installation and sculpture.||Una obra vista desde varios puntos. Para instalación y escultura.
+Catálogo||Catalogue||Catálogo
+Tudo num lugar só, com busca, série e ano. Para quem tem muita obra.||Everything in one place, with search, series and year. For artists with a large body of work.||Todo en un solo lugar, con búsqueda, serie y año. Para quien tiene mucha obra.
+Para que serve||What it's for||Para qué sirve
+Mande um link.||Send a link.||Manda un enlace.
+Alguém viu a obra e foi procurar o nome.||Someone saw the work and looked up the name.||Alguien vio la obra y buscó el nombre.
+Que ache você.||Let them find you.||Que te encuentre a ti.
+A mostra fecha em dois meses.||The show closes in two months.||La muestra cierra en dos meses.
+O trabalho continua aqui.||The work stays here.||El trabajo sigue aquí.
+Quer comprar?||Want to buy?||¿Quiere comprar?
+Fala direto com você, sem comissão nossa.||They talk to you directly, and we take no commission.||Habla directo contigo, sin comisión nuestra.
+por mês, cancele quando quiser||a month, cancel anytime||al mes, cancela cuando quieras
+Quero a completa||I want the full page||Quiero la completa
+Mude obras, textos e modelo quando quiser||Change works, texts and layout whenever you like||Cambia obras, textos y modelo cuando quieras
+Até 100 obras, separadas por série||Up to 100 works, sorted by series||Hasta 100 obras, separadas por serie
+Texto e currículo escritos com você||Text and CV written with you||Texto y currículum escritos contigo
+Português, inglês e espanhol||Portuguese, English and Spanish||Portugués, inglés y español
+Portfólio em PDF para mandar em edital||PDF portfolio to send to open calls||Portafolio en PDF para mandar a convocatorias
+Uma vez só||One-off||Una sola vez
+Tudo o que a completa tem, sem mensalidade. A gente monta, você aprova e ela fica no ar como está. Para mexer depois, assine só aquele mês.||Everything in the full page, with no monthly fee. We build it, you approve it and it stays online as it is. To change it later, subscribe for just that month.||Todo lo que tiene la completa, sin mensualidad. La armamos, la apruebas y queda en línea como está. Para cambiarla después, suscríbete solo ese mes.
+Quero pagar uma vez||I'll pay once||Quiero pagar una vez
+Dez obras com ficha completa, texto, currículo, site, Instagram e e-mail. Suas mostras entram sozinhas, e você atualiza duas vezes por ano.||Ten works with full details, text, CV, website, Instagram and email. Your shows are added automatically, and you can update it twice a year.||Diez obras con ficha completa, texto, currículum, sitio, Instagram y correo. Tus muestras entran solas, y puedes actualizarla dos veces al año.
+Quero a grátis||I want the free page||Quiero la gratis
+Você manda o que tem.||You send what you have.||Mandas lo que tienes.
+Fotos boas, a ficha das obras e umas linhas sobre você. O currículo vai do jeito que estiver.||Good photos, details of the works and a few lines about you. Send the CV as it is.||Buenas fotos, la ficha de las obras y unas líneas sobre ti. El currículum va como esté.
+A gente monta.||We build it.||Nosotros la armamos.
+Confirma que é você mesmo, escreve, organiza e desenha.||We check that it's really you, then write, organise and design.||Confirmamos que eres tú, escribimos, organizamos y diseñamos.
+Você vê primeiro.||You see it first.||Tú la ves primero.
+Como eu pago?||How do I pay?||¿Cómo pago?
+Você vê a página pronta antes. Gostou, a gente combina o pagamento por e-mail ou WhatsApp, e ela entra no ar.||You see the finished page first. If you like it, we arrange payment by email or WhatsApp and it goes live.||Primero ves la página lista. Si te gusta, acordamos el pago por correo o WhatsApp y sale en línea.
+Se eu cancelar, perco a página?||If I cancel, do I lose the page?||Si cancelo, ¿pierdo la página?
+Não. Ela volta para a grátis no fim do mês pago. As obras ficam guardadas por um ano, caso você volte.||No. It goes back to the free version at the end of the paid month. We keep the works for a year in case you return.||No. Vuelve a la gratis al final del mes pagado. Guardamos las obras durante un año, por si vuelves.
+E se eu me arrepender?||What if I change my mind?||¿Y si me arrepiento?
+Nos primeiros sete dias, a gente devolve tudo.||Within the first seven days, we refund everything.||En los primeros siete días, devolvemos todo.
+Nenhum. Ela aparece com link, e o contato pode ser o dela.||None. It appears with a link, and the contact can be theirs.||Ninguno. Aparece con enlace, y el contacto puede ser el suyo.
+Veja o que a gente faz para galerias||See what we do for galleries||Mira lo que hacemos para galerías
+Não. A agenda não se compra, e a regra é igual para todo mundo.||No. The listings can't be bought, and the rule is the same for everyone.||No. La agenda no se compra, y la regla es igual para todos.
+Sempre. Você autoriza só a publicação aqui.||Always. You only authorise publication here.||Siempre. Solo autorizas la publicación aquí.
+Leia os termos||Read the terms||Lee los términos
+Já tem uma página minha. Quem fez?||There's already a page about me. Who made it?||Ya hay una página mía. ¿Quién la hizo?
+A gente, com informação pública e foto de divulgação, sempre com crédito.||We did, using public information and press photos, always credited.||Nosotros, con información pública y fotos de prensa, siempre con crédito.
+Veja de onde vem||See where it comes from||Mira de dónde viene
+, ou||, or||, o
+peça para corrigir ou tirar||ask us to correct or remove it||pide corregirla o quitarla
+Tenha uma página com suas obras, bio e currículo no Vernissages. Grátis, ou completa por R$ 29 por mês.||Get a page with your works, bio and CV on Vernissages. Free, or full for R$ 29 a month.||Ten una página con tus obras, biografía y currículum en Vernissages. Gratis, o completa por R$ 29 al mes.
+Quem é você?||Who are you?||¿Quién eres?
+Como assina a obra||How you sign your work||Como firmas la obra
+O seu trabalho, em uma frase||Your work, in one sentence||Tu trabajo, en una frase
+Pinto as casas onde já morei.||I paint the houses I have lived in.||Pinto las casas donde viví.
+Onde nasceu e onde vive||Where you were born and where you live||Dónde naciste y dónde vives
+se quiser||optional||opcional
+Belém. Vive em São Paulo||Belém. Lives in São Paulo||Belém. Vive en São Paulo
+Mostre as obras.||Show the works.||Muestra las obras.
+Escolher fotos||Choose photos||Elegir fotos
+Pôr mais fotos||Add more photos||Agregar más fotos
+Seis fotos||Six photos||Seis fotos
+Tem mais? Cole um link||Got more? Paste a link||¿Hay más? Pega un enlace
+Drive, site ou PDF||Drive, website or PDF||Drive, sitio o PDF
+Onde já mostrou||Where you have shown||Dónde has mostrado
+mostra, ateliê aberto, feira||show, open studio, fair||muestra, taller abierto, feria
+Escolha a sua.||Choose yours.||Elige la tuya.
+por mês||a month||al mes
+uma vez||once||una vez
+Muda quando quiser, até 100 obras, três línguas e PDF.||Change it anytime, up to 100 works, three languages and PDF.||Cambia cuando quieras, hasta 100 obras, tres idiomas y PDF.
+Tudo da completa, montada uma vez, sem mensalidade.||Everything in the full page, built once, no monthly fee.||Todo lo de la completa, armada una vez, sin mensualidad.
+Dez obras com ficha, texto, currículo e contato.||Ten works with details, text, CV and contact.||Diez obras con ficha, texto, currículum y contacto.
+E-mail ou WhatsApp||Email or WhatsApp||Correo o WhatsApp
+Instagram ou site||Instagram or website||Instagram o sitio
+As obras são minhas, ou represento quem as fez, e autorizo a publicação na página.||The works are mine, or I represent whoever made them, and I authorise publication on the page.||Las obras son mías, o represento a quien las hizo, y autorizo la publicación en la página.
+Termos||Terms||Términos
+Voltar||Back||Volver
+Continuar||Continue||Continuar
+Enviando as fotos||Sending the photos||Enviando las fotos
+Tentar de novo||Try again||Intentar de nuevo
+Sua página||Your page||Tu página
+Vai mudando enquanto você preenche||It changes as you fill it in||Va cambiando mientras completas
+Prévia da sua página||Preview of your page||Vista previa de tu página
+Solte uma foto aqui||Drop a photo here||Suelta una foto aquí
+Título, ano||Title, year||Título, año
+Técnica, medida||Medium, size||Técnica, medida
+Falta o nome.||Your name is missing.||Falta el nombre.
+Mande uma foto ou um link.||Send a photo or a link.||Manda una foto o un enlace.
+Falta o seu contato.||Your contact is missing.||Falta tu contacto.
+Falta a autorização.||The authorisation is missing.||Falta la autorización.
+Aqui vão seis. As outras, mande pelo link.||Six fit here. Send the others with a link.||Aquí van seis. Las demás, mándalas con un enlace.
+Não deu para enviar agora. Nada do que você escreveu se perdeu.||It couldn't be sent right now. Nothing you wrote was lost.||No se pudo enviar ahora. No se perdió nada de lo que escribiste.
+~([123]) de 3||$1 of 3||$1 de 3
+~Recebido, (.+)\.||Got it, $1.||Recibido, $1.
+~A gente monta e manda a página para (.+)\. Só vai para o ar com o seu ok\.||We build the page and send it to $1. It only goes live with your approval.||Armamos la página y la mandamos a $1. Solo sale en línea con tu aprobación.
+~A gente monta e manda a página para (.+)\. Só vai para o ar com o seu ok, e você só paga depois de ver\.||We build the page and send it to $1. It only goes live with your approval, and you only pay after seeing it.||Armamos la página y la mandamos a $1. Solo sale en línea con tu aprobación, y solo pagas después de verla.
+Obras, texto, currículo e onde ver, num endereço só seu.||Works, text, CV and where to see them, at an address of your own.||Obras, texto, currículum y dónde verlas, en una dirección solo tuya.
+De onde vem.||Where it comes from.||De dónde viene.
