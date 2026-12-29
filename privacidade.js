@@ -1,6 +1,6 @@
 /* privacidade.js: página Privacidade e termos (mora em vernissages.com.br/privacidade/; aqui fica o atalho). Usada pelo gerar.js.
    Só afirmar o que o site faz de verdade: contagem (medir.js, menu.js), formulários (envio.js) e fontes (robo.html). */
-const SITE = 'https://vernissagessp.com.br', MENSAL = 29;
+const SITE = 'https://vernissagessp.com.br', MENSAL = 29, UNICA = 190;
 const s = (t, ...p) => `<div><h3>${t}</h3>${p.map(x => `<p>${x}</p>`).join('')}</div>`;
 const CSS = `main.wrap:has(.nx){padding-top:0}.nx section{margin:0}.nx h1,.nx h2{display:block;margin:0;font-weight:800;text-transform:none;font-size:var(--nt);line-height:.98;letter-spacing:-.038em}.nx h3{display:block;margin:0;text-transform:none}.nx p{margin:0}.nx .vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .nx p a,.tq .e a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.nx .bt{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:var(--nx);letter-spacing:-.014em;line-height:1;padding:.85em 1.15em;text-decoration:none}.nx .bt:hover{opacity:.8}
@@ -21,7 +21,7 @@ ${s('Seus direitos','A Lei Geral de Proteção de Dados garante que você pergun
 <section class="lx" id="termos"><h2>Termos.</h2><div>
 ${s('A agenda','Entrar é grátis, e ninguém paga para aparecer antes.','As datas vêm da divulgação das casas e podem mudar. Confirme antes de sair.')}
 ${s('Suas obras','O direito continua seu. Ao mandar as fotos, você diz que a obra é sua, ou que representa quem a fez, e autoriza a publicação aqui.','A autorização acaba quando você pede para tirar.')}
-${s('A página completa',`Custa R$ ${MENSAL} por mês, com mudanças incluídas.`,'Cancelou, volta para a grátis no fim do mês pago. Em até sete dias da compra, a gente devolve tudo.')}
+${s('A página completa',`Custa R$ ${MENSAL} por mês, com mudanças incluídas, ou R$ ${UNICA} uma vez, para ficar no ar enquanto o Vernissages existir.`,'Cancelou a mensal, volta para a grátis no fim do mês pago. Em até sete dias da compra, a gente devolve tudo.')}
 ${s('As vendas','A conversa e o negócio são entre você e quem comprou.','O Vernissages não vende obra, não recebe pelo artista e não cobra comissão.')}
 </div></section>
 <section class="tq" id="tirar"><h2 class="vh">Tirar ou corrigir uma página</h2><form><div class="fr"><p>Quero <select aria-label="O que você quer"><option>tirar do ar</option><option>corrigir</option><option>trocar a foto</option></select></p><p><span>a página de</span> <input aria-label="Nome na página" placeholder="nome na página" required></p><p><span>e a resposta em</span> <input type="email" aria-label="Seu e-mail" placeholder="seu e-mail" required></p></div><div class="e"><button class="bt">Enviar pedido</button><p role="status"></p><a href="mailto:vernissagessp@gmail.com">vernissagessp@gmail.com</a></div></form></section></div>`;

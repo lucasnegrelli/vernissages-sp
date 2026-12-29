@@ -991,6 +991,28 @@ Texto, currículo e contato||Text, CV and contact||Texto, currículum y contacto
 Suas mostras entram sozinhas||Your shows are added automatically||Tus muestras entran solas
 Atualiza duas vezes por ano||Updates twice a year||Se actualiza dos veces al año
 Cancele quando quiser||Cancel anytime||Cancela cuando quieras
-Custa R$ 29 por mês, com mudanças incluídas.||It costs R$ 29 a month, changes included.||Cuesta R$ 29 al mes, con cambios incluidos.
 Posso pagar só um mês?||Can I pay for just one month?||¿Puedo pagar solo un mes?
-Pode. Quando você cancela, a página volta para a grátis e continua no ar com dez obras. O resto fica guardado por um ano, caso você volte.||Yes. When you cancel, the page goes back to the free version and stays online with ten works. We keep the rest for a year in case you return.||Sí. Cuando cancelas, la página vuelve a la gratuita y sigue en línea con diez obras. El resto queda guardado un año, por si vuelves.
+Custa R$ 29 por mês, com mudanças incluídas, ou R$ 190 uma vez, para ficar no ar enquanto o Vernissages existir.||It costs R$ 29 a month, changes included, or R$ 190 once, to stay online for as long as Vernissages exists.||Cuesta R$ 29 al mes, con cambios incluidos, o R$ 190 una vez, para quedar en línea mientras exista Vernissages.
+Cancelou a mensal, volta para a grátis no fim do mês pago. Em até sete dias da compra, a gente devolve tudo.||Cancel the monthly plan and the page goes back to free at the end of the paid month. Within seven days of buying, we refund everything.||Si cancelas la mensual, vuelve a la gratuita al final del mes pagado. Hasta siete días después de la compra, devolvemos todo.
+Pode. Quando você cancela, a página volta para a grátis e continua no ar com dez obras. O resto fica guardado por um ano, caso você volte. Se quer montar uma vez e esquecer, a de R$ 190 é para você.||Yes. When you cancel, the page goes back to the free version and stays online with ten works. We keep the rest for a year in case you return. If you want to build it once and forget about it, take the R$ 190 one.||Sí. Cuando cancelas, la página vuelve a la gratuita y sigue en línea con diez obras. El resto queda guardado un año, por si vuelves. Si quieres armarla una vez y olvidarte, la de R$ 190 es para ti.
+Dez obras grandes, cada uma com a sua cor no fundo||Ten large works, each with its own colour behind it||Diez obras grandes, cada una con su color de fondo
+Ficha de cada obra: título, ano, técnica e medida||Details for every work: title, year, medium and size||Ficha de cada obra: título, año, técnica y medida
+Texto, currículo, Instagram e contato direto||Text, CV, Instagram and direct contact||Texto, currículum, Instagram y contacto directo
+Suas mostras entram sozinhas, com endereço e rota||Your shows are added automatically, with address and directions||Tus muestras entran solas, con dirección y ruta
+Capa com o seu nome quando você manda o link||A cover with your name when you send the link||Portada con tu nombre cuando mandas el enlace
+Troca de obras duas vezes por ano||Swap works twice a year||Cambio de obras dos veces al año
+Três jeitos de mostrar: Parede, Sala ou Catálogo||Three ways to show it: Wall, Room or Catalogue||Tres formas de mostrar: Pared, Sala o Catálogo
+Mude tudo quando quiser||Change anything, anytime||Cambia todo cuando quieras
+Cancelou, volta para a grátis||Cancel and it goes back to free||Si cancelas, vuelve a la gratuita
+Completa para sempre||Full, forever||Completa para siempre
+Tudo o que a completa tem||Everything in the full page||Todo lo que tiene la completa
+Paga uma vez e nunca mais||Pay once, never again||Pagas una vez y nunca más
+A gente monta uma vez, com você||We build it once, with you||La armamos una vez, contigo
+Para mexer depois, pague só aquele mês||To change it later, pay for just that month||Para cambiarla después, paga solo ese mes
+Quero para sempre||I want it forever||La quiero para siempre
+Para sempre||Forever||Para siempre
+Tudo da completa. Paga uma vez e ela fica no ar, sem mensalidade.||Everything in the full page. Pay once and it stays online, no monthly fee.||Todo lo de la completa. Pagas una vez y queda en línea, sin mensualidad.
+Dez obras grandes com ficha, texto, currículo e contato.||Ten large works with details, text, CV and contact.||Diez obras grandes con ficha, texto, currículum y contacto.
+Para sempre é para sempre?||Is forever really forever?||¿Para siempre es para siempre?
+É enquanto o Vernissages existir. Sem mensalidade e sem renovação.||For as long as Vernissages exists. No monthly fee and no renewal.||Mientras exista Vernissages. Sin mensualidad ni renovación.
+~^([^:]+): obras, trajetória e contato\.$||$1: works, background and contact.||$1: obras, trayectoria y contacto.
