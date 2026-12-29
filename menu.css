@@ -27,7 +27,9 @@
 @media(max-width:960px){.barra-fixa.barra-fixa nav{display:none}.barra-fixa .mb{font-size:15px}}
 /* rodapé da página de mostra: quem manda é o nome da casa, logo acima. O Vernissages fica quase no tom do fundo e, no mouse, o contorno das letras se desenha (menu.js) */
 .wrap:has(.mc) footer .fg a{display:block;position:relative;isolation:isolate;opacity:1!important}
-.wrap:has(.mc) footer .fg a>span{color:#1c1c1c}
+.wrap:has(.mc) footer .fg a>span{color:#1c1c1c;transition:color .6s .2s}
+/* conforme o contorno se desenha, o cinza some: sobra só a linha, vazada no preto do fundo */
+.wrap:has(.mc) footer .fg a:has(.tr.on)>span{color:#0a0a0a;transition:color 1s .5s}
 /* o traço fica atrás do nome: só a metade de fora aparece, sem as emendas de dentro das letras */
 .fg .tr{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-width:3px;stroke-linejoin:round}
 .fg .tr text{stroke-dasharray:var(--c);stroke-dashoffset:var(--c);opacity:0;transition:stroke-dashoffset .7s cubic-bezier(.5,0,.6,1) var(--d),opacity .25s calc(var(--d) + .45s)}
