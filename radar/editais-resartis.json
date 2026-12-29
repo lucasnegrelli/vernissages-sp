@@ -420,24 +420,6 @@
    ]
   },
   {
-   "t": "Open Call Residency Spring '27, LATERA (ITALY)",
-   "fonte": "Res Artis · Italy",
-   "link": "https://resartis.org/open-call/open-call-for-summer-residency-italy/",
-   "pub": "",
-   "prazo": "2026-12-31",
-   "cat": "residencia",
-   "onde": "exterior",
-   "resumo": "Residência artística em Italy. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
-   "visto": "2026-12-26",
-   "via": "plataforma",
-   "custo": "indefinido",
-   "taxaTxt": "",
-   "cita": [
-    "hospedagem",
-    "ateliê"
-   ]
-  },
-  {
    "t": "CALL FOR ARTISTS 2027 – A.I.R. Vallauris – Standard Residency / Atelier Tremplin",
    "fonte": "Res Artis · France",
    "link": "https://resartis.org/open-call/call-for-artists-2027-atelier-tremplin-residencies-a-i-r-vallauris/",
@@ -1319,6 +1301,24 @@
    "via": "plataforma",
    "custo": "parcial",
    "taxaTxt": "financiada em parte, confira o valor",
+   "cita": [
+    "hospedagem",
+    "ateliê"
+   ]
+  },
+  {
+   "t": "Open Call Residency Spring '27, LATERA (ITALY)",
+   "fonte": "Res Artis · Italy",
+   "link": "https://resartis.org/open-call/open-call-for-summer-residency-italy/",
+   "pub": "",
+   "prazo": "2027-01-10",
+   "cat": "residencia",
+   "onde": "exterior",
+   "resumo": "Residência artística em Italy. A página no Res Artis leva ao programa e às regras de inscrição (em inglês).",
+   "visto": "2026-12-29",
+   "via": "plataforma",
+   "custo": "indefinido",
+   "taxaTxt": "",
    "cita": [
     "hospedagem",
     "ateliê"
