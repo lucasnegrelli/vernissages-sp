@@ -887,3 +887,7 @@ Título, artista ou espaço||Title, artist or venue||Título, artista o espacio
 Datas conforme divulgação das casas.||Dates as announced by each venue.||Fechas según cada espacio.
 Confirme antes de sair.||Check before you go.||Confirma antes de salir.
 Confirme com a casa antes de sair.||Check with the venue before you go.||Confirma con el espacio antes de salir.
+Prêmio de €500 para pintura, desenho e gravura. Inscrição de €34 por até três obras. A mostra em Roma, em 2028, não é garantida, e o frete é do artista.||A €500 prize for painting, drawing and printmaking. Entry costs €34 for up to three works. The 2028 show in Rome is not guaranteed, and artists pay for shipping.||Premio de €500 para pintura, dibujo y grabado. Inscripción de €34 por hasta tres obras. La muestra en Roma, en 2028, no está garantizada y el envío corre por cuenta del artista.
+€34 por até 3 obras||€34 for up to 3 works||€34 por hasta 3 obras
+Prisma Art Prize, 21ª edição||Prisma Art Prize, 21st edition||Prisma Art Prize, 21.ª edición
+Roma, Itália||Rome, Italy||Roma, Italia

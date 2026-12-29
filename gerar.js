@@ -813,7 +813,7 @@ function paginaEditais(editais) {
   const todos = [
     ...editais.map(e => {
       const cat = e.cat in CAT_EDITAL ? e.cat : 'chamada';
-      return { conf: true, t: e.t, org: e.org || '', cat, onde: ondeDe(e.onde), prazo: e.prazo || '', link: e.link || '#', d: e.d || '', taxa: e.taxa || '', cidade: e.cidade || '', comeco: e.comeco || '',
+      return { conf: true, t: e.t, org: e.org || '', cat, onde: ondeDe(e.onde), prazo: e.prazo || '', link: e.link || '#', d: e.d || '', taxa: e.taxa || '', custo: e.custo || '', taxaTxt: e.custo === 'taxa' ? e.taxa : '', cidade: e.cidade || '', comeco: e.comeco || '',
         meta: [e.quem ? 'Quem pode: ' + e.quem : '', e.onde ? 'Abrangência: ' + e.onde : '', e.valor || '', e.taxa ? 'Inscrição ' + e.taxa : '', e.fonte ? 'Fonte: ' + e.fonte : ''].filter(Boolean).join(' · ') };
     }),
     ...radar.filter(r => !conferidos.has(semBarra(r.link))).map(r => {
@@ -890,7 +890,7 @@ function paginaEditais(editais) {
   const lembrete = x => x.prazo ? `<a class="e2ics" href="${ics(x)}" download="prazo-${slug(x)}.ics" aria-label="Lembrete no calendário: ${esc(limpaT(x.t))}">Lembrete</a>` : '';
   const item = g => (x, extra) => { const br = g === 'br'; return `<li ${dados(x, g, extra, 'ei')}${x.comeco ? ' data-s="1"' : ''}>
 <div class="ei-p"><b>${quandoCurto(x)}</b><span>${faltam(x)}</span></div>
-<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${br && x.comeco ? `<p class="co">${esc(x.comeco)}</p>` : ''}${br && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
+<div class="ei-t"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(limpaT(x.t))}</a>${br && x.comeco ? `<p class="co">${esc(x.comeco)}</p>` : ''}${(br || (x.conf && x.custo === 'taxa')) && descOk(x) ? `<p>${esc(inteiro(x.d).replace(/R\$ /g, 'R$\u00a0'))}</p>` : ''}</div>
 <div class="ei-l">${esc(CAT_EDITAL[x.cat])}<span>${esc(lugarE(x))}</span></div>
 <div class="ei-c">${esc(custoTxt(x))}${lembrete(x)}</div>
 </li>`; };
