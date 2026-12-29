@@ -1115,3 +1115,11 @@ Contato que aparece na página||Contact shown on your page||Contacto que aparece
 E-mail, WhatsApp ou Instagram||E-mail, WhatsApp or Instagram||Correo, WhatsApp o Instagram
 Contato para a gente responder||Contact for our reply||Contacto para responderte
 não aparece||not shown||no aparece
+~Galerias, museus e exposições (?:em|no|na) (.+)||Galleries, museums and exhibitions in $1||Galerías, museos y exposiciones en $1
+~Exposições (?:em|no|na) (.+), todo dia\.||Exhibitions in $1, every day.||Exposiciones en $1, todos los días.
+~· fecha em 1 dia||· closes tomorrow||· cierra mañana
+~· fecha em (\d+) dias||· closes in $1 days||· cierra en $1 días
+~· fecha hoje||· closes today||· cierra hoy
+~· Término não divulgado||· End date not announced||· Fecha de cierre por anunciar
+Ingresso a confirmar.||Admission to be confirmed.||Entrada por confirmar.
+Galerias e espaços institucionais verificados. Confirme antes de visitar.||Checked galleries and institutions. Confirm before you visit.||Galerías e instituciones verificadas. Confirma antes de visitar.

@@ -571,7 +571,7 @@ function linguas(rel, topo) {
   const r = traduzida(rel) ? rel : '/';
   return `<span class="lg${topo ? ' ab' : ''}" role="group" aria-label="Língua">` + [['pt', '', 'pt-BR', 'Português'], ['en', '/en', 'en', 'English'], ['es', '/es', 'es', 'Español']].map(([l, p, h, n]) => `<a href="${SITE}${p}${r}" hreflang="${h}" lang="${l}" title="${n}"${l === 'pt' ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('') + '</span>\n';
 }
-const alternativas = rel => traduzida(rel) ? [['pt-BR', ''], ['en', '/en'], ['es', '/es'], ['x-default', '']].map(([l, p]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${p}${rel}">`).join('') : '';
+const alternativas = rel => traduzida(rel) ? [['pt', ''], ['en', '/en'], ['es', '/es'], ['x-default', '/en']].map(([l, p]) => `\n<link rel="alternate" hreflang="${l}" href="${SITE}${p}${rel}">`).join('') : '';
 function pagina({ titulo, desc, canonical, corpo, jsonld, wide, scripts, ogTipo, noindex, foto }) {
   const rel = String(canonical || '').replace(SITE, '') || '/';
   const ativo = h => new RegExp('^/' + (h.split('/')[3] || '-') + '(\\.html|/)').test(rel) || (/artistas\/$/.test(h) && !/para-/.test(h) && /^\/a\//.test(rel)), item = (l, s) => l.map(([h, t], i) => `<a${s && !i ? ' data-cids' : ''} href="${h}"${ativo(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('');

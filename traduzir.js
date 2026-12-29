@@ -8,9 +8,7 @@ const UI = fs.readFileSync(path.join(RAIZ, 'i18n/ui.txt'), 'utf8').split(/\r?\n/
 UI.forEach(l => { if (l.length !== 3) throw new Error('i18n/ui.txt, linha fora do formato: ' + l.join('||').slice(0, 80)); });
 const ler = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
 const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
-const dec = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&#9829;/g, '♥').replace(/&amp;/g, '&');
-const cod = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const codA = s => cod(s).replace(/"/g, '&quot;');
+const PAGINA = require('./i18n/pagina.js'), { dec, cod, codA } = PAGINA;
 const PAGS = ['arquivo.html', 'artistas.html', 'editais.html', 'para-artistas.html', 'para-galerias.html', 'robo.html', 'privacidade.html', 'acervo.html', 'exposicoes-em-cartaz.html'];
 ['m', 'a', 'casa'].forEach(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => /\.html$/.test(f)).forEach(f => PAGS.push(d + '/' + f)));
 const LOC = { en: 'en', es: 'es' }, falta = {};
@@ -29,19 +27,7 @@ function troca(h, L) {
   if (m[1] === '' || TEM.has(decodeURI(m[1]))) return SITE + '/' + L + '/' + m[1] + (m[2] || '');
   return h;
 }
-function traduz(html, L, t, rel) {
-  const marca = s => { const c = s.trim().replace(/\s+/g, ' '); const n = t(s); if (n === s && /[a-zà-ú]{3}/.test(c)) falta[c] = (falta[c] || 0) + 1; return n; };
-  const fora = []; /* <style>, <script> e <svg> não passam pela tradução */
-  html = html.replace(/<(style|script|svg)\b[\s\S]*?<\/\1>/g, m => { fora.push(m); return '\u0001' + (fora.length - 1) + '\u0002'; });
-  html = html.replace(/<option>([^<]*)</g, (_, x) => `<option value="${codA(dec(x))}">${x}<`);
-  html = html.replace(/<([a-z][a-z0-9]*)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*(\/?)>/gi, (tag, nome, at, f) => {
-    let a = at.replace(/\b(aria-label|title|placeholder)="([^"]+)"/g, (_, n, v) => `${n}="${codA(marca(dec(v)))}"`);
-    if (nome === 'a' && !/ hreflang=/.test(a)) a = a.replace(/\bhref="([^"]*)"/, (_, h) => `href="${codA(troca(dec(h), L))}"`);
-    return '<' + nome + a + (f ? '/' : '') + '>';
-  });
-  html = html.replace(/>([^<\u0001\u0002]+)(?=<|\u0001)|\u0002([^<\u0001]+)(?=<|\u0001)/g, (m, x, y) => m[0] + cod(marca(dec(x || y))));
-  return html.replace(/\u0001(\d+)\u0002/g, (_, i) => fora[+i]);
-}
+const traduz = (h, L, t) => PAGINA.traduz(h, L, t, troca, falta);
 /* descrição para o buscador: refeita, porque a do português vem cortada no meio */
 function descricao(d, html, t, rel, L) {
   const p = (/<p class="d">([^<]+)/.exec(html) || [])[1], q = (/<p class="q">([^<]+)/.exec(html) || [])[1];
@@ -77,6 +63,7 @@ function parte(L) {
     return frases(tr).slice(0, frases(base).length).join(' ');
   };
 }
+module.exports = { dicUI };
 function main() {
   const DATA = (() => { global.window = {}; delete require.cache[require.resolve('./dados.js')]; const x = require('./dados.js'); return global.window.DATA || x.DATA || x; })();
   const modelo = ler(PAGS[0]), CSS = /<style>([\s\S]*?)<\/style>/.exec(modelo)[1];
@@ -128,8 +115,8 @@ function home(L, t, tela) {
 /* cada endereço do sitemap diz onde estão as outras línguas */
 function sitemap() {
   const x = ler('sitemap.xml'); const urls = [...x.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g)].filter(m => !/\/(en|es)\//.test(m[1]));
-  const alt = u => ['pt-BR', 'en', 'es'].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${l === 'pt-BR' ? u : u.replace(SITE + '/', SITE + '/' + l + '/')}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${u}"/>`;
+  const alt = u => ['pt', 'en', 'es'].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${l === 'pt' ? u : u.replace(SITE + '/', SITE + '/' + l + '/')}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${u.replace(SITE + '/', SITE + '/en/')}"/>`;
   fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
     urls.map(([, u, d]) => ['', 'en/', 'es/'].map(p => `<url><loc>${u.replace(SITE + '/', SITE + '/' + p)}</loc><lastmod>${d}</lastmod>${alt(u)}</url>`).join('\n')).join('\n') + '\n</urlset>\n');
 }
-main();
+if (require.main === module) main();

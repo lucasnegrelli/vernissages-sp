@@ -7,7 +7,8 @@
   var B = /(^|\.)vernissages\.com\.br$/.test(location.hostname) ? 'https://vernissagessp.com.br' : '';
   function link(a) {
     var h = a.getAttribute('href'); if (!h || a.closest('.lg')) return;
-    var b = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas)\/.*)$/.exec(h); if (b) { a.setAttribute('href', 'https://vernissages.com.br/' + L + '/' + b[1]); return; }
+    var b = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|privacidade|acervo|artistas)\/.*|#cidades)$/.exec(h); if (b) { a.setAttribute('href', 'https://vernissages.com.br/' + L + '/' + b[1]); return; }
+    if (B && /^\/(?!\/|(?:en|es|img|molde|fontes)\/)(?:$|#|[a-z0-9-]+\/)/.test(h)) { a.setAttribute('href', '/' + L + h); return; }
     var m = /^(?:https:\/\/vernissagessp\.com\.br\/|\/)?((?:(?:m|a|casa)\/[^?#]+|arquivo|artistas|robo|exposicoes-em-cartaz)(?:\.html)|)([?#].*)?$/.exec(h);
     if (m && h[0] !== '#' && (m[1] || /^(https:|\/)/.test(h)) && !(B && h[0] === '/')) a.setAttribute('href', B + '/' + L + '/' + m[1] + (m[2] || ''));
   }

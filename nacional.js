@@ -31,6 +31,7 @@ function sobe(h, L, p) {
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (_, l, k) => `${BR}/${l || ''}artistas/${k ? k + '/' : ''}`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?m\/([a-z0-9-]+?)--([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k, m) => `${BR}/${l || ''}${c}/${k}/${m}/`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?casa\/([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k) => `${BR}/${l || ''}${c}/${k}/`);
+  if (L) h = h.replace(/href="https:\/\/vernissages\.com\.br\/([a-z-]+)\/(?=["#])/g, (m, c) => cidadeDe(c) ? `href="${BR}/${L}${c}/` : m);
   h = h.replace(/((?:src|href)=")\/(?!\/)/g, (_, a) => a + SP + '/');
   h = h.replace(/ \| Vernissages SP(?=<|")/g, ' | Vernissages');
   h = h.replace(/<link rel="icon"[^>]*>(?=<link rel="icon")/, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="${BR}/icone.svg" type="image/svg+xml">`);
@@ -101,6 +102,8 @@ if (require.main === module) (async () => {
     const d = path.join(R, 'br', L, vai); fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true });
     for (const f of l) { fs.writeFileSync(path.join(d, f), enxuga(sobe(fs.readFileSync(path.join(de, f), 'utf8'), L, 'casa'), css)); fs.rmSync(path.join(de, f)); nc++; }
   }
+  /* página de cidade em inglês e espanhol: o vernissages-br traduz com estas mesmas frases */
+  { const d = path.join(R, 'br', 'i18n'), { dicUI } = require('./traduzir.js'); fs.mkdirSync(d, { recursive: true }); for (const f of ['motor.js', 'pagina.js']) fs.copyFileSync(path.join(R, 'i18n', f), path.join(d, f)); for (const l of ['en', 'es']) fs.writeFileSync(path.join(d, l + '.json'), JSON.stringify(dicUI(l))); }
   /* links das páginas daqui vão direto, sem passar pelo atalho */
   let troc = 0; if (la.size) for (const L of LS) for (const d of ['', 'm', 'casa']) { const q = path.join(R, L, d); if (!fs.existsSync(q)) continue; for (const f of fs.readdirSync(q).filter(x => /\.html$/.test(x) && !(d === '' && x === 'index.html'))) {
     const h = fs.readFileSync(path.join(q, f), 'utf8'); if (/<body data-mudou/.test(h)) continue;

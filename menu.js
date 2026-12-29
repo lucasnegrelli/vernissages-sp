@@ -6,7 +6,7 @@
   var d = document, L = /^(en|es)/.exec(d.documentElement.lang), l = L ? L[1] : 'pt', px = L ? l + '/' : '', BR = 'https://vernissages.com.br/', nac = /(^|\.)vernissages\.com\.br$/.test(location.hostname);
   var TX = { pt: 'Fechar', en: 'Close', es: 'Cerrar' }, lista = null, pede = null;
   function carrega() { return pede || (pede = fetch((nac ? '/' : BR) + 'cidades.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { lista = x; return x; }).catch(function () { pede = null; return null; })); }
-  function links() { return lista.map(function (c) { var a = d.createElement('a'), n = d.createElement('small'); a.href = c.f ? c.f + px : BR + c.s + '/'; a.textContent = c.n; n.textContent = c.q; a.appendChild(n); if (location.href.indexOf(a.href) === 0 && (!c.f || !px || location.pathname.indexOf('/' + px) === 0)) a.setAttribute('aria-current', 'true'); return a; }); }
+  function links() { return lista.map(function (c) { var a = d.createElement('a'), n = d.createElement('small'); a.href = c.f ? c.f + px : BR + px + c.s + '/'; a.textContent = c.n; n.textContent = c.q; a.appendChild(n); if (location.href.indexOf(a.href) === 0 && (!c.f || !px || location.pathname.indexOf('/' + px) === 0)) a.setAttribute('aria-current', 'true'); return a; }); }
 
   /* computador: painel de cidades */
   var P = null, t = 0, dono = null;
