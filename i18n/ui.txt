@@ -358,6 +358,8 @@ Nenhum espaço com esses filtros.||No spaces with these filters.||Ningún espaci
 Rota||Directions||Ruta
 Mais em cartaz||More on view||Más en cartel
 mostras em cartaz||shows on view||muestras en cartel
+fecha em 7 dias||closes within 7 days||cierra en 7 días
+abre em 2 semanas||opens within 2 weeks||abre en 2 semanas
 fecham em 7 dias||close within 7 days||cierran en 7 días
 abrem em 2 semanas||open within 2 weeks||abren en 2 semanas
 Filtrar por este bairro||Filter by this neighbourhood||Filtrar por este barrio
