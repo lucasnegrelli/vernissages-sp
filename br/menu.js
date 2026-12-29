@@ -108,7 +108,7 @@
     e.preventDefault(); vai((rod ? al : scrollY) + q);
   }, { passive: false });
   addEventListener('click', function (e) {
-    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || a.target || a.hash.length < 2 || a.pathname !== location.pathname || a.host !== location.host) return;
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return; var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || a.target || a.dataset.act || a.hash.length < 2 || a.pathname !== location.pathname || a.host !== location.host) return;
     var q; try { q = d.getElementById(decodeURIComponent(a.hash.slice(1))); } catch (_) { return; } if (!q || !q.getClientRects().length) return;
     e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); para(); vai(q.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(q).scrollMarginTop) || 0));
   });
