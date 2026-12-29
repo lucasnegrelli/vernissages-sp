@@ -2,7 +2,7 @@
    data-plano="completa|unica|gratis" já chega escolhido; data-artista já chega com o nome. */
 (function(){
 if(!window.HTMLDialogElement)return;
-var MAIL='vernissagessp@gmail.com',PL=[['completa','Completa','R$ 29','por mês','Muda quando quiser, até 100 obras, três línguas e PDF.'],['unica','Para sempre','R$ 190','uma vez','Tudo da completa. Paga uma vez e ela fica no ar, sem mensalidade.'],['gratis','Grátis','R$ 0','','Dez obras grandes com ficha, texto, currículo e contato.']];
+var MAIL='vernissagessp@gmail.com',PL=[['completa','Completa','R$ 29','por mês','Até 100 obras. Você troca fotos e textos quando quiser.'],['unica','Para sempre','R$ 190','uma vez','A mesma página completa. Você paga uma vez e ela fica no ar.'],['gratis','Grátis','R$ 0','','Até dez obras, com texto, currículo e contato.']];
 var css=document.createElement('style');css.textContent=`
 .fm{--g:clamp(18px,2.4vw,40px);width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#0a0a0a;font-family:Switzer,Helvetica,Arial,sans-serif;overflow:hidden}.fm[open]{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.fm::backdrop{background:#fff}.fm *{box-sizing:border-box}.fm [hidden]{display:none!important}.fm button,.fm input,.fm textarea{font:inherit;color:inherit;letter-spacing:inherit}.fm button{background:none;border:0;padding:0;cursor:pointer;text-align:left}.fm :focus-visible{outline:2px solid #2459ff;outline-offset:3px}
 .fm form{display:flex;flex-direction:column;min-height:0;height:100dvh}.fm .tp{display:flex;justify-content:space-between;align-items:center;padding:18px var(--g) 0;font-size:16px;font-weight:500}.fm .tp button{font-weight:700}

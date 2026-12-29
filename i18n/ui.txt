@@ -567,7 +567,6 @@ Primeiro o que mais custa||What costs most comes first||Primero lo que más cues
 Um problema de cada vez, com prazo e valor combinados antes.||One problem at a time, with deadline and price agreed beforehand.||Un problema a la vez, con plazo y valor acordados antes.
 Tudo no seu nome||Everything in your name||Todo a tu nombre
 Domínio, contas e arquivos são da galeria. A equipe aprende a usar e fica com o manual.||Domain, accounts and files belong to the gallery. Your team learns to use it and keeps the manual.||Dominio, cuentas y archivos son de la galería. El equipo aprende a usarlo y se queda con el manual.
-Cliente aparece antes na agenda?||Do clients come first in the listings?||¿Los clientes aparecen antes en la agenda?
 Não. A agenda não se compra. A regra é a mesma para quem trabalha com a gente e para quem não trabalha.||No. The listings are not for sale. The rule is the same whether you work with us or not.||No. La agenda no se compra. La regla es la misma para quien trabaja con nosotros y para quien no.
 Minha galeria já está no guia?||Is my gallery already in the guide?||¿Mi galería ya está en la guía?
 Provavelmente. Procure o nome na||Probably. Look for it in the||Probablemente. Busca el nombre en la
@@ -575,11 +574,9 @@ lista de espaços||list of venues||lista de espacios
 . Se tem algo errado, a correção é de graça.||. If something is wrong, corrections are free.||. Si algo está mal, la corrección es gratis.
 Tem inteligência artificial?||Is there AI in it?||¿Tiene inteligencia artificial?
 Só se você quiser. Dá para ligar o acervo ao Claude e pedir um orçamento ou um catálogo por escrito. Ele consulta, não altera nada, e a equipe confere antes de mandar. A conta do Claude é da galeria e paga à parte.||Only if you want it. You can connect the inventory to Claude and ask in writing for a quote or a catalogue. It reads, changes nothing, and your team checks before sending. The Claude account is the gallery's and paid separately.||Solo si quieres. Se puede conectar el acervo a Claude y pedir por escrito un presupuesto o un catálogo. Consulta, no cambia nada, y el equipo revisa antes de enviar. La cuenta de Claude es de la galería y se paga aparte.
-Quem vê os meus preços?||Who sees my prices?||¿Quién ve mis precios?
 Quem você der a senha. O guia só mostra o que a galeria já divulga.||Whoever you give the password to. The guide only shows what the gallery already makes public.||A quien le des la contraseña. La guía solo muestra lo que la galería ya divulga.
 Já tenho site. Serve?||I already have a website. Does it work?||Ya tengo sitio. ¿Sirve?
 Serve. Se ele é bom, a gente cuida só do acervo.||It does. If it is good, we only take care of the inventory.||Sirve. Si es bueno, nos ocupamos solo del acervo.
-E se eu quiser sair?||What if I want to leave?||¿Y si quiero salir?
 Leva tudo. Fotos, fichas e planilhas são suas.||You take everything. Photos, details and spreadsheets are yours.||Te llevas todo. Fotos, fichas y planillas son tuyas.
 Qual foi a última que você quase vendeu?||What was the last one you almost sold?||¿Cuál fue la última que casi vendiste?
 Contar pra gente||Tell us||Cuéntanos
@@ -618,7 +615,6 @@ A gente pega um problema||We take one problem||Tomamos un problema
 O que mais custa vem primeiro. Prazo e valor você sabe antes, e dá para parar nele.||The costliest one comes first. You know the deadline and the price beforehand, and you can stop there.||El que más cuesta va primero. El plazo y el valor los sabes antes, y puedes parar ahí.
 Fica com você||It stays with you||Queda contigo
 Domínio, contas e arquivos no nome da galeria. A equipe aprende a mexer sem a gente.||Domain, accounts and files in the gallery's name. Your team learns to run it without us.||Dominio, cuentas y archivos a nombre de la galería. El equipo aprende a usarlo sin nosotros.
-Quanto custa?||How much is it?||¿Cuánto cuesta?
 Depende do tamanho do acervo e do que você quer arrumar. A conversa é de graça e o valor vem por escrito.||It depends on the size of the inventory and what you want to fix. The conversation is free and the price comes in writing.||Depende del tamaño del acervo y de lo que quieras ordenar. La conversación es gratis y el valor va por escrito.
 Leva tudo: fotos, fichas e planilhas.||You take everything: photos, details and spreadsheets.||Te llevas todo: fotos, fichas y planillas.
 Só se você quiser. Dá para ligar o acervo ao Claude e pedir um orçamento por escrito. Ele lê e não altera nada. A conta é da galeria, paga à parte.||Only if you want it. You can connect the inventory to Claude and ask for a quote in writing. It reads and changes nothing. The account is the gallery's, paid separately.||Solo si quieres. Se puede conectar el acervo a Claude y pedir un presupuesto por escrito. Lee y no altera nada. La cuenta es de la galería y se paga aparte.
@@ -659,12 +655,10 @@ Você mostra a bagunça||You show us the mess||Muestras el desorden
 Toda galeria tem uma. A primeira conversa é de graça e sem compromisso.||Every gallery has one. The first conversation is free, with no strings attached.||Toda galería tiene uno. La primera conversación es gratis y sin compromiso.
 O que mais custa vem primeiro. Prazo e valor saem por escrito antes de começar, e dá para parar nele.||The costliest one comes first. Deadline and price come in writing before we start, and you can stop there.||El que más cuesta va primero. Plazo y valor salen por escrito antes de empezar, y puedes parar ahí.
 Depende do tamanho do acervo e de quais partes você quer. Dá para começar por uma só.||It depends on the size of the inventory and which parts you want. You can start with just one.||Depende del tamaño del acervo y de qué partes quieres. Se puede empezar por una sola.
-Quanto trabalho dá para a minha equipe?||How much work is it for my team?||¿Cuánto trabajo le da a mi equipo?
 Uma conversa no começo e alguém para tirar dúvida quando aparecer obra sem ficha. O resto é com a gente.||One conversation at the start and someone to answer questions when a work has no details. The rest is on us.||Una conversación al comienzo y alguien para aclarar dudas cuando aparezca una obra sin ficha. El resto es cosa nuestra.
 Só quem você der a senha. O guia mostra o que a galeria já divulga.||Only those you give the password to. The guide shows what the gallery already makes public.||Solo a quien le des la contraseña. La guía muestra lo que la galería ya divulga.
 Sou obrigado a usar IA?||Do I have to use AI?||¿Tengo que usar IA?
 Não. A busca e o site funcionam sem ela.||No. The search and the website work without it.||No. La búsqueda y el sitio funcionan sin ella.
-Já tenho site ou programa de acervo. Serve?||I already have a website or inventory software. Does it work?||Ya tengo sitio o programa de acervo. ¿Sirve?
 Serve. Se está bom, fica. A gente cuida só do que falta.||It does. If it is good, it stays. We only take care of what is missing.||Sirve. Si está bien, se queda. Nos ocupamos solo de lo que falta.
 Não. A agenda não se compra, e a regra vale para todo mundo.||No. The listings are not for sale, and the rule is the same for everyone.||No. La agenda no se compra, y la regla vale para todos.
 ~(.+), a ([\d,.]+ k?m)||$1, $2 away||$1, a $2
@@ -1016,3 +1010,104 @@ Dez obras grandes com ficha, texto, currículo e contato.||Ten large works with 
 Para sempre é para sempre?||Is forever really forever?||¿Para siempre es para siempre?
 É enquanto o Vernissages existir. Sem mensalidade e sem renovação.||For as long as Vernissages exists. No monthly fee and no renewal.||Mientras exista Vernissages. Sin mensualidad ni renovación.
 ~^([^:]+): obras, trajetória e contato\.$||$1: works, background and contact.||$1: obras, trayectoria y contacto.
+Sua página, sem pagar nada.||Your page, at no cost.||Tu página, sin pagar nada.
+Cancelou, volta para a grátis.||Cancel and it goes back to free.||Si cancelas, vuelve a la gratuita.
+Fica no ar, sem mensalidade.||It stays online, no monthly fee.||Queda en línea, sin mensualidad.
+Dez obras grandes, com ficha||Ten large works, with details||Diez obras grandes, con ficha
+Texto e currículo||Text and CV||Texto y currículum
+Instagram e contato direto||Instagram and direct contact||Instagram y contacto directo
+Capa para mandar no WhatsApp||A cover for sharing the link||Portada para enviar por WhatsApp
+Troca de obras a cada seis meses||Swap works every six months||Cambio de obras cada seis meses
+Até 100 obras, por série||Up to 100 works, by series||Hasta 100 obras, por serie
+Parede, Sala ou Catálogo||Wall, Room or Catalogue||Pared, Sala o Catálogo
+Texto escrito com você||Text written with you||Texto escrito contigo
+Portfólio em PDF||PDF portfolio||Portafolio en PDF
+A gente monta com você||We build it with you||La armamos contigo
+Nada para renovar||Nothing to renew||Nada que renovar
+Para mexer depois, R$ 29||To change it later, R$ 29||Para cambiarla después, R$ 29
+Procuraram o seu nome.||They looked up your name.||Buscaron tu nombre.
+Acharam você.||They found you.||Te encontraron.
+A mostra acabou.||The show is over.||La muestra terminó.
+A obra continua aqui.||The work is still here.||La obra sigue aquí.
+Querem comprar?||They want to buy?||¿Quieren comprar?
+Falam com você, sem comissão.||They talk to you, no commission.||Hablan contigo, sin comisión.
+Suas obras, seu currículo e onde ver o seu trabalho, num link para mandar para quem quiser.||Your works, your CV and where to see them, in one link you can send to anyone.||Tus obras, tu currículum y dónde ver tu trabajo, en un enlace para mandar a quien quieras.
+Veja se você já está no site.||See if you are already on the site.||Mira si ya estás en el sitio.
+Para mandar em edital||For open calls||Para convocatorias
+Você manda o link da página, em vez de montar um PDF novo a cada inscrição.||You send the link to your page instead of building a new PDF for every application.||Mandas el enlace de tu página, en vez de armar un PDF nuevo en cada inscripción.
+Para mostrar a uma galeria||To show a gallery||Para mostrar a una galería
+Obras, currículo e contato ficam juntos. Ninguém precisa rolar o seu Instagram inteiro.||Works, CV and contact are together. Nobody has to scroll through your whole Instagram.||Obras, currículum y contacto están juntos. Nadie tiene que recorrer todo tu Instagram.
+Para vender||To sell||Para vender
+Quem se interessar por uma obra fala direto com você. A gente não cobra comissão.||Anyone interested in a work talks straight to you. We take no commission.||Quien se interese por una obra habla directo contigo. No cobramos comisión.
+Para avisar onde você expõe||To say where you are showing||Para avisar dónde expones
+Quando uma mostra sua entra na nossa agenda, ela aparece na página com data e endereço.||When a show of yours enters our listings, it appears on your page with date and address.||Cuando una muestra tuya entra en nuestra agenda, aparece en la página con fecha y dirección.
+Uma obra do lado da outra||One work next to another||Una obra al lado de la otra
+Bom para pintura, desenho e fotografia.||Good for painting, drawing and photography.||Bueno para pintura, dibujo y fotografía.
+Várias fotos da mesma obra||Several photos of the same work||Varias fotos de la misma obra
+Bom para instalação e escultura.||Good for installation and sculpture.||Bueno para instalación y escultura.
+Todas as obras de uma vez||All the works at once||Todas las obras a la vez
+Bom para quem tem muita coisa. Dá para buscar e separar por ano.||Good if you have a lot of work. You can search and sort by year.||Bueno para quien tiene mucha obra. Se puede buscar y ordenar por año.
+Três tipos de página.||Three kinds of page.||Tres tipos de página.
+Você não paga nada.||You pay nothing.||No pagas nada.
+Mostre até dez obras||Show up to ten works||Muestra hasta diez obras
+Conte quem você é e onde já expôs||Tell your story and past shows||Cuenta quién eres y dónde expusiste
+Receba contato direto, sem comissão||Get direct contact, no commission||Recibe contacto directo, sin comisión
+Mande o link com a sua obra na capa||Send a link with your work on the cover||Manda el enlace con tu obra en portada
+Troque as obras a cada seis meses||Swap the works every six months||Cambia las obras cada seis meses
+Se cancelar, ela volta para a grátis.||If you cancel, it goes back to free.||Si cancelas, vuelve a la gratuita.
+Mostre até 100 obras||Show up to 100 works||Muestra hasta 100 obras
+Troque fotos e textos quando quiser||Change photos and texts anytime||Cambia fotos y textos cuando quieras
+Escolha um dos três tipos de página||Choose one of the three kinds of page||Elige uno de los tres tipos de página
+A gente escreve o texto com você||We write the text with you||Escribimos el texto contigo
+Tenha a página em inglês e espanhol||Have the page in English and Spanish||Ten la página en inglés y español
+Baixe as suas obras em PDF||Download your works as a PDF||Descarga tus obras en PDF
+Você paga uma vez e ela fica no ar.||You pay once and it stays online.||Pagas una vez y queda en línea.
+Tenha tudo o que a completa tem||Have everything in the full page||Ten todo lo que tiene la completa
+Não pague mensalidade||Pay no monthly fee||No pagues mensualidad
+Se quiser mudar depois, pague R$ 29||To change it later, pay R$ 29||Si quieres cambiarla después, paga R$ 29
+Primeiro você vê a página pronta. Se gostar, a gente combina o pagamento por e-mail ou WhatsApp e coloca no ar.||First you see the finished page. If you like it, we arrange payment by e-mail or WhatsApp and put it online.||Primero ves la página lista. Si te gusta, acordamos el pago por correo o WhatsApp y la publicamos.
+Pode. No mês seguinte a página volta para a grátis, com dez obras. A gente guarda o resto por um ano, caso você queira voltar. Se você não pretende mudar nada, a de R$ 190 compensa mais.||Yes. The next month the page goes back to free, with ten works. We keep the rest for a year in case you want to return. If you don’t plan to change anything, the R$ 190 page is the better deal.||Sí. Al mes siguiente la página vuelve a la gratuita, con diez obras. Guardamos el resto un año, por si quieres volver. Si no piensas cambiar nada, conviene más la de R$ 190.
+Até quando vale o “para sempre”?||How long does “forever” last?||¿Hasta cuándo vale el “para siempre”?
+Enquanto o Vernissages existir. Você não paga mensalidade nem renovação.||For as long as Vernissages exists. You pay no monthly fee and no renewal.||Mientras exista Vernissages. No pagas mensualidad ni renovación.
+Quem paga aparece antes na agenda?||Do paying artists come first in the listings?||¿Quien paga aparece antes en la agenda?
+Não. A ordem da agenda é a mesma para todo mundo.||No. The order of the listings is the same for everyone.||No. El orden de la agenda es el mismo para todos.
+Você manda as fotos e os dados das obras||You send the photos and details of the works||Mandas las fotos y los datos de las obras
+O currículo pode vir do jeito que estiver. Se as fotos estiverem no Drive, basta o link.||The CV can come as it is. If the photos are on Drive, just send the link.||El currículum puede venir como esté. Si las fotos están en Drive, basta el enlace.
+A gente monta a página||We build the page||Armamos la página
+Antes, a gente confirma que é você mesmo. Depois organiza as obras e os textos.||First we check that it is really you. Then we organise the works and the texts.||Antes confirmamos que eres tú. Después organizamos las obras y los textos.
+Você confere e aprova||You check and approve it||La revisas y la apruebas
+Se quiser trocar uma foto ou uma frase, é só falar. A página só vai para o ar depois do seu ok.||If you want to change a photo or a sentence, just tell us. The page only goes online after your ok.||Si quieres cambiar una foto o una frase, avísanos. La página solo se publica después de tu ok.
+O cliente pergunta e você não lembra onde está a foto. Com o acervo organizado, você acha a obra no celular e responde na hora.||A client asks and you can’t remember where the photo is. With the collection organised, you find the work on your phone and answer right away.||El cliente pregunta y no recuerdas dónde está la foto. Con el acervo organizado, encuentras la obra en el celular y respondes en el momento.
+Organizamos o acervo||We organise your collection||Organizamos el acervo
+Juntamos foto, título, medida e preço de cada obra num lugar só. O material pode vir de pasta, HD, WhatsApp ou planilha. A gente trabalha numa cópia e confere tudo com você.||We bring together the photo, title, size and price of every work. The material can come from folders, a hard drive, WhatsApp or a spreadsheet. We work on a copy and check everything with you.||Juntamos foto, título, medida y precio de cada obra en un solo lugar. El material puede venir de carpetas, disco, WhatsApp o planilla. Trabajamos en una copia y revisamos todo contigo.
+Você acha a obra pelo celular||You find the work on your phone||Encuentras la obra en el celular
+Dá para buscar por artista, técnica, tamanho ou preço. Só entra quem tem a senha, e nada disso aparece no guia.||You can search by artist, medium, size or price. Only people with the password get in, and none of it appears in the guide.||Se puede buscar por artista, técnica, tamaño o precio. Solo entra quien tiene la contraseña, y nada de eso aparece en la guía.
+Você pergunta e a IA procura||You ask and the AI looks it up||Preguntas y la IA busca
+“Tem pintura de até 80 cm por menos de dez mil?” O acervo pode ser consultado pelo Claude e pelo ChatGPT. A IA só lê. Ela não altera nem apaga nada.||“Any painting up to 80 cm for under ten thousand?” The collection can be searched from Claude and ChatGPT. The AI only reads. It can’t change or delete anything.||“¿Hay pintura de hasta 80 cm por menos de diez mil?” El acervo se puede consultar desde Claude y ChatGPT. La IA solo lee. No cambia ni borra nada.
+Fazemos o site da galeria||We make the gallery’s website||Hacemos el sitio de la galería
+O site usa as obras do próprio acervo, no seu domínio, com uma página para cada artista. Você decide o que aparece e se mostra o preço.||The site uses the works in your collection, on your own domain, with a page for each artist. You decide what appears and whether to show prices.||El sitio usa las obras del propio acervo, en tu dominio, con una página para cada artista. Decides qué aparece y si muestras el precio.
+Divulgamos as suas mostras||We list your shows||Difundimos tus muestras
+Elas entram na agenda com foto, endereço e rota. É de graça para toda galeria, mesmo para quem não é cliente.||They go into the listings with photo, address and directions. It is free for every gallery, even if you are not a client.||Entran en la agenda con foto, dirección y ruta. Es gratis para toda galería, aunque no sea cliente.
+Em breve: reservas e vendas||Coming next: holds and sales||Pronto: reservas y ventas
+Estamos fazendo a parte que mostra quem se interessou por cada obra e o que já foi reservado ou vendido. Quem começar agora ajuda a decidir como ela vai funcionar.||We are building the part that shows who asked about each work and what is on hold or sold. Galleries that start now help decide how it will work.||Estamos haciendo la parte que muestra quién se interesó por cada obra y qué está reservado o vendido. Quien empiece ahora ayuda a decidir cómo va a funcionar.
+Quanto custa?||How much does it cost?||¿Cuánto cuesta?
+Depende do tamanho do acervo e do que você quer fazer. Dá para começar por uma parte só.||It depends on the size of the collection and what you want to do. You can start with one part.||Depende del tamaño del acervo y de lo que quieras hacer. Se puede empezar por una parte.
+Quanto trabalho dá para a minha equipe?||How much work is it for my team?||¿Cuánto trabajo le da a mi equipo?
+Uma conversa no começo e alguém para tirar dúvidas quando uma obra estiver sem informação.||One conversation at the start, and someone to answer questions when a work has missing details.||Una conversación al inicio y alguien para resolver dudas cuando a una obra le falte información.
+Quem vê os meus preços?||Who sees my prices?||¿Quién ve mis precios?
+Só quem tiver a senha. No guia aparece apenas o que a galeria já divulga.||Only people with the password. The guide shows just what the gallery already makes public.||Solo quien tenga la contraseña. En la guía aparece solo lo que la galería ya difunde.
+Já tenho site ou programa de acervo. Serve?||I already have a website or collection software. Does it work?||Ya tengo sitio o programa de acervo. ¿Sirve?
+Serve. A gente aproveita o que você já usa e faz só o que falta.||Yes. We keep what you already use and do only what is missing.||Sí. Aprovechamos lo que ya usas y hacemos solo lo que falta.
+Cliente aparece antes na agenda?||Do clients come first in the listings?||¿Los clientes aparecen antes en la agenda?
+E se eu quiser sair?||What if I want to leave?||¿Y si quiero salir?
+Você leva tudo: as fotos, os dados das obras e as planilhas.||You take everything: the photos, the details of the works and the spreadsheets.||Te llevas todo: las fotos, los datos de las obras y las planillas.
+A gente conversa||We talk||Conversamos
+Você mostra como o acervo está hoje. A conversa é de graça e sem compromisso.||You show us how the collection is today. The conversation is free, with no obligation.||Nos muestras cómo está el acervo hoy. La conversación es gratis y sin compromiso.
+Você recebe uma proposta||You get a proposal||Recibes una propuesta
+Ela diz por onde começar, com prazo e valor por escrito.||It says where to start, with timing and price in writing.||Dice por dónde empezar, con plazo y valor por escrito.
+A gente faz e ensina a usar||We do it and show you how to use it||Lo hacemos y enseñamos a usarlo
+O domínio, as contas e os arquivos ficam no nome da galeria.||The domain, accounts and files stay in the gallery’s name.||El dominio, las cuentas y los archivos quedan a nombre de la galería.
+Veja se a sua galeria já está no site.||See if your gallery is already on the site.||Mira si tu galería ya está en el sitio.
+Até 100 obras. Você troca fotos e textos quando quiser.||Up to 100 works. Change photos and texts anytime.||Hasta 100 obras. Cambias fotos y textos cuando quieras.
+A mesma página completa. Você paga uma vez e ela fica no ar.||The same full page. You pay once and it stays online.||La misma página completa. Pagas una vez y queda en línea.
+Até dez obras, com texto, currículo e contato.||Up to ten works, with text, CV and contact.||Hasta diez obras, con texto, currículum y contacto.
