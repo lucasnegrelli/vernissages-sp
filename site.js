@@ -615,7 +615,7 @@ ${corpo}
 <footer>
 <div class="fl"><p>Exposições em São Paulo, todo dia.</p><nav aria-label="Rodapé"><a href="${SITE}/">Agenda</a><a href="${SITE}/arquivo.html">Acervo</a><a href="https://vernissages.com.br/artistas/">Artistas</a><a href="https://vernissages.com.br/editais/">Editais</a><a data-act="form" href="${SITE}/#divulgue">Divulgue</a></nav></div>
 <div class="fg"><a href="${SITE}/" aria-label="Vernissages SP, início">Vernissages SP</a></div>
-<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. <a href="${SITE}/robo.html">Fontes e robô</a></small><div>${linguas(rel)}<a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
+<div class="fp"><small>Datas conforme divulgação das casas. Confirme antes de sair. <a href="${SITE}/robo.html">Fontes e robô</a><a class="pp" href="https://vernissages.com.br/privacidade/">Privacidade e termos</a></small><div>${linguas(rel)}<a href="https://instagram.com/vernissagessp" target="_blank" rel="noopener" class="ig" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a></div></div>
 </footer>
 </main>
 <script>${NOME_JS}${TRILHO_JS}${RC_JS}</script>

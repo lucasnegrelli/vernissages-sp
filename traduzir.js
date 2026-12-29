@@ -11,7 +11,7 @@ const hash = s => crypto.createHash('md5').update(s).digest('hex').slice(0, 8);
 const dec = s => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, '\u00a0').replace(/&#9829;/g, '♥').replace(/&amp;/g, '&');
 const cod = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const codA = s => cod(s).replace(/"/g, '&quot;');
-const PAGS = ['arquivo.html', 'artistas.html', 'editais.html', 'para-artistas.html', 'para-galerias.html', 'robo.html', 'exposicoes-em-cartaz.html'];
+const PAGS = ['arquivo.html', 'artistas.html', 'editais.html', 'para-artistas.html', 'para-galerias.html', 'robo.html', 'privacidade.html', 'exposicoes-em-cartaz.html'];
 ['m', 'a', 'casa'].forEach(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => /\.html$/.test(f)).forEach(f => PAGS.push(d + '/' + f)));
 const LOC = { en: 'en', es: 'es' }, falta = {};
 const TEM = new Set(PAGS);
@@ -23,7 +23,7 @@ function dicUI(L) {
 }
 /* endereço de página interna ganha o prefixo da língua; imagem, script e página só em português ficam como estão */
 function troca(h, L) {
-  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|artistas)\/.*|#cidades)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
+  const br = /^https:\/\/vernissages\.com\.br\/((?:editais|para-galerias|para-artistas|privacidade|artistas)\/.*|#cidades)$/.exec(h); if (br) return 'https://vernissages.com.br/' + L + '/' + br[1];
   const m = /^(?:https:\/\/vernissagessp\.com\.br)?\/?([^?#]*)([?#].*)?$/.exec(h);
   if (!m || (/^[a-z]+:/i.test(h) && h.indexOf(SITE) !== 0) || h[0] === '#') return h;
   if (m[1] === '' || TEM.has(decodeURI(m[1]))) return SITE + '/' + L + '/' + m[1] + (m[2] || '');

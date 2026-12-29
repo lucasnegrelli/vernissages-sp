@@ -1166,6 +1166,7 @@ function main() {
   fs.writeFileSync(path.join(RAIZ, 'para-artistas.html'), paginaParaArtistas(acervo));
   fs.writeFileSync(path.join(RAIZ, 'para-galerias.html'), paginaParaGalerias(acervo, DATA.venues));
   fs.writeFileSync(path.join(RAIZ, 'robo.html'), paginaRobo(DATA));
+  { const v = require('./privacidade.js'); fs.writeFileSync(path.join(RAIZ, 'privacidade.html'), pagina({ titulo: 'Privacidade e termos | Vernissages SP', desc: 'O que o Vernissages guarda, de onde vem o que está publicado e como corrigir ou tirar uma página do ar.', foto: cart('privacidade', { nome: 'Privacidade e termos', preto: 1 }), canonical: `${SITE}/privacidade.html`, corpo: v.corpo(), scripts: v.JS, wide: true, ogTipo: 'website' })); }
   fs.writeFileSync(path.join(RAIZ, '404.html'), pagina404(acervo));
   fs.writeFileSync(path.join(RAIZ, 'exposicoes-em-cartaz.html'), paginaCartaz(emCartaz(acervo)));
   fs.writeFileSync(path.join(RAIZ, 'llms.txt'), textoIA(emCartaz(acervo)));
@@ -1175,7 +1176,7 @@ function main() {
   { const L = require('./brasil.js').casas(), so = { ...nacional, expos: fora, atuais: fora.map(e => e.id) }, tp = temPagina; temPagina = new Set(); L.forEach(v => fs.writeFileSync(path.join(RAIZ, 'casa', v.br.id + '.html'), paginaCasa(v, { ...so, expos: fora.filter(e => e.casa === v.br.id || !L.some(o => o.name === v.name && o.br.id !== v.br.id && o.br.id === e.casa)) }, L)));
     fora.forEach(e => fs.writeFileSync(path.join(RAIZ, 'm', e.arq + '.html'), paginaExpo(e, { ...nacional, atuais: so.atuais }, L))); temPagina = tp; }
   /* páginas gerais com o nome na língua da página (traduzir.js troca o endereço da imagem) */
-  for (const [l, t] of [['en', { acervo: 'Archive', artistas: 'Artists', 'em-cartaz': 'On view', editais: ['Open calls', 'Deadlines open to artists'], robo: 'Our bot', 'para-galerias': 'Someone almost bought it.', 'para-artistas': 'The show ends. The page stays.' }], ['es', { acervo: 'Archivo', artistas: 'Artistas', 'em-cartaz': 'En cartel', editais: ['Convocatorias', 'Plazos abiertos para artistas'], robo: 'Nuestro robot', 'para-galerias': 'Alguien casi compró.', 'para-artistas': 'La muestra termina. La página queda.' }]])
+  for (const [l, t] of [['en', { acervo: 'Archive', artistas: 'Artists', 'em-cartaz': 'On view', editais: ['Open calls', 'Deadlines open to artists'], robo: 'Our bot', privacidade: 'Privacy and terms', 'para-galerias': 'Someone almost bought it.', 'para-artistas': 'The show ends. The page stays.' }], ['es', { acervo: 'Archivo', artistas: 'Artistas', 'em-cartaz': 'En cartel', editais: ['Convocatorias', 'Plazos abiertos para artistas'], robo: 'Nuestro robot', privacidade: 'Privacidad y términos', 'para-galerias': 'Alguien casi compró.', 'para-artistas': 'La muestra termina. La página queda.' }]])
     for (const [id, n] of Object.entries(t)) { const base = cartaoDe(id); if (base) cartao(l + '/' + id, { ...base, nome: [].concat(n)[0], ...(base.sub ? { sub: Array.isArray(n) ? [n[1]] : [] } : {}) }); }
   gravarCartoes();
   delete acervo.atuais;
