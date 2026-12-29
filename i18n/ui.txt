@@ -761,3 +761,47 @@ Em cartaz nas duas casas||On view at both venues||En cartel en los dos espacios
 ~Dá para ver as duas no mesmo passeio: são (.+) em linha reta\.||You can see both in one outing: they are $1 apart in a straight line.||Se pueden ver las dos en el mismo paseo: hay $1 en línea recta.
 Ver a rota||See the route||Ver la ruta
 São dois endereços para a mesma mostra.||Two addresses, one show.||Dos direcciones para la misma muestra.
+Privacidade e termos||Privacy and terms||Privacidad y términos
+Privacidade e termos | Vernissages SP||Privacy and terms | Vernissages SP||Privacidad y términos | Vernissages SP
+O que o Vernissages guarda, de onde vem o que está publicado e como corrigir ou tirar uma página do ar.||What Vernissages keeps, where published information comes from, and how to correct or remove a page.||Qué guarda Vernissages, de dónde viene lo publicado y cómo corregir o quitar una página.
+A gente não usa cookie, não vende os seus dados e tira a sua página quando você pedir.||We don't use cookies, we don't sell your data, and we take your page down when you ask.||No usamos cookies, no vendemos tus datos y quitamos tu página cuando lo pidas.
+Tirar ou corrigir||Remove or correct||Quitar o corregir
+Seus dados.||Your data.||Tus datos.
+Se você só visita||If you're just visiting||Si solo visitas
+A gente conta visitas e cliques com o GoatCounter e um contador simples, sem saber quem você é. O seu navegador guarda a marca de que já foi contado.||We count visits and clicks with GoatCounter and a simple counter, without knowing who you are. Your browser keeps a mark saying it has been counted.||Contamos visitas y clics con GoatCounter y un contador simple, sin saber quién eres. Tu navegador guarda la marca de que ya fue contado.
+Letras, mapas e animações vêm de serviços como o Google, que recebem o endereço de internet do seu aparelho.||Fonts, maps and animations come from services such as Google, which receive your device's internet address.||Las letras, los mapas y las animaciones vienen de servicios como Google, que reciben la dirección de internet de tu aparato.
+Se você manda um formulário||If you send a form||Si envías un formulario
+Nome, contato, texto e fotos vão para a conta Google do Vernissages. Servem para responder e montar a sua página.||Name, contact, text and photos go to the Vernissages Google account. We use them to reply and build your page.||Nombre, contacto, texto y fotos van a la cuenta de Google de Vernissages. Sirven para responder y armar tu página.
+Ficam lá enquanto a conversa ou a página existir. Pediu para apagar, a gente apaga.||They stay there as long as the conversation or the page exists. Ask us to delete them and we will.||Quedan ahí mientras exista la conversación o la página. Si pides borrarlos, los borramos.
+Se você é artista ou galeria||If you're an artist or gallery||Si eres artista o galería
+A página usa o que já é público: nome, mostras, nascimento, site, Instagram e foto de divulgação, com crédito.||The page uses what is already public: name, shows, birth, website, Instagram and press photos, with credit.||La página usa lo que ya es público: nombre, muestras, nacimiento, sitio, Instagram y foto de prensa, con crédito.
+Veja as fontes e o robô||See the sources and the bot||Mira las fuentes y el robot
+Telefone, endereço de casa e preço, só se você mandar.||Phone, home address and prices, only if you send them.||Teléfono, domicilio y precios, solo si los envías.
+Seus direitos||Your rights||Tus derechos
+A Lei Geral de Proteção de Dados garante que você pergunte o que temos sobre você, corrija, se oponha ou peça para apagar.||Brazil's data protection law (LGPD) lets you ask what we hold about you, correct it, object or ask us to delete it.||La ley brasileña de protección de datos (LGPD) te permite preguntar qué tenemos sobre ti, corregirlo, oponerte o pedir que lo borremos.
+É grátis, e você não precisa explicar o motivo.||It's free, and you don't have to explain why.||Es gratis y no tienes que explicar el motivo.
+Termos.||Terms.||Términos.
+A agenda||The guide||La agenda
+Entrar é grátis, e ninguém paga para aparecer antes.||Being listed is free, and nobody pays to appear first.||Entrar es gratis y nadie paga por aparecer antes.
+As datas vêm da divulgação das casas e podem mudar. Confirme antes de sair.||Dates come from the venues and may change. Check before you go.||Las fechas vienen de los espacios y pueden cambiar. Confirma antes de salir.
+Suas obras||Your works||Tus obras
+O direito continua seu. Ao mandar as fotos, você diz que a obra é sua, ou que representa quem a fez, e autoriza a publicação aqui.||The rights stay yours. By sending photos, you state the work is yours, or that you represent its maker, and allow us to publish it here.||Los derechos siguen siendo tuyos. Al enviar las fotos, declaras que la obra es tuya, o que representas a quien la hizo, y autorizas su publicación aquí.
+A autorização acaba quando você pede para tirar.||That permission ends when you ask us to remove it.||La autorización termina cuando pides quitarla.
+A página completa||The full page||La página completa
+Custa R$ 29 por mês, com mudanças incluídas, ou R$ 190 uma vez só, com duas rodadas de ajuste.||It costs R$ 29 a month, changes included, or R$ 190 once, with two rounds of edits.||Cuesta R$ 29 al mes, con cambios incluidos, o R$ 190 una sola vez, con dos rondas de ajustes.
+Cancelou, volta para a grátis no fim do mês pago. Em até sete dias da compra, a gente devolve tudo.||If you cancel, it goes back to the free version at the end of the paid month. Within seven days of purchase, we refund everything.||Si cancelas, vuelve a la gratuita al final del mes pagado. Hasta siete días después de la compra, devolvemos todo.
+As vendas||Sales||Las ventas
+A conversa e o negócio são entre você e quem comprou.||The conversation and the deal are between you and the buyer.||La conversación y el negocio son entre tú y quien compró.
+O Vernissages não vende obra, não recebe pelo artista e não cobra comissão.||Vernissages doesn't sell art, collect money for artists or charge commission.||Vernissages no vende obra, no cobra por el artista ni pide comisión.
+Tirar ou corrigir uma página||Remove or correct a page||Quitar o corregir una página
+Quero||I want to||Quiero
+tirar do ar||take down||quitar
+corrigir||correct||corregir
+trocar a foto||change the photo||cambiar la foto
+O que você quer||What you want||Qué quieres
+a página de||the page for||la página de
+Nome na página||Name on the page||Nombre en la página
+nome na página||name on the page||nombre en la página
+e a resposta em||and a reply at||y la respuesta en
+seu e-mail||your email||tu correo
+Enviar pedido||Send request||Enviar pedido

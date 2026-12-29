@@ -36,3 +36,7 @@
 .fg .tr.on text{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.9s cubic-bezier(.3,.1,.25,1) var(--d),opacity .1s var(--d)}
 @media(prefers-reduced-motion:reduce){.fg .tr text,.fg .tr.on text{stroke-dashoffset:0;transition:opacity .2s}}
 @media(max-width:800px){.fg .tr{stroke-width:2px}}
+
+/* rodapé: privacidade ao lado das fontes, com respiro */
+footer .pp,.fp .pp{margin-left:1.4em;white-space:nowrap}
+@media(max-width:800px){footer .pp,.fp .pp{display:block;margin:6px 0 0}}

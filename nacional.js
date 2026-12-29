@@ -9,7 +9,7 @@
    o endereço antigo vira atalho e os links das mostras e casas daqui passam a apontar para lá. Só vale para artista que já
    está no sitemap do nacional: enquanto ele não publica, a página daqui continua de pé. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const SP = 'https://vernissagessp.com.br', BR = 'https://vernissages.com.br', PAGS = ['editais', 'para-galerias', 'para-artistas'], MENU = ['artistas', ...PAGS];
+const SP = 'https://vernissagessp.com.br', BR = 'https://vernissages.com.br', PAGS = ['editais', 'para-galerias', 'para-artistas', 'privacidade'], MENU = ['artistas', ...PAGS.slice(0, 3)];
 const TX = {
   '': { ini: 'Vernissages, início', nav: ['Cidades', 'Artistas', 'Editais', 'Para galerias', 'Para artistas', 'Divulgue'], pe: 'Exposições pelo Brasil, cidade por cidade.', data: 'Datas conforme divulgação das casas. Confirme antes de sair.', robo: 'Fontes e robô', foi: 'Esta página mudou de endereço' },
   'en/': { ini: 'Vernissages, home', nav: ['Cities', 'Artists', 'Open calls', 'For galleries', 'For artists', 'Submit'], pe: 'Exhibitions across Brazil, city by city.', data: 'Dates as published by each venue. Check before you go.', robo: 'Sources and bot', foi: 'This page has moved' },
@@ -27,7 +27,7 @@ function sobe(h, L, p) {
   h = troca(h, /<div class="fl">[\s\S]*?<\/div>/, `<div class="fl"><nav aria-label="Vernissages">${['artistas', 'editais', 'para-galerias', 'para-artistas'].map((u, i) => `<a href="${BR}/${L}${u}/">${t.nav[i + 1]}</a>`).join('')}<a data-act="form" href="#divulgue">${t.nav[5]}</a></nav></div>`, 'a primeira linha do rodapé');
   h = troca(h, /<div class="fg">[\s\S]*?<\/div>/, `<div class="fg"><a href="${casa}" aria-label="${t.ini}">Vernissages</a></div>`, 'o nome do rodapé');
   /* endereços: as três páginas sobem; o resto (mostra, casa, artista, robô) segue em São Paulo */
-  h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(editais|para-galerias|para-artistas)\.html/g, (_, l, q) => `${BR}/${l || ''}${q}/`);
+  h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(editais|para-galerias|para-artistas|privacidade)\.html/g, (_, l, q) => `${BR}/${l || ''}${q}/`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?(?:a\/([^\/"#?]+)|artistas)\.html/g, (_, l, k) => `${BR}/${l || ''}artistas/${k ? k + '/' : ''}`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?m\/([a-z0-9-]+?)--([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k, m) => `${BR}/${l || ''}${c}/${k}/${m}/`);
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?casa\/([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k) => `${BR}/${l || ''}${c}/${k}/`);
