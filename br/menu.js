@@ -62,3 +62,26 @@
     if (v && j.value > 1) { v.querySelector('b').textContent = Number(j.value).toLocaleString(document.documentElement.lang || 'pt-BR'); v.style.display = 'block'; }
   }).catch(function () { });
 })();
+
+/* nome do rodapé: o contorno das letras se desenha a partir de onde o mouse entrou. No toque, uma vez só, quando aparece na tela */
+(function () {
+  var d = document, a = d.querySelector('.wrap footer .fg a'), N = 'http://www.w3.org/2000/svg', g, larg = 0;
+  if (!a || !d.querySelector('.wrap .mc')) return;   /* só na página de mostra (Lucas, 28/12/2026) */
+  function monta() {
+    var W = a.clientWidth; if (g && W === larg) return; if (g) g.remove(); larg = W;
+    var o = a.getBoundingClientRect(), st = getComputedStyle(a), f = parseFloat(st.fontSize), c = d.createElement('canvas').getContext('2d');
+    c.font = '800 100px Switzer'; var m = c.measureText('H'), base = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 200;
+    g = d.createElementNS(N, 'svg'); g.setAttribute('class', 'tr'); g.setAttribute('aria-hidden', 'true'); g.style.setProperty('--c', f * 4.6 + 'px');
+    [].forEach.call(a.querySelectorAll('span'), function (s) {
+      var n = s.firstChild, r = d.createRange(); if (!n) return;
+      for (var i = 0; i < n.length; i++) { if (n.data[i] === ' ') continue; r.setStart(n, i); r.setEnd(n, i + 1); var b = r.getBoundingClientRect(), t = d.createElementNS(N, 'text');
+        t.setAttribute('x', b.left - o.left); t.setAttribute('y', b.top + b.height / 2 - o.top + base * f); t.textContent = n.data[i].toUpperCase(); t._x = b.left + b.width / 2; g.appendChild(t); }
+    });
+    g.style.fontSize = f + 'px'; g.style.letterSpacing = '0'; a.appendChild(g); g.getBoundingClientRect();
+  }
+  function liga(x) { monta(); [].forEach.call(g.children, function (t) { t.style.setProperty('--d', (Math.abs(t._x - x) / innerWidth * .55).toFixed(3) + 's'); }); g.getBoundingClientRect(); g.classList.add('on'); }
+  function desliga() { if (g) g.classList.remove('on'); }
+  a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') liga(e.clientX); }); a.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') desliga(); });
+  a.addEventListener('focus', function () { if (a.matches(':focus-visible')) liga(0); }); a.addEventListener('blur', desliga);
+  if (matchMedia('(hover:none)').matches && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (l) { if (!l[0].isIntersecting) return; io.disconnect(); setTimeout(function () { liga(0); setTimeout(desliga, 3200); }, 250); }, { threshold: .9 }); io.observe(a); }
+})();
