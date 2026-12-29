@@ -6,6 +6,8 @@ on:
       - 'dados.js'
       - 'gerar.js'
       - 'privacidade.js'
+      - 'modelos.js'
+      - 'modelos.json'
       - 'site.js'
       - 'menu.css'
       - 'menu.js'

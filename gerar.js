@@ -509,6 +509,7 @@ const AVISOS = false;
 const casaDe = m => m.cid ? `<a href="${SITE}/casa/${m.casa}.html">${esc(m.v)}</a>` : linkCasas(m), cidadeDe = m => m.cid || 'São Paulo', comCidade = m => casaDe(m) + (m.v.includes(cidadeDe(m)) ? '' : ', ' + esc(cidadeDe(m)));
 /* "em São Paulo e no Rio de Janeiro", "no Rio de Janeiro e em São Paulo" */
 const emNo = c => { const no = x => x === 'Rio de Janeiro', l = c.map((x, i) => !i || no(x) === no(c[i - 1]) ? x : (no(x) ? 'no ' : 'em ') + x); return esc((no(c[0]) ? 'no ' : 'em ') + (l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0])); };
+const MODELOS = require('./modelos.js');
 function paginaArtista(k, at, porId) {
   const ms = at.mostras.map(id => porId[id]).filter(Boolean)
     .sort((a, b) => (b.ini || '').localeCompare(a.ini || ''));
@@ -560,7 +561,8 @@ function paginaArtista(k, at, porId) {
   const linha = m => `<li${m.img ? '' : ' class="sf"'}>${m.img ? `<a class="f" href="${M(m)}" tabindex="-1"><img src="${leveUrl(m, 'p')}" srcset="${leveUrl(m, 'p')} 1x, ${leveUrl(m, 'g')} 2x" alt="${so(m) ? '' : 'Foto da coletiva ' + esc(titCurto(m))}" loading="lazy">${so(m) ? '' : '<small>Foto da coletiva</small>'}</a>` : ''}<div><a href="${M(m)}"><h2>${esc(titCurto(m))}</h2></a>${m.d ? `<p>${esc(frases(m.d, 200))}</p>` : ''}</div><p class="o"><b>${casaDe(m)}</b><span>${esc(cidadeDe(m))}</span><span>${quandoCurto(m)}</span></p></li>`;
   const cidAgora = [...new Set(agora.map(cidadeDe))], junta = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
   const anda = historia ? '' : `<section class="az-w">${p.texto ? '' : `<p class="ab">${agora.length ? `Em cartaz ${emNo(cidAgora)}.` : `Já mostrou ${emNo(cidades)}.`}</p>`}<ol>${[...agora.sort((a, b) => !!so(b) - !!so(a) || !!b.img - !!a.img), ...foi].map(linha).join('')}</ol></section>`;
-  const corpo = `<div class="cz az">
+  const mdl = MODELOS.tem(k) && p.texto ? MODELOS.pagina({ k, nome: at.nome, site: SITE, br: BR, agora: agora.map(m => ({ t: titCurto(m), u: M(m), casa: comCidade(m), quando: quandoCurto(m) })) }, p) : null;
+  const corpo = mdl ? mdl.corpo : `<div class="cz az">
 <h1 class="nc${/[gjpqyç]/.test(at.nome) ? ' ds' : ''}" aria-label="${esc(at.nome)}">${esc(at.nome)}</h1>
 <div class="cz-s">${!historia ? '' : `<div class="on"><h2>${agora.length ? 'Onde ver agora' : 'Agenda'}</h2>${onde}${AVISOS ? `<p><a href="#avise" data-k="${k}">Avise-me da próxima mostra</a></p>` : ''}</div>`}${lado.length || contato ? `<dl>${lado.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}${contato ? `<div class="i">${contato}</div>` : ''}</dl>` : ''}</div>
 ${historia}${p.texto && !historia ? `<section class="az-q"><h2 class="vh">Quem é</h2><p class="ab">${esc(p.texto)}</p>${quem}${fatos}</section>` : ''}
@@ -586,7 +588,7 @@ ${(p.fontes || []).length && !cheio ? `<p class="az-f">Fontes: ${p.fontes.map(([
 
   /* só o nome numa coletiva é pouco para o Google: a página existe, mas só entra na busca quando tiver obra, texto ou mais de uma mostra. Artista que já tinha página em São Paulo continua como estava */
   const magra = ms.every(m => m.cid) && ms.length < 2 && !ms.some(so) && !p.texto && !obras.length && !galerias.length;
-  return pagina({ titulo: `${at.nome}: obras e exposições | Vernissages`, noindex: magra, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: cart('a/' + k, { nome: at.nome, logo: 'Vernissages' }, ...agoraF, ...ms.filter(so)), scripts: `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
+  return pagina({ titulo: `${at.nome}: obras e exposições | Vernissages`, noindex: magra, desc, canonical: `${SITE}/a/${k}.html`, corpo, jsonld, wide: true, foto: cart('a/' + k, { nome: at.nome, logo: 'Vernissages' }, ...agoraF, ...ms.filter(so)), scripts: mdl ? mdl.js : `<script src="${SITE}/casa.js"></script>${obras.length ? ZOOM_JS : ''}` });
 }
 
 /* ---------- acervo: filtros por situação, ano e espaço ---------- */

@@ -805,3 +805,67 @@ nome na página||name on the page||nombre en la página
 e a resposta em||and a reply at||y la respuesta en
 seu e-mail||your email||tu correo
 Enviar pedido||Send request||Enviar pedido
+Já mostrou||Has shown at||Ya mostró en
+Acervos||In the collections of||Colecciones
+Ver a fonte||See the source||Ver la fuente
+Pontos de vista||Views||Puntos de vista
+Na sala||In the room||En la sala
+No pátio||In the courtyard||En el patio
+De perto||Up close||De cerca
+Entrando na sala||Entering the room||Entrando en la sala
+O conjunto||The whole group||El conjunto
+Do outro lado||From the other side||Del otro lado
+A solda||The weld||La soldadura
+Depois, em Santos||Later, in Santos||Después, en Santos
+Depois, em Brasília||Later, in Brasília||Después, en Brasília
+Da margem||From the shore||Desde la orilla
+Com o pavilhão||With the pavilion||Con el pabellón
+Uma das peças||One of the pieces||Una de las piezas
+A linha na água||The line on the water||La línea en el agua
+De frente||From the front||De frente
+De lado||From the side||De lado
+As pontas||The tips||Las puntas
+O fino e o grosso||Thin and thick||Lo fino y lo grueso
+O campo inteiro||The whole field||El campo entero
+No meio dele||In the middle of it||En medio de él
+Instituto Inhotim, Brumadinho||Instituto Inhotim, Brumadinho||Instituto Inhotim, Brumadinho
+Raiva, sal, saúde e tempo||Anger, salt, health and time||Rabia, sal, salud y tiempo
+Esculturas de ferro e cobre no chão, na parede e do lado de fora da galeria.||Iron and copper sculptures on the floor, on the wall and outside the gallery.||Esculturas de hierro y cobre en el suelo, en la pared y fuera de la galería.
+Partiu da paxiúba, palmeira da Amazônia de raízes expostas, que cresce para o lado do sol e vai mudando de lugar.||It began with the paxiúba, an Amazonian palm with exposed roots that grows towards the sun and slowly changes place.||Partió de la paxiúba, palmera amazónica de raíces expuestas que crece hacia el sol y va cambiando de lugar.
+O desenho de cobre boia num lago. A água faz a outra metade.||The copper drawing floats on a lake. The water makes the other half.||El dibujo de cobre flota en un lago. El agua hace la otra mitad.
+O metal grosso segura e o fino treme, como traço forte e traço leve.||The thick metal holds and the thin one trembles, like a heavy line and a light one.||El metal grueso sostiene y el fino tiembla, como un trazo fuerte y uno leve.
+A linha sai do papel e fica de pé.||The line leaves the paper and stands up.||La línea sale del papel y se pone de pie.
+Nada com esse nome no catálogo.||Nothing by that name in the catalogue.||Nada con ese nombre en el catálogo.
+todas na mesma escala.||all at the same scale.||todas a la misma escala.
+Sem medida fixa:||No fixed size:||Sin medida fija:
+Série||Series||Serie
+Técnica||Medium||Técnica
+Medida||Size||Medida
+Imagem||Image||Imagen
+Tamanho||Size||Tamaño
+Na galeria||At the gallery||En la galería
+Levar em PDF||Save as PDF||Llevar en PDF
+Ordem||Order||Orden
+Procurar obra por título, série, técnica ou ano||Search works by title, series, medium or year||Buscar obra por título, serie, técnica o año
+Uma pessoa de 1,70 m||A person, 1.70 m tall||Una persona de 1,70 m
+Dimensões variáveis||Dimensions variable||Medidas variables
+81,3 × 61 cm cada||81.3 × 61 cm each||81,3 × 61 cm cada una
+Impressões jato de tinta em papel archival montadas em camadas||Layered inkjet prints on archival paper||Impresiones de inyección de tinta en papel de archivo montadas en capas
+Técnica mista sobre impressão jato de tinta em papel archival||Mixed media on inkjet print on archival paper||Técnica mixta sobre impresión de inyección de tinta en papel de archivo
+Impressão de pigmento sobre papel de algodão||Pigment print on cotton paper||Impresión de pigmento sobre papel de algodón
+C-print digital||Digital C-print||C-print digital
+Jato de tinta sobre papel archival||Inkjet on archival paper||Inyección de tinta sobre papel de archivo
+21 taças de Murano||21 Murano glasses||21 copas de Murano
+Objeto em técnica mista||Mixed-media object||Objeto en técnica mixta
+Cópia fotográfica digital de emulsão de prata||Digital gelatin silver print||Copia fotográfica digital de gelatina de plata
+Cópia fotográfica de emulsão de prata com viragem||Toned gelatin silver print||Copia fotográfica de gelatina de plata virada
+Polaroide||Polaroid||Polaroid
+O quadro mais famoso do modernismo brasileiro, refeito em pigmento puro.||The most famous painting of Brazilian modernism, remade in pure pigment.||El cuadro más famoso del modernismo brasileño, rehecho en pigmento puro.
+O mundo montado com sucata. Os países aparecem pelo volume da pilha.||The world built from scrap. Countries appear by the height of the pile.||El mundo montado con chatarra. Los países aparecen por el volumen de la pila.
+Uma tomada desenhada na terra de uma mina de ferro. Só dá para ver inteira do alto.||A power outlet drawn on the ground of an iron mine. You can only see all of it from above.||Un enchufe dibujado en la tierra de una mina de hierro. Solo se ve entero desde lo alto.
+O contorno de uma nuvem de desenho animado, sozinho no céu de verdade.||The outline of a cartoon cloud, alone in a real sky.||El contorno de una nube de dibujos animados, sola en el cielo de verdad.
+Ano||Year||Año
+Anterior||Previous||Anterior
+Próxima||Next||Siguiente
+obras||works||obras
+obra||work||obra
