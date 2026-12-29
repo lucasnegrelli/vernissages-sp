@@ -1,3 +1,3 @@
 {
- "_leia": "Portfólios enviados pelos artistas, só com autorização. Chave = endereço da página em /a/. plano: gratis (até 10 obras, texto, currículo e contato) ou completo (até 100 obras em séries). Até 24 obras vão para a parede; f é a cor de fundo da obra. Campos: plano, nome (obrigatório para quem não está na agenda), nasc, vive, texto, site, ig, email, gal[], fatos[[rótulo,valor]], cv[[ano,texto]], obras[{img,w,h,t,ano,tec,dim,serie,cred,f}]."
+ "_leia": "Portfólios enviados pelos artistas, só com autorização. Chave = endereço da página em /a/. plano: gratis (até 10 obras, texto, currículo e contato) ou completo (até 100 obras em séries). Até 24 obras vão para a parede; f é a cor de fundo da obra. Campos: plano, nome (obrigatório para quem não está na agenda), nasc, vive, texto, site, ig, email, zap (com 55 e DDD; só o contato que o artista mandou para aparecer), gal[], fatos[[rótulo,valor]], cv[[ano,texto]], obras[{img,w,h,t,ano,tec,dim,serie,cred,f}]."
 }

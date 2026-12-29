@@ -473,7 +473,7 @@ function paginaArtista(k, at, porId) {
   const galerias = [...new Set([...(p.gal || []), ...gal])], M = linkMostra;
   const onde = agora.length ? agora.flatMap(m => m.juntas || [m]).map(m => `<p><b>${comCidade(m)}</b>${m.addr ? endLink(m.v, m.addr, m.cid) : ''}<span>${quandoCurto(m)}</span></p>`).join('') : '<p>Sem mostra em cartaz na agenda agora.</p>';
   const lado = [p.nasc && ['Nasceu em', esc(p.nasc)], p.vive && ['Vive em', esc(p.vive)], galerias.length && [galerias.length > 1 ? 'Galerias' : 'Galeria', galerias.map(linkCasa).join('<br>')]].filter(Boolean);
-  const contato = icones({ site: p.site, ig: String(p.ig || '').replace('@', '') }, '') + (p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '');
+  const contato = icones({ site: p.site, ig: String(p.ig || '').replace('@', '') }, '') + (p.zap ? `<a href="https://wa.me/${String(p.zap).replace(/\D/g, '')}" target="_blank" rel="noopener">WhatsApp</a>` : '') + (p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '');
   const texto = m => `<a href="${M(m)}"><h2 style="--l:${Math.max(...titCurto(m).split(/\s+/).map(x => x.length))}">${esc(titCurto(m))}</h2></a><span class="q">${comCidade(m)}<br>${quandoCurto(m)}</span>${m.d ? `<p class="x">${esc(frases(m.d, 240))}</p>` : ''}${so(m) && m.cred ? `<small class="c">${esc(m.cred)}</small>` : ''}`;
   /* na página do artista a letra é sempre preta ou branca, a que ler melhor sobre a cor da obra */
   const pb = f => { const l = [1, 3, 5].map(k => parseInt(f.slice(k, k + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), y = .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; return 1.05 / (y + .05) > (y + .05) / .053 ? '#FFFFFF' : '#0A0A0A'; };
