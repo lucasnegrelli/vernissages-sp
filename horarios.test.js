@@ -17,7 +17,7 @@ ok('faixa que dá a volta: Pinacoteca domingo', estadoCasa('Pinacoteca de São P
 ok('faixa que dá a volta: Pinacoteca terça', estadoCasa('Pinacoteca de São Paulo', '2027-01-05').s, 'fechado');
 ok('ter-dom inclui domingo', estadoCasa('IMS Paulista', '2027-01-03').s, 'aberto');
 ok('recesso e volta', estadoCasa('Central Galeria', '2027-01-05'), { s: 'recesso', volta: '2027-01-11' });
-ok('feriado sem aviso da casa', estadoCasa('IMS Paulista', '2026-12-25').s, 'feriado');
+ok('feriado sem aviso da casa', estadoCasa('Centro Cultural FIESP', '2026-12-25').s, 'feriado');
 ok('sábado não informado', estadoCasa('Galeria Leme', '2027-01-16').s, 'semInfo');
 ok('casa sem dado', estadoCasa('Não existe', '2027-01-05').s, 'semInfo');
 ok('por extenso', horarioTxt('Galeria Luisa Strina'), 'segunda a sexta, 10h às 19h; sábado, 10h às 17h');

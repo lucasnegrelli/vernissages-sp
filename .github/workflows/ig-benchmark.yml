@@ -1,0 +1,32 @@
+name: Benchmark do Instagram
+
+# Toda segunda: o que passou do normal nas contas de ig-benchmark.txt. Só leitura, sem IA. As capas ficam 3 dias no artefato, para estudo.
+on:
+  schedule:
+    - cron: '20 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: mkdir -p .render && cd .render && echo '{"name":"r","private":true}' > package.json && npm i sharp >/dev/null 2>&1
+      - env:
+          IG_LEITURA_TOKEN: ${{ secrets.IG_LEITURA_TOKEN }}
+          IG_LEITURA_ID: ${{ secrets.IG_LEITURA_ID }}
+        run: node ig-benchmark.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark
+          retention-days: 3
+          path: |
+            benchmark.json
+            bench/
