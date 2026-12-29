@@ -69,7 +69,7 @@ function mesclarAcervo(acervo, DATA) {
     const reg = {
       id, t: e.t, a: e.a || '', v: e.v, ini: e.ini, fim: e.fim || null, d: e.d || '',
       img: e.img || (idx.get(id) && idx.get(id).img) || '', cred: e.cred || (idx.get(id) && idx.get(id).cred) || '',
-      bairro: v.b, zona: v.z, addr: v.addr, tipo: v.tipo,
+      bairro: e.b || v.b, zona: v.z, addr: e.addr || v.addr, tipo: v.tipo, /* addr e b na mostra: quando ela fica fora da sede da casa */
       site: v.site || '', ig: v.ig || '',
       visto: HOJE
     };

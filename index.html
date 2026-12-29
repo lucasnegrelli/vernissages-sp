@@ -1521,7 +1521,7 @@ function fichaCasa(nome){
 }
 function fichaMostra(id){
   const e=exById[id]; if(!e)return;
-  const casa=v=>{const it=ingTxt(v);
+  const casa=c=>{const v=e.addr&&c===e.ven?{...c,addr:e.addr,b:e.b||c.b}:c,it=ingTxt(v);
   const hs=(window.horarioTxt&&horarioTxt(v.name)||'').split(/;\s*/).filter(Boolean).map(x=>{const m=x.match(/^([^\d,]+(?:,[^\d,]+)*),\s*(.+)$/);return '<dt>'+esc((m?m[1]:x).replace(/^./,c=>c.toUpperCase()))+'</dt><dd>'+esc(m?m[2]:'')+'</dd>';}).join('');
   return '<div class="fm-c"><p class="fm-v">'+casaLink(v)+'</p><p>'+endLink(v)+(v.b?', '+esc(v.b):'')+' <span class="fm-i">'+btnsCasa(v,'',true)+'</span></p>'+
     '<p class="fm-h"><b>'+esc(horaTxt(v))+'</b></p>'+(hs?'<dl>'+hs+'</dl>':'')+(it?'<p>'+esc(it)+'</p>':'')+
