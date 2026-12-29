@@ -377,7 +377,8 @@ const EXPOS = [
 {t:"Espelho d’Água",a:"Papelaria",v:"Casa-ateliê Tomie Ohtake",ini:"2026-11-28",fim:"2027-02-28",d:"Boias de cisne, flamingo e unicórnio cobertas de papel, uma a uma, flutuam na piscina da casa. Obra de Fabiola e Cristian Pentagna.",img:"img/espelho-dagua-papelaria-casa-atelie-tomie-ohtake.jpg",cred:"Foto: Ruy Teixeira"},
 {t:"Singularidade",a:"",v:"Ewbank&Co",ini:"2026-12-10",fim:"2027-03-01",d:"Coletiva com Acidum Project, Caligrapixo, Clara Leff, Edu Cardoso, Igor Rodrigues, Micaela Puig, René Machado e Sônia Menna Barreto. Curadoria de Roberto Bertani."},
 {t:"Recortes da Vestimenta no Brasil",a:"",v:"Fundação Maria Luisa e Oscar Americano",ini:"2026-10-24",fim:"2027-03-01",d:"Cerca de 170 peças originais, de dez coleções, mostram o que a roupa diz sobre quem a veste, dos povos originários ao prêt-à-porter. Curadoria de Celso Lima.",img:"img/recortes-da-vestimenta-oscar-americano.jpg",cred:"Divulgação Fundação Maria Luisa e Oscar Americano"},
-{t:"Liberdade: bairro plural",a:"",v:"Museu do Ipiranga",ini:"2026-07-07",fim:"2027-01-31",d:"A história do bairro da Liberdade além do que se conhece dele, com os vários grupos que viveram ali em mais de dois séculos.",img:"img/liberdade-bairro-plural-museu-do-ipiranga.jpg",cred:"Divulgação Museu do Ipiranga"}
+{t:"Liberdade: bairro plural",a:"",v:"Museu do Ipiranga",ini:"2026-07-07",fim:"2027-01-31",d:"A história do bairro da Liberdade além do que se conhece dele, com os vários grupos que viveram ali em mais de dois séculos.",img:"img/liberdade-bairro-plural-museu-do-ipiranga.jpg",cred:"Divulgação Museu do Ipiranga"},
+{t:"Afropindorama",a:"",v:"Museu Afro Brasil Emanoel Araujo",ini:"2026-10-10",fim:"2027-01-17",d:"Exposição em cartaz na programação de Museu Afro Brasil Emanoel Araujo, de 10/10/2026 a 17/01/2027, conforme o site oficial da casa.",img:"",cred:""},
 ];
 
 /* ================= IMERSIVAS =================
