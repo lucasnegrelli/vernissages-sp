@@ -989,3 +989,15 @@ Não deu para enviar agora. Nada do que você escreveu se perdeu.||It couldn't b
 ~A gente monta e manda a página para (.+)\. Só vai para o ar com o seu ok, e você só paga depois de ver\.||We build the page and send it to $1. It only goes live with your approval, and you only pay after seeing it.||Armamos la página y la mandamos a $1. Solo sale en línea con tu aprobación, y solo pagas después de verla.
 Obras, texto, currículo e onde ver, num endereço só seu.||Works, text, CV and where to see them, at an address of your own.||Obras, texto, currículum y dónde verlas, en una dirección solo tuya.
 De onde vem.||Where it comes from.||De dónde viene.
+Você já está aqui?||Are you already here?||¿Ya estás aquí?
+Sua galeria já está aqui?||Is your gallery already here?||¿Tu galería ya está aquí?
+Quanto custa.||What it costs.||Cuánto cuesta.
+Dez obras com ficha completa||Ten works with full details||Diez obras con ficha completa
+Texto, currículo e contato||Text, CV and contact||Texto, currículum y contacto
+Suas mostras entram sozinhas||Your shows are added automatically||Tus muestras entran solas
+Atualiza duas vezes por ano||Updates twice a year||Se actualiza dos veces al año
+Cancele quando quiser||Cancel anytime||Cancela cuando quieras
+Tudo o que a completa tem||Everything in the full page||Todo lo que tiene la completa
+Sem mensalidade||No monthly fee||Sin mensualidad
+A gente monta e ela fica no ar como está||We build it and it stays online as it is||La armamos y queda en línea como está
+Para mexer depois, assine só aquele mês||To change it later, subscribe for just that month||Para cambiarla después, suscríbete solo ese mes
