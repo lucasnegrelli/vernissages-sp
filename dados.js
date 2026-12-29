@@ -432,11 +432,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Zona Serigráfica",
-  v: "Choque Cultural",
-  quem: "Cristiano Kana",
-  txt: "Cristiano Kana imprime gravuras de outros artistas na Fullhouse, o ateliê de serigrafia dele. A mostra é uma só e está em duas galerias ao mesmo tempo. Curadoria de Baixo Ribeiro e do próprio Kana.",
-  link: "http://choquecultural.com.br",
+  t: "Tudo que paira — Josias Teófilo",
+  v: "MIS — Museu da Imagem e do Som",
+  quem: "Josias Teófilo",
+  txt: "Fotografias selecionadas pelo programa Nova Fotografia 2026, do museu. Abertura em 1 de dezembro, até 31 de janeiro.",
+  link: "https://www.mis-sp.org.br",
   publi: false
 };
 
@@ -451,6 +451,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-29", k:"Tudo que paira — Josias Teófilo|MIS — Museu da Imagem e do Som"},
   {d:"2026-12-28", k:"Zona Serigráfica|Choque Cultural"},
   {d:"2026-12-27", k:"Mir Zaynen Do! Estamos aqui! — Yael Bartana|Casa do Povo"},
   {d:"2026-12-26", k:"Ensaios da Permanência|Galeria Tato"},
@@ -604,5 +605,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "28/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "29/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
