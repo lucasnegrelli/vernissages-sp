@@ -790,7 +790,6 @@ Suas obras||Your works||Tus obras
 O direito continua seu. Ao mandar as fotos, você diz que a obra é sua, ou que representa quem a fez, e autoriza a publicação aqui.||The rights stay yours. By sending photos, you state the work is yours, or that you represent its maker, and allow us to publish it here.||Los derechos siguen siendo tuyos. Al enviar las fotos, declaras que la obra es tuya, o que representas a quien la hizo, y autorizas su publicación aquí.
 A autorização acaba quando você pede para tirar.||That permission ends when you ask us to remove it.||La autorización termina cuando pides quitarla.
 A página completa||The full page||La página completa
-Custa R$ 29 por mês, com mudanças incluídas, ou R$ 190 uma vez só, com duas rodadas de ajuste.||It costs R$ 29 a month, changes included, or R$ 190 once, with two rounds of edits.||Cuesta R$ 29 al mes, con cambios incluidos, o R$ 190 una sola vez, con dos rondas de ajustes.
 Cancelou, volta para a grátis no fim do mês pago. Em até sete dias da compra, a gente devolve tudo.||If you cancel, it goes back to the free version at the end of the paid month. Within seven days of purchase, we refund everything.||Si cancelas, vuelve a la gratuita al final del mes pagado. Hasta siete días después de la compra, devolvemos todo.
 As vendas||Sales||Las ventas
 A conversa e o negócio são entre você e quem comprou.||The conversation and the deal are between you and the buyer.||La conversación y el negocio son entre tú y quien compró.
@@ -915,9 +914,7 @@ Até 100 obras, separadas por série||Up to 100 works, sorted by series||Hasta 1
 Texto e currículo escritos com você||Text and CV written with you||Texto y currículum escritos contigo
 Português, inglês e espanhol||Portuguese, English and Spanish||Portugués, inglés y español
 Portfólio em PDF para mandar em edital||PDF portfolio to send to open calls||Portafolio en PDF para mandar a convocatorias
-Uma vez só||One-off||Una sola vez
 Tudo o que a completa tem, sem mensalidade. A gente monta, você aprova e ela fica no ar como está. Para mexer depois, assine só aquele mês.||Everything in the full page, with no monthly fee. We build it, you approve it and it stays online as it is. To change it later, subscribe for just that month.||Todo lo que tiene la completa, sin mensualidad. La armamos, la apruebas y queda en línea como está. Para cambiarla después, suscríbete solo ese mes.
-Quero pagar uma vez||I'll pay once||Quiero pagar una vez
 Dez obras com ficha completa, texto, currículo, site, Instagram e e-mail. Suas mostras entram sozinhas, e você atualiza duas vezes por ano.||Ten works with full details, text, CV, website, Instagram and email. Your shows are added automatically, and you can update it twice a year.||Diez obras con ficha completa, texto, currículum, sitio, Instagram y correo. Tus muestras entran solas, y puedes actualizarla dos veces al año.
 Quero a grátis||I want the free page||Quiero la gratis
 Você manda o que tem.||You send what you have.||Mandas lo que tienes.
@@ -927,8 +924,6 @@ Confirma que é você mesmo, escreve, organiza e desenha.||We check that it's re
 Você vê primeiro.||You see it first.||Tú la ves primero.
 Como eu pago?||How do I pay?||¿Cómo pago?
 Você vê a página pronta antes. Gostou, a gente combina o pagamento por e-mail ou WhatsApp, e ela entra no ar.||You see the finished page first. If you like it, we arrange payment by email or WhatsApp and it goes live.||Primero ves la página lista. Si te gusta, acordamos el pago por correo o WhatsApp y sale en línea.
-Se eu cancelar, perco a página?||If I cancel, do I lose the page?||Si cancelo, ¿pierdo la página?
-Não. Ela volta para a grátis no fim do mês pago. As obras ficam guardadas por um ano, caso você volte.||No. It goes back to the free version at the end of the paid month. We keep the works for a year in case you return.||No. Vuelve a la gratis al final del mes pagado. Guardamos las obras durante un año, por si vuelves.
 E se eu me arrepender?||What if I change my mind?||¿Y si me arrepiento?
 Nos primeiros sete dias, a gente devolve tudo.||Within the first seven days, we refund everything.||En los primeros siete días, devolvemos todo.
 Nenhum. Ela aparece com link, e o contato pode ser o dela.||None. It appears with a link, and the contact can be theirs.||Ninguno. Aparece con enlace, y el contacto puede ser el suyo.
@@ -961,7 +956,6 @@ Escolha a sua.||Choose yours.||Elige la tuya.
 por mês||a month||al mes
 uma vez||once||una vez
 Muda quando quiser, até 100 obras, três línguas e PDF.||Change it anytime, up to 100 works, three languages and PDF.||Cambia cuando quieras, hasta 100 obras, tres idiomas y PDF.
-Tudo da completa, montada uma vez, sem mensalidade.||Everything in the full page, built once, no monthly fee.||Todo lo de la completa, armada una vez, sin mensualidad.
 Dez obras com ficha, texto, currículo e contato.||Ten works with details, text, CV and contact.||Diez obras con ficha, texto, currículum y contacto.
 E-mail ou WhatsApp||Email or WhatsApp||Correo o WhatsApp
 Instagram ou site||Instagram or website||Instagram o sitio
@@ -997,7 +991,6 @@ Texto, currículo e contato||Text, CV and contact||Texto, currículum y contacto
 Suas mostras entram sozinhas||Your shows are added automatically||Tus muestras entran solas
 Atualiza duas vezes por ano||Updates twice a year||Se actualiza dos veces al año
 Cancele quando quiser||Cancel anytime||Cancela cuando quieras
-Tudo o que a completa tem||Everything in the full page||Todo lo que tiene la completa
-Sem mensalidade||No monthly fee||Sin mensualidad
-A gente monta e ela fica no ar como está||We build it and it stays online as it is||La armamos y queda en línea como está
-Para mexer depois, assine só aquele mês||To change it later, subscribe for just that month||Para cambiarla después, suscríbete solo ese mes
+Custa R$ 29 por mês, com mudanças incluídas.||It costs R$ 29 a month, changes included.||Cuesta R$ 29 al mes, con cambios incluidos.
+Posso pagar só um mês?||Can I pay for just one month?||¿Puedo pagar solo un mes?
+Pode. Quando você cancela, a página volta para a grátis e continua no ar com dez obras. O resto fica guardado por um ano, caso você volte.||Yes. When you cancel, the page goes back to the free version and stays online with ten works. We keep the rest for a year in case you return.||Sí. Cuando cancelas, la página vuelve a la gratuita y sigue en línea con diez obras. El resto queda guardado un año, por si vuelves.
