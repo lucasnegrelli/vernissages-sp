@@ -429,6 +429,7 @@
 "en/em-cartaz":"5e58abf1",
 "en/para-artistas":"f0f6ab7b",
 "en/para-galerias":"abcfec52",
+"en/privacidade":"c02e0651",
 "en/robo":"384b3c51",
 "es/acervo":"53af1142",
 "es/artistas":"5e11177e",
@@ -436,6 +437,7 @@
 "es/em-cartaz":"0a5d1afc",
 "es/para-artistas":"eb3151ea",
 "es/para-galerias":"d4dfadc6",
+"es/privacidade":"d257da07",
 "es/robo":"5c9e7e17",
 "home":"4bfd8fb3",
 "m/1-1--mits-galeria":"a16e5fae",
@@ -1025,4 +1027,5 @@
 "m/zona-serigrafica":"72adf91f",
 "para-artistas":"75feef13",
 "para-galerias":"f5f13bfe",
+"privacidade":"a3e7ee7b",
 "robo":"d163eddd"}
