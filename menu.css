@@ -38,5 +38,6 @@
 @media(max-width:800px){.fg .tr{stroke-width:2px}}
 
 /* rodapé: privacidade ao lado das fontes, com respiro */
-footer .pp,.fp .pp{margin-left:1.4em;white-space:nowrap}
-@media(max-width:800px){footer .pp,.fp .pp{display:block;margin:6px 0 0}}
+/* rodapé pequeno: cada informação separada da outra, sem texto grudado */
+.fp small,.fp .updft{letter-spacing:.012em;word-spacing:.06em}.fp .fs{margin-right:1.5em}footer .fp a[href*="robo.html"]{white-space:nowrap;margin-right:1.7em}footer .pp,.fp .pp{white-space:nowrap}
+@media(max-width:800px){footer .fp .fs{display:block;margin:0 0 5px}footer .fp a[href*="robo.html"],footer .pp,.fp .pp{display:inline-block;margin:9px 1.6em 0 0}}

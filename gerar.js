@@ -649,30 +649,47 @@ ap();
 function paginaAcervo(expos) {
   const ord = [...expos].sort((a, b) => !!b.img - !!a.img || (b.ini || b.fim || '').localeCompare(a.ini || a.fim || ''));
   const cont = {}; ord.forEach(m => { cont[cidadeDe(m)] = (cont[cidadeDe(m)] || 0) + 1; });
-  const cids = Object.keys(cont).sort((a, b) => a.localeCompare(b, 'pt')), anos = [...new Set(ord.map(anoGuia))].filter(Boolean).sort().reverse(), foi = ord.filter(m => estado(m).k === 'off').length;
+  const cids = Object.keys(cont), so1 = m => artistasDe(m).length === 1 && !m.col, foi = ord.filter(m => estado(m).k === 'off').length;
   const it = m => { const k = estado(m).k; return `<li data-s="${k === 'off' ? 'off' : 'on'}" data-y="${anoGuia(m)}" data-c="${slug(cidadeDe(m))}" data-b="${esc((m.t + ' ' + (m.a || '') + ' ' + m.v + ' ' + cidadeDe(m)).toLowerCase())}">
 ${m.img ? `<a class="thl" href="${linkMostra(m)}" tabindex="-1" aria-hidden="true">${rc(leveUrl(m, 'p'), 'th')}</a>` : ''}
 <div class="tx"><a class="t" href="${linkMostra(m)}">${esc(titCurto(m))}</a>${quemMostra(m) ? `<div class="l2">${esc(quemMostra(m))}</div>` : ''}<div class="l3">${comCidade(m)}<br><span>${quandoCurto(m)}</span></div></div></li>`; };
-  const corpo = `
-<h1 class="g">Acervo</h1>
-<p class="lede"><span>${ord.length} exposições</span>, <span>${cids.length} cidades</span>. <span>O que está em cartaz e o que já passou.</span></p>
-<input class="busca" id="q" type="search" placeholder="Buscar título, artista, espaço ou cidade" aria-label="Buscar título, artista, espaço ou cidade" autocomplete="off">
-<div class="chips" id="fs"><button type="button" class="chip on" data-s="all">Tudo</button><button type="button" class="chip" data-s="on">Em cartaz</button>${foi ? '<button type="button" class="chip" data-s="off">Já passou</button>' : ''}<select class="sel" id="fc" aria-label="Cidade"><option value="all">Todas as cidades</option>${cids.map(c => `<option value="${slug(c)}">${esc(c)}</option>`).join('')}</select>${anos.length > 1 ? `<select class="sel" id="fa" aria-label="Ano"><option value="all">Todos os anos</option>${anos.map(a => `<option value="${a}">${a}</option>`).join('')}</select>` : ''}</div>
-<div class="cont" id="cont" aria-live="polite"><b></b> <span>mostras</span><span hidden>mostra</span><span hidden>Nada com esse nome.</span></div>
+  const cs = Object.entries(cont).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt')), capa = c => { const m = ord.find(x => x.img && so1(x) && (!c || cidadeDe(x) === c)) || ord.find(x => x.img && (!c || cidadeDe(x) === c)); return m ? ` data-o="${leveUrl(m, 'g')}" data-l="${esc(quemMostra(m) || titCurto(m))}"` : ''; };
+  const corpo = `<style>
+.wrap .av{--tt:clamp(34px,min(4.2vw,7.6svh),84px)}.av button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;letter-spacing:inherit}.av :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.av-f{font-weight:800;font-size:var(--tt);line-height:1.08;letter-spacing:-.036em;margin:clamp(14px,2.4vh,28px) 0 0;text-wrap:balance}.av-f button{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.13em}.av-f button::after{content:"";display:inline-block;width:.3em;height:.3em;border:solid;border-width:0 .085em .085em 0;transform:translateY(-.2em) rotate(45deg);margin:0 .14em 0 .3em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.av-f button[aria-expanded=true]::after{transform:translateY(.02em) rotate(225deg)}
+.av-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,.1,.1,1);visibility:hidden}.av-c.on{grid-template-rows:1fr;visibility:visible}.av-c>div{overflow:hidden;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.av-n{grid-column:1/10;columns:3;column-gap:24px;list-style:none;margin:0;padding:clamp(22px,4vh,44px) 0 8px}.av-n li{break-inside:avoid}.av-n button{display:block;width:100%;padding:.2em 0;font-weight:700;font-size:clamp(19px,min(1.75vw,3.3svh),32px);line-height:1.15;letter-spacing:-.028em;transition:opacity .2s}.av-n small{font-size:14px;font-weight:500;letter-spacing:0;margin-left:.5em;color:#6b6b6b}.av-n:hover button{opacity:.38}.av-n button:hover,.av-n button:focus-visible{opacity:1!important}.av-n button[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.18em}.av-n b{font-weight:inherit}.av-n button:disabled{opacity:.25!important;cursor:default}
+.av-o{grid-column:10/13;margin:0;padding-top:clamp(28px,4.6vh,50px);display:flex;flex-direction:column}.av-o div{position:relative;flex:1;min-height:0}.av-o img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:0 0;opacity:0;transition:opacity .35s}.av-o img.on{opacity:1}
+.av-b{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 28px;margin:clamp(26px,4.6vh,52px) 0 clamp(28px,5vh,56px)}.av-b input{flex:1 1 300px;min-width:0;font:inherit;font-weight:700;font-size:clamp(20px,1.75vw,32px);letter-spacing:-.028em;line-height:1.2;border:0;border-bottom:3px solid;border-radius:0;background:none;padding:0 0 9px;color:inherit}.av-b input:focus{outline:0;box-shadow:0 3px 0}.av-b input::placeholder{color:#767676;opacity:1}.av-s{display:flex;gap:24px;font-weight:700;font-size:clamp(18px,1.4vw,24px);letter-spacing:-.014em}.av-s button{padding:6px 0;opacity:.6;transition:opacity .2s}.av-s button:hover{opacity:.85}.av-s button[aria-pressed=true]{opacity:1;box-shadow:inset 0 -3px}
+@media(max-width:800px){.av-c>div{display:block}.av-o{display:none}.av-n{columns:2;column-gap:16px}.av-n button{padding:.32em 0}.av-n small{margin-left:.35em}.av-b{display:block}.av-b input{width:100%}.av-s{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.av *{transition:none!important}}
+</style><div class="av"><h1 class="g">Acervo</h1>
+<p class="av-f" aria-live="polite"><span id="av-t">${ord.length} mostras em</span> <button type="button" id="av-q" aria-expanded="false" aria-controls="av-c">todas as cidades</button></p>
+<div class="av-c" id="av-c"><div><ul class="av-n"><li><button type="button" data-c="all" aria-pressed="true"${capa('')}><b>Todas</b><small>${ord.length}</small></button></li>${cs.map(([c, n]) => `<li><button type="button" data-c="${slug(c)}" aria-pressed="false"${capa(c)}><b>${esc(c)}</b><small>${n}</small></button></li>`).join('')}</ul><figure class="av-o" aria-hidden="true"><div><img alt=""><img alt=""></div></figure></div></div>
+<div class="av-b"><input id="q" type="search" placeholder="Título, artista ou espaço" aria-label="Título, artista ou espaço" autocomplete="off"><div class="av-s" id="fs" role="group" aria-label="Acervo"><button type="button" data-s="all" aria-pressed="true">Tudo</button><button type="button" data-s="on" aria-pressed="false">Em cartaz</button>${foi ? '<button type="button" data-s="off" aria-pressed="false">Já passou</button>' : ''}</div></div></div>
 <ul class="lista">
 ${ord.map(it).join('\n')}
 </ul>
 <button type="button" class="mais" id="mais" hidden>Ver mais</button>`;
   const scripts = `<script>(function(){
-var st={s:'all',c:'all',y:'all',q:''},lim=48,D=document,$=function(i){return D.getElementById(i)},sem=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()};
-var L=[].map.call(D.querySelectorAll('ul.lista li'),function(li){return{e:li,d:li.dataset,b:sem(li.dataset.b)}}),ct=$('cont').children;
-/* sem filtro nenhum, uma cidade não toma a frente: São Paulo tem muito mais mostras, então as cidades se revezam */
-var mix=(function(){var g={},o=[],r=[];L.forEach(function(x){if(!g[x.d.c]){g[x.d.c]=[];o.push(x.d.c)}g[x.d.c].push(x)});for(var i=0;r.length<L.length;i++)o.forEach(function(c){if(g[c][i])r.push(g[c][i])});return r})(),ul=D.querySelector('ul.lista');mix.forEach(function(x){ul.appendChild(x.e)});
-function ap(m){lim=m===true?lim+48:48;var n=0,p=sem(st.q.trim()).split(/\\s+/).filter(Boolean);
-mix.forEach(function(x){var ok=(st.s==='all'||x.d.s===st.s)&&(st.c==='all'||x.d.c===st.c)&&(st.y==='all'||x.d.y===st.y)&&p.every(function(k){return x.b.indexOf(k)>-1});if(ok)n++;x.e.style.display=ok&&n<=lim?'':'none'});
-$('mais').hidden=n<=lim;ct[0].textContent=n||'';ct[1].hidden=n<2;ct[2].hidden=n!==1;ct[3].hidden=n>0}
-$('fs').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(this.querySelectorAll('.chip'),function(c){c.classList.toggle('on',c===b)});st.s=b.dataset.s;ap()});
-$('fc').onchange=function(){st.c=this.value;ap()};if($('fa'))$('fa').onchange=function(){st.y=this.value;ap()};$('q').oninput=function(){st.q=this.value;ap()};$('mais').onclick=function(){ap(true)};ap()})();</script>`;
+var st={s:'all',c:'all',q:''},lim=48,D=document,$=function(i){return D.getElementById(i)},sem=function(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase()},G=D.documentElement.lang.slice(0,2);
+var X=G=='en'?['shows','show','in','in','all cities','Nothing found']:G=='es'?['muestras','muestra','en','en','todas las ciudades','Nada por aquí']:['mostras','mostra','em','no','todas as cidades','Nada por aqui'];
+var L=[].map.call(D.querySelectorAll('ul.lista li'),function(li){return{e:li,d:li.dataset,b:sem(li.dataset.b)}}),ul=D.querySelector('ul.lista'),B=[].slice.call(D.querySelectorAll('.av-n button')),Q=$('av-q'),P=$('av-c');
+/* sem filtro nenhum as cidades se revezam: São Paulo tem muito mais mostras e tomaria a tela */
+var mix=(function(){var g={},o=[],r=[];L.forEach(function(x){if(!g[x.d.c]){g[x.d.c]=[];o.push(x.d.c)}g[x.d.c].push(x)});for(var i=0;r.length<L.length;i++)o.forEach(function(c){if(g[c][i])r.push(g[c][i])});return r})();mix.forEach(function(x){ul.appendChild(x.e)});
+function ap(m){lim=m===true?lim+48:48;var n=0,k={all:0},p=sem(st.q.trim()).split(/\\s+/).filter(Boolean);
+mix.forEach(function(x){var a=(st.s==='all'||x.d.s===st.s)&&p.every(function(w){return x.b.indexOf(w)>-1}),ok=a&&(st.c==='all'||x.d.c===st.c);if(a){k.all++;k[x.d.c]=(k[x.d.c]||0)+1}if(ok)n++;x.e.style.display=ok&&n<=lim?'':'none'});
+B.forEach(function(b){var c=b.dataset.c,q=k[c]||0;b.lastChild.textContent=q||'';b.disabled=!q&&c!==st.c&&c!=='all';b.setAttribute('aria-pressed',c===st.c)});
+var rio=st.c==='rio-de-janeiro',nome=st.c==='all'?X[4]:B.filter(function(b){return b.dataset.c===st.c})[0].firstChild.textContent;
+$('mais').hidden=n<=lim;$('av-t').textContent=n?n+' '+X[n>1?0:1]+' '+X[rio?3:2]:X[5]+' '+X[rio?3:2];Q.textContent=nome}
+/* a obra da cidade em que o mouse está */
+var I=[].slice.call(D.querySelectorAll('.av-o img')),v=0;function obra(b){var u=b.dataset.o;if(!u||I[v].getAttribute('src')===u)return;var n=1-v,i=I[n];i.onload=function(){if(i.getAttribute('src')!==u)return;I[v].classList.remove('on');i.classList.add('on');v=n};i.classList.remove('on');i.src=u}
+function abre(x){P.classList.toggle('on',x);Q.setAttribute('aria-expanded',x);if(x)obra(B.filter(function(b){return b.dataset.c===st.c})[0])}
+Q.onclick=function(){abre(!P.classList.contains('on'))};
+B.forEach(function(b){b.onpointerenter=function(e){if(e.pointerType==='mouse'&&!b.disabled)obra(b)};b.onfocus=function(){obra(b)};b.onclick=function(){st.c=b.dataset.c;ap();abre(false);Q.focus({preventScroll:true})}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&P.classList.contains('on')){abre(false);Q.focus()}});D.addEventListener('click',function(e){if(P.classList.contains('on')&&!P.contains(e.target)&&!Q.contains(e.target))abre(false)});
+$('fs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)});st.s=b.dataset.s;ap()});
+$('q').oninput=function(){st.q=this.value;ap()};$('mais').onclick=function(){ap(true)};ap()})();</script>`;
   return pagina({ titulo: 'Acervo de exposições no Brasil | Vernissages SP', desc: `${ord.length} exposições em galerias e museus de ${cids.length} cidades do Brasil: título, artista, espaço, cidade e período.`, foto: cart('acervo-brasil', { nome: 'Acervo', vez: 1 }, ...vitrine), canonical: `${SITE}/acervo.html`, corpo, wide: true, scripts, ogTipo: 'website' });
 }
 

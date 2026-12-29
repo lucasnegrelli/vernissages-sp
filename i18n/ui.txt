@@ -879,3 +879,9 @@ Cidade||City||Ciudad
 Ver mais||See more||Ver más
 mostras||shows||muestras
 mostra||show||muestra
+~(\d+) mostras em||$1 shows in||$1 muestras en
+todas as cidades||all cities||todas las ciudades
+Título, artista ou espaço||Title, artist or venue||Título, artista o espacio
+Datas conforme divulgação das casas.||Dates as announced by each venue.||Fechas según cada espacio.
+Confirme antes de sair.||Check before you go.||Confirma antes de salir.
+Confirme com a casa antes de sair.||Check with the venue before you go.||Confirma con el espacio antes de salir.
