@@ -65,19 +65,32 @@ async function montar(pick, imgs) {
     '<div style="flex:1"></div><div class="mega" data-max="300" data-linhas="3" data-alt="640">' + (um ? 'Edital da semana' : 'Aberto para artista') + '</div><div style="margin-top:30px">' +
     pick.map(c => '<div class="li"><b>' + K.dataCurta(c.prazo) + '</b><span>' + esc(C.titulo(c)) + '<small>' + esc(lugarDe(c)) + '</small></span></div>').join('') +
     '</div><div class="qd"><div class="dt" style="font-size:44px">Prazo conferido na página</div><div class="sit">arraste</div></div></div>';
+  /* capa com obra de borda a borda, de capas-editais.txt (já olhadas). Sem nenhuma livre, fica a capa de letra. */
+  let capaObra = null;
+  try {
+    const R = require('./rima.js'), Z = require('./cheio.js'), D = R.carregarDados();
+    for (const t of fs.readFileSync(path.join(RAIZ, 'capas-editais.txt'), 'utf8').split(/\r?\n/).filter(l => l && l[0] !== '#')) {
+      const e = D.expos.find(x => x.t.startsWith(t) && x.ini <= hoje && (!x.fim || x.fim >= hoje)); if (!e) continue;
+      let rel; try { rel = R.exigirObra(e, { recusarVista: true }); } catch (x) { continue; }
+      const o = await K.prepararObra(path.join(RAIZ, rel));
+      capaObra = await Z.capa(o.arq, um ? 'Edital da semana' : 'Aberto para artista', 'Prazo conferido em cada página. Obra: ' + R.tituloCurto(e) + ', ' + e.v.replace(/ [—–] /g, ', '));
+      if (!PREVIA) R.marcarFoto(rel, hoje);
+      console.log('  capa: ' + e.t); break;
+    }
+  } catch (x) { console.log('  capa com obra falhou: ' + x.message); }
   const itens = [];
   for (const [i, c] of pick.entries()) {
     const img = imgs[c.link], o = img ? await K.prepararObra(img.arquivo) : tex, tit = C.titulo(c);
     itens.push(K.abre(o, 'ed') + K.rot(C.prazoTxt(c), C.ROTULO_PERSONA[c.para], (i + 2) + '/' + total) +
       (img ? '<div class="area2"><img src="' + K.url(img.arquivo) + '"></div>' : '<div style="flex:1"></div>') +
-      '<div class="tit" data-max="' + (img ? 84 : 120) + '" data-linhas="3">' + esc(tit) + '</div><div class="lei">' + esc(C.leitura(c, i)) + '</div>' +
+      '<div class="tit" data-max="' + (img ? 84 : 150) + '" data-linhas="' + (img ? 3 : 4) + '">' + esc(tit) + '</div><div class="lei">' + esc(C.leitura(c, i)) + '</div>' +
       '<div style="margin-top:auto">' + C.ficha(c).map(([k, v]) => '<div class="fr"><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>').join('') + '</div>' +
       '<div class="cred">Fonte: ' + esc(c.fonte) + (img ? '. Imagem: página da chamada' : '') + '</div></div>');
   }
-  const fim = K.abre(tex, 'ed tinta') + K.rot('A lista completa', '', total + '/' + total) + '<div style="flex:1"></div><div class="tit" data-max="130" data-linhas="3">' + (foraTaxa ? 'Quem cobra fica à parte' : 'Tem mais no site') + '</div>' +
+  const fim = K.abre(tex, 'ed tinta') + K.rot('A lista completa', '', total + '/' + total) + '<div style="flex:1"></div><div class="tit" data-max="230" data-linhas="4">' + (foraTaxa ? 'Quem cobra fica à parte' : 'Tem mais no site') + '</div>' +
     '<div class="quem">' + (foraTaxa ? 'Residência em que o artista paga a inscrição tem seção própria no site, com o valor lido da página.' : 'Prêmios, bolsas e residências, com o que fecha primeiro no topo.') + '</div>' +
     '<div class="qd"><div class="dt" style="font-size:44px;text-transform:none">vernissagessp.com.br/editais</div></div><div class="cred">Prorrogação é comum: confirme no regulamento.</div></div>';
-  return K.render([capa, ...itens, fim], { css: CSS_ED });
+  return K.render([capaObra || capa, ...itens, fim], { css: CSS_ED + require('./cheio.js').CSS });
 }
 
 (async () => {

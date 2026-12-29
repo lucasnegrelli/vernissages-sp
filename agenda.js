@@ -96,42 +96,34 @@ async function escolher(DATA, hoje, cfg) {
   return { itens, de, domingo, fechaAte };
 }
 
-/* ---------- desenho (casca.js) ---------- */
-const CSS_AGENDA = `
-.p.cartaz{background:#FF3B14;color:#0B0B0B;--ac:#0B0B0B}
-.cartaz .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;border-top:5px solid;padding:14px 0 10px;font-family:'Barlow Condensed';font-weight:800;font-size:62px;line-height:1;text-transform:uppercase}
-.cartaz .ln span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lst .sec{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:22px 0 10px}
-.p.tinta{--ac:#FF3B14 !important}
-.lst .pe{margin-top:auto;padding-top:18px;font-weight:700;font-size:27px;letter-spacing:-.01em;line-height:1.2}
-`;
+/* ---------- desenho: imagem de borda a borda (cheio.js, 29/12/2026) ---------- */
+/* coletiva com lista grande de nomes: a lista não cabe em peça nem em legenda */
+const poucos = e => { const a = autoria(e) || ''; return a.split(/,| e /).filter(s => s.trim()).length > 3 ? 'coletiva' : a; };
+/* título que não cabe na faixa perde o subtítulo depois dos dois pontos */
+const cabe = (e, n) => { const t = tituloCurto(e); return t.length > n && t.includes(':') ? t.split(':')[0] : t; };
 async function montar(sel, cfg, hoje) {
-  const C = require('./casca.js');
-  const comObra = sel.itens.filter(x => x.rel).slice(0, cfg.max || 8);
+  const C = require('./casca.js'), Z = require('./cheio.js');
+  const comObra = sel.itens.filter(x => x.rel).slice(0, cfg.max || 9);
   comObra.forEach(x => console.log('PICK ' + chave(x.e)));   // memoria: foto nunca repete
   for (const x of comObra) x.o = await C.prepararObra(path.resolve(RAIZ, x.rel));
-  const total = comObra.length + 2, p0 = comObra[0] && comObra[0].o;
-  const abre = sel.itens.filter(x => x.tipo === 'abre'), fecha = sel.itens.filter(x => x.tipo === 'fecha');
-  const conta = [abre.length ? abre.length + (abre.length > 1 ? ' abrem' : ' abre') : '', fecha.length ? fecha.length + (fecha.length > 1 ? ' fecham' : ' fecha') : ''].filter(Boolean).join(', ');
-  /* capa cartaz (14/12/2026): vermelho, período gigante e os primeiros da lista. Sem obra. */
+  /* a capa é a obra que melhor enche o quadro; ela não volta em outro slide */
+  const nota = x => Z.perda(x.o.w, x.o.h, 1080, 990) + (Math.min(x.o.w, x.o.h) < 1000 ? .3 : 0);
+  const capa = [...comObra].sort((a, b) => nota(a) - nota(b))[0];
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  const d1 = Number(sel.de.slice(8, 10)), d2 = Number(sel.domingo.slice(8, 10)), mesmo = sel.de.slice(5, 7) === sel.domingo.slice(5, 7);
-  const periodoG = sel.de === sel.domingo ? String(d1) : mesmo ? d1 + ' — ' + d2 : curto(sel.de) + ' — ' + curto(sel.domingo);
-  const mesG = mesmo ? MESES[Number(sel.de.slice(5, 7)) - 1] : 'fim de semana';
-  const linhaC = x => '<div class="ln"><span>' + esc(tituloCurto(x.e)) + '</span><b>' + diaSemana(x.dia) + ' ' + Number(x.dia.slice(8, 10)) + '</b></div>';
-  const capa = '<div class="p cartaz"><div class="rot"><span><b>Arte em SP</b></span><span>' + esc(conta) + '</span></div>' +
-    '<div class="mega" style="margin-top:24px" data-max="520" data-linhas="1" data-alt="500">' + periodoG + '</div>' +
-    '<div class="mega" data-max="300" data-linhas="1" data-alt="300">' + mesG + '</div><div style="flex:1"></div>' +
-    sel.itens.slice(0, 4).map(linhaC).join('') + '<div class="rot" style="margin-top:22px"><span>Vernissages SP</span><span>arraste</span></div></div>';
-  const pecas = comObra.map((x, i) => C.pecaMostra(x.o, C.dadosMostra(x.e, x.v, base), { hoje, pag: (i + 2) + '/' + total,
-    sit: x.tipo === 'abre' ? 'abre ' + diaSemana(x.dia).toLowerCase() + (x.hora ? ', ' + x.hora : '') : 'último dia ' + diaSemana(x.dia).toLowerCase() }));
-  const li = x => '<div class="li"><b>' + diaSemana(x.dia) + ' ' + Number(x.dia.slice(8, 10)) + '</b><span>' + esc(tituloCurto(x.e)) + '<small>' + esc(x.v.name.replace(/ [—–] /g, ', ')) + ' · ' + esc(x.v.b) + '</small></span></div>';
-  const n = sel.itens.length, z = n > 9 ? .7 : n > 7 ? .82 : 1;
-  const lista = C.abre(p0, 'tinta lst') + C.rot('Salva esse', '', total + '/' + total) +
-    '<div style="zoom:' + z + '">' + (abre.length ? '<div class="sec">Abre</div>' + abre.map(li).join('') : '') +
-    (fecha.length ? '<div class="sec">Últimos dias</div>' + fecha.map(li).join('') : '') + '</div>' +
-    '<div class="pe">Manda para quem vai com você. Mapa e agenda completa em vernissagessp.com.br</div></div>';
-  return C.render([capa, ...pecas, lista], { css: CSS_AGENDA });
+  const d1 = Number(sel.de.slice(8, 10)), d2 = Number(sel.domingo.slice(8, 10)), m1 = MESES[+sel.de.slice(5, 7) - 1], m2 = MESES[+sel.domingo.slice(5, 7) - 1];
+  const quando = m1 === m2 ? (d1 === d2 ? d1 : d1 + ' a ' + d2) + ' de ' + m2 : d1 + ' de ' + m1 + ' a ' + d2 + ' de ' + m2;
+  const dia = x => (x.tipo === 'abre' ? 'Abre ' : 'Fecha ') + diaSemana(x.dia).toLowerCase() + ' ' + Number(x.dia.slice(8, 10));
+  const nome = x => tituloCurto(x.e) + (poucos(x.e) && !tituloCurto(x.e).includes(poucos(x.e)) ? ', ' + poucos(x.e) : '');
+  const casa = x => x.v.name.replace(/ [—–] /g, ', ');
+  const c = C.dadosMostra(capa.e, capa.v, base);
+  const pecas = [await Z.capa(capa.o.arq, quando, 'O que abre e o que fecha em São Paulo. Na foto: ' + c.titulo + ', ' + casa(capa) + '.')];
+  for (const x of comObra) {
+    if (x === capa || pecas.length > 8) continue;   // a API aceita 10 slides
+    if (Z.larga(x.o.w, x.o.h) && pecas.length < 8) pecas.push(...await Z.dupla(x.o.arq, cabe(x.e, 42), poucos(x.e) || casa(x), dia(x), casa(x) + ', ' + x.v.b));
+    else pecas.push(await Z.peca(x.o.arq, cabe(x.e, 32), casa(x) + ', ' + x.v.b, dia(x), x.hora || ''));
+  }
+  pecas.push(Z.lista('Salva esse', sel.itens.slice(0, 13).map(x => [diaSemana(x.dia).toLowerCase() + ' ' + Number(x.dia.slice(8, 10)), nome(x), (x.tipo === 'abre' ? 'Abre' : 'Último dia') + '. ' + casa(x) + ', ' + x.v.b]), 'Mapa e horários em vernissagessp.com.br'));
+  return C.render(pecas, { css: Z.CSS });
 }
 
 function legenda(sel) {
@@ -139,9 +131,9 @@ function legenda(sel) {
   const LIMITE = 2000;
   const abre = sel.itens.filter(x => x.tipo === 'abre'), fecha = sel.itens.filter(x => x.tipo === 'fecha');
   const niveis = [
-    x => '• ' + diaSemana(x.dia) + ' ' + curto(x.dia) + ' — ' + tituloCurto(x.e) + (autoria(x.e) ? ', ' + autoria(x.e) : '') +
+    x => '• ' + diaSemana(x.dia) + ' ' + curto(x.dia) + ', ' + tituloCurto(x.e) + (poucos(x.e) ? ', ' + poucos(x.e) : '') +
          ' · ' + x.v.name + (x.v.ig ? ' @' + x.v.ig : '') + ', ' + x.v.b,
-    x => '• ' + diaSemana(x.dia) + ' ' + curto(x.dia) + ' — ' + tituloCurto(x.e) + (autoria(x.e) ? ', ' + autoria(x.e) : '') + ' · ' + x.v.name + (x.v.ig ? ' @' + x.v.ig : ''),
+    x => '• ' + diaSemana(x.dia) + ' ' + curto(x.dia) + ', ' + tituloCurto(x.e) + (poucos(x.e) ? ', ' + poucos(x.e) : '') + ' · ' + x.v.name + (x.v.ig ? ' @' + x.v.ig : ''),
     x => '• ' + curto(x.dia) + ' ' + tituloCurto(x.e) + ' · ' + x.v.name + (x.v.ig ? ' @' + x.v.ig : '')
   ];
   let s;

@@ -77,13 +77,22 @@ function gerarEditais() {
   return ok ? 'editais' : null;
 }
 
+/* peça escolhida a olho ontem ou amanhã: o robô não emenda outra no dia do lado */
+function vizinho() {
+  const d = path.join(RAIZ, 'fila', CONTA), dia = k => new Date(Date.parse(DATA + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+  return fs.existsSync(d) && fs.readdirSync(d).find(n => /_(atravessa|anonovo|gente)/.test(n) && (n.startsWith(dia(-1)) || n.startsWith(dia(1))));
+}
+
 function gerarFeed() {
+  const viz = vizinho();
+  if (viz) { console.log('feed: descansa hoje por causa de ' + viz); return null; }
   const ed = gerarEditais();
   if (ed) return ed;
   // 'obra' (peça solta) saiu em 07/12/2026: enchia a grade e não trazia ninguém. Sem peça boa, o dia fica sem feed.
   /* 21/12/2026: agenda SÓ na quinta. Antes ela era reserva nos outros dias e saiu 3x seguidas (17, 18 e 19/12),
      quase igual; o Lucas detestou. Sem encerra/estreia boa, o dia fica sem feed (stories seguem). */
-  const ordem = dow === 4 ? ['agenda', 'encerra'] : ['encerra', 'estreia'];
+  /* 29/12/2026: o robô fica com agenda (quinta) e editais (segunda). Os outros dias são de peça escolhida a olho, direto na fila. */
+  const ordem = dow === 4 ? ['agenda'] : [];
   const motivos = [];
   for (const f of ordem) {
     // limpa o que uma tentativa anterior deixou, para a próxima não herdar config
@@ -156,8 +165,8 @@ function fase1() {
       if (leg) {
         const bloco = fs.readFileSync(path.join(PASTA, leg), 'utf8').split(/\n---\s*\nConvidar como Collab[^\n]*\n/)[1] || '';
         const ok = require('./collab.js').pequenos((bloco.match(/@[\w.]+/g) || []));
-        if (!ok.length) { fs.rmSync(path.join(PASTA, leg)); console.log(`feed ${feed}: sem casa pequena para Collab, não sai hoje`); }
-        else console.log(`feed ${feed}: Collab com ${ok.map(h => '@' + h).join(' ')}`);
+        /* 29/12/2026: Collab ajuda, mas não trava mais (o feed parou oito dias por causa disso) */
+        console.log(`feed ${feed}: Collab com ${ok.map(h => '@' + h).join(' ') || 'ninguém'}`);
       }
     }
   }
