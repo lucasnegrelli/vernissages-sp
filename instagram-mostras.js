@@ -257,6 +257,7 @@ async function main() {
 
   if (novas.length) {
     const linhaDe = e => `{t:"${aspas(e.t)}",a:"${aspas(e.a)}",v:"${aspas(e.v)}",ini:"${e.ini}",fim:${e.fim ? `"${e.fim}"` : 'null'},d:"${aspas(e.d)}",img:"${aspas(e.img)}",cred:"${aspas(e.cred)}"},`;
+    if (/\}\s*$/.test(linhas[fim0 - 1])) linhas[fim0 - 1] = linhas[fim0 - 1].replace(/\s*$/, ',');
     linhas.splice(fim0, 0, ...novas.map(n => linhaDe(n.e)));
   }
   if (novas.length || completadas.length) fs.writeFileSync(DADOS, linhas.join('\n'));
