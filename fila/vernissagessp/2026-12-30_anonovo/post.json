@@ -1,7 +1,7 @@
 {
   "conta": "vernissagessp",
   "id": "2026-12-30_anonovo",
-  "status": "aprovado",
+  "status": "postado",
   "tipo": "carrossel",
   "quando": "2026-12-30T12:00:00-03:00",
   "imagens": [
@@ -16,5 +16,9 @@
   ],
   "legenda": "Dias 31 e 1 quase todo museu de São Paulo fecha. No sábado, dia 2, já dá para voltar.\n\nSeis exposições para começar o ano:\n\nCasa María Lionza, de Sol Calero, no MASP @masp. Foto: Eduardo Ortega.\n\nOcupação Luiz Gonzaga, no Itaú Cultural @itaucultural. Entrada gratuita.\n\nTomie Ohtake: O sol daqui, no Instituto Tomie Ohtake @institutotomieohtake. Entrada gratuita.\n\nCaleidoscópio Xapiri Yanomami, de Leão Serva, no MIS @mis_sp. É o último fim de semana.\n\nLíngua-Mãe, de Pinky Wainer, no Museu Judaico @museujudaicosp. Grátis no sábado.\n\nSou o Outro do Outro, de Es Devlin, na Casa Bradesco. Até 10 de janeiro. Foto: Nelson Kon.\n\nO horário de 13 museus está no último slide, tirado do site de cada um. Salva e manda para quem ficou na cidade.",
   "collab": [],
-  "collabExtra": []
+  "collabExtra": [],
+  "collabUsado": false,
+  "collabConvidados": [],
+  "midiaId": "18157347091557458",
+  "postadoEm": "2026-12-30T15:00:50.721Z"
 }
