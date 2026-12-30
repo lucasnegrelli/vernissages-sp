@@ -435,11 +435,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Tudo que paira — Josias Teófilo",
-  v: "MIS — Museu da Imagem e do Som",
-  quem: "Josias Teófilo",
-  txt: "Fotografias selecionadas pelo programa Nova Fotografia 2026, do museu. Abertura em 1 de dezembro, até 31 de janeiro.",
-  link: "https://www.mis-sp.org.br",
+  t: "Carandiru",
+  v: "Galeria Mario Cohen",
+  quem: "",
+  txt: "Fotografias, documentos e bastidores do filme de Hector Babenco, no mesmo prédio em que o cineasta teve sua produtora nos anos 1990. Abertura em 10 de dezembro, até 12 de fevereiro.",
+  link: "https://galeriamariocohen.com.br",
   publi: false
 };
 
@@ -454,6 +454,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2026-12-30", k:"Carandiru|Galeria Mario Cohen"},
   {d:"2026-12-29", k:"Tudo que paira — Josias Teófilo|MIS — Museu da Imagem e do Som"},
   {d:"2026-12-28", k:"Zona Serigráfica|Choque Cultural"},
   {d:"2026-12-27", k:"Mir Zaynen Do! Estamos aqui! — Yael Bartana|Casa do Povo"},
@@ -608,5 +609,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "29/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "30/12/2026", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
