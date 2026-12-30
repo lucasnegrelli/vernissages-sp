@@ -1814,5 +1814,9 @@
  "br--na-prensa--atal": {
   "f": "#aa8011",
   "t": "#0a0a0a"
+ },
+ "br--nos-detalhes-vivem-as-historias--bispo": {
+  "f": "#69a1a3",
+  "t": "#0a0a0a"
  }
 }
