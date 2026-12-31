@@ -1,5 +1,11 @@
 [
   {
+    "dia": "2027-01-04",
+    "semanal": true,
+    "titulo": "Toda segunda: ver quem escreveu para o Vernissages",
+    "texto": "Olhar os quatro lugares: directs do Instagram (Principal e Geral), a aba Pedidos do Instagram (incluindo Solicitações ocultas e Ver todos), o e-mail vernissagessp@gmail.com com o spam, e a planilha de pedidos.\n\nMensagem de quem a gente não segue cai em Pedidos e não aparece na caixa principal.\n\nAbra o Claude neste projeto e diga: vê quem escreveu para a gente. Depois feche este aviso."
+  },
+  {
     "dia": "2027-01-05",
     "titulo": "Lembrete: mandar os e-mails para as casas que bloqueiam o robô",
     "texto": "Hoje é o dia de escrever para as casas cujo site bloqueia o robô de mostras. Os textos prontos estão no computador, em SOCIAL/_previa/emails-robo-jan2027.md. Junto vão os pedidos de foto, em SOCIAL/_previa/emails-fotos-jan2027.md.\n\nAbra o Claude neste projeto e diga: vamos mandar os e-mails do robô."

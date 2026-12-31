@@ -27,6 +27,11 @@ function avisoDominio(d, s) {
   }
   return null;
 }
+/* lembrete semanal: a data mais recente, contando de 7 em 7 dias desde o primeiro. Vai no título, então sai um por semana */
+function semana(inicio, hoje) {
+  const d = 864e5, a = Date.parse(inicio), n = Math.floor((Date.parse(hoje) - a) / d / 7);
+  return new Date(a + n * 7 * d).toISOString().slice(0, 10).split('-').reverse().join('/');
+}
 async function gh(rota, corpo) {
   const r = await fetch(`https://api.github.com/repos/${REPO}${rota}`, { method: corpo ? 'POST' : 'GET', headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'vernissages-sp' }, body: corpo && JSON.stringify(corpo) });
   if (!r.ok) throw new Error(`GitHub ${rota}: HTTP ${r.status}`);
@@ -36,9 +41,10 @@ async function main() {
   const avisos = [], erros = [];
   for (const l of JSON.parse(fs.readFileSync(path.join(__dirname, 'lembretes.json'), 'utf8'))) {
     if (l.dia > HOJE) continue;
-    let texto = l.texto;
+    let texto = l.texto, titulo = l.titulo;
+    if (l.semanal) titulo += ` (${semana(l.dia, HOJE)})`;
     if (l.dominio) { try { texto += `\n\nAgora: ${l.dominio} está ${resumo(await dominio(l.dominio))}.`; } catch (e) { texto += '\n\nNão consegui consultar o domínio hoje.'; } }
-    avisos.push({ titulo: l.titulo, texto });
+    avisos.push({ titulo, texto });
   }
   for (const d of ['vernissages.com']) {
     try { const s = await dominio(d); console.log(d, resumo(s)); const a = avisoDominio(d, s); if (a) avisos.push(a); } catch (e) { erros.push(e.message); }
@@ -51,5 +57,5 @@ async function main() {
   }
   if (erros.length) { console.error(erros.join('\n')); process.exitCode = 1; }
 }
-module.exports = { avisoDominio };
+module.exports = { avisoDominio, semana };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
