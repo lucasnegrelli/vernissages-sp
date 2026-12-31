@@ -1406,5 +1406,338 @@
    "h": 1200,
    "cred": "Foto de Ana Pigosso. Cortesia Verve Galeria"
   }
+ },
+ "ines-de-araujo": {
+  "texto": "Desenha em cadernos. Grafite e vermelho se cruzam na página da direita, e um pouco do risco passa para a da esquerda.",
+  "abre": {"img": "img/a/ines-de-araujo-0", "w": 1536, "h": 1022, "cred": "Foto: Pat Kilgore", "leg": "Na foto, um caderno da série 2015/2017, por Pat Kilgore. Outros cadernos estão na mostra Provisório, lugar de estar."},
+  "fatos": [
+   [
+    "Formação",
+    "Belas-Artes de Paris, 1992"
+   ],
+   [
+    "Dá aula",
+    "Instituto de Artes da UERJ"
+   ]
+  ],
+  "sobre": [
+   "Fez mestrado na UERJ, em 2007, e doutorado em Linguagens Visuais na UFRJ, em 2012.",
+   "Já tinha feito uma individual no Paço Imperial em 2019, Nem consolo, nem remorso, com curadoria de Marcelo Campos. Voltou ao prédio com Provisório, lugar de estar.",
+   "Em 2020 publicou o livro Inês de Araujo, com textos de Marcelo Campos e Natália Quinderé."
+  ],
+  "cv": [
+   [
+    "2026",
+    "Provisório, lugar de estar",
+    "Paço Imperial, Rio de Janeiro"
+   ],
+   [
+    "2022",
+    "Ver-Ão",
+    "Galeria Oásis, Rio de Janeiro"
+   ],
+   [
+    "2020",
+    "Esqueleto",
+    "Paço Imperial, Rio de Janeiro"
+   ],
+   [
+    "2019",
+    "Nem consolo, nem remorso",
+    "Paço Imperial, Rio de Janeiro"
+   ],
+   [
+    "2019",
+    "Inundação",
+    "Museu do Pontal, Rio de Janeiro"
+   ],
+   [
+    "2016",
+    "Impressões",
+    "Galeria Múltiplo, Rio de Janeiro"
+   ],
+   [
+    "2014",
+    "Experimento Desenho",
+    "Galeria Cândido Portinari, Rio de Janeiro"
+   ],
+   [
+    "2007",
+    "Inês de Araujo",
+    "Galeria do Instituto de Artes da UERJ, Rio de Janeiro"
+   ],
+   [
+    "2003",
+    "Inês de Araujo",
+    "Espaço Sérgio Porto, Rio de Janeiro"
+   ]
+  ],
+  "colecoes": [
+   "Museu de Arte do Rio"
+  ],
+  "cenas": [
+   {
+    "img": "img/a/ines-de-araujo-1",
+    "w": 843,
+    "h": 1259,
+    "t": "Série cadernos",
+    "ano": "2015/2017",
+    "x": "O laranja ocupa o alto da página e o cinza desce dele em triângulo. O branco do papel fecha o desenho.",
+    "cred": "Foto: Pat Kilgore",
+    "ver": [
+     "inesdearaujo.com.br",
+     "https://inesdearaujo.com.br/serie-cadernos-2015-2018/"
+    ],
+    "f": "#ae523a",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/ines-de-araujo-2",
+    "w": 1536,
+    "h": 1199,
+    "t": "Série cadernos",
+    "ano": "2017/2019",
+    "x": "Riscos pretos na vertical, vermelhos na horizontal. Os dois se encontram numa curva que corta a página.",
+    "cred": "Foto: Wilton Montenegro",
+    "ver": [
+     "inesdearaujo.com.br",
+     "https://inesdearaujo.com.br/serie-cadernos-2017-2019/"
+    ],
+    "f": "#642b1f",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/ines-de-araujo-3",
+    "w": 1536,
+    "h": 1192,
+    "t": "Série cadernos",
+    "ano": "2017/2019",
+    "x": "Um vão branco com moldura vermelha e uma faixa de grafite por cima. Pode ser porta, mesa ou abrigo.",
+    "cred": "Foto: Wilton Montenegro",
+    "ver": [
+     "inesdearaujo.com.br",
+     "https://inesdearaujo.com.br/serie-cadernos-2017-2019/"
+    ],
+    "f": "#642a1c",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/ines-de-araujo-4",
+    "w": 1536,
+    "h": 993,
+    "t": "Por certos riscos",
+    "ano": "2022",
+    "x": "Monotipia: cada impressão sai uma vez só. Os riscos claros cortam a mancha escura.",
+    "cred": "Inês de Araujo",
+    "ver": [
+     "inesdearaujo.com.br",
+     "https://inesdearaujo.com.br/por-certos-riscos/"
+    ],
+    "f": "#4b4c4a",
+    "c": "#ffffff"
+   }
+  ],
+  "fontes": [
+   [
+    "Inês de Araujo",
+    "https://inesdearaujo.com.br/"
+   ],
+   [
+    "Iphan",
+    "https://www.gov.br/iphan/pt-br/assuntos/noticias/paco-imperial-rj-inaugura-ultima-programacao-de-exposicoes-do-ano-no-dia-12-de-dezembro"
+   ]
+  ]
+ },
+ "andrea-tavares": {
+  "nasc": "São Paulo, 1978⁠–⁠2024",
+  "texto": "Artista, gravadora e professora. Juntava, recortava e repetia imagens até virarem história. A casa era o ateliê.",
+  "fatos": [
+   [
+    "Formação",
+    "Artes Visuais na ECA-USP, da graduação ao doutorado"
+   ],
+   [
+    "Deu aula",
+    "FAAP, por 15 anos"
+   ]
+  ],
+  "sobre": [
+   "Ainda adolescente, no ateliê de gravura do Museu Lasar Segall, percebeu que podia ser artista.",
+   "Foi educadora no MASP, no MAM e no Sesc Pompeia antes de dar aula na FAAP, onde coordenou a pós em Práticas Artísticas Contemporâneas de 2017 a 2023.",
+   "Montou as 7 cartas para o tempo presente, cada uma em volta de uma pintura feita a partir de fotos das suas viagens. Morreu em dezembro de 2024. Algumas das cartas estão em Gigantes, do tamanho de uma casa."
+  ],
+  "cv": [
+   [
+    "2026",
+    "Gigantes, do tamanho de uma casa",
+    "MAB FAAP, São Paulo"
+   ],
+   [
+    "2021",
+    "Biblioteca Floresta",
+    "Sesc Belenzinho, São Paulo"
+   ],
+   [
+    "2018",
+    "Gabinete Ansiedade",
+    "Oficina Cultural Oswald de Andrade, São Paulo"
+   ],
+   [
+    "2017",
+    "Fantasmas",
+    "Centro Cultural São Paulo, São Paulo"
+   ]
+  ],
+  "fontes": [
+   [
+    "MAB FAAP",
+    "https://www.faap.br/mab/exposicao/gigantes-do-tamanho-de-uma-casa/"
+   ],
+   [
+    "Artsoul",
+    "https://artsoul.com.br/revista/eventos/exposicao-gigantes-do-tamanho-de-uma-casa-andrea-tavares-de-andrea-tavares"
+   ]
+  ]
+ },
+ "elifas-andreato": {
+  "nasc": "Rolândia, 1946⁠–⁠2022",
+  "texto": "Desenhou 362 capas de disco. Paulinho da Viola chorando com flores na mão, em Nervos de Aço, é dele.",
+  "fatos": [
+   [
+    "Formação",
+    "Autodidata"
+   ],
+   [
+    "Prêmio",
+    "Vladimir Herzog, pelo conjunto da obra, 2011"
+   ]
+  ],
+  "sobre": [
+   "Filho de lavradores, aprendeu a desenhar antes de ler. Aos 14 anos era aprendiz numa fábrica em São Paulo, fazia alfabetização à noite e ilustrava o jornal dos operários.",
+   "Entrou na Editora Abril como estagiário, em 1967. Durante a ditadura, desenhou para jornais e para o teatro, e criou o troféu do Prêmio Vladimir Herzog.",
+   "Fez capas para Chico Buarque, Martinho da Vila, Clara Nunes e Adoniran Barbosa. A de A Arca de Noé, de Vinicius de Moraes, vinha com bichos para a criança recortar e montar."
+  ],
+  "fontes": [
+   [
+    "Problemas Brasileiros",
+    "https://revistapb.com.br/cultura/elifas-andreato-o-desenhista-da-liberdade/"
+   ],
+   [
+    "Instituto Vladimir Herzog",
+    "https://vladimirherzog.org/alguns-personagens-desta-historia/"
+   ],
+   [
+    "ABI",
+    "http://www.abi.org.br/encontro-no-centro-de-sp-celebra-vida-e-obra-de-elifas-andreato-nos-seus-80-anos/"
+   ]
+  ]
+ },
+ "zalinda-cartaxo": {
+  "texto": "Pinta com geometria e com luz. Já fez pintura do sol que entrava por uma vitrine em Santa Teresa.",
+  "fatos": [
+   [
+    "Formação",
+    "Doutorados na UFRJ e na USP"
+   ],
+   [
+    "Livro",
+    "Pintura em Distensão"
+   ]
+  ],
+  "sobre": [
+   "Deu aula na UNIRIO e fez pós-doutorado na Faculdade de Belas-Artes do Porto, em Portugal.",
+   "Em negrabranca, no Estudio Dezenove, a luz do sol desenhava formas dentro da vitrine. Com o celular em cores invertidas, o preto virava branco."
+  ],
+  "fontes": [
+   [
+    "Sonia Salcedo del Castillo",
+    "https://soniasalcedo.com.br/pecas/negra-luz-branca/"
+   ],
+   [
+    "Dasartes",
+    "https://dasartes.com.br/agenda/pinturas-dialogo-de-artistas-caixa-cultural-rio-de-janeiro/"
+   ]
+  ]
+ },
+ "leo-perotto": {
+  "vive": "Goiânia",
+  "texto": "Músico e artista visual. Cola papel, caixa e embalagem achados na rua, com desenho e tinta por cima.",
+  "fatos": [
+   [
+    "Formação",
+    "Música na UFSM, Artes Visuais na UFG e doutorado em Barcelona"
+   ],
+   [
+    "Coletivo",
+    "Coletivo Balalo, de Palmas"
+   ]
+  ],
+  "sobre": [
+   "No doutorado, estudou o encontro entre artes visuais, música e performance.",
+   "Na série Comorbidades, sobre a pandemia, juntou carvão, tinta acrílica, papelão e caixa de remédio."
+  ],
+  "site": "https://www.leoperotto.mus.br/",
+  "ig": "leoperotto",
+  "cv": [
+   [
+    "2026",
+    "Resíduo Capital",
+    "Galeria de Artes Sesc Palmas, Palmas"
+   ],
+   [
+    "2022",
+    "Período Composto por Subordinação",
+    "Sesc Tocantins, Palmas"
+   ]
+  ],
+  "fontes": [
+   [
+    "Léo Perotto",
+    "https://www.leoperotto.mus.br/"
+   ],
+   [
+    "Horizonte da Cena",
+    "https://www.horizontedacena.com/tag/claudio-montanari/"
+   ],
+   [
+    "Conexão Tocantins",
+    "https://conexaoto.com.br/2026/11/27/galeria-de-artes-do-sesc-em-palmas-recebe-exposicao-coletiva-residuo-capital"
+   ]
+  ]
+ },
+ "claudio-montanari": {
+  "texto": "Recolhe o que a cidade joga fora e guarda como documento. Também imprime com terra no lugar da tinta.",
+  "fatos": [
+   [
+    "Coletivo",
+    "Coletivo Balalo, de Palmas"
+   ]
+  ],
+  "sobre": [
+   "A série Encerrado, feita na pandemia, são serigrafias com pigmento de terra. Mostram a casa e os bichos do cerrado."
+  ],
+  "ig": "montanariantunes",
+  "cv": [
+   [
+    "2026",
+    "Resíduo Capital",
+    "Galeria de Artes Sesc Palmas, Palmas"
+   ],
+   [
+    "2022",
+    "Período Composto por Subordinação",
+    "Sesc Tocantins, Palmas"
+   ]
+  ],
+  "fontes": [
+   [
+    "Horizonte da Cena",
+    "https://www.horizontedacena.com/tag/claudio-montanari/"
+   ],
+   [
+    "Conexão Tocantins",
+    "https://conexaoto.com.br/2026/11/27/galeria-de-artes-do-sesc-em-palmas-recebe-exposicao-coletiva-residuo-capital"
+   ]
+  ]
  }
 }

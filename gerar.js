@@ -494,7 +494,7 @@ function paginaArtista(k, at, porId) {
     ...obrasP.map(o => ({ o, src: `${SITE}/${o.img}.webp`, alt: `${o.t}, de ${at.nome}`, f: o.f, c: pb(o.f), w: o.w, h: o.h }))] : [];
   const foto = (x, i) => `<img src="${x.src}"${x.w ? ` width="${x.w}" height="${x.h}"` : ''} alt="${esc(x.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
   const passo = (x, i) => `<div class="ps" data-f="${x.f}" data-t="${x.c}"${x.o ? ` id="obra-${obrasP.indexOf(x.o) + 1}"` : ''}>${foto(x, i)}<div class="tx">${x.m
-    ? `<p class="ab">${esc(p.texto)}</p><p class="na">Na foto, <a href="${M(x.m)}">${esc(titCurto(x.m))}</a>, ${agoraF.length ? 'em cartaz' : 'que passou'} na agenda. ${x.cr || x.m.cred ? esc(x.cr || x.m.cred) + '.' : ''}</p>`
+    ? `<p class="ab">${esc(p.texto)}</p>${p.abre && p.abre.leg ? `<p class="na">${esc(p.abre.leg)}</p>` : `<p class="na">Na foto, <a href="${M(x.m)}">${esc(titCurto(x.m))}</a>, ${agoraF.length ? 'em cartaz' : 'que passou'} na agenda. ${x.cr || x.m.cred ? esc(x.cr || x.m.cred) + '.' : ''}</p>`}`
     : `<h2 style="--l:${Math.max(...x.o.t.split(/\s+/).map(q => q.length))}">${esc(x.o.t)}</h2>${x.o.ano ? `<span class="q">${esc(x.o.ano)}</span>` : ''}${x.o.x ? `<p>${esc(x.o.x)}</p>` : ''}${x.o.cred || x.o.ver ? `<small>${x.o.cred ? esc(x.o.cred) + '.' : ''}${x.o.ver ? ` <a href="${esc(x.o.ver[1])}" rel="noopener">Ver em ${esc(x.o.ver[0])}</a>` : ''}</small>` : ''}`}</div></div>`;
   const mx = Math.max(1.5, ...passos.map(x => x.w ? x.w / x.h : 0)).toFixed(3);
   const historia = passos.length ? `<section class="az-r" style="--mx:${mx}"><div class="jan"><div class="pas">${passos.map(passo).join('\n')}</div></div></section>` : '';
