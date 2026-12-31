@@ -63,6 +63,11 @@ if (behind > 0) {
 if (!enviar) {
   const sujo = git('status', '--short').stdout.trim().split('\n').filter(Boolean).length;
   console.log(`sincronizar: ${ahead} commit(s) por enviar · ${sujo} arquivo(s) alterado(s) sem commit.`);
+  /* O aviso do GitHub não chega no Lucas (31/12/2026): quem lê é o Claude, ao abrir a conversa. Só os dos nossos robôs. */
+  for (const r of ['vernissages-sp', 'vernissages-br']) {
+    const i = spawnSync('gh', ['issue', 'list', '-R', 'lucasnegrelli/' + r, '--state', 'open', '--limit', '30', '--json', 'number,title,updatedAt,author'], { encoding: 'utf8', timeout: 8000 });
+    try { for (const x of JSON.parse(i.stdout).filter(x => x.author.login === 'app/github-actions')) console.log(`aviso aberto em ${r}: #${x.number} ${x.title} (${x.updatedAt.slice(0, 10)})`); } catch (_) {}
+  }
   process.exit(0);
 }
 
