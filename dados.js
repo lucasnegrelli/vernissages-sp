@@ -214,6 +214,7 @@ const VENUES = [
 {name:"Centro Cultural Sesi Itaquera",site:"https://www.sesisp.org.br/cultura/centros-culturais-sesi",addr:"Av. Miguel Ignácio Curi, 2438",b:"Itaquera",z:"Leste",tipo:"institucional",lat:-23.5444,lng:-46.4651,ing:{g:true},info:"Centro cultural do Sesi na Zona Leste, aberto em setembro de 2026, com teatro e galeria de exposições."},
 {name:"Casa Bradesco",site:"https://casabradesco.com.br",addr:"Al. Rio Claro, 190",b:"Bela Vista",z:"Centro",tipo:"institucional",lat:-23.5612,lng:-46.6528,ing:{i:60,m:30,fonte:"casabradesco.com.br"},info:"Espaço de exposições do Bradesco dentro da Cidade Matarazzo, na Bela Vista."},
 {name:"Museu do Ipiranga",site:"https://museudoipiranga.org.br",addr:"R. dos Patriotas, 100",b:"Ipiranga",z:"Sul",tipo:"institucional",lat:-23.5856,lng:-46.6097,info:"Museu da Universidade de São Paulo no prédio de 1895, no Parque da Independência, com exposições de história e imagem."},
+{name:"Sobresolo",addr:"R. Prof. Atílio Innocenti, 681, sobreloja",b:"Vila Nova Conceição",z:"Sul",tipo:"galeria",lat:-23.5921,lng:-46.6799,info:"Espaço independente do artista e curador Vitor Mazon, na sobreloja de um restaurante. Aberto em outubro de 2025."},
 {name:"Ewbank&Co",site:"https://ewbankco.com",addr:"R. Barão de Capanema, 199",b:"Cerqueira César",z:"Oeste",tipo:"galeria",lat:-23.5606,lng:-46.6668,info:"Galeria nos Jardins, com pintura, gravura e escultura de artistas contemporâneos."}
 ];
 
