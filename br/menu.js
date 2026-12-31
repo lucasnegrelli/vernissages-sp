@@ -90,7 +90,14 @@
    A página de cidade já tem a dela (Lenis), então aqui não entra. */
 (function () {
   if (window.Lenis || matchMedia('(prefers-reduced-motion:reduce)').matches || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  var d = document, h = d.documentElement, al = 0, at = 0, rod = 0, ult = 0;
+  var d = document, h = d.documentElement, al = 0, at = 0, rod = 0, ult = 0, mac = /Mac/.test(navigator.platform), rd = false, uw = -1e4;
+  /* A rodinha anda em degraus de 120; o trackpad manda valores quebrados e já vem com peso do aparelho. Quem decide é o começo do gesto:
+     misturar os dois no mesmo gesto fazia a página ir e voltar (Silvinho, 30/12/2026). No Mac o navegador só separa os dois no Firefox. */
+  function roda(e) {
+    var m = e.deltaMode, w = Math.abs(e.wheelDeltaY || 0), novo = e.timeStamp - uw > 200, deg = m > 0 || (!mac && !e.deltaX && w >= 120 && w % 120 === 0);
+    uw = e.timeStamp; if (novo) rd = deg; else if (!deg) rd = false;
+    return rd && e.cancelable;
+  }
   function poe(y) { scrollTo({ top: y, behavior: 'instant' }); }
   function anda(z) {
     if (!rod) return; if (Math.abs(scrollY - Math.round(at)) > 5) { rod = 0; return; } /* outra coisa rolou a página */
@@ -102,8 +109,8 @@
   /* lista ou janela que rola por conta própria continua rolando sozinha */
   function dentro(e) { for (var x = e.target; x && x !== d.body && x !== h; x = x.parentElement) { if (x.scrollHeight > x.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return true; } return false; }
   addEventListener('wheel', function (e) {
-    if (e.defaultPrevented || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    var q = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY; if (!rod && Math.abs(q) < 50) return;
+    if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return; if (!roda(e)) { para(); return; }
+    var q = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     if (d.querySelector('dialog[open]') || getComputedStyle(d.body).overflowY === 'hidden' || getComputedStyle(h).overflowY === 'hidden' || dentro(e)) { para(); return; }
     e.preventDefault(); vai((rod ? al : scrollY) + q);
   }, { passive: false });
