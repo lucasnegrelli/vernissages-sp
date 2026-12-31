@@ -1147,6 +1147,10 @@
   "f": "#c0cb93",
   "t": "#0a0a0a"
  },
+ "br--afronta--palacio": {
+  "f": "#933f50",
+  "t": "#ffffff"
+ },
  "br--bem-dizer--camera7": {
   "f": "#753f00",
   "t": "#ffffff"
@@ -1507,6 +1511,10 @@
   "f": "#95acbc",
   "t": "#0a0a0a"
  },
+ "br--porta-de-nao-abrir--palacio": {
+  "f": "#fb9aa7",
+  "t": "#573900"
+ },
  "br--arte-em-grandes-formatos--inima": {
   "f": "#f28d43",
   "t": "#0a0a0a"
@@ -1810,13 +1818,5 @@
  "br--na-prensa--atal": {
   "f": "#aa8011",
   "t": "#0a0a0a"
- },
- "br--afronta--palacio": {
-  "f": "#933f50",
-  "t": "#ffffff"
- },
- "br--porta-de-nao-abrir--palacio": {
-  "f": "#fb9aa7",
-  "t": "#573900"
  }
 }
