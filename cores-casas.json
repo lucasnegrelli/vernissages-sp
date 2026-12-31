@@ -623,10 +623,6 @@
   "f": "#731618",
   "t": "#ffffff"
  },
- "casa:mube": {
-  "f": "#f85446",
-  "t": "#0a0a0a"
- },
  "claudio-pastro-uma-ponte-entre-dois-mundos--museu-de-arte-sacra-de-sao-paulo": {
   "f": "#e0be7a",
   "t": "#0a0a0a"
@@ -1833,6 +1829,38 @@
  },
  "br--na-prensa--atal": {
   "f": "#aa8011",
+  "t": "#0a0a0a"
+ },
+ "mundos-em-construcao--mube": {
+  "f": "#c56a1b",
+  "t": "#0a0a0a"
+ },
+ "br--provisorio-lugar-de-estar--paco": {
+  "f": "#95848a",
+  "t": "#380100"
+ },
+ "br--samba--mhl": {
+  "f": "#f14033",
+  "t": "#0a0a0a"
+ },
+ "br--gamers--musecom": {
+  "f": "#212353",
+  "t": "#de8134"
+ },
+ "br--residuo-capital--sescpalmas": {
+  "f": "#d34d2c",
+  "t": "#0a0a0a"
+ },
+ "br--duas-geometrias--paco": {
+  "f": "#e181d1",
+  "t": "#022983"
+ },
+ "br--raizes-e-reflexos-a-arte-de-santa-catarina--bell": {
+  "f": "#e6a699",
+  "t": "#673022"
+ },
+ "gigantes-do-tamanho-de-uma-casa-andrea-tavares--mab-faap": {
+  "f": "#e95870",
   "t": "#0a0a0a"
  }
 }
