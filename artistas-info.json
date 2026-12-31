@@ -1409,7 +1409,13 @@
  },
  "ines-de-araujo": {
   "texto": "Desenha em cadernos. Grafite e vermelho se cruzam na página da direita, e um pouco do risco passa para a da esquerda.",
-  "abre": {"img": "img/a/ines-de-araujo-0", "w": 1536, "h": 1022, "cred": "Foto: Pat Kilgore", "leg": "Na foto, um caderno da série 2015/2017, por Pat Kilgore. Outros cadernos estão na mostra Provisório, lugar de estar."},
+  "abre": {
+   "img": "img/a/ines-de-araujo-0",
+   "w": 1536,
+   "h": 1022,
+   "cred": "Foto: Pat Kilgore",
+   "leg": "Na foto, um caderno da série 2015/2017, por Pat Kilgore. Outros cadernos estão na mostra Provisório, lugar de estar."
+  },
   "fatos": [
    [
     "Formação",
@@ -1737,6 +1743,159 @@
    [
     "Conexão Tocantins",
     "https://conexaoto.com.br/2026/11/27/galeria-de-artes-do-sesc-em-palmas-recebe-exposicao-coletiva-residuo-capital"
+   ]
+  ]
+ },
+ "leonardo-goben": {
+  "vive": "São Paulo",
+  "texto": "Pinta gente no ônibus, chuteira, skate e bico de spray. Na rua, assina AME.",
+  "abre": {
+   "img": "img/a/leonardo-goben-0",
+   "w": 2400,
+   "h": 1011,
+   "cred": "Leonardo Göben",
+   "leg": "A travessia dos invisíveis, óleo sobre tela de 2 metros, em construção há seis anos."
+  },
+  "fatos": [
+   [
+    "Formação",
+    "Design Gráfico na Belas Artes e MBA em Curadoria na USCS"
+   ],
+   [
+    "Estudou com",
+    "Tinho, Walter Nomura, de 2019 a 2025"
+   ]
+  ],
+  "sobre": [
+   "Começou pelo retrato, em sessões de pintura com modelo vivo ao lado de amigos artistas.",
+   "Na série Fruto, pinta objetos pequenos no meio da tela preta: skates de dedo, chuteiras, bola, guitarra.",
+   "Também anima e desenha. Fez vídeos para o canal GNT e o clipe Stoned, de Adrià Falcó, pintado quadro a quadro."
+  ],
+  "site": "https://www.leonardogoben.com/",
+  "ig": "leonardogoben",
+  "cv": [
+   [
+    "2026",
+    "SPPARIS 5 anos e Feira de Arte e Moda do Nucle1",
+    "Nucle1, São Paulo"
+   ],
+   [
+    "2025",
+    "Vida em Suspensão",
+    "Brotero39, São Paulo"
+   ],
+   [
+    "2020",
+    "Homem Vitruviano",
+    "MIS Experience, São Paulo"
+   ],
+   [
+    "2019",
+    "Sincretismo, com Daniel Barreto",
+    "Subsolo Ateliê, São Paulo"
+   ],
+   [
+    "2019",
+    "67º Salão de Belas Artes",
+    "Pinacoteca de Piracicaba"
+   ],
+   [
+    "2019",
+    "18º Salão Nacional de Arte de Jataí",
+    "Jataí"
+   ],
+   [
+    "2018",
+    "25º Salão de Artes Plásticas",
+    "Palácio das Artes, Praia Grande"
+   ]
+  ],
+  "cenas": [
+   {
+    "img": "img/a/leonardo-goben-0",
+    "w": 2400,
+    "h": 1011,
+    "t": "A travessia dos invisíveis",
+    "x": "Um ônibus lotado: fone, celular, capuz, sono, grito. Óleo sobre tela de 2 metros, em construção há seis anos.",
+    "cred": "Leonardo Göben",
+    "ver": [
+     "@leonardogoben",
+     "https://www.instagram.com/p/DYsus1tAAM2/"
+    ],
+    "f": "#2b2420",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/leonardo-goben-1",
+    "w": 1300,
+    "h": 910,
+    "t": "Jogador em Loop",
+    "x": "Camisa 10, trompete, teclado e três telas ligadas. O jogador está de costas, com a mão na cabeça.",
+    "cred": "Leonardo Göben",
+    "ver": [
+     "@leonardogoben",
+     "https://www.instagram.com/p/DVqo8KhgJc3/"
+    ],
+    "f": "#423d3b",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/leonardo-goben-2",
+    "w": 1000,
+    "h": 700,
+    "t": "Sonhos e memórias",
+    "x": "Duas pessoas vistas de cima desenham com giz num chão preto: sol, flor, borboleta, amarelinha.",
+    "cred": "Leonardo Göben",
+    "ver": [
+     "@leonardogoben",
+     "https://www.instagram.com/p/DSxcNvFAPSZ/"
+    ],
+    "f": "#3d3c3b",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/leonardo-goben-3",
+    "w": 1200,
+    "h": 1200,
+    "t": "Fruto 2",
+    "ano": "2025",
+    "x": "Um par de chuteiras pendurado pelo cadarço, como as que ficam nos fios da rua.",
+    "cred": "Leonardo Göben",
+    "ver": [
+     "@leonardogoben",
+     "https://www.instagram.com/p/DLA1hN7Sjb3/"
+    ],
+    "f": "#1c1411",
+    "c": "#ffffff"
+   },
+   {
+    "img": "img/a/leonardo-goben-4",
+    "w": 1400,
+    "h": 1400,
+    "t": "AME",
+    "ano": "2026",
+    "x": "Doze telas que formam uma animação. Um chega para pintar o muro, o outro passa de skate.",
+    "cred": "Leonardo Göben",
+    "ver": [
+     "@leonardogoben",
+     "https://www.instagram.com/p/Dg5CNmBkQYN/"
+    ],
+    "f": "#646365",
+    "c": "#ffffff"
+   }
+  ],
+  "fontes": [
+   [
+    "Leonardo Göben",
+    "https://www.leonardogoben.com/about-8"
+   ],
+   [
+    "Instagram do artista",
+    "https://www.instagram.com/leonardogoben/"
+   ],
+   [
+    "Nucle1",
+    "https://www.instagram.com/p/DgdH_BCEUfo/"
    ]
   ]
  }
