@@ -779,10 +779,6 @@
   "f": "#af9682",
   "t": "#0a0a0a"
  },
- "casa:ewbank-e-co": {
-  "f": "#e99b9c",
-  "t": "#134600"
- },
  "br--nossa-vida-bantu--mar": {
   "f": "#c28337",
   "t": "#0a0a0a"
@@ -1286,10 +1282,6 @@
  "br--the-shareable-wave-marulho--pivo": {
   "f": "#8a5fc4",
   "t": "#ffffff"
- },
- "br--corpo-cor-e-vertigem--darze": {
-  "f": "#e39a77",
-  "t": "#5c2a19"
  },
  "br--onde-o-ceu-e-o-mar-se-tocam--garrido": {
   "f": "#a5a73d",
@@ -1818,5 +1810,25 @@
  "br--na-prensa--atal": {
   "f": "#aa8011",
   "t": "#0a0a0a"
+ },
+ "singularidade--ewbank-e-co": {
+  "f": "#f7bc72",
+  "t": "#763b2a"
+ },
+ "afropindorama--museu-afro-brasil-emanoel-araujo": {
+  "f": "#017898",
+  "t": "#ffffff"
+ },
+ "br--moca-americas-em-goiania--mag": {
+  "f": "#ac9c09",
+  "t": "#4e1b20"
+ },
+ "br--ntangulumeso--benin": {
+  "f": "#da2b00",
+  "t": "#ffffff"
+ },
+ "br--brasilia-e-seus-ipes--russo": {
+  "f": "#074c0c",
+  "t": "#ddaf38"
  }
 }
