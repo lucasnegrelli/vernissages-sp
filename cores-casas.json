@@ -1811,6 +1811,10 @@
   "f": "#aa8011",
   "t": "#0a0a0a"
  },
+ "casa:sobresolo": {
+  "f": "#004331",
+  "t": "#ffffff"
+ },
  "singularidade--ewbank-e-co": {
   "f": "#f7bc72",
   "t": "#763b2a"
