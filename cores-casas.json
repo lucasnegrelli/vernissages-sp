@@ -427,6 +427,10 @@
   "f": "#586fb3",
   "t": "#ffffff"
  },
+ "afropindorama--museu-afro-brasil-emanoel-araujo": {
+  "f": "#017898",
+  "t": "#ffffff"
+ },
  "casa:oca-pavilhao-lucas-nogueira-garcez": {
   "f": "#ffd991",
   "t": "#28664c"
@@ -778,6 +782,14 @@
  "liberdade-bairro-plural--museu-do-ipiranga": {
   "f": "#af9682",
   "t": "#0a0a0a"
+ },
+ "casa:sobresolo": {
+  "f": "#004331",
+  "t": "#ffffff"
+ },
+ "singularidade--ewbank-e-co": {
+  "f": "#f7bc72",
+  "t": "#763b2a"
  },
  "br--nossa-vida-bantu--mar": {
   "f": "#c28337",
@@ -1231,6 +1243,10 @@
   "f": "#ff992e",
   "t": "#1f3b77"
  },
+ "br--brasilia-e-seus-ipes--russo": {
+  "f": "#074c0c",
+  "t": "#ddaf38"
+ },
  "br--tatil--mun": {
   "f": "#741b2e",
   "t": "#ffffff"
@@ -1250,6 +1266,10 @@
  "br--transect-arqueologia-do-eu-e-ecologias-da-memoria--legado": {
   "f": "#b84735",
   "t": "#ffffff"
+ },
+ "br--moca-americas-em-goiania--mag": {
+  "f": "#ac9c09",
+  "t": "#4e1b20"
  },
  "br--felina--mabba": {
   "f": "#b13f6d",
@@ -1274,6 +1294,10 @@
  "br--sem-concessoes--caixaba": {
   "f": "#bc6746",
   "t": "#0a0a0a"
+ },
+ "br--ntangulumeso--benin": {
+  "f": "#da2b00",
+  "t": "#ffffff"
  },
  "br--corpo-estirado--rv": {
   "f": "#ba9795",
@@ -1810,29 +1834,5 @@
  "br--na-prensa--atal": {
   "f": "#aa8011",
   "t": "#0a0a0a"
- },
- "casa:sobresolo": {
-  "f": "#004331",
-  "t": "#ffffff"
- },
- "singularidade--ewbank-e-co": {
-  "f": "#f7bc72",
-  "t": "#763b2a"
- },
- "afropindorama--museu-afro-brasil-emanoel-araujo": {
-  "f": "#017898",
-  "t": "#ffffff"
- },
- "br--moca-americas-em-goiania--mag": {
-  "f": "#ac9c09",
-  "t": "#4e1b20"
- },
- "br--ntangulumeso--benin": {
-  "f": "#da2b00",
-  "t": "#ffffff"
- },
- "br--brasilia-e-seus-ipes--russo": {
-  "f": "#074c0c",
-  "t": "#ddaf38"
  }
 }
