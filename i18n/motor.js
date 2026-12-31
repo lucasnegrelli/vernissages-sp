@@ -71,6 +71,7 @@
   (dic['#regras'] || []).forEach(function (x) { R.push([new RegExp('^' + x[0] + '$'), function (m) { return x[1].replace(/\$(\d)(!?)/g, function (_, i, b) { return b ? t(m[+i] || '') : (m[+i] || ''); }).replace(/(\d+)#ª/g, function (_, n) { n = +n; var u = n % 10, d = n % 100; return n + (d > 10 && d < 14 ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'); }); }]); });
   function t(s) {
     if (!s) return s;
+    s = s.replace(/VERNISSAGES/g, 'Vernissages'); /* página já pronta sai com a marca em caixa alta (marca.js) */
     var v = dic[s]; if (typeof v === 'string') return v;
     for (var i = 0; i < R.length; i++) { var m = R[i][0].exec(s); if (m) return R[i][1](m); }
     return dic['#parte'] ? dic['#parte'](s) || s : s;

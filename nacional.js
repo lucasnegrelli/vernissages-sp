@@ -33,16 +33,16 @@ function sobe(h, L, p) {
   h = h.replace(/https:\/\/vernissagessp\.com\.br\/(en\/|es\/)?casa\/([a-z0-9-]+?)--([a-z0-9-]+)\.html/g, (_, l, c, k) => `${BR}/${l || ''}${c}/${k}/`);
   if (L) h = h.replace(/href="https:\/\/vernissages\.com\.br\/([a-z-]+)\/(?=["#])/g, (m, c) => cidadeDe(c) ? `href="${BR}/${L}${c}/` : m);
   h = h.replace(/((?:src|href)=")\/(?!\/)/g, (_, a) => a + SP + '/');
-  h = h.replace(/ \| Vernissages SP(?=<|")/g, ' | Vernissages');
+  h = h.replace(/ \| Vernissages SP(?=<|")/gi, ' | Vernissages');
   h = h.replace(/<link rel="icon"[^>]*>(?=<link rel="icon")/, '').replace(/<link rel="icon"[^>]*>/, `<link rel="icon" href="${BR}/icone.svg" type="image/svg+xml">`);
   /* o logo lê a cor da obra num canvas; imagem de outro endereço só deixa com crossorigin */
   h = h.replace(/<img (?![^>]*crossorigin)(?=[^>]*src="https:\/\/vernissagessp)/g, '<img crossorigin="anonymous" ');
   h = troca(h, '<script data-goatcounter', `<script>window.goatcounter={path:function(p){return '/br'+p}}</script>\n<script data-goatcounter`, 'a contagem de visitas');
-  const sobra = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').match(/.{30}Vernissages SP.{20}/); if (sobra) console.log(`::warning::${L}${p} ainda diz: ${sobra[0]}`);
+  const sobra = h.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').match(/.{30}Vernissages SP.{20}/i); if (sobra) console.log(`::warning::${L}${p} ainda diz: ${sobra[0]}`);
   return h;
 }
 function atalho(h, L, p) {
-  const novo = `${BR}/${L}${p}/`, og = (h.slice(0, h.indexOf('</head>')).match(/<(?:title>[^<]*<\/title>|meta (?:name="description"|property="og:(?:title|description|image)"|name="twitter:card")[^>]*>)/g) || []).join('\n').replace(/ \| Vernissages SP/g, ' | Vernissages');
+  const novo = `${BR}/${L}${p}/`, og = (h.slice(0, h.indexOf('</head>')).match(/<(?:title>[^<]*<\/title>|meta (?:name="description"|property="og:(?:title|description|image)"|name="twitter:card")[^>]*>)/g) || []).join('\n').replace(/ \| Vernissages SP/gi, ' | Vernissages');
   return `<!DOCTYPE html>
 <html lang="${L ? L.slice(0, 2) : 'pt-BR'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${og}

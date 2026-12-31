@@ -31,7 +31,7 @@ const traduz = (h, L, t) => PAGINA.traduz(h, L, t, troca, falta);
 /* descrição para o buscador: refeita, porque a do português vem cortada no meio */
 function descricao(d, html, t, rel, L) {
   const p = (/<p class="d">([^<]+)/.exec(html) || [])[1], q = (/<p class="q">([^<]+)/.exec(html) || [])[1];
-  if (/^m\//.test(rel)) return corta(dec(/<title>([^<]*)/.exec(html)[1]).replace(/ \| Vernissages SP$/, '') + ', São Paulo. ' + (q ? t(dec(q).trim()) + '. ' : '') + (p ? t(dec(p)) : ''));
+  if (/^m\//.test(rel)) return corta(dec(/<title>([^<]*)/.exec(html)[1]).replace(/ \| Vernissages SP$/i, '') + ', São Paulo. ' + (q ? t(dec(q).trim()) + '. ' : '') + (p ? t(dec(p)) : ''));
   /* página de artista: o texto do português pode vir cortado, então a frase das cidades é refeita */
   if (/^a\//.test(rel)) { const a = /^(?:([\s\S]+?[.!?]) )?([^:]+): obras, trajetória e exposições em ([\s\S]+?)(?:\.|…)$/.exec(d); return a ? corta((a[1] ? t(a[1]) + ' ' : '') + a[2] + (L === 'en' ? ': works, career and exhibitions in ' : ': obras, trayectoria y exposiciones en ') + a[3] + '.') : t(d); }
   const c = /^([\s\S]*?São Paulo\. )Em cartaz: ([\s\S]*)$/.exec(d);
