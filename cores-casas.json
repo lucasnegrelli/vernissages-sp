@@ -1810,5 +1810,13 @@
  "br--na-prensa--atal": {
   "f": "#aa8011",
   "t": "#0a0a0a"
+ },
+ "br--afronta--palacio": {
+  "f": "#933f50",
+  "t": "#ffffff"
+ },
+ "br--porta-de-nao-abrir--palacio": {
+  "f": "#fb9aa7",
+  "t": "#573900"
  }
 }
