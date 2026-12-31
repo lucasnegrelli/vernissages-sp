@@ -54,7 +54,7 @@ function carregarAcervo() {
 }
 
 /* a mesma mostra registrada duas vezes (outro título, outra língua ou casa errada). Fica a outra. Conferido em 23/12/2026 */
-const DUPLICADAS = new Set(['fascination-and-affection-coletiva--galeria-nara-roesler', 'mensageiro-da-manha--almeida-e-dale', 'abstencoes-uma-miragem-mas-permanente--almeida-e-dale',
+const DUPLICADAS = new Set(['cuidado-com-a-pintura--zipper-galeria', /* foi em 2026, o robô leu 2027 */ 'fascination-and-affection-coletiva--galeria-nara-roesler', 'mensageiro-da-manha--almeida-e-dale', 'abstencoes-uma-miragem-mas-permanente--almeida-e-dale',
   'para-criancas-experiencias-com-a-arte-desde-1968--pinacoteca-de-sao-paulo', 'a-fibra-que-conduz-ao-significado--espaco-republica', 'longitudes--galeria-marilia-razuk',
   'tragico-suburbio-paulo-pedro-leal--pinacoteca-de-sao-paulo',
   'sintese-arte-e-tecnologia--itau-cultural']);   // a Síntese foi no Museu do Amanhã, no Rio, não em São Paulo
