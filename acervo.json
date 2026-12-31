@@ -5935,6 +5935,25 @@
    "ig": "museuafrobrasil",
    "visto": "2026-12-31",
    "primeiroRegistro": "2026-12-29"
+  },
+  {
+   "id": "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1",
+   "t": "SPPARIS 5 anos e Feira de Arte e Moda do Nucle1",
+   "a": "Alexandre Puga, Aliados, André Crespo, Andréa Tolaini, Bruno Pastore, Bugre, Carol Murayama, Cibele Furtado, Clara Imperatrice, Du Silva, Enivo, Erika Mizutani, Eture, Faby Magalhães, Federico Guerreros, Host, Izu, Jacaré, Karim, Lala Luz, Leonardo Göben, Liada, Lobot, Mateus Bailon, Pecks, Ronaldo, Rubem Abrão, Russo 1003PV, Tché Ruggi, Thiago Goms, Veracidade, Zaia, Zé Luís",
+   "v": "Nucle1",
+   "ini": "2026-12-12",
+   "fim": "2026-12-12",
+   "d": "No aniversário da SPPARIS, desfile e exposição da marca, feira de moda e obras de 33 artistas, com opções de até R$ 1.000. Leonardo Göben mostrou doze pinturas que formam uma animação. Na feira de moda: Blackuda Toy Art, Bípedes, Caos, Desce do Muro, Kwok + CdCoisinhas, Mantas e Mantos, Moffo, Momotaro.Lab, Opo, Razante.Lab e Strikinglyaffectstyle.",
+   "img": "img/feira-arte-moda-nucle1.webp",
+   "cred": "Obras e foto: Leonardo Göben",
+   "bairro": "Aclimação",
+   "zona": "Centro",
+   "addr": "R. Muniz de Souza, 809",
+   "tipo": "hibrido",
+   "site": "",
+   "ig": "nucle.1",
+   "visto": "2026-12-31",
+   "primeiroRegistro": "2026-12-31"
   }
  ],
  "artistas": {
@@ -7107,7 +7126,8 @@
   "andre-crespo": {
    "nome": "André Crespo",
    "mostras": [
-    "passeio-noturno-andre-crespo--a7ma-galeria"
+    "passeio-noturno-andre-crespo--a7ma-galeria",
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
    ]
   },
   "alberto-boni": {
@@ -8783,6 +8803,198 @@
    "mostras": [
     "glitch-giulia-puntel--sardenberg"
    ]
+  },
+  "alexandre-puga": {
+   "nome": "Alexandre Puga",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "aliados": {
+   "nome": "Aliados",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "andrea-tolaini": {
+   "nome": "Andréa Tolaini",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "bruno-pastore": {
+   "nome": "Bruno Pastore",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "bugre": {
+   "nome": "Bugre",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "carol-murayama": {
+   "nome": "Carol Murayama",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "cibele-furtado": {
+   "nome": "Cibele Furtado",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "clara-imperatrice": {
+   "nome": "Clara Imperatrice",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "du-silva": {
+   "nome": "Du Silva",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "enivo": {
+   "nome": "Enivo",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "erika-mizutani": {
+   "nome": "Erika Mizutani",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "eture": {
+   "nome": "Eture",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "faby-magalhaes": {
+   "nome": "Faby Magalhães",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "federico-guerreros": {
+   "nome": "Federico Guerreros",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "host": {
+   "nome": "Host",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "izu": {
+   "nome": "Izu",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "jacare": {
+   "nome": "Jacaré",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "karim": {
+   "nome": "Karim",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "lala-luz": {
+   "nome": "Lala Luz",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "leonardo-goben": {
+   "nome": "Leonardo Göben",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "liada": {
+   "nome": "Liada",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "lobot": {
+   "nome": "Lobot",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "mateus-bailon": {
+   "nome": "Mateus Bailon",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "pecks": {
+   "nome": "Pecks",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "ronaldo": {
+   "nome": "Ronaldo",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "rubem-abrao": {
+   "nome": "Rubem Abrão",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "russo-1003pv": {
+   "nome": "Russo 1003PV",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "tche-ruggi": {
+   "nome": "Tché Ruggi",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "thiago-goms": {
+   "nome": "Thiago Goms",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "veracidade": {
+   "nome": "Veracidade",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "zaia": {
+   "nome": "Zaia",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
+  },
+  "ze-luis": {
+   "nome": "Zé Luís",
+   "mostras": [
+    "spparis-5-anos-e-feira-de-arte-e-moda-do-nucle1--nucle1"
+   ]
   }
  },
  "venues": {
@@ -10385,6 +10597,16 @@
    "site": "",
    "ig": "",
    "info": "Espaço independente do artista e curador Vitor Mazon, na sobreloja de um restaurante. Aberto em outubro de 2025."
+  },
+  "nucle1": {
+   "name": "Nucle1",
+   "addr": "R. Muniz de Souza, 809",
+   "b": "Aclimação",
+   "z": "Centro",
+   "tipo": "hibrido",
+   "site": "",
+   "ig": "nucle.1",
+   "info": "Centro de artes criado pelo artista Enivo num prédio de oito andares, antiga fábrica de gravatas. Ateliês, exposições, cursos e arte urbana. Aberto em 2026. Quarta a sábado, 12h–18h, com visita agendada."
   }
  },
  "atualizado": "2026-12-31"
