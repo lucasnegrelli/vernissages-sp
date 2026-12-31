@@ -102,6 +102,7 @@ function tituloEArtista(leg) {
   }
   if (titulo) titulo = tituloCase(semEmoji(titulo));
   if (artista) artista = tituloCase(semEmoji(artista)).replace(/\s*@.*$/, '');
+  if (artista && /\d|^(at[eé]|de|em|abertura|curadoria|entrada)\b/i.test(artista)) artista = null;   /* "Título | Até 16 de janeiro" */
   return { titulo, artista };
 }
 
@@ -118,6 +119,10 @@ function lerPost(p) {
   let fim = mFim ? resolveAno(diaMes(mFim[1]), p.data) : null;
   if (!ini && mPeriodo) { ini = resolveAno(diaMes(mPeriodo[1]), p.data); fim = fim || resolveAno(diaMes(mPeriodo[2]), p.data); }
   if (!ini && !fim) return { duvida: 'sem data de abertura nem de encerramento' };
+  /* post antigo ou de retrospectiva traz "17/01 a 28/02" sem ano, e o robô jogava a mostra inteira para o ano seguinte
+     (Cuidado com a Pintura, da Zipper, de 2026, entrou como 2027). Se nenhuma data tem ano e a abertura só cabe no ano que vem, gente confere. */
+  const comAno = /\b20\d\d\b/.test([mIni, mFim, mPeriodo].filter(Boolean).map(m => leg.slice(m.index, m.index + m[0].length + 9)).join(' '));
+  if (ini && !comAno && ini.slice(0, 4) > p.data.slice(0, 4)) return { duvida: `período sem ano no texto (${ini} a ${fim || '?'}): conferir se não é de um ano antes` };
   const { titulo, artista } = tituloEArtista(leg);
   if (!titulo || GENERICO.test(titulo)) return { duvida: 'sem título reconhecível' };
   const curador = (leg.match(/curadoria\s*(?:de|:)?\s*([^\n.]{3,70})/i) || [])[1] || null;
@@ -263,4 +268,5 @@ async function main() {
   if (novas.length || completadas.length) fs.writeFileSync(DADOS, linhas.join('\n'));
 }
 
-main().catch(e => { console.error('ABORTADO: ' + e.message); process.exit(1); });
+if (require.main !== module) module.exports = { lerPost };
+else main().catch(e => { console.error('ABORTADO: ' + e.message); process.exit(1); });
