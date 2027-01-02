@@ -436,11 +436,11 @@ const BAIRRO_COUNTS = Object.entries(
 Bloco de destaque no topo. Troque quando quiser.
 publi:true acrescenta o selo "conteúdo patrocinado" (use sempre que for espaço pago). */
  const FOCO = {
-  t: "Singularidade",
-  v: "Ewbank&Co",
+  t: "Mundos em Construção",
+  v: "MuBE",
   quem: "",
-  txt: "Coletiva com Acidum Project, Caligrapixo, Clara Leff, Edu Cardoso, Igor Rodrigues, Micaela Puig, René Machado, Ritchelly Oliveira e Sônia Menna Barreto. Curadoria de Roberto Bertani. Abertura em 11 de dezembro, até 1 de março.",
-  link: "https://ewbankco.com",
+  txt: "Arte e arquitetura lado a lado no prédio de Paulo Mendes da Rocha. Coletiva com curadoria de Guilherme Wisnik, com obras de Carmela Gross e José Bernnô, entre outros. Entrada gratuita. Abertura em 19 de dezembro, até 28 de março.",
+  link: "https://www.mube.space",
   publi: false
 };
 
@@ -455,6 +455,7 @@ com imagem e por isso repetia a cada cinco dias.
 Em empate de data de abertura, evite galeria que ja esteve em foco nos ultimos 7 dias,
 mesmo que isso custe procurar a imagem de divulgacao. */
 const DESTAQUES = [
+  {d:"2027-01-02", k:"Mundos em Construção|MuBE"},
   {d:"2027-01-01", k:"Singularidade|Ewbank&Co"},
   {d:"2026-12-31", k:"Igreja dos Remédios — Reconstruindo Memórias|Museu de Arte Sacra de São Paulo"},
   {d:"2026-12-30", k:"Carandiru|Galeria Mario Cohen"},
@@ -612,5 +613,5 @@ Para onde vão os envios do botão "Divulgue sua vernissage".
 wa: número com DDI e DDD, só dígitos (ex.: "5511999999999"). Deixe "" para esconder o botão de WhatsApp. */
 const CONTATO = { wa:"", email:"vernissagessp@gmail.com" };
 
-return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "01/01/2027", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
+return { foco: FOCO, destaques: DESTAQUES, contato: CONTATO, atualizado: "02/01/2027", venues: VENUES, expos: EXPOS, editais: EDITAIS, imersivas: IMERSIVAS, bairros: BAIRRO_COUNTS, grupoBairro: GRUPO_BAIRRO };
 })();
